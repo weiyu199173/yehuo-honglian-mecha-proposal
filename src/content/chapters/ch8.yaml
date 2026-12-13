@@ -1,0 +1,304 @@
+id: ch8
+num: '8'
+title: 研发流程与阶段里程碑
+sections:
+- id: s8-1
+  num: '8.1'
+  title: 机甲 18 步详细流程
+  blocks:
+  - t: p
+    text: '主线：人体适配 → 骨架驱动 → 传感控制 → 样机验证。
+
+      它和人形机器人最大的区别在于：人提供动力和判断，机器负责放大力量、分担负载。'
+  - t: mermaid
+    code: "flowchart LR\n  P1[\"阶段一 人体适配<br/>步骤 1–4\"] --> P2[\"阶段二 骨架驱动<br/>步骤 5–9\"]\n  P2 --> P3[\"\
+      阶段三 传感控制<br/>步骤 10–11\"]\n  P3 --> P4[\"阶段四 样机验证<br/>步骤 12–18\"]\n  P4 -.->|\"迭代机械结构\"| P2"
+    caption: 图 5：机甲研发流程四阶段（依据原稿主线与 18 步流程归纳）
+  - t: h4
+    id: ''
+    num: ''
+    title: 阶段一 人体适配（步骤 1–4）
+    cls: phase
+  - t: steps
+    items:
+    - 'no': '01'
+      text: <strong>定用途</strong>：明确助力部位、承载重量、运动速度、续航和穿戴时长
+      tbd: 待填写 · TBD-PROC-01
+    - 'no': '02'
+      text: <strong>选适配人群</strong>：确定身高、体重和体型范围，以及腰带、大腿绑带等接触位置
+      tbd: 待填写 · TBD-PROC-02
+    - 'no': '03'
+      text: <strong>分配自由度</strong>：髋、膝、踝的转动轴要贴近人体关节中心，活动范围覆盖正常行走、上下楼
+      tbd: 待填写 · TBD-PROC-03
+    - 'no': '04'
+      text: <strong>布置力传递路径</strong>：把地面反作用力经足部、连杆和关节传到人体，承压区选髂骨等适合承力的位置
+      tbd: 待填写 · TBD-PROC-04
+  - t: h4
+    id: ''
+    num: ''
+    title: 阶段二 骨架驱动（步骤 5–9）
+    cls: phase
+  - t: steps
+    items:
+    - 'no': '05'
+      text: <strong>做三维布局</strong>：安排电机、减速器、电池、控制器和线束，同时检查抬腿、转身时的干涉
+      tbd: 待填写 · TBD-PROC-05
+    - 'no': '06'
+      text: <strong>选择驱动方式</strong>：电机适合精准控制，液压适合大出力，无源结构可用弹簧或阻尼器回收能量
+      tbd: 待填写 · TBD-PROC-06
+    - 'no': '07'
+      text: <strong>设计穿戴接口</strong>：加入腿长调节、绑带锁紧、快速脱离装置和软衬垫，让不同体型都能固定
+      tbd: 待填写 · TBD-PROC-07
+    - 'no': 08
+      text: <strong>计算关节力矩</strong>：根据人体重量、额外负载、加速度和传动损耗，确定电机功率与减速比
+      tbd: 待填写 · TBD-PROC-08
+    - 'no': 09
+      text: <strong>校核结构强度</strong>：检查支架变形、疲劳寿命和共振，材料常用铝合金、碳纤维或钛合金
+      tbd: 待填写 · TBD-PROC-09
+  - t: h4
+    id: ''
+    num: ''
+    title: 阶段三 传感控制（步骤 10–11）
+    cls: phase
+  - t: steps
+    items:
+    - 'no': '10'
+      text: <strong>配置传感器</strong>：使用编码器测关节角度，IMU 测姿态，力和压力传感器识别人体发力意图
+      tbd: 待填写 · TBD-PROC-10
+    - 'no': '11'
+      text: <strong>编写控制程序</strong>：先实现透明跟随，再逐步加入比例助力，也就是人用力越大，机器辅助越多
+      tbd: 待填写 · TBD-PROC-11
+  - t: h4
+    id: ''
+    num: ''
+    title: 阶段四 样机验证（步骤 12–18）
+    cls: phase
+  - t: steps
+    items:
+    - 'no': '12'
+      text: <strong>加工单关节模块</strong>：测试零位、限位、最大力矩、速度和温升，确认没有卡顿和异常噪声
+      tbd: 待填写 · TBD-PROC-12
+    - 'no': '13'
+      text: <strong>组装整机</strong>：先装下肢骨架，再接驱动器和电控系统，保证线束在弯腿时不受拉扯
+      tbd: 待填写 · TBD-PROC-13
+    - 'no': '14'
+      text: <strong>开展空载调试</strong>：逐关节测试正反转、限位保护和急停功能，确认控制器能安全切断动力
+      tbd: 待填写 · TBD-PROC-14
+    - 'no': '15'
+      text: <strong>进行真人测试</strong>：从站立、慢走开始，记录步态变化、人机干涉、接触压强和主观疲劳感
+      tbd: 待填写 · TBD-PROC-15
+    - 'no': '16'
+      text: <strong>验证真实场景</strong>：依次测试平地、斜坡、台阶、软地面和连续行走，观察松脱、碰撞及失稳情况
+      tbd: 待填写 · TBD-PROC-16
+    - 'no': '17'
+      text: <strong>迭代机械结构</strong>：针对硌人、跑偏、延迟和过热修改支架、配重及控制参数
+      tbd: 待填写 · TBD-PROC-17
+    - 'no': '18'
+      text: <strong>准备生产文件</strong>：冻结工程图、物料清单、装配工艺、出厂检测和维修说明
+      tbd: 待填写 · TBD-PROC-18
+  - t: callout
+    kind: note
+    text: 备注：第一版样机的目标是安全穿戴并完成基础助力。全自动战斗机甲还涉及装甲、武器接口、高功率电源、通信系统和完整的人体防护，难度会高出很多个量级。
+- id: s8-2
+  num: '8.2'
+  title: 阶段划分与里程碑（建议）
+  blocks:
+  - t: p
+    text: 下表按原稿主线“人体适配 → 骨架驱动 → 传感控制 → 样机验证”对 18 步流程做阶段归并，阶段目标、关键产出与准出条件为本次标准化补充的建议内容，待评审确认。
+    cls: muted
+  - t: table
+    cls: milestone
+    widths:
+    - 11%
+    - 10%
+    - 25%
+    - 32%
+    - 22%
+    headers:
+    - 阶段
+    - 步骤
+    - 阶段目标（建议）
+    - 关键产出（建议）
+    - 准出条件（建议）
+    rows:
+    - - 阶段一<br/>人体适配
+      - 步骤 1–4
+      - 明确用途与适配人群，锁定自由度分配与力传递路径
+      - 需求规格书、适配人群边界、自由度分配表、力传递路径图
+      - 需求与人体适配边界经评审冻结
+    - - 阶段二<br/>骨架驱动
+      - 步骤 5–9
+      - 完成三维布局、驱动选型、穿戴接口、关节力矩计算与结构强度校核
+      - 三维模型与干涉检查报告、驱动选型报告、关节力矩计算书、结构强度校核报告
+      - 结构与驱动方案通过评审
+    - - 阶段三<br/>传感控制
+      - 步骤 10–11
+      - 配置传感器并实现透明跟随与比例助力控制
+      - 传感器配置表、控制程序与控制策略说明
+      - 控制策略在单关节 / 台架验证通过
+    - - 阶段四<br/>样机验证
+      - 步骤 12–18
+      - 单关节 → 整机 → 空载 → 真人 → 场景 → 结构迭代 → 生产文件冻结
+      - 单关节测试记录、装配与空载调试记录、真人测试与场景验证数据、迭代修改清单、冻结的生产文件
+      - 场景验证达标并完成生产文件冻结
+- id: s8-3
+  num: '8.3'
+  title: 跨流程共用待补充项
+  blocks:
+  - t: p
+    text: 以下项目在两套流程中均有对应，建议合并跟踪、逐项完善。
+  - t: table
+    cls: common
+    widths:
+    - 16%
+    - 50%
+    - 22%
+    - 12%
+    headers:
+    - 编号
+    - 共用项
+    - 对应机甲流程步骤（建议）
+    - 状态
+    rows:
+    - - <span class="mono">TBD-COMMON-01</span>
+      - 需求与用途定义（含预算、续航、负载、穿戴时长）
+      - 步骤 1
+      - <span class="todo">待办</span>
+    - - <span class="mono">TBD-COMMON-02</span>
+      - 自由度分配与人体/机构关节对齐
+      - 步骤 2、3
+      - <span class="todo">待办</span>
+    - - <span class="mono">TBD-COMMON-03</span>
+      - 三维建模与运动干涉检查
+      - 步骤 5
+      - <span class="todo">待办</span>
+    - - <span class="mono">TBD-COMMON-04</span>
+      - 驱动方案选型（电机/液压/无源）与关节力矩计算
+      - 步骤 6、8
+      - <span class="todo">待办</span>
+    - - <span class="mono">TBD-COMMON-05</span>
+      - 结构强度校核（受力、变形、疲劳、共振）
+      - 步骤 9
+      - <span class="todo">待办</span>
+    - - <span class="mono">TBD-COMMON-06</span>
+      - 电气/供电/通信总线与传感器配置
+      - 步骤 10
+      - <span class="todo">待办</span>
+    - - <span class="mono">TBD-COMMON-07</span>
+      - 生产文件冻结（工程图、BOM、装配工艺、出厂检测）
+      - 步骤 18
+      - <span class="todo">待办</span>
+    - - <span class="mono">TBD-COMMON-08</span>
+      - 样机测试与数据收集（单关节→空载→真机/真人→场景）
+      - 步骤 12–16
+      - <span class="todo">待办</span>
+    - - <span class="mono">TBD-COMMON-09</span>
+      - 控制策略迭代（基础驱动→透明跟随/比例助力→上层智能）
+      - 步骤 11
+      - <span class="todo">待办</span>
+    - - <span class="mono">TBD-COMMON-10</span>
+      - 机械结构迭代（振动、松动、干涉、过热、硌人、跑偏、延迟）
+      - 步骤 17
+      - <span class="todo">待办</span>
+    - - <span class="mono">TBD-COMMON-11</span>
+      - 批量生产与售后备件/维修说明准备
+      - 步骤 18
+      - <span class="todo">待办</span>
+  - t: p
+    text: 原稿使用说明：使用说明：每条 ____ 处为待填写项，可逐条补充计算依据、仿真结果、测试数据、评审结论与责任排期。完成后将对应条目勾选，并在「迭代记录」中注明版本与日期，体现持续迭代。
+    cls: muted
+- id: s8-4
+  num: '8.4'
+  title: 流程节点待填写项
+  blocks:
+  - t: p
+    text: 原稿 18 步流程每一步末尾均留有待填写位（____）。本册将其统一登记为 <span class="mono">TBD-PROC-01…18</span>（见第 9 章），填写内容为该步骤的计算依据、仿真结果、测试数据、评审结论与责任排期；确认后回填本章节并更新附录
+      D 迭代记录。
+  - t: table
+    cls: proc
+    widths:
+    - 8%
+    - 42%
+    - 30%
+    - 20%
+    headers:
+    - 步骤
+    - 节点
+    - 登记编号
+    - 状态
+    rows:
+    - - '01'
+      - 定用途
+      - <span class="mono">TBD-PROC-01</span>
+      - <span class="todo">待办</span>
+    - - '02'
+      - 选适配人群
+      - <span class="mono">TBD-PROC-02</span>
+      - <span class="todo">待办</span>
+    - - '03'
+      - 分配自由度
+      - <span class="mono">TBD-PROC-03</span>
+      - <span class="todo">待办</span>
+    - - '04'
+      - 布置力传递路径
+      - <span class="mono">TBD-PROC-04</span>
+      - <span class="todo">待办</span>
+    - - '05'
+      - 做三维布局
+      - <span class="mono">TBD-PROC-05</span>
+      - <span class="todo">待办</span>
+    - - '06'
+      - 选择驱动方式
+      - <span class="mono">TBD-PROC-06</span>
+      - <span class="todo">待办</span>
+    - - '07'
+      - 设计穿戴接口
+      - <span class="mono">TBD-PROC-07</span>
+      - <span class="todo">待办</span>
+    - - 08
+      - 计算关节力矩
+      - <span class="mono">TBD-PROC-08</span>
+      - <span class="todo">待办</span>
+    - - 09
+      - 校核结构强度
+      - <span class="mono">TBD-PROC-09</span>
+      - <span class="todo">待办</span>
+    - - '10'
+      - 配置传感器
+      - <span class="mono">TBD-PROC-10</span>
+      - <span class="todo">待办</span>
+    - - '11'
+      - 编写控制程序
+      - <span class="mono">TBD-PROC-11</span>
+      - <span class="todo">待办</span>
+    - - '12'
+      - 加工单关节模块
+      - <span class="mono">TBD-PROC-12</span>
+      - <span class="todo">待办</span>
+    - - '13'
+      - 组装整机
+      - <span class="mono">TBD-PROC-13</span>
+      - <span class="todo">待办</span>
+    - - '14'
+      - 开展空载调试
+      - <span class="mono">TBD-PROC-14</span>
+      - <span class="todo">待办</span>
+    - - '15'
+      - 进行真人测试
+      - <span class="mono">TBD-PROC-15</span>
+      - <span class="todo">待办</span>
+    - - '16'
+      - 验证真实场景
+      - <span class="mono">TBD-PROC-16</span>
+      - <span class="todo">待办</span>
+    - - '17'
+      - 迭代机械结构
+      - <span class="mono">TBD-PROC-17</span>
+      - <span class="todo">待办</span>
+    - - '18'
+      - 准备生产文件
+      - <span class="mono">TBD-PROC-18</span>
+      - <span class="todo">待办</span>
+badge:
+  text: 流程基线
+  cls: badge b-flow

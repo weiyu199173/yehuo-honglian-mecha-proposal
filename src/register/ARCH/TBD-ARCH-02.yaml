@@ -1,0 +1,13 @@
+id: TBD-ARCH-02
+group: ARCH
+chapter: 7 平台形态与总体架构
+source: 原稿 2.24
+text: 为什么不是直接操控机甲：分层架构的时延预算（任务级/动作级/底层执行）
+kind: 确认
+cat: 指标与目标值
+deliver: 指标目标值表 + 依据说明
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: ''

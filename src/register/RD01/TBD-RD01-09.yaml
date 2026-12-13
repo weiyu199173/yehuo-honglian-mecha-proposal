@@ -1,0 +1,13 @@
+id: TBD-RD01-09
+group: RD01
+chapter: 2.2 RD-01 人工智能辅助系统
+source: 原稿 2.1
+text: AI 系统与机甲控制闭环的接口规范（感知输入→决策输出→执行指令的时延与置信度阈值）
+kind: 补充
+cat: 接口与协议
+deliver: 接口控制文件（ICD）/ 协议规范
+prio: P1
+status: 待办
+owner: ''
+due: ''
+note: ''

@@ -1,0 +1,102 @@
+- term: 3DGS（3D Gaussian Splatting，三维高斯泼溅）
+  desc: 用显式三维高斯椭球集合表示场景，经投影与 alpha blending 实现实时高质量新视角渲染
+  source: '4.5'
+- term: NeRF（神经辐射场）
+  desc: 隐式神经表示的三维重建方法，与 3DGS 同属实景重建技术谱系
+  source: '4.5'
+- term: VST（Video See-Through，视频透视）
+  desc: 外部相机画面经畸变校正、色彩匹配与深度叠加后呈现在近眼显示屏上，实现虚拟信息叠加真实世界
+  source: '4.4'
+- term: LiDAR（激光雷达）
+  desc: 通过 ToF 或 FMCW 获取高精度点云深度，用于三维重建、遮挡判断与 SLAM 定位
+  source: '4.4'
+- term: TrueDepth
+  desc: 结构光 + 红外成像 + 点阵投影的近场面部几何与注视估计系统
+  source: '4.4'
+- term: EyeSight 类外部 AR 状态屏
+  desc: 向旁观者呈现穿戴者注视方向与简化状态的外部显示
+  source: '4.4'
+- term: DBD（Dielectric Barrier Discharge，介质阻挡放电）
+  desc: 电极间插入绝缘介质，在常压/高气压下产生低温非平衡等离子体的放电形式
+  source: 5.1.2
+- term: EHD（Electrohydrodynamic，电流体动力学）
+  desc: 离子风散热/致动原理：无运动部件、低噪声、薄型化、响应快
+  source: 5.1.2
+- term: SDBD / AC-SDBD
+  desc: 表面介质阻挡放电 / 交流驱动的 SDBD，用于主动流动控制
+  source: 5.2.4
+- term: 科恩达效应（Coandă）
+  desc: 高速射流沿曲面贴附并卷吸周围流体的效应，是无叶风扇气流倍增的核心机制
+  source: 5.3.3
+- term: 涵道风扇
+  desc: 天空用内罩式流体加速推进装置
+  source: 3.2.2
+- term: 泵喷 / 导管螺旋桨
+  desc: 水下内罩式流体加速推进装置
+  source: 3.2.3
+- term: 冷气推进
+  desc: 高压气瓶储存压缩空气或惰性气体，经矢量喷口高速喷出产生反作用力
+  source: '6.2'
+- term: 主动负压吸附
+  desc: 抽走接触面空气形成低压区，靠大气压将机体压向表面，近似 F≈Δp×A
+  source: '6.2'
+- term: COPV
+  desc: 复合材料压力容器
+  source: '6.8'
+- term: eVTOL
+  desc: 电动垂直起降航空器
+  source: 3.2.2
+- term: EMG / sEMG
+  desc: 肌电 / 表面肌电，用于运动意图识别
+  source: 2.4、4.7
+- term: EEG / fNIRS
+  desc: 脑电 / 功能近红外光谱，非侵入式脑机接口的主要采集手段
+  source: '4.7'
+- term: BCI
+  desc: 脑机接口；原稿中指非侵入式 BCI，用于低带宽意图增强
+  source: '4.7'
+- term: P300 / SSVEP / 运动想象
+  desc: 非侵入式 BCI 的主流范式
+  source: '4.7'
+- term: MPC / WBC / 阻抗控制
+  desc: 模型预测控制 / 全身控制 / 阻抗控制，步态与平衡控制的候选架构
+  source: '2.5'
+- term: FOC
+  desc: 矢量控制 / 磁场定向控制
+  source: 3.1.2
+- term: TSN / CAN FD / 实时以太网
+  desc: 机内实时通信总线候选
+  source: 2.8、4.3
+- term: SIL / ASIL
+  desc: 安全完整性等级 / 汽车安全完整性等级
+  source: 2.11、3.1.5
+- term: FMEA / FTA
+  desc: 失效模式与影响分析 / 故障树分析
+  source: 2.11、3.1.5
+- term: MTBF / MTTR
+  desc: 平均无故障时间 / 平均修复时间
+  source: '2.16'
+- term: BIT
+  desc: 机内自测试
+  source: '2.16'
+- term: OTA
+  desc: 远程升级；原稿用于软件与模型更新
+  source: '2.12'
+- term: SOC / SOH
+  desc: 荷电状态 / 健康状态
+  source: 3.1.3
+- term: TRL
+  desc: 技术成熟度等级
+  source: 3.2.5
+- term: IP 防护等级
+  desc: 外壳防护等级（防尘防水）
+  source: '2.7'
+- term: 再生制动
+  desc: 将制动能量回收储存的能量回收方式
+  source: 3.1.2
+- term: 零力 / 透明模式
+  desc: 执行器不阻碍人体运动的跟随模式
+  source: 2.9、3.1.2
+- term: 轮-腿 / 履-腿可重构底盘
+  desc: 行驶与步态可切换的底盘构型
+  source: 3.2.1

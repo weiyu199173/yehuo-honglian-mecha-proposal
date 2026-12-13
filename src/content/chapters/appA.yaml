@@ -1,0 +1,75 @@
+id: appA
+num: 附录 A
+title: 人形机器人 20 步详细流程（原稿保留）
+sections:
+- id: appA-pre
+  blocks:
+  - t: p
+    text: 本附录为原稿“一、设计一款人形机器人（20 步详细流程）”的原文保留，供内嵌机器人载体（见第 7 章形态 B / C）参考；其中的待填写位（____）不在第 9 章登记范围内，相关跨流程共用项见
+      8.3。
+    cls: muted
+  - t: steps
+    items:
+    - 'no': '01'
+      text: <strong>定需求</strong>：写清用途、身高、重量、行走速度、负载、续航和预算
+      tbd: 待填写
+    - 'no': '02'
+      text: <strong>拆自由度</strong>：确定头、肩、肘、腕、髋、膝、踝各有多少个转动轴
+      tbd: 待填写
+    - 'no': '03'
+      text: <strong>选关节方案</strong>：每个关节配电机、减速器、编码器、驱动器和制动器
+      tbd: 待填写
+    - 'no': '04'
+      text: <strong>建三维模型</strong>：布置骨架、连杆、重心、电池、相机和走线空间
+      tbd: 待填写
+    - 'no': '05'
+      text: <strong>检查运动干涉</strong>：验证抬腿、转身、摆臂时零件是否碰撞
+      tbd: 待填写
+    - 'no': '06'
+      text: <strong>校核结构强度</strong>：分析受力、变形、疲劳和冲击下的稳定性
+      tbd: 待填写
+    - 'no': '07'
+      text: <strong>做电气设计</strong>：设计供电、功率分配、通信总线、控制器和传感器
+      tbd: 待填写
+    - 'no': 08
+      text: <strong>出生产文件</strong>：生成工程图、物料清单、加工工艺和装配顺序
+      tbd: 待填写
+    - 'no': 09
+      text: <strong>加工采购零件</strong>：结构件采用机加工或 3D 打印，标准件外购
+      tbd: 待填写
+    - 'no': '10'
+      text: <strong>装关节模组</strong>：逐个测试零位、限位、力矩输出和温度表现
+      tbd: 待填写
+    - 'no': '11'
+      text: <strong>组装整机</strong>：先装下肢，再接躯干、上肢、头部和内部线束
+      tbd: 待填写
+    - 'no': '12'
+      text: <strong>标定传感器</strong>：对齐关节零点、相机、惯性测量单元和力传感器
+      tbd: 待填写
+    - 'no': '13'
+      text: <strong>烧录基础软件</strong>：部署实时控制、设备驱动、通信和安全保护程序
+      tbd: 待填写
+    - 'no': '14'
+      text: <strong>接仿真模型</strong>：在电脑里验证运动学、步态、平衡和控制算法
+      tbd: 待填写
+    - 'no': '15'
+      text: <strong>吊架低速测试</strong>：先测单关节，再做站立、抬腿和原地摆动
+      tbd: 待填写
+    - 'no': '16'
+      text: <strong>真机步行调试</strong>：依次测试原地站立、慢速直线走、转弯和斜坡
+      tbd: 待填写
+    - 'no': '17'
+      text: <strong>加入上层功能</strong>：再接入视觉识别、语音交互、任务规划和 AI 模型
+      tbd: 待填写
+    - 'no': '18'
+      text: <strong>开展场景测试</strong>：验证抓取、避障、连续运行、温升和跌倒保护
+      tbd: 待填写
+    - 'no': '19'
+      text: <strong>迭代机械结构</strong>：根据振动、松动、干涉和过热问题修改设计
+      tbd: 待填写
+    - 'no': '20'
+      text: <strong>准备批量生产</strong>：固定零部件、装配流程、出厂检测和售后备件
+      tbd: 待填写
+  - t: callout
+    kind: note
+    text: 备注：第一版样机的主要目标是安全动起来并收集数据。完整人形智能通常放在底层运动稳定之后。

@@ -1,0 +1,13 @@
+id: TBD-ARCH-03
+group: ARCH
+chapter: 7 平台形态与总体架构
+source: 原稿 2.24
+text: 为什么不是直接操控机甲：安全降级触发判据与责任边界
+kind: 确认
+cat: 安全与风险
+deliver: 风险登记册条目 + 缓解措施与验证记录
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: ''

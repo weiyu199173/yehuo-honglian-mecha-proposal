@@ -1,0 +1,37 @@
+cats:
+- name: 安全与风险
+  deliver: 风险登记册条目 + 缓解措施与验证记录
+- name: 排期与资源
+  deliver: 责任人、计划节点与资源清单
+- name: 接口与协议
+  deliver: 接口控制文件（ICD）/ 协议规范
+- name: 测试与验证
+  deliver: 测试大纲 + 实测数据记录
+- name: 计算与仿真
+  deliver: 计算书 / 仿真报告
+- name: 指标与目标值
+  deliver: 指标目标值表 + 依据说明
+- name: 选型与方案
+  deliver: 选型报告 / 方案说明 + 评审结论
+- name: 流程与交付物
+  deliver: 流程节点产出物 + 评审结论
+- name: 其他待确认
+  deliver: 书面确认 + 评审结论
+prio:
+- code: P0
+  desc: 影响总体方案成立或属安全关键，须优先闭环
+- code: P1
+  desc: 影响详细设计与验证计划，纳入本轮迭代
+- code: P2
+  desc: 远期或研究性，纳入预研跟踪
+status:
+- name: 待办
+  desc: 尚未指派责任人与计划
+- name: 进行中
+  desc: 已指派并在补充中
+- name: 已确认
+  desc: 已形成结论并附依据编号
+- name: 已关闭
+  desc: 评审确认无需补充或已并入其他条目
+- name: 不适用
+  desc: 经评审取消

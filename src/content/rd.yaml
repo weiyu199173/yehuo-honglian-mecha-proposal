@@ -1,0 +1,112 @@
+- code: RD01
+  name: 人工智能辅助系统
+  range:
+  - 13
+  - 17
+  summary: 本地大模型 + 本地 Agent 为主、云端协同；具备无线通信与断网续做能力
+  prio: P1
+- code: RD02
+  name: 能源系统
+  range:
+  - 19
+  - 21
+  summary: 储能 + 自主产能 + 无线输能；轻量化与热-电耦合管理
+  prio: P0
+- code: RD03
+  name: 信息输入系统
+  range:
+  - 23
+  - 27
+  summary: 光学 / 毫米波 / 力与压力多源采集，AI 可自动调度与自检
+  prio: P1
+- code: RD04
+  name: 人体意图识别与人机交互
+  range:
+  - 29
+  - 31
+  summary: EMG / EEG / 关节力矩 / 语音 / 眼动 / 姿态多通道意图识别与融合
+  prio: P0
+- code: RD05
+  name: 运动与姿态控制
+  range:
+  - 33
+  - 35
+  summary: 步态与全身平衡、姿态稳定与抗干扰、运动规划与避障
+  prio: P1
+- code: RD06
+  name: 结构与穿戴适配
+  range:
+  - 37
+  - 39
+  summary: 人体工学骨架、接触界面、快速固定与紧急脱离
+  prio: P1
+- code: RD07
+  name: 环境适应与生命保障
+  range:
+  - 41
+  - 43
+  summary: 全封闭隔离、供氧与环控、辐射监测与防护
+  prio: P0
+- code: RD08
+  name: 通信与数据安全
+  range:
+  - 45
+  - 47
+  summary: 机内实时总线 + 机外多链路；加密、认证与断网降级
+  prio: P0
+- code: RD09
+  name: 执行器与动力输出
+  range:
+  - 49
+  - 51
+  summary: 电机 / 液压 / 气动 / 弹性元件；对外做功与能量回收
+  prio: P1
+- code: RD10
+  name: 热管理与散热
+  range:
+  - 53
+  - 55
+  summary: 热源识别、被动 + 主动散热、热失控预警与降额
+  prio: P1
+- code: RD11
+  name: 安全冗余与故障保护
+  range:
+  - 57
+  - 59
+  summary: 双路供电 / 链路 / 传感器备份；急停、失电自锁与故障降级
+  prio: P0
+- code: RD12
+  name: 维护升级与模块化扩展
+  range:
+  - 61
+  - 63
+  summary: 模块独立可拆换；OTA / 模型热更新与版本管理
+  prio: P1
+- code: RD13
+  name: 任务载荷与外部接口
+  range:
+  - 65
+  - 67
+  summary: 工具快换、负载挂点、供电 / 通信输出与接口互锁
+  prio: P1
+- code: RD14
+  name: 电磁兼容与抗干扰
+  range:
+  - 69
+  - 71
+  summary: 发射与敏感度控制、屏蔽接地、强电磁环境适应
+  prio: P1
+- code: RD15
+  name: 人机工效与舒适性
+  range:
+  - 73
+  - 75
+  summary: 贴合度、重心匹配、压强分布与长时间穿戴舒适
+  prio: P1
+- code: RD16
+  name: 可靠性、可测试性、可维修性
+  range:
+  - 77
+  - 80
+  summary: MTBF 与环境应力筛选、BIT 与诊断、MTTR 与维修手册
+  prio: P1

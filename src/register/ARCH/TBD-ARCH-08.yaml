@@ -1,0 +1,13 @@
+id: TBD-ARCH-08
+group: ARCH
+chapter: 7 平台形态与总体架构
+source: 原稿 2.24
+text: 接口标准体系的选型（机械法兰/电气接插件/数据总线/热工接口）与版本兼容矩阵
+kind: 确认
+cat: 接口与协议
+deliver: 接口控制文件（ICD）/ 协议规范
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: ''

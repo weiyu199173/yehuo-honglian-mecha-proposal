@@ -1,0 +1,13 @@
+id: TBD-ARCH-05
+group: ARCH
+chapter: 7 平台形态与总体架构
+source: 原稿 2.24
+text: 三层解耦架构：接口机械/电气/数据定义与热管理耦合边界
+kind: 确认
+cat: 接口与协议
+deliver: 接口控制文件（ICD）/ 协议规范
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: ''

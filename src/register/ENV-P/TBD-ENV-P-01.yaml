@@ -1,0 +1,13 @@
+id: TBD-ENV-P-01
+group: ENV-P
+chapter: 3.2.6 验证优先级
+source: 原稿 2.18.6
+text: 各优先级对应的样机指标
+kind: 补充
+cat: 测试与验证
+deliver: 测试大纲 + 实测数据记录
+prio: P1
+status: 待办
+owner: ''
+due: ''
+note: ''

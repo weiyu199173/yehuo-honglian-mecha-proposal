@@ -1,0 +1,13 @@
+id: TBD-RD11-02
+group: RD11
+chapter: 2.12 RD-11 安全冗余与故障保护
+source: 原稿 2.11
+text: 故障诊断树与降级模式（降功率/单关节隔离/靠边停机）
+kind: 补充
+cat: 安全与风险
+deliver: 风险登记册条目 + 缓解措施与验证记录
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: ''

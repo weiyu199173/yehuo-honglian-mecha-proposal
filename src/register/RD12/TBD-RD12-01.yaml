@@ -1,0 +1,13 @@
+id: TBD-RD12-01
+group: RD12
+chapter: 2.13 RD-12 维护升级与模块化扩展
+source: 原稿 2.12
+text: 模块化设计：机械/电气/数据快拆接口定义
+kind: 确认
+cat: 接口与协议
+deliver: 接口控制文件（ICD）/ 协议规范
+prio: P1
+status: 待办
+owner: ''
+due: ''
+note: ''

@@ -1,22 +1,26 @@
 (function () {
   var search = document.getElementById('reg-search');
-  var selGroup = document.getElementById('reg-group');
-  var selPrio = document.getElementById('reg-prio');
-  var selCat = document.getElementById('reg-cat');
+  if (!search) { return; }
+  var sel = {
+    group: document.getElementById('reg-group'),
+    prio: document.getElementById('reg-prio'),
+    cat: document.getElementById('reg-cat'),
+    status: document.getElementById('reg-status')
+  };
   var reset = document.getElementById('reg-reset');
   var counter = document.getElementById('reg-count');
-  if (!search) { return; }
   var rows = Array.prototype.slice.call(document.querySelectorAll('table.reg tbody tr'));
   var groups = Array.prototype.slice.call(document.querySelectorAll('h4[id^="reg-"]'));
 
   function apply() {
     var q = search.value.trim().toLowerCase();
-    var g = selGroup.value, p = selPrio.value, c = selCat.value;
     var shown = 0;
     rows.forEach(function (tr) {
       var ok = (!q || tr.textContent.toLowerCase().indexOf(q) >= 0) &&
-               (!p || tr.querySelector('.prio').textContent.trim() === p) &&
-               (!c || tr.children[2].textContent.trim() === c);
+               (!sel.group.value || tr.parentNode.getAttribute('data-group') === sel.group.value) &&
+               (!sel.prio.value || tr.getAttribute('data-prio') === sel.prio.value) &&
+               (!sel.cat.value || tr.getAttribute('data-cat') === sel.cat.value) &&
+               (!sel.status.value || tr.getAttribute('data-status') === sel.status.value);
       tr.classList.toggle('hidden', !ok);
       if (ok) { shown++; }
     });
@@ -28,12 +32,13 @@
     counter.textContent = '显示 ' + shown + ' / ' + rows.length + ' 条';
   }
 
-  [search, selGroup, selPrio, selCat].forEach(function (el) {
+  [search].concat(Object.keys(sel).map(function (k) { return sel[k]; })).forEach(function (el) {
     el.addEventListener('input', apply);
     el.addEventListener('change', apply);
   });
   reset.addEventListener('click', function () {
-    search.value = ''; selGroup.value = ''; selPrio.value = ''; selCat.value = '';
+    search.value = '';
+    Object.keys(sel).forEach(function (k) { sel[k].value = ''; });
     apply();
   });
   apply();

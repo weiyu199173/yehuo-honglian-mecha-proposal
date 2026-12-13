@@ -1,0 +1,13 @@
+id: TBD-ARCH-01
+group: ARCH
+chapter: 7 平台形态与总体架构
+source: 原稿 2.24
+text: 三条形态的共用架构基线（统一承力框架、能源接口、数据总线、快拆装甲与动力模块）与形态切换的工程路径
+kind: 确认
+cat: 接口与协议
+deliver: 接口控制文件（ICD）/ 协议规范
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: ''

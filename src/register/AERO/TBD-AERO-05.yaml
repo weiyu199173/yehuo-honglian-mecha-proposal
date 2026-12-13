@@ -1,0 +1,13 @@
+id: TBD-AERO-05
+group: AERO
+chapter: 6 短时飞行与吸附辅助方案
+source: 原稿 2.23
+text: 与机甲总线（实时以太网/CAN FD/TSN）的耦合时延上限（ms）
+kind: 确认
+cat: 接口与协议
+deliver: 接口控制文件（ICD）/ 协议规范
+prio: P2
+status: 待办
+owner: ''
+due: ''
+note: ''

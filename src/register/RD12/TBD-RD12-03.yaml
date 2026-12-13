@@ -1,0 +1,13 @@
+id: TBD-RD12-03
+group: RD12
+chapter: 2.13 RD-12 维护升级与模块化扩展
+source: 原稿 2.12
+text: 可升级可迭代：回滚机制与兼容性矩阵
+kind: 补充
+cat: 选型与方案
+deliver: 选型报告 / 方案说明 + 评审结论
+prio: P1
+status: 待办
+owner: ''
+due: ''
+note: ''

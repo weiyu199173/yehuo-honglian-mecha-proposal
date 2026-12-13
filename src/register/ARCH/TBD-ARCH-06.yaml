@@ -1,0 +1,13 @@
+id: TBD-ARCH-06
+group: ARCH
+chapter: 7 平台形态与总体架构
+source: 原稿 2.24
+text: 关键结论：标准化内骨架载体 + 外挂任务壳体：承力框架的载荷传递路径与刚度指标
+kind: 补充
+cat: 指标与目标值
+deliver: 指标目标值表 + 依据说明
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: ''

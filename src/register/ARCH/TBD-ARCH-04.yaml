@@ -1,0 +1,13 @@
+id: TBD-ARCH-04
+group: ARCH
+chapter: 7 平台形态与总体架构
+source: 原稿 2.24
+text: 三层之间的通信协议（实时以太网/CAN FD/TSN）
+kind: 确认
+cat: 接口与协议
+deliver: 接口控制文件（ICD）/ 协议规范
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: ''

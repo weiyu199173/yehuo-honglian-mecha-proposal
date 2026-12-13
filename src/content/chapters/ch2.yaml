@@ -1,0 +1,205 @@
+id: ch2
+num: '2'
+title: 需求体系
+sections:
+- id: ch2-pre
+  blocks:
+  - t: callout
+    kind: note
+    text: <strong>说明</strong>：以下需求由碎片化原始需求整理而来，并补充了机甲/人形机器人常见的核心需求项。本章的待确认 / 待补充内容已统一登记于第 9 章登记表。
+- id: s2-1
+  num: '2.1'
+  title: 需求域总览
+  blocks:
+  - t: p
+    text: 本章将原稿 2.1–2.16 的碎片化需求整理为 16 个需求域。“核心诉求”为据原稿条目归纳的一句话摘要，正文以各需求域条目为准；各需求域的待确认/待补充内容已统一登记于第 9 章（编号
+      TBD-RDxx-nn）。
+- id: s2-2
+  num: '2.2'
+  title: RD-01 人工智能辅助系统
+  blocks:
+  - t: p
+    text: <strong>系统形态</strong>：类似"钢铁侠贾维斯"的 AI 辅助系统，可升级、可迭代。
+  - t: p
+    text: <strong>部署模式</strong>：本地部署 + 云端协同；优先本地大模型 + 本地 Agent，因为多数工作环境网络稳定性与联通性无法保障。
+  - t: p
+    text: <strong>本地能力约束</strong>：本地受限于参数规模、算力、能源，无法总是发挥最优状态。
+  - t: p
+    text: <strong>无线通信模块</strong>：必须具备无线通信模块，可与大型中心、云端服务器、近端服务器（如车载、室内、轮船、飞船等机站）进行数据互通。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+- id: s2-3
+  num: '2.3'
+  title: RD-02 能源系统
+  blocks:
+  - t: p
+    text: 包含储能、自主产能、无线输能构建模块。
+  - t: p
+    text: 尽量节约载荷，使其轻便。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+- id: s2-4
+  num: '2.4'
+  title: RD-03 信息输入系统
+  blocks:
+  - t: p
+    text: 光学信息采集（可见光/红外/多光谱/深度相机）。
+  - t: p
+    text: 毫米波采集（毫米波雷达）。
+  - t: p
+    text: 压力等数据采集系统（力/压力/触觉/足底分布）。
+  - t: p
+    text: AI 可自动调用开启或关闭，也可人工开启关闭。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+- id: s2-5
+  num: '2.5'
+  title: RD-04 人体意图识别与人机交互
+  blocks:
+  - t: p
+    text: <strong>意图识别通道</strong>：肌电（EMG）、脑电（EEG）、关节力矩/压力、语音、眼动、姿态趋势。
+  - t: p
+    text: <strong>交互方式</strong>：语音、触控、手势、生理信号映射、遥操接管。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+- id: s2-6
+  num: '2.6'
+  title: RD-05 运动与姿态控制
+  blocks:
+  - t: p
+    text: 步态与全身平衡控制（平地、斜坡、台阶、软地面、扰动恢复）。
+  - t: p
+    text: 姿态稳定与抗干扰（风载、冲击、单腿支撑、跌倒预判与保护性落地）。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+- id: s2-7
+  num: '2.7'
+  title: RD-06 结构与穿戴适配
+  blocks:
+  - t: p
+    text: 人体工学骨架与接触界面（腰带、大腿绑带、足部接口、承力点如髂骨）。
+  - t: p
+    text: 穿戴快速固定与紧急脱离装置。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+- id: s2-8
+  num: '2.8'
+  title: RD-07 环境适应与生命保障
+  blocks:
+  - t: p
+    text: <strong>全封闭环境隔离</strong>：防水、防尘、防化、耐温（高/低温）、低气压与真空适应（宇宙/高海拔）。
+  - t: p
+    text: <strong>生命保障</strong>：供氧/二氧化碳清除、温湿度调节、体液与代谢管理、辐射监测与防护。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+- id: s2-9
+  num: '2.9'
+  title: RD-08 通信与数据安全
+  blocks:
+  - t: p
+    text: 机内通信总线（实时以太网/CAN FD/TSN）与机外通信（5G/卫星/专网/近场）。
+  - t: p
+    text: <strong>数据安全</strong>：链路加密（TLS/国密）、身份认证与访问控制、数据完整性校验、拒止环境下的抗干扰与防窃听。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+- id: s2-10
+  num: '2.10'
+  title: RD-09 执行器与动力输出
+  blocks:
+  - t: p
+    text: <strong>执行器形式</strong>：电机（含减速器/行星/谐波）、液压、气动、无源弹性元件。
+  - t: p
+    text: <strong>动力输出接口</strong>：对外做功（抓取、举升、作业工具驱动）与能量回收通道。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+- id: s2-11
+  num: '2.11'
+  title: RD-10 热管理与散热
+  blocks:
+  - t: p
+    text: <strong>热源识别</strong>：执行器、电控/功率器件、电池、计算单元、生命保障系统。
+  - t: p
+    text: <strong>散热路径</strong>：被动散热（翅片/热管/相变材料）、主动散热（风扇/液冷/回路换热）、相变储能。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+- id: s2-12
+  num: '2.12'
+  title: RD-11 安全冗余与故障保护
+  blocks:
+  - t: p
+    text: <strong>冗余设计</strong>：双路供电、双通信链路、关键传感器备份、执行器安全抱闸/零力脱开。
+  - t: p
+    text: <strong>故障保护</strong>：急停、过流/过温/过力矩保护、失电自锁、跌倒/碰撞检测与被动安全姿态。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+- id: s2-13
+  num: '2.13'
+  title: RD-12 维护升级与模块化扩展
+  blocks:
+  - t: p
+    text: <strong>模块化设计</strong>：动力、能源、感知、计算、生命保障、任务载荷独立可拆换。
+  - t: p
+    text: <strong>可升级可迭代</strong>：软件 OTA、模型热更新、硬件模组换代路径。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+- id: s2-14
+  num: '2.14'
+  title: RD-13 任务载荷与外部接口
+  blocks:
+  - t: p
+    text: <strong>外部作业接口</strong>：工具快换、负载挂点、供电/通信输出、数据总线。
+  - t: p
+    text: <strong>任务载荷</strong>：感知载荷（机械臂、采样、探测）、作业载荷（焊接/切割/抓取/破拆）、运输载荷。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+- id: s2-15
+  num: '2.15'
+  title: RD-14 电磁兼容与抗干扰
+  blocks:
+  - t: p
+    text: <strong>EMC 设计</strong>：辐射与传导发射控制、敏感度抑制、屏蔽与接地、滤波与隔离。
+  - t: p
+    text: <strong>抗干扰</strong>：强电磁环境（高压线、雷达、车载点火、工业变频）、共址多系统耦合抑制。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+- id: s2-16
+  num: '2.16'
+  title: RD-15 人机工效与舒适性
+  blocks:
+  - t: p
+    text: <strong>工效指标</strong>：穿戴贴合度、重心匹配、操作可达域、视野遮挡、噪声与振动暴露。
+  - t: p
+    text: <strong>舒适性</strong>：长时间穿戴的压强分布、热湿舒适、疲劳累积、心理接受度。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+- id: s2-17
+  num: '2.17'
+  title: RD-16 可靠性、可测试性、可维修性
+  blocks:
+  - t: p
+    text: <strong>可靠性</strong>：寿命目标（MTBF）、环境应力筛选、加速老化与耐久验证（振动/冲击/盐雾/高低温循环）。
+  - t: p
+    text: <strong>可测试性</strong>：BIT（机内自测试）、在线监测点、诊断覆盖率、标定与校准接口。
+  - t: p
+    text: <strong>可维修性</strong>：拆装路径简化、标准件选用、故障定位时间、现场更换流程。
+  badge:
+    text: 需求拆解
+    cls: badge b-req
+badge:
+  text: 需求拆解 · 待确认
+  cls: badge b-req
