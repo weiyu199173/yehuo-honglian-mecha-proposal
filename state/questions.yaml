@@ -142,6 +142,9 @@ questions:
   why: 分钟级快拆对锁紧可靠性与重复定位精度要求极高，首版风险大。
   feasibility: 小时级可行；分钟级需突破。
   risk: 拆装慢影响维护与应急响应。
+  answered: 分钟级快拆
+  answered_at: '2026-12-13'
+  decision_ref: D-21
 - id: Q17-10
   round: 3
   topic: RD-17 开发节奏
@@ -154,6 +157,9 @@ questions:
   why: 接口与控制先在低成本层级验证，降低全尺寸返工风险。
   feasibility: 可行。
   risk: 周期拉长。
+  answered: 台式验证 → 小比例样机 → 全尺寸
+  answered_at: '2026-12-13'
+  decision_ref: D-22
 - id: Q18-01
   round: 1
   topic: RD-18 最硬指标
@@ -271,24 +277,33 @@ questions:
   q: 成本目标：BOM 上限或单台成本量级？是否考虑量产？
   options:
   - 待研究（先定是否量产）
-  - 样机成本优先
+  - 样机单台 30–80 万元量级
   - 量产成本优先
-  recommend: 待研究（先定是否量产）
-  why: 样机成本与量产成本量级差异极大，混谈会误导设计。
-  feasibility: 待研究。
-  risk: 成本目标过低会牺牲可靠性。
+  recommend: 待研究（先定是否量产）；若只做样机，量级参考 30–80 万元/台
+  why: 调研显示载体本体约 8.8–18.8 万元；壳体（结构 + 能源 + 防护 + 任务载荷 + 无线输电）尚未估算，按经验需 20–60 万元（估算，待验证）。样机与量产成本量级差异极大，必须先定目标。
+  feasibility: 待研究；需 RD-18 分模块成本预算表支撑。
+  risk: 成本目标过低会牺牲可靠性；不区分样机与量产会误导设计。
+  research_ref: state/research/Q17-03.md
+  answered: 待研究（先定是否量产）
+  answered_at: '2026-12-13'
+  decision_ref: D-23
 - id: Q18-09
   round: 3
   topic: RD-18 尺寸包络
   q: 整机尺寸包络上限？是否需要通过标准门洞、电梯或车厢？
   options:
-  - 待研究（先确认通过性需求）
-  - 需要通过标准门洞
-  - 不需要
-  recommend: 待研究（先确认通过性需求）
-  why: 通过性决定载具适配与壳体外形，是硬约束。
-  feasibility: 可行。
-  risk: 包络过小会限制载荷槽位与散热。
+  - 需通过标准门洞（宽 0.9 m、高 2.0 m）
+  - 只需通过电梯与车厢
+  - 不设通过性约束
+  - 待研究
+  recommend: 需通过标准门洞（宽 0.9 m、高 2.0 m）
+  why: 人形载体本体肩宽约 0.45–0.6 m（G1 宽 450 mm），加壳体后仍可控制在 0.9 m 内；通过标准门洞是室内作业与应急撤离的常见硬约束，先定下来可避免壳体外形返工。
+  feasibility: 可行，但会限制载荷槽位与散热空间（与 RD-18 空间预算相关）。
+  risk: 包络过小会限制任务载荷与散热；过大会牺牲通过性与运载适配。
+  research_ref: state/research/Q17-03.md
+  answered: 不设通过性约束
+  answered_at: '2026-12-13'
+  decision_ref: D-24
 - id: Q18-10
   round: 3
   topic: RD-18 样机验收

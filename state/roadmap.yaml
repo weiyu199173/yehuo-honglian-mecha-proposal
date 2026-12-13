@@ -1,6 +1,6 @@
 meta:
   project: 业火红莲 · 决胜未来（多功能用途可穿戴全封闭式外骨骼机甲）
-  current_version: v2.0
+  current_version: v2.1
   route: C（内嵌机器人载体 + 模块化外挂机甲壳体，D-01 已决）
   protocol: WORKFLOW.md
   last_updated: 2026-12-13
@@ -84,7 +84,7 @@ queue:
   type: decision
   priority: P1
   round: 3
-  status: pending
+  status: done
   depends_on:
   - W-03
   - W-04
@@ -97,6 +97,7 @@ queue:
   - src/register/RD17
   - src/register/RD18
   done_when: 包络、耦合、开发节奏、成本目标已确认
+  result: D-21 分钟级快拆、D-22 分层验证、D-23 成本待研究、D-24 不设通过性约束；成本转调研 W-13。
 - id: W-06
   title: 第一版样机验收指标收敛（细）
   type: decision
@@ -190,6 +191,20 @@ queue:
   - src/register/RD18/TBD-RD18-15.yaml
   - state/research/Q17-03.md
   done_when: 奔跑实现路径与预算影响已确认，RD-18 速度指标与质量预算口径一致
+- id: W-13
+  title: 成本预算与量产口径测算（样机 vs 量产）
+  type: research
+  priority: P1
+  round: 3
+  status: pending
+  depends_on:
+  - W-05
+  question_refs:
+  - Q18-08
+  refs:
+  - state/research/Q18-08.md
+  - src/register/RD18
+  done_when: 给出分模块成本预算与样机 / 量产两套量级，写入 state/research/Q18-08.md
 research:
 - id: Q17-03
   file: state/research/Q17-03.md
