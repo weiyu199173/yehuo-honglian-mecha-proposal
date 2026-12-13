@@ -7,7 +7,7 @@ kind: 补充
 cat: 接口与协议
 deliver: 接口控制文件（ICD）/ 协议规范
 prio: P0
-status: 待办
+status: 进行中
 owner: ''
 due: ''
-note: ''
+note: 需预留独立运行所需的能源与接口（D-08）。

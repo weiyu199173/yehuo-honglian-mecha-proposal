@@ -7,7 +7,7 @@ kind: 补充
 cat: 选型与方案
 deliver: 选型报告 / 方案说明 + 评审结论
 prio: P0
-status: 待办
+status: 进行中
 owner: ''
 due: ''
-note: ''
+note: 首要任务为精细操作（D-10），自由度与力控精度要求高。
