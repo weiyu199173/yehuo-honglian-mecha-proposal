@@ -42,7 +42,7 @@ TOC = []          # (level, id, title)
 
 
 def load_data():
-    global GROUPS, RISKS, GLOSSARY, LINKS, ITER, RD, META, REVIEW
+    global GROUPS, RISKS, GLOSSARY, LINKS, ITER, RD, META
     GROUPS = load('content/groups.yaml')
     RISKS = load('content/risks.yaml')
     GLOSSARY = load('content/glossary.yaml')
@@ -50,7 +50,6 @@ def load_data():
     ITER = load('content/iterations.yaml')
     RD = load('content/rd.yaml')
     META = load('content/register_meta.yaml')
-    REVIEW = load('content/review_questions.yaml')
     for path in sorted(glob.glob(os.path.join(SRC, 'register', '*', '*.yaml'))):
         with open(path, encoding='utf-8') as f:
             REG.append(yaml.safe_load(f))
@@ -176,8 +175,6 @@ def render_blocks(blocks):
             out.append(tbd_note(b['group']))
         elif t == 'overview':
             out.append(overview_table())
-        elif t == 'review':
-            out.append(review_launch(b['group']))
         elif t == 'raw':
             out.append(b['html'])
     return '\n'.join(out)
@@ -376,39 +373,6 @@ def appendix_d():
     return '\n'.join(o)
 
 
-def review_launch(code):
-    g = next(x for x in REVIEW['groups'] if x['code'] == code)
-    return ('<div class="rv-launch"><div class="rv-launch-txt"><strong>%s 评审问答（%d 题）</strong>'
-            '<span>逐题作答，回答自动保存在本机浏览器；完成后复制或导出，发回后由我整理与研究。'
-            '<em data-rv-status="%s">已答 0 / %d 题</em></span></div>'
-            '<button class="rv-btn" data-rv-open="%s">开始回答</button></div>'
-            % (esc(g['title']), len(g['questions']), code, len(g['questions']), code))
-
-
-def review_modal():
-    return ('<div class="rv-modal" id="rv-modal" hidden><div class="rv-mask" data-rv-close></div>'
-            '<div class="rv-dialog" role="dialog" aria-modal="true" aria-labelledby="rv-title">'
-            '<header class="rv-head"><div><span class="rv-kicker">评审问答</span>'
-            '<h3 id="rv-title"></h3></div>'
-            '<button class="rv-x" data-rv-close aria-label="关闭">&times;</button></header>'
-            '<div class="rv-progress"><div class="rv-bar"><i id="rv-bar"></i></div>'
-            '<span class="rv-prog" id="rv-prog"></span></div>'
-            '<div class="rv-body"><aside class="rv-side" id="rv-dots"></aside>'
-            '<div class="rv-main"><span class="rv-qno" id="rv-qno"></span>'
-            '<p class="rv-qtext" id="rv-qtext"></p><p class="rv-hint" id="rv-hint"></p>'
-            '<div class="rv-opts" id="rv-opts"></div>'
-            '<textarea class="rv-ans" id="rv-ans" placeholder="写下你的想法；不确定就写“待研究”，我会去查同类量级与公开资料。"></textarea>'
-            '</div></div>'
-            '<footer class="rv-foot"><div class="rv-foot-l">'
-            '<button class="rv-btn ghost" id="rv-prev">上一题</button>'
-            '<button class="rv-btn" id="rv-next">下一题</button></div>'
-            '<div class="rv-foot-r">'
-            '<button class="rv-btn ghost" id="rv-copy">复制答案</button>'
-            '<button class="rv-btn ghost" id="rv-export">导出 Markdown</button>'
-            '<button class="rv-btn ghost" id="rv-clear">清空本组</button></div></footer>'
-            '<div class="rv-toast" id="rv-toast"></div></div></div>')
-
-
 def appendix_f():
     o = ['<section class="chapter">', h2('附录 F', 'P0 评审清单与关键决策点', '评审用', 'b-todo', 'appF')]
     TOC.append((1, 'appF', '附录 F P0 评审清单与关键决策点'))
@@ -429,11 +393,6 @@ def appendix_f():
                  esc(e['cat']), esc(e['deliver']), esc(e['source'])] for e in items]
         o.append(raw_table(['编号', '待完善内容', '类别', '所需交付物（建议）', '来源'], rows, cls='reg',
                            widths=['11%', '40%', '14%', '20%', '15%']))
-    o.append(h3('F.4', '评审问答入口'))
-    o.append('<p>以下问答用于收集对 RD-17 / RD-18 的想法：逐题作答，自动保存在本机浏览器；'
-             '完成后复制答案或导出 Markdown 发回，由我整理并补充研究。</p>')
-    for g in REVIEW['groups']:
-        o.append(review_launch(g['code']))
     o.append('</section>')
     return '\n'.join(o)
 
@@ -444,12 +403,12 @@ BRAND = ('<div class="brand">%s<div class="brand-text"><span class="wm-cn">业�
 
 
 def cover():
-    meta = [('文档名称', TITLE), ('文档编号', 'YHHL-FA-001（待定）'), ('版本', 'v1.5（评审问答版）'),
+    meta = [('文档名称', TITLE), ('文档编号', 'YHHL-FA-001（待定）'), ('版本', 'v1.6（推进工作流版）'),
             ('日期', '2026-12-13'), ('密级', '待定（建议：内部）'), ('编制 / 审核 / 批准', '待签署（见文档控制）'),
             ('当前状态', '待评审'), ('替代文件', '《设计流程待完善清单（持续迭代版）》v0.1（2026-12-12）')]
     rows = ''.join('<tr><th>%s</th><td>%s</td></tr>' % (esc(k), esc(v)) for k, v in meta)
     return ('<header class="cover"><div class="cover-inner">%s'
-            '<div class="kicker">方案册 · 评审问答版 v1.5</div>'
+            '<div class="kicker">方案册 · 推进工作流版 v1.6</div>'
             '<h1>决胜未来<span>多功能用途可穿戴全封闭式外骨骼机甲 方案册</span></h1>'
             '<p class="sub">覆盖需求体系、动力与推进、头盔显示与多模态输入、DBD / 离子风技术专题、'
             '短时飞行与吸附辅助方案、平台形态与总体架构、研发流程与里程碑，'
@@ -530,7 +489,7 @@ def nav():
         s2 = '<ol>%s</ol>' % ''.join(sub) if sub else ''
         s3 = '<ol>%s</ol>' % ''.join(sub3) if sub3 else ''
         out.append('%s%s%s</li>' % (li, s2, s3))
-    brand = ('<div class="toc-brand">%s<span>业火红莲<small>方案册 v1.5 · 2026-12-13</small></span></div>'
+    brand = ('<div class="toc-brand">%s<span>业火红莲<small>方案册 v1.6 · 2026-12-13</small></span></div>'
              % VI.mark('grad'))
     return ('<nav class="toc"><details open><summary>目录导航</summary>%s<ol>%s</ol></details></nav>'
             % (brand, ''.join(out)))
@@ -538,7 +497,7 @@ def nav():
 
 def footer():
     return ('<footer class="docfoot">'
-            '<p>本册由《设计流程待完善清单（持续迭代版）》v0.1 标准化生成，v1.5 · 2026-12-13 · 待评审。'
+            '<p>本册由《设计流程待完善清单（持续迭代版）》v0.1 标准化生成，v1.6 · 2026-12-13 · 待评审。'
             '原稿技术内容、用户原始想法与公开资料链接均予保留；所有“建议”项与登记表元数据需经评审确认。</p>'
             '<div class="sources"><h4>资料来源</h4><ol>'
             '<li id="src-1"><span class="src-title">用户上传文档《设计流程待完善清单.docx》'
@@ -645,16 +604,14 @@ def main():
 %s
 </main>
 </div>
-%s
 <script src="./_shared/js/echarts.min.js"></script>
 <script src="./_shared/js/mermaid.min.js"></script>
 <script src="./assets/diagrams.js"></script>
 <script src="./assets/charts.js"></script>
 <script src="./assets/register.js"></script>
-<script src="./assets/review.js"></script>
 </body>
 </html>
-''' % (esc(TITLE), nav(), cover(), doc_control(), toc_page(), body + '\n' + footer(), review_modal())
+''' % (esc(TITLE), nav(), cover(), doc_control(), toc_page(), body + '\n' + footer())
 
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
     with open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8') as f:
@@ -667,8 +624,6 @@ def main():
         f.write(REGISTER_JS)
     with open(os.path.join(ROOT, 'assets', 'diagrams.js'), 'w', encoding='utf-8') as f:
         f.write(tpl('diagrams.js'))
-    with open(os.path.join(ROOT, 'assets', 'review.js'), 'w', encoding='utf-8') as f:
-        f.write(tpl('review.js').replace('/*__DATA__*/', json.dumps(REVIEW, ensure_ascii=False)))
     with open(os.path.join(ROOT, 'assets', 'favicon.svg'), 'w', encoding='utf-8') as f:
         f.write(VI.favicon_svg())
     print('章节文件: %d | 登记项: %d | 风险: %d | 术语: %d | 链接: %d | 目录条目: %d'

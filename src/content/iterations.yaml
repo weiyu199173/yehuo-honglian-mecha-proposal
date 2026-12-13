@@ -26,5 +26,11 @@
   sign: 待签署
 - version: v1.5
   date: '2026-12-13'
-  note: 新增 RD-17 / RD-18 评审问答弹窗：各 10 题，逐题作答、自动保存、支持复制答案与导出 Markdown；入口位于 2.18、2.19 与附录 F.4。
+  note: 新增 RD-17 / RD-18 评审问答弹窗：各 10 题，逐题作答、自动保存、支持复制答案与导出 Markdown；入口位于 2.18、2.19 与附录 F.4。（v1.6 已撤回网页弹窗，改为
+    AI 在会话中提问的工作流）
+  sign: 待签署
+- version: v1.6
+  date: '2026-12-13'
+  note: 固化项目推进工作流：新增 WORKFLOW.md（推进协议）、state/roadmap.yaml（推进队列与轮次）、state/questions.yaml（问题库，含建议/理由/可行性/风险）、tools/status.py（状态报告）；撤回
+    v1.5 的网页问答弹窗。
   sign: 待签署
