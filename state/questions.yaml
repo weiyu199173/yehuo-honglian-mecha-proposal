@@ -152,6 +152,9 @@ questions:
   feasibility: 可行，但操作能力指标需向厂商索取规格书或实测（见 state/research/Q17-03.md）。
   risk: 三项同时硬约束会显著抬高成本与周期，需明确取舍顺序。
   research_ref: state/research/Q17-03.md
+  answered: 操作能力 / 整机质量 / 续航
+  answered_at: '2026-12-13'
+  decision_ref: D-11
 - id: Q18-02
   round: 1
   topic: RD-18 质量上限
@@ -166,6 +169,8 @@ questions:
   feasibility: 估算值，壳体质量尚未验证；需在 RD-18 质量预算表建立后复核。
   risk: 上限过低会否掉防护与续航；过高会牺牲通过性与能耗。
   research_ref: state/research/Q17-03.md
+  answered: 待研究
+  answered_at: '2026-12-13'
 - id: Q18-03
   round: 1
   topic: RD-18 续航与任务半径
@@ -179,6 +184,9 @@ questions:
   feasibility: ≥2 h 需壳体能源支持（增程 / 换电），技术可行但增加质量与成本；≥4 h 需混合动力，复杂度陡增。
   risk: 续航要求过高会把方案推向混合动力（附录 G.4 标为“需突破”）。
   research_ref: state/research/Q17-03.md
+  answered: 分模式分级：固定工位 10–15 m 可长时间作业；无补给混合能源 ≥2 h、电能为主；远距机动半径与续航成反比；无线输电为核心方向
+  answered_at: '2026-12-13'
+  decision_ref: D-12
 - id: Q18-04
   round: 2
   topic: RD-18 作业负载

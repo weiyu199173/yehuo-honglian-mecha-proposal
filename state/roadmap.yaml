@@ -1,6 +1,6 @@
 meta:
   project: 业火红莲 · 决胜未来（多功能用途可穿戴全封闭式外骨骼机甲）
-  current_version: v1.7
+  current_version: v1.8
   route: C（内嵌机器人载体 + 模块化外挂机甲壳体，D-01 已决）
   protocol: WORKFLOW.md
   last_updated: 2026-12-13
@@ -32,7 +32,7 @@ queue:
   type: decision
   priority: P0
   round: 1
-  status: asking
+  status: done
   depends_on:
   - W-01
   question_refs:
@@ -43,6 +43,7 @@ queue:
   - src/content/chapters/ch2.yaml
   - src/register/RD18
   done_when: 最硬三项指标、质量上限、续航与任务半径已确认或转入调研
+  result: D-11 最硬三项、D-12 分模式续航与半径已决；质量上限转调研（W-10）；无线输电进入准入门禁（W-11）。
 - id: W-03
   title: RD-17 能力与接口确认（分）
   type: decision
@@ -147,8 +148,39 @@ queue:
   - src/register/RD17
   done_when: 至少 3 个可采购人形平台的能力与接口对比表写入 state/research/Q17-03.md
   result: 已调研 5 个可采购人形平台并写入 state/research/Q17-03.md；关键发现：力控与重复定位精度厂商不公开，需索取或实测。
+- id: W-10
+  title: 整机质量上限测算（载体 + 壳体分项质量预算）
+  type: research
+  priority: P0
+  round: 2
+  status: pending
+  depends_on:
+  - W-02
+  question_refs:
+  - Q18-02
+  refs:
+  - state/research/Q18-02.md
+  - src/register/RD18
+  done_when: 给出分项质量预算与整机质量上限建议值，写入 state/research/Q18-02.md
+- id: W-11
+  title: 无线输电模块定位与优先级架构评审
+  type: decision
+  priority: P0
+  round: 2
+  status: pending
+  depends_on:
+  - W-02
+  question_refs: []
+  refs:
+  - state/research/WPT-01.md
+  - src/register/RD18
+  done_when: 用户确认无线输电的定位（核心 / 增强 / 暂缓）与预算预留口径，登记项状态更新
 research:
 - id: Q17-03
   file: state/research/Q17-03.md
   date: '2026-12-13'
   summary: 可采购人形平台对比：自重 35–69 kg、双臂负载 3–14 kg、续航 45 min–2 h、价格约 8.8–18.8 万元；力控与重复定位精度未公开。
+- id: WPT-01
+  file: state/research/WPT-01.md
+  date: '2026-12-13'
+  summary: 无线输电可行性审查：公开先例为百米级 DC-DC 效率 20.8%、30 m 移动目标接收 143 W；本项目需数百瓦至千瓦级，判定“需突破”，建议作为固定工位增强补能而非续航基线唯一依赖。
