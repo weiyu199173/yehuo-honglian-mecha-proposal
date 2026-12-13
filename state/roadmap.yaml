@@ -1,6 +1,6 @@
 meta:
   project: 业火红莲 · 决胜未来（多功能用途可穿戴全封闭式外骨骼机甲）
-  current_version: v1.8
+  current_version: v1.9
   route: C（内嵌机器人载体 + 模块化外挂机甲壳体，D-01 已决）
   protocol: WORKFLOW.md
   last_updated: 2026-12-13
@@ -49,7 +49,7 @@ queue:
   type: decision
   priority: P0
   round: 2
-  status: pending
+  status: done
   depends_on:
   - W-01
   question_refs:
@@ -60,6 +60,7 @@ queue:
   refs:
   - src/register/RD17
   done_when: 负载能力、能源形式、末端执行器、本体安全底线已确认
+  result: D-13 只定操作精度不设负载、D-14 双路可切换、D-15 载体双臂+工具快换、D-16 安全四项全要；RD-17 章节与登记项已回填。
 - id: W-04
   title: RD-18 预算分配与余量策略（分）
   type: decision
