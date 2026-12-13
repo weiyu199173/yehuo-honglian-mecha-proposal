@@ -89,7 +89,15 @@
 擅自改已决决策；跳过构建或验证；手改构建产物；一次抛多个主题；用网页弹窗代替提问；
 未确认就公开尚未公开的内容；删除原稿内容；把"待研究"当成"已确认"写进基线。
 
-## 8. 当前基线（随状态文件更新）
+## 8. 部署与发布
+
+- 部署工具：`sh "/data/user/plugins/trae-remote-official/deployment/0.0.58/skills/deployment/scripts/trae-deploy"`
+- 站点 ID：`37phkt4a0458zijm0ny`（名称：业火红莲机甲方案册，公开可见）
+- 步骤：把 `index.html`、`assets/`、`_shared/` 复制到系统临时目录的 `public/` → `deployments create --site-id … --type static-web --source-dir … --execution-config <空 JSON>` → `deployments wait --deployment-id …` → 成功后调用部署卡片工具。
+- 推送 GitHub 需要凭据：使用用户提供的 token 或已配置的 git 凭据；**禁止把 token 写进仓库或提交记录**。
+- 仓库：`https://github.com/weiyu199173/yehuo-honglian-mecha-proposal`（main 分支，Pages 自动发布）。
+
+## 9. 当前基线（随状态文件更新）
 
 - 路线：C（内嵌机器人载体 + 模块化外挂机甲壳体），D-01 已决。
 - 需求域：RD-01…RD-18；登记项 413 条，31 组 + REQ 组。
