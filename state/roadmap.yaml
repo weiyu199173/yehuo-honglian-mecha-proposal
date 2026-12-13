@@ -1,6 +1,6 @@
 meta:
   project: 业火红莲 · 决胜未来（多功能用途可穿戴全封闭式外骨骼机甲）
-  current_version: v1.9
+  current_version: v2.0
   route: C（内嵌机器人载体 + 模块化外挂机甲壳体，D-01 已决）
   protocol: WORKFLOW.md
   last_updated: 2026-12-13
@@ -66,7 +66,7 @@ queue:
   type: decision
   priority: P0
   round: 2
-  status: pending
+  status: done
   depends_on:
   - W-02
   question_refs:
@@ -78,6 +78,7 @@ queue:
   - src/register/RD18
   - src/content/audit.yaml
   done_when: 负载、速度、环境等级、余量策略已确认，预算表可起草
+  result: D-17 不设整机负载、D-18 行走与奔跑都要、D-19 环境分级、D-20 余量策略；奔跑实现路径转 W-12。
 - id: W-05
   title: 尺寸包络、耦合方式与成本（细）
   type: decision
@@ -176,6 +177,19 @@ queue:
   - state/research/WPT-01.md
   - src/register/RD18
   done_when: 用户确认无线输电的定位（核心 / 增强 / 暂缓）与预算预留口径，登记项状态更新
+- id: W-12
+  title: 奔跑能力实现路径评审（自研下肢 / 定制平台 / 降低目标）
+  type: decision
+  priority: P0
+  round: 3
+  status: pending
+  depends_on:
+  - W-04
+  question_refs: []
+  refs:
+  - src/register/RD18/TBD-RD18-15.yaml
+  - state/research/Q17-03.md
+  done_when: 奔跑实现路径与预算影响已确认，RD-18 速度指标与质量预算口径一致
 research:
 - id: Q17-03
   file: state/research/Q17-03.md

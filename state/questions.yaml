@@ -215,18 +215,25 @@ questions:
   why: D-13 已定载体不设负载指标，整机再设独立作业负载指标会与之一致性冲突；操作能力已是硬指标（D-11）。
   feasibility: 可行；搬运能力若需要，由壳体任务载荷按模块单独定义。
   risk: 完全不设负载指标会使搬运 / 救援场景缺少验收依据。
+  answered: 不设整机作业负载指标
+  answered_at: '2026-12-13'
+  decision_ref: D-17
 - id: Q18-05
   round: 2
   topic: RD-18 速度目标
   q: 速度目标：行走、奔跑、越障、爬坡？
   options:
-  - 行走优先，奔跑作为后续目标
+  - 行走 5–8 km/h，奔跑作为后续目标
   - 行走与奔跑都要
-  - 只定行走
-  recommend: 行走优先，奔跑作为后续目标
-  why: 奔跑对动力与结构强度要求陡增，首版收益低。
-  feasibility: 行走可行；奔跑需突破。
-  risk: 速度指标过高会推高功率预算与结构质量。
+  - 只定行走，不设速度上限
+  recommend: 行走 5–8 km/h，奔跑作为后续目标
+  why: 调研显示可采购人形平台行走 5–11.88 km/h（GR-1 5 km/h、PM01 7.2 km/h、H1 11.88 km/h），5–8 km/h 可由现成平台满足；奔跑对动力与结构强度要求陡增，首版收益低。
+  feasibility: 行走可行；奔跑需突破（结构强度、功率与平衡控制）。
+  risk: 速度指标过高会推高功率预算与结构质量，与 D-11 的质量硬指标冲突。
+  research_ref: state/research/Q17-03.md
+  answered: 行走与奔跑都要
+  answered_at: '2026-12-13'
+  decision_ref: D-18
 - id: Q18-06
   round: 2
   topic: RD-18 环境等级
@@ -239,6 +246,9 @@ questions:
   why: 一次性拉满会显著增加成本与重量，且多数场景用不到。
   feasibility: 可行。
   risk: 分级不清会导致后期返工。
+  answered: 按场景分级（必须 / 期望）
+  answered_at: '2026-12-13'
+  decision_ref: D-19
 - id: Q18-07
   round: 2
   topic: RD-18 余量策略
@@ -252,6 +262,9 @@ questions:
   why: 这是"以后还能加新模块"的前提，低于阈值会锁死扩展能力。
   feasibility: 可行。
   risk: 余量占用质量与成本。
+  answered: 接受该余量
+  answered_at: '2026-12-13'
+  decision_ref: D-20
 - id: Q18-08
   round: 3
   topic: RD-18 成本目标

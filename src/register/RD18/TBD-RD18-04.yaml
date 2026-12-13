@@ -7,7 +7,7 @@ kind: 补充
 cat: 指标与目标值
 deliver: 指标目标值表 + 依据说明
 prio: P0
-status: 待办
+status: 进行中
 owner: ''
 due: ''
-note: ''
+note: 散热余量 ≥20%（D-20）。
