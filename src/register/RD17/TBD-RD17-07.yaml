@@ -1,0 +1,13 @@
+id: TBD-RD17-07
+group: RD17
+chapter: 2.18 RD-17 内嵌机器人载体
+source: v1.4 新增需求域
+text: 本体安全：失电自锁、抱闸、零力脱开、急停与安全姿态
+kind: 补充
+cat: 安全与风险
+deliver: 风险登记册条目 + 缓解措施与验证记录
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: ''

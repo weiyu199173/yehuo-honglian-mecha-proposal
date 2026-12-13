@@ -1,0 +1,13 @@
+id: TBD-RD17-02
+group: RD17
+chapter: 2.18 RD-17 内嵌机器人载体
+source: v1.4 新增需求域
+text: 关节自由度配置、主动 / 被动关节划分与末端执行器接口
+kind: 补充
+cat: 选型与方案
+deliver: 选型报告 / 方案说明 + 评审结论
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: ''

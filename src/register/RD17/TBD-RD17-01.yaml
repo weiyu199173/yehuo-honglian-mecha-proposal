@@ -1,0 +1,13 @@
+id: TBD-RD17-01
+group: RD17
+chapter: 2.18 RD-17 内嵌机器人载体
+source: v1.4 新增需求域
+text: 载体形态（人形 / 轮腿 / 履腿）、尺寸包络、自重与重心
+kind: 补充
+cat: 选型与方案
+deliver: 选型报告 / 方案说明 + 评审结论
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: 需与壳体承力框架和舱位匹配

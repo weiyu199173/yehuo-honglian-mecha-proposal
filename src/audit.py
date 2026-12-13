@@ -40,6 +40,10 @@ def appendix_g():
     o.append('<p>本附录回答三个问题：现有需求是否完整、每条需求是否至少理论可行、'
              '以及模块化是否留足了“以后能加新模块”的余量。缺口条目已同步登记为 '
              '<span class="mono">TBD-REQ-nn</span>（第 9 章）。</p>')
+    rev = a.get('revision')
+    if rev:
+        o.append('<div class="callout concl"><span class="tag">修订状态</span><p>%s</p></div>'
+                 % '<br>'.join(esc(x) for x in rev))
 
     o.append(h3('G.1', '审查结论'))
     o.append('<ol>%s</ol>' % ''.join('<li>%s</li>' % esc(s) for s in a['summary']))

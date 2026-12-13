@@ -1,0 +1,13 @@
+id: TBD-RD17-06
+group: RD17
+chapter: 2.18 RD-17 内嵌机器人载体
+source: v1.4 新增需求域
+text: 载体能源形式与壳体能源 / 数据 / 热管理接口定义
+kind: 补充
+cat: 接口与协议
+deliver: 接口控制文件（ICD）/ 协议规范
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: ''

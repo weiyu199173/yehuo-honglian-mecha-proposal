@@ -97,3 +97,9 @@
 - code: REQ
   name: REQ 需求完整性与可行性审查
   chapter: 附录 G 需求完整性审查
+- code: RD17
+  name: RD17 内嵌机器人载体
+  chapter: 2.18 RD-17 内嵌机器人载体
+- code: RD18
+  name: RD18 整机总体指标与预算分配
+  chapter: 2.19 RD-18 整机总体指标与预算分配
