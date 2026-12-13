@@ -133,6 +133,8 @@ sections:
       \ / 任务模块\"]\n  L1 -->|\"任务级与动作级意图\"| L2\n  L2 -->|\"底层执行 · 本地校验\"| L3\n  L3 -->|\"状态与告警回传\"| L2\n\
       \  L2 -->|\"态势回传\"| L1"
     caption: 图 4：三层解耦架构（依据原稿 7.3 绘制）
+  - t: tbdnote
+    group: ARCH
 badge:
   text: 待验证 · 架构决策
   cls: badge b-core

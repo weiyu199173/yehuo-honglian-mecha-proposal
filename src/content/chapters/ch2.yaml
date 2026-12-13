@@ -14,6 +14,7 @@ sections:
   - t: p
     text: 本章将原稿 2.1–2.16 的碎片化需求整理为 16 个需求域。“核心诉求”为据原稿条目归纳的一句话摘要，正文以各需求域条目为准；各需求域的待确认/待补充内容已统一登记于第 9 章（编号
       TBD-RDxx-nn）。
+  - t: overview
 - id: s2-2
   num: '2.2'
   title: RD-01 人工智能辅助系统
@@ -26,6 +27,8 @@ sections:
     text: <strong>本地能力约束</strong>：本地受限于参数规模、算力、能源，无法总是发挥最优状态。
   - t: p
     text: <strong>无线通信模块</strong>：必须具备无线通信模块，可与大型中心、云端服务器、近端服务器（如车载、室内、轮船、飞船等机站）进行数据互通。
+  - t: tbdnote
+    group: RD01
   badge:
     text: 需求拆解
     cls: badge b-req
@@ -37,6 +40,8 @@ sections:
     text: 包含储能、自主产能、无线输能构建模块。
   - t: p
     text: 尽量节约载荷，使其轻便。
+  - t: tbdnote
+    group: RD02
   badge:
     text: 需求拆解
     cls: badge b-req
@@ -52,6 +57,8 @@ sections:
     text: 压力等数据采集系统（力/压力/触觉/足底分布）。
   - t: p
     text: AI 可自动调用开启或关闭，也可人工开启关闭。
+  - t: tbdnote
+    group: RD03
   badge:
     text: 需求拆解
     cls: badge b-req
@@ -75,6 +82,8 @@ sections:
     - 人体生理信号通道（EMG / EEG / 眼动 / 关节力矩）：降级为研究通道与冗余通道，不作主控通道。
   - t: p
     text: 关联：附录 G.2、7.3 三层解耦架构、7.6 安全与控制。
+  - t: tbdnote
+    group: RD04
   badge:
     text: 需求拆解
     cls: badge b-req
@@ -86,6 +95,8 @@ sections:
     text: 步态与全身平衡控制（平地、斜坡、台阶、软地面、扰动恢复）。
   - t: p
     text: 姿态稳定与抗干扰（风载、冲击、单腿支撑、跌倒预判与保护性落地）。
+  - t: tbdnote
+    group: RD05
   badge:
     text: 需求拆解
     cls: badge b-req
@@ -108,6 +119,8 @@ sections:
     - 拆装与维护路径：壳体模块的拆装顺序、工具与耗时。
   - t: p
     text: 关联：附录 G.2、7.4 标准化内骨架载体、TBD-ARCH-06 / ARCH-07。
+  - t: tbdnote
+    group: RD06
   badge:
     text: 需求拆解
     cls: badge b-req
@@ -130,6 +143,8 @@ sections:
     - 生命保障（供氧 / CO₂ 清除 / 代谢管理）：降级为 A 路线长期可选模块。
   - t: p
     text: 关联：附录 G.2、7.7 空间利用与封闭性优化、TBD-ARCH-12 / ARCH-13。
+  - t: tbdnote
+    group: RD07
   badge:
     text: 需求拆解
     cls: badge b-req
@@ -141,6 +156,8 @@ sections:
     text: 机内通信总线（实时以太网/CAN FD/TSN）与机外通信（5G/卫星/专网/近场）。
   - t: p
     text: <strong>数据安全</strong>：链路加密（TLS/国密）、身份认证与访问控制、数据完整性校验、拒止环境下的抗干扰与防窃听。
+  - t: tbdnote
+    group: RD08
   badge:
     text: 需求拆解
     cls: badge b-req
@@ -152,6 +169,8 @@ sections:
     text: <strong>执行器形式</strong>：电机（含减速器/行星/谐波）、液压、气动、无源弹性元件。
   - t: p
     text: <strong>动力输出接口</strong>：对外做功（抓取、举升、作业工具驱动）与能量回收通道。
+  - t: tbdnote
+    group: RD09
   badge:
     text: 需求拆解
     cls: badge b-req
@@ -163,6 +182,8 @@ sections:
     text: <strong>热源识别</strong>：执行器、电控/功率器件、电池、计算单元、生命保障系统。
   - t: p
     text: <strong>散热路径</strong>：被动散热（翅片/热管/相变材料）、主动散热（风扇/液冷/回路换热）、相变储能。
+  - t: tbdnote
+    group: RD10
   badge:
     text: 需求拆解
     cls: badge b-req
@@ -174,6 +195,8 @@ sections:
     text: <strong>冗余设计</strong>：双路供电、双通信链路、关键传感器备份、执行器安全抱闸/零力脱开。
   - t: p
     text: <strong>故障保护</strong>：急停、过流/过温/过力矩保护、失电自锁、跌倒/碰撞检测与被动安全姿态。
+  - t: tbdnote
+    group: RD11
   badge:
     text: 需求拆解
     cls: badge b-req
@@ -185,6 +208,8 @@ sections:
     text: <strong>模块化设计</strong>：动力、能源、感知、计算、生命保障、任务载荷独立可拆换。
   - t: p
     text: <strong>可升级可迭代</strong>：软件 OTA、模型热更新、硬件模组换代路径。
+  - t: tbdnote
+    group: RD12
   badge:
     text: 需求拆解
     cls: badge b-req
@@ -196,6 +221,8 @@ sections:
     text: <strong>外部作业接口</strong>：工具快换、负载挂点、供电/通信输出、数据总线。
   - t: p
     text: <strong>任务载荷</strong>：感知载荷（机械臂、采样、探测）、作业载荷（焊接/切割/抓取/破拆）、运输载荷。
+  - t: tbdnote
+    group: RD13
   badge:
     text: 需求拆解
     cls: badge b-req
@@ -207,6 +234,8 @@ sections:
     text: <strong>EMC 设计</strong>：辐射与传导发射控制、敏感度抑制、屏蔽与接地、滤波与隔离。
   - t: p
     text: <strong>抗干扰</strong>：强电磁环境（高压线、雷达、车载点火、工业变频）、共址多系统耦合抑制。
+  - t: tbdnote
+    group: RD14
   badge:
     text: 需求拆解
     cls: badge b-req
@@ -229,6 +258,8 @@ sections:
     - 穿戴工效与舒适性（原条目）：降级为 A 路线长期可选。
   - t: p
     text: 关联：附录 G.2、4.6 多模态输入控制。
+  - t: tbdnote
+    group: RD15
   badge:
     text: 需求拆解
     cls: badge b-req
@@ -242,6 +273,8 @@ sections:
     text: <strong>可测试性</strong>：BIT（机内自测试）、在线监测点、诊断覆盖率、标定与校准接口。
   - t: p
     text: <strong>可维修性</strong>：拆装路径简化、标准件选用、故障定位时间、现场更换流程。
+  - t: tbdnote
+    group: RD16
   badge:
     text: 需求拆解
     cls: badge b-req

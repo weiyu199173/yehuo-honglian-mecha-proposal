@@ -174,6 +174,8 @@ sections:
       Proxy-GS 遮挡剔除、InstantSplat 稀疏视角快速建图在遮挡丰富城市场景跑通并达到目标 FPS；定向气传导私密与漏音抑制、水声/有线水下通信、多模态融合仲裁与二次确认在典型任务剖面验证</span>
     - <span class="ctxt">远期研究（5 年以上）——生成式补全的安全边界与幻觉率治理、脑电+眼动多模态神经闭环的高带宽控制、跨介质显示/声学单硬件共用、Tesla Reality
       View 类端到端实时实景合成在机甲平台的工程化落地；以预研、TRL 评估与使能条件梳理为主，不进入本代机甲工程路线</span>
+  - t: tbdnote
+    group: HMI
 badge:
   text: 待验证
   cls: badge b-verify

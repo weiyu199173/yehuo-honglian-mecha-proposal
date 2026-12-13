@@ -299,6 +299,10 @@ sections:
       - 准备生产文件
       - <span class="mono">TBD-PROC-18</span>
       - <span class="todo">待办</span>
+  - t: tbdnote
+    group: PROC
+  - t: tbdnote
+    group: COMMON
 - id: s8-4
   num: '8.4'
   title: C 路线流程调整（v1.4）

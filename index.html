@@ -71,71 +71,88 @@
 <div class="callout note"><span class="tag">本章说明</span><p><strong>说明</strong>：以下需求由碎片化原始需求整理而来，并补充了机甲/人形机器人常见的核心需求项。本章的待确认 / 待补充内容已统一登记于第 9 章登记表。</p></div>
 <h3 id="s2-1"><span class="hnum">2.1</span>需求域总览</h3>
 <p>本章将原稿 2.1–2.16 的碎片化需求整理为 16 个需求域。“核心诉求”为据原稿条目归纳的一句话摘要，正文以各需求域条目为准；各需求域的待确认/待补充内容已统一登记于第 9 章（编号 TBD-RDxx-nn）。</p>
+<div class="table-wrap"><table class="overview"><col style="width:10%"><col style="width:20%"><col style="width:52%"><col style="width:9%"><col style="width:9%"><thead><tr><th>编号</th><th>需求域</th><th>核心诉求（据原稿归纳）</th><th>待完善项</th><th>建议优先级</th></tr></thead><tbody><tr><td><span class="mono">RD-01</span></td><td><a href="#s2-2">人工智能辅助系统</a></td><td>本地大模型 + 本地 Agent 为主、云端协同；具备无线通信与断网续做能力</td><td><a href="#reg-RD01">9 条</a></td><td><span class="prio p1">P1</span></td></tr><tr><td><span class="mono">RD-02</span></td><td><a href="#s2-3">能源系统</a></td><td>储能 + 自主产能 + 无线输能；轻量化与热-电耦合管理</td><td><a href="#reg-RD02">7 条</a></td><td><span class="prio p0">P0</span></td></tr><tr><td><span class="mono">RD-03</span></td><td><a href="#s2-4">信息输入系统</a></td><td>光学 / 毫米波 / 力与压力多源采集，AI 可自动调度与自检</td><td><a href="#reg-RD03">12 条</a></td><td><span class="prio p1">P1</span></td></tr><tr><td><span class="mono">RD-04</span></td><td><a href="#s2-5">人体意图识别与人机交互</a></td><td>EMG / EEG / 关节力矩 / 语音 / 眼动 / 姿态多通道意图识别与融合</td><td><a href="#reg-RD04">6 条</a></td><td><span class="prio p0">P0</span></td></tr><tr><td><span class="mono">RD-05</span></td><td><a href="#s2-6">运动与姿态控制</a></td><td>步态与全身平衡、姿态稳定与抗干扰、运动规划与避障</td><td><a href="#reg-RD05">3 条</a></td><td><span class="prio p1">P1</span></td></tr><tr><td><span class="mono">RD-06</span></td><td><a href="#s2-7">结构与穿戴适配</a></td><td>人体工学骨架、接触界面、快速固定与紧急脱离</td><td><a href="#reg-RD06">5 条</a></td><td><span class="prio p1">P1</span></td></tr><tr><td><span class="mono">RD-07</span></td><td><a href="#s2-8">环境适应与生命保障</a></td><td>全封闭隔离、供氧与环控、辐射监测与防护</td><td><a href="#reg-RD07">3 条</a></td><td><span class="prio p0">P0</span></td></tr><tr><td><span class="mono">RD-08</span></td><td><a href="#s2-9">通信与数据安全</a></td><td>机内实时总线 + 机外多链路；加密、认证与断网降级</td><td><a href="#reg-RD08">6 条</a></td><td><span class="prio p0">P0</span></td></tr><tr><td><span class="mono">RD-09</span></td><td><a href="#s2-10">执行器与动力输出</a></td><td>电机 / 液压 / 气动 / 弹性元件；对外做功与能量回收</td><td><a href="#reg-RD09">6 条</a></td><td><span class="prio p1">P1</span></td></tr><tr><td><span class="mono">RD-10</span></td><td><a href="#s2-11">热管理与散热</a></td><td>热源识别、被动 + 主动散热、热失控预警与降额</td><td><a href="#reg-RD10">4 条</a></td><td><span class="prio p1">P1</span></td></tr><tr><td><span class="mono">RD-11</span></td><td><a href="#s2-12">安全冗余与故障保护</a></td><td>双路供电 / 链路 / 传感器备份；急停、失电自锁与故障降级</td><td><a href="#reg-RD11">3 条</a></td><td><span class="prio p0">P0</span></td></tr><tr><td><span class="mono">RD-12</span></td><td><a href="#s2-13">维护升级与模块化扩展</a></td><td>模块独立可拆换；OTA / 模型热更新与版本管理</td><td><a href="#reg-RD12">5 条</a></td><td><span class="prio p1">P1</span></td></tr><tr><td><span class="mono">RD-13</span></td><td><a href="#s2-14">任务载荷与外部接口</a></td><td>工具快换、负载挂点、供电 / 通信输出与接口互锁</td><td><a href="#reg-RD13">3 条</a></td><td><span class="prio p1">P1</span></td></tr><tr><td><span class="mono">RD-14</span></td><td><a href="#s2-15">电磁兼容与抗干扰</a></td><td>发射与敏感度控制、屏蔽接地、强电磁环境适应</td><td><a href="#reg-RD14">3 条</a></td><td><span class="prio p1">P1</span></td></tr><tr><td><span class="mono">RD-15</span></td><td><a href="#s2-16">人机工效与舒适性</a></td><td>贴合度、重心匹配、压强分布与长时间穿戴舒适</td><td><a href="#reg-RD15">3 条</a></td><td><span class="prio p1">P1</span></td></tr><tr><td><span class="mono">RD-16</span></td><td><a href="#s2-17">可靠性、可测试性、可维修性</a></td><td>MTBF 与环境应力筛选、BIT 与诊断、MTTR 与维修手册</td><td><a href="#reg-RD16">4 条</a></td><td><span class="prio p1">P1</span></td></tr><tr><td><span class="mono">RD-17</span></td><td><a href="#s2-18">内嵌机器人载体</a></td><td>C 路线执行末端与壳体设计基准：形态尺寸、自由度、负载、运动、本体感知、能源接口、本体安全、独立运行与耦合边界</td><td><a href="#reg-RD17">10 条</a></td><td><span class="prio p0">P0</span></td></tr><tr><td><span class="mono">RD-18</span></td><td><a href="#s2-19">整机总体指标与预算分配</a></td><td>整机指标基线与质量 / 功率 / 散热 / 空间 / 算力 / 成本预算分配，含余量规则、验证判据与变更控制</td><td><a href="#reg-RD18">10 条</a></td><td><span class="prio p0">P0</span></td></tr></tbody></table></div>
 <h3 id="s2-2"><span class="hnum">2.2</span>RD-01 人工智能辅助系统<span class="badge badge b-req">需求拆解</span></h3>
 <p><strong>系统形态</strong>：类似"钢铁侠贾维斯"的 AI 辅助系统，可升级、可迭代。</p>
 <p><strong>部署模式</strong>：本地部署 + 云端协同；优先本地大模型 + 本地 Agent，因为多数工作环境网络稳定性与联通性无法保障。</p>
 <p><strong>本地能力约束</strong>：本地受限于参数规模、算力、能源，无法总是发挥最优状态。</p>
 <p><strong>无线通信模块</strong>：必须具备无线通信模块，可与大型中心、云端服务器、近端服务器（如车载、室内、轮船、飞船等机站）进行数据互通。</p>
+<p class="tbdnote">本节待完善项 <strong>9</strong> 条（<span class="mono">TBD-RD01-01</span> … <span class="mono">TBD-RD01-09</span>），已登记于 <a href="#reg-RD01">第 9 章登记表 · RD01 人工智能辅助系统</a>。</p>
 <h3 id="s2-3"><span class="hnum">2.3</span>RD-02 能源系统<span class="badge badge b-req">需求拆解</span></h3>
 <p>包含储能、自主产能、无线输能构建模块。</p>
 <p>尽量节约载荷，使其轻便。</p>
+<p class="tbdnote">本节待完善项 <strong>7</strong> 条（<span class="mono">TBD-RD02-01</span> … <span class="mono">TBD-RD02-07</span>），已登记于 <a href="#reg-RD02">第 9 章登记表 · RD02 能源系统</a>。</p>
 <h3 id="s2-4"><span class="hnum">2.4</span>RD-03 信息输入系统<span class="badge badge b-req">需求拆解</span></h3>
 <p>光学信息采集（可见光/红外/多光谱/深度相机）。</p>
 <p>毫米波采集（毫米波雷达）。</p>
 <p>压力等数据采集系统（力/压力/触觉/足底分布）。</p>
 <p>AI 可自动调用开启或关闭，也可人工开启关闭。</p>
+<p class="tbdnote">本节待完善项 <strong>12</strong> 条（<span class="mono">TBD-RD03-01</span> … <span class="mono">TBD-RD03-12</span>），已登记于 <a href="#reg-RD03">第 9 章登记表 · RD03 信息输入系统</a>。</p>
 <h3 id="s2-5"><span class="hnum">2.5</span>RD-04 人体意图识别与人机交互<span class="badge badge b-req">需求拆解</span></h3>
 <p><strong>意图识别通道</strong>：肌电（EMG）、脑电（EEG）、关节力矩/压力、语音、眼动、姿态趋势。</p>
 <p><strong>交互方式</strong>：语音、触控、手势、生理信号映射、遥操接管。</p>
 <div class="callout concl"><span class="tag">结论</span><p>C 路线修订（v1.4，待评审）：本域原条目按“人直接穿戴”撰写；C 路线下人在决策层、不在执行末端，原条目保留为 A 路线长期可选与研究通道，新增 C 路线条目如下。</p></div>
 <ul><li>操作者意图输入：语音、手势、遥操与监控确认，作为任务级指令的主通道。</li><li>机器人自主意图推断：任务层根据环境与状态自主分解动作，操作者在关键节点确认。</li><li>误触发抑制与权限：指令确认机制、误触发抑制、权限分级与授权流程。</li><li>交互时延与认知负荷：任务级指令时延上限、操作者认知负荷指标与单班时长。</li><li>人体生理信号通道（EMG / EEG / 眼动 / 关节力矩）：降级为研究通道与冗余通道，不作主控通道。</li></ul>
 <p>关联：附录 G.2、7.3 三层解耦架构、7.6 安全与控制。</p>
+<p class="tbdnote">本节待完善项 <strong>6</strong> 条（<span class="mono">TBD-RD04-01</span> … <span class="mono">TBD-RD04-06</span>），已登记于 <a href="#reg-RD04">第 9 章登记表 · RD04 人体意图识别与人机交互</a>。</p>
 <h3 id="s2-6"><span class="hnum">2.6</span>RD-05 运动与姿态控制<span class="badge badge b-req">需求拆解</span></h3>
 <p>步态与全身平衡控制（平地、斜坡、台阶、软地面、扰动恢复）。</p>
 <p>姿态稳定与抗干扰（风载、冲击、单腿支撑、跌倒预判与保护性落地）。</p>
+<p class="tbdnote">本节待完善项 <strong>3</strong> 条（<span class="mono">TBD-RD05-01</span> … <span class="mono">TBD-RD05-03</span>），已登记于 <a href="#reg-RD05">第 9 章登记表 · RD05 运动与姿态控制</a>。</p>
 <h3 id="s2-7"><span class="hnum">2.7</span>RD-06 结构与穿戴适配<span class="badge badge b-req">需求拆解</span></h3>
 <p>人体工学骨架与接触界面（腰带、大腿绑带、足部接口、承力点如髂骨）。</p>
 <p>穿戴快速固定与紧急脱离装置。</p>
 <div class="callout concl"><span class="tag">结论</span><p>C 路线修订（v1.4，待评审）：本域原条目按“人直接穿戴”撰写；C 路线下人在决策层、不在执行末端，原条目保留为 A 路线长期可选与研究通道，新增 C 路线条目如下。</p></div>
 <ul><li>载体—壳体承力框架：载荷传递路径、刚度指标与安全系数。</li><li>接口法兰与快拆：机械 / 电气 / 数据 / 热工四类接口、锁紧可靠性与重复定位精度。</li><li>壳体与载体的匹配：尺寸包络、重心、振动与冲击传递。</li><li>拆装与维护路径：壳体模块的拆装顺序、工具与耗时。</li></ul>
 <p>关联：附录 G.2、7.4 标准化内骨架载体、TBD-ARCH-06 / ARCH-07。</p>
+<p class="tbdnote">本节待完善项 <strong>5</strong> 条（<span class="mono">TBD-RD06-01</span> … <span class="mono">TBD-RD06-05</span>），已登记于 <a href="#reg-RD06">第 9 章登记表 · RD06 结构与穿戴适配</a>。</p>
 <h3 id="s2-8"><span class="hnum">2.8</span>RD-07 环境适应与生命保障<span class="badge badge b-req">需求拆解</span></h3>
 <p><strong>全封闭环境隔离</strong>：防水、防尘、防化、耐温（高/低温）、低气压与真空适应（宇宙/高海拔）。</p>
 <p><strong>生命保障</strong>：供氧/二氧化碳清除、温湿度调节、体液与代谢管理、辐射监测与防护。</p>
 <div class="callout concl"><span class="tag">结论</span><p>C 路线修订（v1.4，待评审）：本域原条目按“人直接穿戴”撰写；C 路线下人在决策层、不在执行末端，原条目保留为 A 路线长期可选与研究通道，新增 C 路线条目如下。</p></div>
 <ul><li>设备防护：IP 防护等级、耐温、耐蚀、盐雾、EMC 与抗辐射，按任务环境分级。</li><li>舱内设备环境：温度 / 湿度 / 凝露 / 振动限值与监测。</li><li>可插拔载人舱接口：仅保留机械 / 电气 / 生命保障接口定义，不做人体承载设计。</li><li>生命保障（供氧 / CO₂ 清除 / 代谢管理）：降级为 A 路线长期可选模块。</li></ul>
 <p>关联：附录 G.2、7.7 空间利用与封闭性优化、TBD-ARCH-12 / ARCH-13。</p>
+<p class="tbdnote">本节待完善项 <strong>3</strong> 条（<span class="mono">TBD-RD07-01</span> … <span class="mono">TBD-RD07-03</span>），已登记于 <a href="#reg-RD07">第 9 章登记表 · RD07 环境适应与生命保障</a>。</p>
 <h3 id="s2-9"><span class="hnum">2.9</span>RD-08 通信与数据安全<span class="badge badge b-req">需求拆解</span></h3>
 <p>机内通信总线（实时以太网/CAN FD/TSN）与机外通信（5G/卫星/专网/近场）。</p>
 <p><strong>数据安全</strong>：链路加密（TLS/国密）、身份认证与访问控制、数据完整性校验、拒止环境下的抗干扰与防窃听。</p>
+<p class="tbdnote">本节待完善项 <strong>6</strong> 条（<span class="mono">TBD-RD08-01</span> … <span class="mono">TBD-RD08-06</span>），已登记于 <a href="#reg-RD08">第 9 章登记表 · RD08 通信与数据安全</a>。</p>
 <h3 id="s2-10"><span class="hnum">2.10</span>RD-09 执行器与动力输出<span class="badge badge b-req">需求拆解</span></h3>
 <p><strong>执行器形式</strong>：电机（含减速器/行星/谐波）、液压、气动、无源弹性元件。</p>
 <p><strong>动力输出接口</strong>：对外做功（抓取、举升、作业工具驱动）与能量回收通道。</p>
+<p class="tbdnote">本节待完善项 <strong>6</strong> 条（<span class="mono">TBD-RD09-01</span> … <span class="mono">TBD-RD09-06</span>），已登记于 <a href="#reg-RD09">第 9 章登记表 · RD09 执行器与动力输出</a>。</p>
 <h3 id="s2-11"><span class="hnum">2.11</span>RD-10 热管理与散热<span class="badge badge b-req">需求拆解</span></h3>
 <p><strong>热源识别</strong>：执行器、电控/功率器件、电池、计算单元、生命保障系统。</p>
 <p><strong>散热路径</strong>：被动散热（翅片/热管/相变材料）、主动散热（风扇/液冷/回路换热）、相变储能。</p>
+<p class="tbdnote">本节待完善项 <strong>4</strong> 条（<span class="mono">TBD-RD10-01</span> … <span class="mono">TBD-RD10-04</span>），已登记于 <a href="#reg-RD10">第 9 章登记表 · RD10 热管理与散热</a>。</p>
 <h3 id="s2-12"><span class="hnum">2.12</span>RD-11 安全冗余与故障保护<span class="badge badge b-req">需求拆解</span></h3>
 <p><strong>冗余设计</strong>：双路供电、双通信链路、关键传感器备份、执行器安全抱闸/零力脱开。</p>
 <p><strong>故障保护</strong>：急停、过流/过温/过力矩保护、失电自锁、跌倒/碰撞检测与被动安全姿态。</p>
+<p class="tbdnote">本节待完善项 <strong>3</strong> 条（<span class="mono">TBD-RD11-01</span> … <span class="mono">TBD-RD11-03</span>），已登记于 <a href="#reg-RD11">第 9 章登记表 · RD11 安全冗余与故障保护</a>。</p>
 <h3 id="s2-13"><span class="hnum">2.13</span>RD-12 维护升级与模块化扩展<span class="badge badge b-req">需求拆解</span></h3>
 <p><strong>模块化设计</strong>：动力、能源、感知、计算、生命保障、任务载荷独立可拆换。</p>
 <p><strong>可升级可迭代</strong>：软件 OTA、模型热更新、硬件模组换代路径。</p>
+<p class="tbdnote">本节待完善项 <strong>5</strong> 条（<span class="mono">TBD-RD12-01</span> … <span class="mono">TBD-RD12-05</span>），已登记于 <a href="#reg-RD12">第 9 章登记表 · RD12 维护升级与模块化扩展</a>。</p>
 <h3 id="s2-14"><span class="hnum">2.14</span>RD-13 任务载荷与外部接口<span class="badge badge b-req">需求拆解</span></h3>
 <p><strong>外部作业接口</strong>：工具快换、负载挂点、供电/通信输出、数据总线。</p>
 <p><strong>任务载荷</strong>：感知载荷（机械臂、采样、探测）、作业载荷（焊接/切割/抓取/破拆）、运输载荷。</p>
+<p class="tbdnote">本节待完善项 <strong>3</strong> 条（<span class="mono">TBD-RD13-01</span> … <span class="mono">TBD-RD13-03</span>），已登记于 <a href="#reg-RD13">第 9 章登记表 · RD13 任务载荷与外部接口</a>。</p>
 <h3 id="s2-15"><span class="hnum">2.15</span>RD-14 电磁兼容与抗干扰<span class="badge badge b-req">需求拆解</span></h3>
 <p><strong>EMC 设计</strong>：辐射与传导发射控制、敏感度抑制、屏蔽与接地、滤波与隔离。</p>
 <p><strong>抗干扰</strong>：强电磁环境（高压线、雷达、车载点火、工业变频）、共址多系统耦合抑制。</p>
+<p class="tbdnote">本节待完善项 <strong>3</strong> 条（<span class="mono">TBD-RD14-01</span> … <span class="mono">TBD-RD14-03</span>），已登记于 <a href="#reg-RD14">第 9 章登记表 · RD14 电磁兼容与抗干扰</a>。</p>
 <h3 id="s2-16"><span class="hnum">2.16</span>RD-15 人机工效与舒适性<span class="badge badge b-req">需求拆解</span></h3>
 <p><strong>工效指标</strong>：穿戴贴合度、重心匹配、操作可达域、视野遮挡、噪声与振动暴露。</p>
 <p><strong>舒适性</strong>：长时间穿戴的压强分布、热湿舒适、疲劳累积、心理接受度。</p>
 <div class="callout concl"><span class="tag">结论</span><p>C 路线修订（v1.4，待评审）：本域原条目按“人直接穿戴”撰写；C 路线下人在决策层、不在执行末端，原条目保留为 A 路线长期可选与研究通道，新增 C 路线条目如下。</p></div>
 <ul><li>操作者工效：监控界面与头显、视野与信息密度、告警分级。</li><li>值班与交接：单班时长、轮换策略、交接班与授权流程。</li><li>远程操作人因：延迟感知、态势感知、误操作防护。</li><li>穿戴工效与舒适性（原条目）：降级为 A 路线长期可选。</li></ul>
 <p>关联：附录 G.2、4.6 多模态输入控制。</p>
+<p class="tbdnote">本节待完善项 <strong>3</strong> 条（<span class="mono">TBD-RD15-01</span> … <span class="mono">TBD-RD15-03</span>），已登记于 <a href="#reg-RD15">第 9 章登记表 · RD15 人机工效与舒适性</a>。</p>
 <h3 id="s2-17"><span class="hnum">2.17</span>RD-16 可靠性、可测试性、可维修性<span class="badge badge b-req">需求拆解</span></h3>
 <p><strong>可靠性</strong>：寿命目标（MTBF）、环境应力筛选、加速老化与耐久验证（振动/冲击/盐雾/高低温循环）。</p>
 <p><strong>可测试性</strong>：BIT（机内自测试）、在线监测点、诊断覆盖率、标定与校准接口。</p>
 <p><strong>可维修性</strong>：拆装路径简化、标准件选用、故障定位时间、现场更换流程。</p>
+<p class="tbdnote">本节待完善项 <strong>4</strong> 条（<span class="mono">TBD-RD16-01</span> … <span class="mono">TBD-RD16-04</span>），已登记于 <a href="#reg-RD16">第 9 章登记表 · RD16 可靠性、可测试性、可维修性</a>。</p>
 <h3 id="s2-18"><span class="hnum">2.18</span>RD-17 内嵌机器人载体<span class="badge b-req">新增需求域 · 待评审</span></h3>
 <div class="callout note"><span class="tag">本章说明</span><p>本需求域为 v1.4 新增（附录 G 缺口 G-01）。C 路线下，内嵌机器人载体是执行末端，也是机甲壳体的设计基准；以下条目为建议稿，待评审确认。</p></div>
 <p><strong>定位</strong>：载体是机甲的“内骨架”，承担运动、操作与安全闭环；壳体围绕载体标准化，不围绕人体尺寸做极致封闭。</p>
@@ -187,33 +204,40 @@
 <h4 id="s3-1-10">3.1.10 关键指标体系</h4>
 <p class="muted">下表按原稿 3.1.10 的指标清单展开；目标值与验证方法均属待完善项（见 <a href="#reg-PWR">TBD-PWR</a>）。</p>
 <div class="table-wrap"><table class="metrics"><col style="width:7%"><col style="width:33%"><col style="width:18%"><col style="width:21%"><col style="width:21%"><thead><tr><th>序号</th><th>指标</th><th>单位</th><th>目标值</th><th>验证方法</th></tr></thead><tbody><tr><td>01</td><td>峰值功率</td><td>kW</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>02</td><td>持续功率</td><td>kW</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>03</td><td>峰值/持续转矩</td><td>Nm</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>04</td><td>转速范围</td><td>rpm</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>05</td><td>动力链综合效率</td><td>%</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>06</td><td>再生制动回收效率</td><td>%</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>07</td><td>液压功率密度</td><td>kW/kg</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>08</td><td>气压响应时延</td><td>ms</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>09</td><td>弹性储能容量</td><td>J</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>10</td><td>模式切换时延</td><td>ms</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>11</td><td>失效降级时间</td><td>s</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>12</td><td>功率密度与扭矩密度</td><td>kW/kg、Nm/kg</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>13</td><td>重量</td><td>kg</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>14</td><td>续航/作业时长</td><td>min 或 km</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>15</td><td>MTBF</td><td>h</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>16</td><td>MTTR</td><td>min</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>17</td><td>环境适应温域</td><td>℃</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>18</td><td>防护等级</td><td>IP/气密</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr></tbody></table></div>
+<p class="tbdnote">本节待完善项 <strong>62</strong> 条（<span class="mono">TBD-PWR-01</span> … <span class="mono">TBD-PWR-62</span>），已登记于 <a href="#reg-PWR">第 9 章登记表 · PWR 混合动力架构</a>。</p>
 <h3 id="s3-2"><span class="hnum">3.2</span>跨环境动力装置可行性与方案路线<span class="badge badge b-verify">待验证</span></h3>
 <div class="callout note"><span class="tag">本章说明</span><p><strong>说明</strong>：以下内容为面向陆地、天空、海洋及跨环境共用场景的动力装置可行性猜想与方案路线梳理，定位为“待验证版”。在保留用户原始猜想的前提下，补充了科学可行性分析、主要限制与验证优先级，不覆盖既有 2.17 节“动力系统（待完善版）”的混合动力主框架，仅作为多环境专项拆解与后续研究入口。本章的待确认 / 待补充内容已统一登记于第 9 章登记表。</p></div>
 <h4 id="s3-2-1">3.2.1 陆地环境</h4>
 <div class="callout idea"><span class="tag">原始想法（原稿保留）</span><p><strong>用户原始猜想</strong>：主要依托关节自由度行走，辅助足底轮式或履带提升通过性与能效。</p></div>
 <p><strong>科学可行性与方案路线</strong>：陆地优先采用关节电驱（永磁同步/无刷直流电机 + 谐波/行星减速器）作为主驱动，以足底轮式或履带作为辅助推进/越障手段，适用于高可靠、低风险的验证路径。关节电驱承担稳态行进与精细力控，轮/履带辅助在松软地面、坡道或不平地形上降低单步能耗并提升持续通过性；必要时可配置轮-腿/履-腿可重构底盘（行驶-步态切换）。</p>
 <p><strong>主要限制</strong>：纯电驱关节在崎岖地形下峰值力矩与持续功率受电池热与电机散热约束；轮/履带引入额外质量、传动损耗与转向滑移，且对软基面压实与地面扰动敏感；多模态切换需解决轮-腿/履-腿过渡的力矩平滑度与冲击抑制。</p>
+<p class="tbdnote">本节待完善项 <strong>6</strong> 条（<span class="mono">TBD-ENV-L-01</span> … <span class="mono">TBD-ENV-L-06</span>），已登记于 <a href="#reg-ENV-L">第 9 章登记表 · ENV-L 陆地环境</a>。</p>
 <h4 id="s3-2-2">3.2.2 天空环境</h4>
 <div class="callout idea"><span class="tag">原始想法（原稿保留）</span><p><strong>用户原始猜想</strong>：类似飞行背包推进，现有产品多采用燃烧方式，需增加燃料仓；希望探索纯电驱、小型化电机方案，留待后续验证。</p></div>
 <p><strong>科学可行性与方案路线</strong>：天空推进路线包括以下候选，按成熟度与可实现性排列：</p>
 <ul><li><strong>燃气涡轮喷气背包</strong>：国产喷气背包自重 31 公斤、加满油 46 公斤、续航 3–5 分钟、五台喷气发动机、理论极限速度约 100 公里/小时，主要应用应急救援与特种作业；马丁飞行背包采用双导管风扇和 200 马力汽油发动机，续航约 30 分钟、最大速度 74 公里/小时、最大载荷 120 公斤、起飞重量设计值 330 公斤，并配有弹射降落伞与自动飞行控制等安全系统。</li><li><strong>汽油发动机导管风扇</strong>：结构与喷气背包相近，能量密度高，但需增加燃料仓，且存在热管理、噪声、安全与维护复杂等问题。</li><li><strong>纯电涵道风扇</strong>：由涵道风扇、驱动电机及控制器组成，较开放式螺旋桨具备更高安全性、更低噪声与布局灵活性，适用于 eVTOL 与低空场景；当前受限于电池能量密度与散热，航时短。</li><li><strong>分布式电推进</strong>：多台小型电涵道/多旋翼电机协同，控制精确、结构较简单、安全低噪，适合短时悬停与低空机动，但同样受电池能量密度与散热限制。</li><li><strong>氢燃料电池混合电推进</strong>：氢的质量比能量约 33.3 kWh/kg，约为航空煤油的三倍，但液氢体积能量密度低、储氢系统质量、水热管理和基础设施是瓶颈；与电推进耦合可提升航时与航程。</li><li><strong>油电/氢电混合推进</strong>：资料称油电混合推进系统能量密度约为纯电池的 3 倍以上；电池需提升到现有水平的 3 倍以上，纯电才有望在航时上本质飞跃。</li></ul>
 <p><strong>主要限制</strong>：燃烧方案能量密度高但燃料仓、热、噪声、安全与维护复杂；纯电方案控制精确、结构较简单、安全低噪，但受电池能量密度和散热限制。eVTOL 用航空级电池当前约 285 Wh/kg，预期 2030 年达 500 Wh/kg、2040 年达 1000 Wh/kg，固态电池与超级电容可作为未来方向。</p>
+<p class="tbdnote">本节待完善项 <strong>6</strong> 条（<span class="mono">TBD-ENV-S-01</span> … <span class="mono">TBD-ENV-S-06</span>），已登记于 <a href="#reg-ENV-S">第 9 章登记表 · ENV-S 天空环境</a>。</p>
 <h4 id="s3-2-3">3.2.3 海洋环境</h4>
 <div class="callout idea"><span class="tag">原始想法（原稿保留）</span><p><strong>用户原始猜想</strong>：机械电机为首选；如果解决了电机飞行，海洋会简单很多；另猜想类似无叶风扇的方式能否同时解决天空与海洋问题，留作后续验证与研究。</p></div>
 <p><strong>科学可行性与方案路线</strong>：水下推进首选无刷电机 + 导管螺旋桨或泵喷推进，配合防水密封、耐压电机舱、磁耦合传动与防腐材料（不锈钢/钛合金/复合材料），并需做好浮力与配平、噪声与空化控制。无叶/涵道/泵喷类气流或水流加速装置的本质更像涵道风扇或流体泵，并非凭空推进，必须明确工质（空气或水）、能量来源（电驱/油电/氢电）与动量交换方式（对工质加速产生反作用推力）；在水下表现为泵喷或导管螺旋桨，在天空表现为涵道风扇，两者共用的是“加速流体—反作用推力”这一动量交换原理，但介质密度、黏性与空化边界差异巨大，不能直接把空中无叶风扇方案套用到水下，也不能反过来。</p>
 <p><strong>主要限制</strong>：水下电机受密封与耐压制约，推进效率受空化、流阻与螺旋桨/泵喷设计影响；磁耦合传动与防水润滑增加复杂度与损耗；无叶/涵道/泵喷方案在低雷诺数或高背压工况下效率可能低于传统螺旋桨，且对工质流量与压升有明确需求，不是“无工质推进”；海洋生物附着与海水腐蚀要求材料与表面处理长期稳定。</p>
+<p class="tbdnote">本节待完善项 <strong>7</strong> 条（<span class="mono">TBD-ENV-M-01</span> … <span class="mono">TBD-ENV-M-07</span>），已登记于 <a href="#reg-ENV-M">第 9 章登记表 · ENV-M 海洋环境</a>。</p>
 <h4 id="s3-2-4">3.2.4 跨环境共用方案（待验证猜想）</h4>
 <div class="callout idea"><span class="tag">原始想法（原稿保留）</span><p><strong>用户原始猜想</strong>：类似无叶风扇的方式能否同时解决天空与海洋问题，留作后续验证与研究。</p></div>
 <p><strong>科学可行性分析</strong>：该猜想可改写为“无叶/涵道/泵喷类流体加速装置作为天空与海洋共用推进母题”的可验证猜想。其共用基础是“通过旋转叶轮或静/动叶栅对连续工质加速，产生反作用推力”，即涵道风扇（天空）与泵喷/导管螺旋桨（海洋）同属内罩式流体加速推进。但要实现跨环境共用，需解决介质切换带来的匹配问题：空气密度约为海水的 1/800，同等推力下水的流量需求低但压升需求高，且水介质存在空化与腐蚀，空气介质存在低雷诺数效率与噪声问题；因此“一套硬件同时高效驱动空气与海水”在当前材料、密封与能量密度条件下不可行，更现实的路线是“共用能量母体（电驱/油电/氢电）+ 可更换/可重构推进模块（天空用涵道风扇、海洋用泵喷/导管螺旋桨）”，并统一动量交换与控制接口。</p>
 <p><strong>主要限制</strong>：跨环境推进模块的结构与密封不兼容（航空轻质与水下耐压矛盾）、能量系统在两种介质散热边界差异大、工质切换需重新标定推力系数与效率图；当前不具备单硬件跨介质高效推进的工程基础。</p>
+<p class="tbdnote">本节待完善项 <strong>4</strong> 条（<span class="mono">TBD-ENV-C-01</span> … <span class="mono">TBD-ENV-C-04</span>），已登记于 <a href="#reg-ENV-C">第 9 章登记表 · ENV-C 跨环境共用方案（待验证猜想）</a>。</p>
 <h4 id="s3-2-5">3.2.5 远期 / 非当前工程目标（低可行性）</h4>
 <div class="callout idea"><span class="tag">原始想法（原稿保留）</span><p><strong>用户原始猜想</strong>：无工质发动机、微型量子计算机、微型反应堆等更科幻的方式，保留猜想但不急于在本时代攻克。</p></div>
 <p><strong>科学可行性分析</strong>：无工质推进（如电推进/光子推进等不依赖喷射工质的反作用推进）比冲极高但推力极低，仅适用于真空/微重力长期加速，无法支撑近地或大气内的外骨骼起降与水下作业；微型量子计算机目前仍处于基础研究与小规模原型阶段，作为机甲实时控制中枢的可工程化路径与功耗-可靠性指标远未成熟；微型裂变/聚变反应堆可提供极高能量密度，但涉及临界安全、辐射屏蔽、散热、材料辐照寿命与政治/法规许可，属于远期使能技术，不纳入近期工程路线。</p>
 <p><strong>标注</strong>：低可行性、高不确定性，仅作方向性储备；不纳入近期关节电驱、水下电机推进与低空电涵道/多旋翼短时飞行路线。</p>
+<p class="tbdnote">本节待完善项 <strong>3</strong> 条（<span class="mono">TBD-ENV-F-01</span> … <span class="mono">TBD-ENV-F-03</span>），已登记于 <a href="#reg-ENV-F">第 9 章登记表 · ENV-F 远期 / 非当前工程目标（低可行性）</a>。</p>
 <h4 id="s3-2-6">3.2.6 验证优先级</h4>
 <p><strong>近期优先（1–2 年可验证）</strong>：陆地关节电驱 + 轮/履带辅助；水下无刷电机 + 导管螺旋桨/泵喷推进；天空小型电涵道/多旋翼短时飞行。目标为高可靠、低风险、可快速搭建台架与样机验证，并建立基础测试数据集。</p>
 <p><strong>中期验证（2–5 年）</strong>：氢燃料电池混合电推进、油电混合推进、固态电池与超级电容、小型燃气轮机与电推进混合；同步推进 eVTOL 电池能量密度路线（2030 年 500 Wh/kg、2040 年 1000 Wh/kg）与储氢系统小型化。</p>
 <p><strong>远期研究（5 年以上）</strong>：无工质推进、微型反应堆、微型量子计算机、跨介质单硬件高效推进等；以预研、TRL 评估与使能条件梳理为主，不进入本代机甲工程路线。</p>
+<p class="tbdnote">本节待完善项 <strong>3</strong> 条（<span class="mono">TBD-ENV-P-01</span> … <span class="mono">TBD-ENV-P-03</span>），已登记于 <a href="#reg-ENV-P">第 9 章登记表 · ENV-P 验证优先级</a>。</p>
 </section>
 <section class="chapter">
 <h2 id="ch4"><span class="hnum">4</span><span class="htitle">头盔显示、声学与多模态指令输入系统</span><span class="badge badge b-verify">待验证</span></h2>
@@ -245,6 +269,7 @@
 <h3 id="s4-10"><span class="hnum">4.10</span>验证优先级</h3>
 <p><strong>验证优先级</strong>：</p>
 <ol class="circ"><li><span class="cnum">①</span><span><span class="ctxt">近期优先（1–2 年可验证）——VST MR 主显示与双屏畸变校正 + 低延迟管线（&lt;12ms）在陆基场景跑通；骨传导主通道在开放/湿态/水下回放链路验证（IPX8 防水、频响与漏音测试）；语音控制 + 眼动/面部读取的注视点定位与防误触（≤0.5°、0.8s dwell）在陆基真人测试闭环；本地实时 3DGS 静态建图与可信可视化（障碍物/可通行域来自点云/深度，不依赖生成式画面）在室内外小场景达标</span></span></li><li><span class="cnum">②</span><span><span class="ctxt">中期验证（2–5 年）——全封闭 VR 沉浸模式与外部 AR 状态屏（EyeSight 类）集成；非侵入式 BCI（EEG/fNIRS）个体建模与低带宽意图增强（P300/SSVEP/运动想象）在受控环境达到可用吞吐与误触发率指标；3DGS+NeRF/网格混合表示与 Proxy-GS 遮挡剔除、InstantSplat 稀疏视角快速建图在遮挡丰富城市场景跑通并达到目标 FPS；定向气传导私密与漏音抑制、水声/有线水下通信、多模态融合仲裁与二次确认在典型任务剖面验证</span></span></li><li><span class="cnum">③</span><span><span class="ctxt">远期研究（5 年以上）——生成式补全的安全边界与幻觉率治理、脑电+眼动多模态神经闭环的高带宽控制、跨介质显示/声学单硬件共用、Tesla Reality View 类端到端实时实景合成在机甲平台的工程化落地；以预研、TRL 评估与使能条件梳理为主，不进入本代机甲工程路线</span></span></li></ol>
+<p class="tbdnote">本节待完善项 <strong>69</strong> 条（<span class="mono">TBD-HMI-01</span> … <span class="mono">TBD-HMI-69</span>），已登记于 <a href="#reg-HMI">第 9 章登记表 · HMI 头盔显示 / 声学 / 多模态输入</a>。</p>
 </section>
 <section class="chapter">
 <h2 id="ch5"><span class="hnum">5</span><span class="htitle">DBD / 离子风技术专题</span><span class="badge badge b-research">待验证 · 研究专题</span></h2>
@@ -274,6 +299,7 @@
 <ul><li><strong>阶段 A（台式样片）</strong>：制备或采购 DBD 薄膜样片（目标核心约 200 微米），在标准风道与静止空气中测量风速（目标最高约 10 米/秒）、功耗（W）、臭氧浓度（ppb，实测而非仅宣称）、EMI 水平（GHz 频段辐射与传导发射）、噪声（dB，报道约 17 分贝）、热沉温降（对已知热源如 10–50 W 加热片的温升/温降），建立电压–风速–温降–功耗–臭氧标定曲线。</li><li><strong>阶段 B（机甲局部集成）</strong>：将通过阶段 A 的样片集成到机甲局部热源，包括电机驱动器、电池 BMS、AI 计算舱、功率电子舱，对比有无 DBD 辅助时热点温度、均温性、降额阈值与额外功耗，验证在全封闭/密封舱体与典型环境温度下的持续散热增益，并评估高压绝缘、EMI 隔离与臭氧控制在穿戴场景下的工程可行性。</li><li><strong>阶段 C（阵列化与流动控制）</strong>：研究阵列化 DBD 用于姿态微调、表面流动控制（机壳边界层管理/气动减阻）、舱内无风扇冷却；在风洞或简化外形上测量推力/力矩系数、压降与传热系数，明确阵列规模–功耗–收益边界，并验证方向/速度电压可控性在闭环热管理或流动控制中的响应速度。</li><li>阶段 D（推进方向，仅做理论与对比）：若仍考虑推进，则做“携带工质/开放式大气离子风”的小推力理论建模与真空对比实验，但不列入近期主推进；输出推力密度、比冲与效率上限，明确其仅适用于极低推力矢量微调或大气内微推进，并标注太空真空不可直接工作。</li></ul>
 <h4 id="s5-1-10">5.1.10 验证指标</h4>
 <p><strong>验证指标</strong>：风速（m/s，报道最高约 10）、功耗（W）、臭氧浓度（ppb，实测上限与控制目标）、EMI（符合适用 GB/国军标/EN 辐射与传导发射限值）、噪声（dB，报道约 17）、热沉温降（℃ 对已知热负荷）、热点均温性改善（℃）、高压驱动安全（绝缘耐压与击穿距离）、寿命（介质与电极老化/击穿周期，h）、阵列功耗–散热/推力收益比（W/℃ 或 W/mN）、响应时延（ms，电压调风速/流向建立时间）、全封闭舱体下的持续运行稳定性与降额阈值。</p>
+<p class="tbdnote">本节待完善项 <strong>16</strong> 条（<span class="mono">TBD-DBD1-01</span> … <span class="mono">TBD-DBD1-16</span>），已登记于 <a href="#reg-DBD1">第 9 章登记表 · DBD1 离子风致动器（混合动力与热管理辅助）</a>。</p>
 <h3 id="s5-2"><span class="hnum">5.2</span>DBD 阵列化与函道化推进器改造<span class="badge badge b-verify">待验证</span></h3>
 <div class="callout note"><span class="tag">本章说明</span><p><strong>说明</strong>：以下章节由碎片化原始需求整理而来，定位为“待验证版”。在保留用户原始猜想（如果加大数量呢？能否增加单元改造成推进器，比如增加单位上限，同时也改进函道结构，用无叶风扇类似的效果引动空气带来更多推力）的前提下，补充了工程化拆解与判断，并归入动力系统与热管理系统的交叉研究方向。本章的待确认 / 待补充内容已统一登记于第 9 章登记表。</p></div>
 <h4 id="s5-2-1">5.2.1 用户原始想法</h4>
@@ -294,6 +320,7 @@
 <ul><li>阶段1 单单元风速/推力/功耗/臭氧/EMI：制备或采购单片 DBD 样片（核心约 200 微米），在标准风道与静止空气中测量风速（目标最高约 10 m/s）、推力（mN）、功耗（W）、臭氧浓度（ppb，实测而非仅宣称）、EMI 水平（GHz 频段辐射与传导发射），建立电压–风速–推力–功耗–臭氧标定曲线。</li><li>阶段2 阵列间距、组数、相位、电压频率扫描，验证非线性饱和：研究阵列规模（组数 2/4/8/16）、间距、相位激励对近壁区动量效应的影响，在来流 20~80 m/s 下验证动量效应随激励组数增加而增强但不线性放大，明确阵列间电场耦合与流场干扰导致的边际收益递减边界。</li><li>阶段3 小型函道样机，比较无函道/普通函道/DBD函道/DBD+电涵道：搭建小型函道，薄片 DBD 阵列布置在函道内壁前缘/喉部/扩压段，对比无函道、普通函道、DBD函道、DBD+电涵道四种构型的推力系数、压降、传热系数与局部动量利用率；验证与无叶风扇式环形喷口/科恩达曲面结合能否做气流倍增和整流。</li><li><strong>阶段4 姿态微调与散热复用</strong>：将通过阶段3的构型集成到机甲局部热源（电机驱动器、电池 BMS、AI 计算舱、功率电子舱）与姿态微调回路，对比有无 DBD 函道辅助时热点温度、均温性、降额阈值与额外功耗，并验证分区激励矢量喷口微推力差动的响应速度。</li><li>阶段5 高空低气压和潮湿环境测试：在低气压与高湿条件下复测阵列推力/散热增益与放电均匀性，评估湿度/气压/电极老化对均匀性的影响，明确工质不足场景（高空稀薄空气）下的能力边界与替代方案。</li></ul>
 <h4 id="s5-2-8">5.2.8 验证指标</h4>
 <p><strong>验证指标</strong>：风速（m/s，报道最高约 10）、推力（mN）、推力密度（mN/W，综述约 1 mN/W）、功耗（W）、臭氧浓度（ppb，实测上限与控制目标）、NOx 副产物、EMI（符合适用 GB/国军标/EN 辐射与传导发射限值）、噪声（dB，报道约 17）、高压驱动安全（绝缘耐压与击穿距离，常规正弦驱动峰峰值数千伏至二十千伏量级）、寿命（介质与电极老化/击穿周期，h）、阵列功耗–推力/散热收益比（W/mN 或 W/℃）、响应时延（ms，电压调风速/流向建立时间）、全封闭舱体下的持续运行稳定性与降额阈值、低气压/潮湿环境下的均匀性退化边界。</p>
+<p class="tbdnote">本节待完善项 <strong>22</strong> 条（<span class="mono">TBD-DBD2-01</span> … <span class="mono">TBD-DBD2-22</span>），已登记于 <a href="#reg-DBD2">第 9 章登记表 · DBD2 阵列化与函道化推进器改造</a>。</p>
 <h3 id="s5-3"><span class="hnum">5.3</span>DBD 矩阵替代机械叶轮的无叶风扇式三级气流放大方案<span class="badge badge b-verify">待验证</span></h3>
 <div class="callout note"><span class="tag">本章说明</span><p><strong>说明</strong>：以下章节由碎片化原始需求整理而来，定位为“待验证版”。在 2.21 阵列化与函道化推进器研究的基础上，进一步吸收用户澄清——无叶风扇并非真的无叶，其本质是把电机和机械叶轮隐藏起来，通过环形风道与科恩达效应卷吸周围空气实现气流倍增；本方案设想用 DBD 矩阵替代隐藏机械叶轮作为一级气流提升，再通过特殊函道/环形结构做二次提升，最后利用类似无叶风扇的环形狭缝、科恩达效应和卷吸周围空气做三次放大。本章的待确认 / 待补充内容已统一登记于第 9 章登记表。</p></div>
 <h4 id="s5-3-1">5.3.1 用户澄清后的设计路径</h4>
@@ -326,6 +353,7 @@
 <p>方案D DBD+收缩函道+科恩达曲面；</p>
 <p>方案E DBD+微型电涵道混合对照；</p>
 <p>方案F 传统无叶风扇对照。</p>
+<p class="tbdnote">本节待完善项 <strong>25</strong> 条（<span class="mono">TBD-DBD3-01</span> … <span class="mono">TBD-DBD3-25</span>），已登记于 <a href="#reg-DBD3">第 9 章登记表 · DBD3 无叶风扇式三级气流放大</a>。</p>
 </section>
 <section class="chapter">
 <h2 id="ch6"><span class="hnum">6</span><span class="htitle">短时飞行与吸附辅助方案</span><span class="badge badge b-research">待验证 · 辅助方案</span></h2>
@@ -353,6 +381,7 @@
 <p><strong>关键风险与验证指标</strong>：气瓶质量与补气时间、单位质量储能、喷口推力、比冲/工质消耗、矢量控制延迟、噪声、低温结霜、COPV安全、吸附压差、有效面积、漏气率、不同表面粗糙度下吸附力、失效后跌落保护、与关节/足底结构的耦合。</p>
 <h3 id="s6-9"><span class="hnum">6.9</span>实验计划（阶段 1–5）</h3>
 <p><strong>实验计划</strong>：阶段1冷气喷口小推力台架；阶段2六自由度姿态控制样机；阶段3足底/掌部负压吸附垫；阶段4冷气+电涵道混合升力台架；阶段5复杂表面与海陆空场景验证。</p>
+<p class="tbdnote">本节待完善项 <strong>16</strong> 条（<span class="mono">TBD-AERO-01</span> … <span class="mono">TBD-AERO-16</span>），已登记于 <a href="#reg-AERO">第 9 章登记表 · AERO 短时飞行 / 吸附辅助方案</a>。</p>
 <p class="muted">本节原稿所列参考资料链接已汇总至附录 C。</p>
 </section>
 <section class="chapter">
@@ -388,6 +417,7 @@
   L2 -->|"底层执行 · 本地校验"| L3
   L3 -->|"状态与告警回传"| L2
   L2 -->|"态势回传"| L1</pre><figcaption>图 4：三层解耦架构（依据原稿 7.3 绘制）</figcaption></figure>
+<p class="tbdnote">本节待完善项 <strong>21</strong> 条（<span class="mono">TBD-ARCH-01</span> … <span class="mono">TBD-ARCH-21</span>），已登记于 <a href="#reg-ARCH">第 9 章登记表 · ARCH 平台形态与总体架构</a>。</p>
 </section>
 <section class="chapter">
 <h2 id="ch8"><span class="hnum">8</span><span class="htitle">研发流程与阶段里程碑</span><span class="badge badge b-flow">流程基线</span></h2>
@@ -418,6 +448,8 @@
 <h3 id="s8-4"><span class="hnum">8.4</span>流程节点待填写项</h3>
 <p>原稿 18 步流程每一步末尾均留有待填写位（____）。本册将其统一登记为 <span class="mono">TBD-PROC-01…18</span>（见第 9 章），填写内容为该步骤的计算依据、仿真结果、测试数据、评审结论与责任排期；确认后回填本章节并更新附录 D 迭代记录。</p>
 <div class="table-wrap"><table class="proc"><col style="width:8%"><col style="width:42%"><col style="width:30%"><col style="width:20%"><thead><tr><th>步骤</th><th>节点</th><th>登记编号</th><th>状态</th></tr></thead><tbody><tr><td>01</td><td>定用途</td><td><span class="mono">TBD-PROC-01</span></td><td><span class="todo">待办</span></td></tr><tr><td>02</td><td>选适配人群</td><td><span class="mono">TBD-PROC-02</span></td><td><span class="todo">待办</span></td></tr><tr><td>03</td><td>分配自由度</td><td><span class="mono">TBD-PROC-03</span></td><td><span class="todo">待办</span></td></tr><tr><td>04</td><td>布置力传递路径</td><td><span class="mono">TBD-PROC-04</span></td><td><span class="todo">待办</span></td></tr><tr><td>05</td><td>做三维布局</td><td><span class="mono">TBD-PROC-05</span></td><td><span class="todo">待办</span></td></tr><tr><td>06</td><td>选择驱动方式</td><td><span class="mono">TBD-PROC-06</span></td><td><span class="todo">待办</span></td></tr><tr><td>07</td><td>设计穿戴接口</td><td><span class="mono">TBD-PROC-07</span></td><td><span class="todo">待办</span></td></tr><tr><td>08</td><td>计算关节力矩</td><td><span class="mono">TBD-PROC-08</span></td><td><span class="todo">待办</span></td></tr><tr><td>09</td><td>校核结构强度</td><td><span class="mono">TBD-PROC-09</span></td><td><span class="todo">待办</span></td></tr><tr><td>10</td><td>配置传感器</td><td><span class="mono">TBD-PROC-10</span></td><td><span class="todo">待办</span></td></tr><tr><td>11</td><td>编写控制程序</td><td><span class="mono">TBD-PROC-11</span></td><td><span class="todo">待办</span></td></tr><tr><td>12</td><td>加工单关节模块</td><td><span class="mono">TBD-PROC-12</span></td><td><span class="todo">待办</span></td></tr><tr><td>13</td><td>组装整机</td><td><span class="mono">TBD-PROC-13</span></td><td><span class="todo">待办</span></td></tr><tr><td>14</td><td>开展空载调试</td><td><span class="mono">TBD-PROC-14</span></td><td><span class="todo">待办</span></td></tr><tr><td>15</td><td>进行真人测试</td><td><span class="mono">TBD-PROC-15</span></td><td><span class="todo">待办</span></td></tr><tr><td>16</td><td>验证真实场景</td><td><span class="mono">TBD-PROC-16</span></td><td><span class="todo">待办</span></td></tr><tr><td>17</td><td>迭代机械结构</td><td><span class="mono">TBD-PROC-17</span></td><td><span class="todo">待办</span></td></tr><tr><td>18</td><td>准备生产文件</td><td><span class="mono">TBD-PROC-18</span></td><td><span class="todo">待办</span></td></tr></tbody></table></div>
+<p class="tbdnote">本节待完善项 <strong>18</strong> 条（<span class="mono">TBD-PROC-01</span> … <span class="mono">TBD-PROC-18</span>），已登记于 <a href="#reg-PROC">第 9 章登记表 · PROC 机甲 18 步流程节点</a>。</p>
+<p class="tbdnote">本节待完善项 <strong>11</strong> 条（<span class="mono">TBD-COMMON-01</span> … <span class="mono">TBD-COMMON-11</span>），已登记于 <a href="#reg-COMMON">第 9 章登记表 · COMMON 跨流程共用项</a>。</p>
 <h3 id="s8-4"><span class="hnum">8.4</span>C 路线流程调整（v1.4）<span class="badge b-todo">待评审</span></h3>
 <div class="callout note"><span class="tag">本章说明</span><p>8.1 的 18 步流程是外骨骼（人直接穿戴）基线；C 路线确定后，需按“载体先行、接口先行、壳体并行、验证分层”重排，以下为建议稿。</p></div>
 <ul><li>载体先行：先完成内嵌机器人载体的形态、自由度、负载与本体安全（RD-17），再设计壳体。</li><li>接口先行：承力框架、能源 / 数据 / 热工接口与快拆标准先冻结（RD-18、TBD-ARCH-08），壳体与载荷围绕接口开发。</li><li>壳体并行：动力、能源、防护与任务载荷模块在接口冻结后并行开发，依赖接口而非人体尺寸。</li><li>验证分层：先台式 / 小比例样机验证接口与控制，再整机放大；每层设准入门槛。</li><li>流程节点复核：TBD-PROC 全部条目需按 C 路线复核并回填。</li></ul>

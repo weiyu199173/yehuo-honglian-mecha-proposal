@@ -129,6 +129,8 @@ sections:
   - t: p
     text: <strong>验证指标</strong>：风速（m/s，报道最高约 10）、功耗（W）、臭氧浓度（ppb，实测上限与控制目标）、EMI（符合适用 GB/国军标/EN 辐射与传导发射限值）、噪声（dB，报道约
       17）、热沉温降（℃ 对已知热负荷）、热点均温性改善（℃）、高压驱动安全（绝缘耐压与击穿距离）、寿命（介质与电极老化/击穿周期，h）、阵列功耗–散热/推力收益比（W/℃ 或 W/mN）、响应时延（ms，电压调风速/流向建立时间）、全封闭舱体下的持续运行稳定性与降额阈值。
+  - t: tbdnote
+    group: DBD1
   badge:
     text: 待验证
     cls: badge b-verify
@@ -230,6 +232,8 @@ sections:
     text: <strong>验证指标</strong>：风速（m/s，报道最高约 10）、推力（mN）、推力密度（mN/W，综述约 1 mN/W）、功耗（W）、臭氧浓度（ppb，实测上限与控制目标）、NOx
       副产物、EMI（符合适用 GB/国军标/EN 辐射与传导发射限值）、噪声（dB，报道约 17）、高压驱动安全（绝缘耐压与击穿距离，常规正弦驱动峰峰值数千伏至二十千伏量级）、寿命（介质与电极老化/击穿周期，h）、阵列功耗–推力/散热收益比（W/mN
       或 W/℃）、响应时延（ms，电压调风速/流向建立时间）、全封闭舱体下的持续运行稳定性与降额阈值、低气压/潮湿环境下的均匀性退化边界。
+  - t: tbdnote
+    group: DBD2
   badge:
     text: 待验证
     cls: badge b-verify
@@ -335,6 +339,8 @@ sections:
     text: 方案E DBD+微型电涵道混合对照；
   - t: p
     text: 方案F 传统无叶风扇对照。
+  - t: tbdnote
+    group: DBD3
   badge:
     text: 待验证
     cls: badge b-verify

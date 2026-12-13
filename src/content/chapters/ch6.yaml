@@ -78,6 +78,8 @@ sections:
   blocks:
   - t: p
     text: <strong>实验计划</strong>：阶段1冷气喷口小推力台架；阶段2六自由度姿态控制样机；阶段3足底/掌部负压吸附垫；阶段4冷气+电涵道混合升力台架；阶段5复杂表面与海陆空场景验证。
+  - t: tbdnote
+    group: AERO
   - t: p
     text: 本节原稿所列参考资料链接已汇总至附录 C。
     cls: muted
