@@ -1,0 +1,13 @@
+id: TBD-REQ-02
+group: REQ
+chapter: 附录 G 需求完整性审查
+source: 附录 G.3 G-02
+text: 整机总体指标与预算分配（质量 / 功率 / 散热 / 空间 / 算力 / 成本）（没有预算分配表，各子系统指标无法收敛，模块拆解缺少边界）
+kind: 补充
+cat: 指标与目标值
+deliver: 指标目标值表 + 依据说明
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: 建议归入：新增需求域 RD-18（可并入 1.3）

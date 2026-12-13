@@ -1,0 +1,13 @@
+id: TBD-REQ-20
+group: REQ
+chapter: 附录 G 需求完整性审查
+source: 附录 G.4
+text: 关键物理量量级核实：电池能量密度、推进推力密度、材料比强度、散热热流密度、信息带宽、无线输能效率、储气密度
+kind: 补充
+cat: 计算与仿真
+deliver: 计算书 / 仿真报告
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: 用于判断需求是否触及物理极限；需给出计算书或文献依据

@@ -1,0 +1,13 @@
+id: TBD-REQ-11
+group: REQ
+chapter: 附录 G 需求完整性审查
+source: 附录 G.3 G-11
+text: 应急处置与回收（任务中止、拖救、回收、失效后处置）（失效场景下的处置路径缺失，会在安全评审时被要求补做）
+kind: 补充
+cat: 安全与风险
+deliver: 风险登记册条目 + 缓解措施与验证记录
+prio: P1
+status: 待办
+owner: ''
+due: ''
+note: 建议归入：并入 RD-11

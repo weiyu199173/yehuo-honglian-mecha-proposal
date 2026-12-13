@@ -1,0 +1,13 @@
+id: TBD-REQ-14
+group: REQ
+chapter: 附录 G 需求完整性审查
+source: 附录 G.3 G-14
+text: 知识产权与第三方合规（模型与开源库许可）（AI 与开源组件的许可风险，缺失会在产品化阶段暴露）
+kind: 补充
+cat: 排期与资源
+deliver: 责任人、计划节点与资源清单
+prio: P2
+status: 待办
+owner: ''
+due: ''
+note: 建议归入：并入 RD-01 / RD-19

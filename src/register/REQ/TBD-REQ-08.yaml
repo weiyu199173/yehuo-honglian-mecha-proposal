@@ -1,0 +1,13 @@
+id: TBD-REQ-08
+group: REQ
+chapter: 附录 G 需求完整性审查
+source: 附录 G.3 G-08
+text: 外部系统集成与基础设施（补能 / 充电设施、装运与部署、指挥系统接口）（决定平台能否被实际使用；补能方式直接影响能源架构）
+kind: 补充
+cat: 接口与协议
+deliver: 接口控制文件（ICD）/ 协议规范
+prio: P1
+status: 待办
+owner: ''
+due: ''
+note: 建议归入：并入 RD-13 / RD-02

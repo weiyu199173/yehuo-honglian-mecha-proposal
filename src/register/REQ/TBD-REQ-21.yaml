@@ -1,0 +1,13 @@
+id: TBD-REQ-21
+group: REQ
+chapter: 附录 G 需求完整性审查
+source: 附录 G.5
+text: 建立需求可行性门禁与变更控制流程（候选需求登记 → 可行性审查 → 影响分析 → 架构评审 → 基线化）
+kind: 补充
+cat: 流程与交付物
+deliver: 流程节点产出物 + 评审结论
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: 不可行需求在此拦截，不得直接进入基线

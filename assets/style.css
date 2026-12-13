@@ -238,3 +238,7 @@ ol.tocpage ol a{color:var(--muted);text-decoration:none}
 ol.tocpage a:hover{color:var(--accent)}
 table.overview td:first-child{white-space:nowrap}
 @media (max-width:1000px){ol.tocpage{columns:1}}
+
+/* 审查类表格：首列可换行 */
+table.audit td:first-child{font-weight:600}
+table.audit td{vertical-align:top}

@@ -1,0 +1,13 @@
+id: TBD-REQ-10
+group: REQ
+chapter: 附录 G 需求完整性审查
+source: 附录 G.3 G-10
+text: 伦理与滥用边界（本地 AI 权限边界、武器化红线、数据合规）（7.6 提到权限边界但无需求条目；涉及项目存续风险）
+kind: 补充
+cat: 安全与风险
+deliver: 风险登记册条目 + 缓解措施与验证记录
+prio: P1
+status: 待办
+owner: ''
+due: ''
+note: 建议归入：新增需求域 RD-23 或并入 RD-11

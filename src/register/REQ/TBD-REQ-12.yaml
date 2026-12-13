@@ -1,0 +1,13 @@
+id: TBD-REQ-12
+group: REQ
+chapter: 附录 G 需求完整性审查
+source: 附录 G.3 G-12
+text: 人员培训与资质（操作员、维护员培训与认证）（影响交付与运维成本；缺失会在交付阶段返工）
+kind: 补充
+cat: 排期与资源
+deliver: 责任人、计划节点与资源清单
+prio: P2
+status: 待办
+owner: ''
+due: ''
+note: 建议归入：并入 RD-12

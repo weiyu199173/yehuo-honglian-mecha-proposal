@@ -94,3 +94,6 @@
 - code: COMMON
   name: COMMON 跨流程共用项
   chapter: 8.3 跨流程共用待补充项
+- code: REQ
+  name: REQ 需求完整性与可行性审查
+  chapter: 附录 G 需求完整性审查

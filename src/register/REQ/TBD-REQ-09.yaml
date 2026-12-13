@@ -1,0 +1,13 @@
+id: TBD-REQ-09
+group: REQ
+chapter: 附录 G 需求完整性审查
+source: 附录 G.3 G-09
+text: 数据治理与 AI 运维闭环（采集、标注、训练、更新、版本回滚、隐私）（RD-01 只定义部署模式，没有数据与模型生命周期；后期追加会推翻软件架构）
+kind: 补充
+cat: 流程与交付物
+deliver: 流程节点产出物 + 评审结论
+prio: P1
+status: 待办
+owner: ''
+due: ''
+note: 建议归入：并入 RD-01 / RD-12

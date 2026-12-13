@@ -1,0 +1,13 @@
+id: TBD-REQ-03
+group: REQ
+chapter: 附录 G 需求完整性审查
+source: 附录 G.3 G-03
+text: 成本、可制造性与供应链（BOM 目标、DFM、国产化率、量产节拍）（决定方案能否从样机走向产品；缺失会在后期推翻材料与工艺选择）
+kind: 补充
+cat: 流程与交付物
+deliver: 流程节点产出物 + 评审结论
+prio: P1
+status: 待办
+owner: ''
+due: ''
+note: 建议归入：新增需求域 RD-19

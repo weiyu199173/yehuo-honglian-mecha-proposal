@@ -1,0 +1,13 @@
+id: TBD-REQ-06
+group: REQ
+chapter: 附录 G 需求完整性审查
+source: 附录 G.3 G-06
+text: 操作者侧需求（监控台 / 头显、任务规划、授权与责任、值班时长、交接班）（C 路线人在决策层，操作者侧需求与执行端需求必须分开定义）
+kind: 补充
+cat: 流程与交付物
+deliver: 流程节点产出物 + 评审结论
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: 建议归入：新增需求域 RD-21 或并入 RD-04

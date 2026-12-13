@@ -1,0 +1,13 @@
+id: TBD-REQ-01
+group: REQ
+chapter: 附录 G 需求完整性审查
+source: 附录 G.3 G-01
+text: 内嵌机器人载体需求（形态尺寸、自由度、负载、自重、续航、本体接口与本体安全）（C 路线的主体；没有它，机甲壳体无从设计，接口与预算无基准）
+kind: 补充
+cat: 流程与交付物
+deliver: 流程节点产出物 + 评审结论
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: 建议归入：新增需求域 RD-17

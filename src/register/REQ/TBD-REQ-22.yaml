@@ -1,0 +1,13 @@
+id: TBD-REQ-22
+group: REQ
+chapter: 附录 G 需求完整性审查
+source: 附录 G.6
+text: 模块化预留指标（质量 / 空间 / 功率 / 算力 / 散热 / 接口 / 槽位）写入整机预算表与接口控制文件
+kind: 补充
+cat: 指标与目标值
+deliver: 指标目标值表 + 依据说明
+prio: P0
+status: 待办
+owner: ''
+due: ''
+note: 作为阶段准出条件之一；余量低于阈值触发架构评审
