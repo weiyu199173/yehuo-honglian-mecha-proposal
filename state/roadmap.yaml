@@ -32,7 +32,7 @@ queue:
   type: decision
   priority: P0
   round: 1
-  status: pending
+  status: asking
   depends_on:
   - W-01
   question_refs:
@@ -138,7 +138,7 @@ queue:
   type: research
   priority: P0
   round: 2
-  status: pending
+  status: done
   depends_on:
   - W-01
   question_refs: []
@@ -146,4 +146,9 @@ queue:
   - state/research/Q17-03.md
   - src/register/RD17
   done_when: 至少 3 个可采购人形平台的能力与接口对比表写入 state/research/Q17-03.md
-research: []
+  result: 已调研 5 个可采购人形平台并写入 state/research/Q17-03.md；关键发现：力控与重复定位精度厂商不公开，需索取或实测。
+research:
+- id: Q17-03
+  file: state/research/Q17-03.md
+  date: '2026-12-13'
+  summary: 可采购人形平台对比：自重 35–69 kg、双臂负载 3–14 kg、续航 45 min–2 h、价格约 8.8–18.8 万元；力控与重复定位精度未公开。
