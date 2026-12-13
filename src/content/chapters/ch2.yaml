@@ -288,6 +288,8 @@ sections:
   - t: callout
     kind: note
     text: 本需求域为 v1.4 新增（附录 G 缺口 G-01）。C 路线下，内嵌机器人载体是执行末端，也是机甲壳体的设计基准；以下条目为建议稿，待评审确认。
+  - t: review
+    group: RD17
   - t: p
     text: <strong>定位</strong>：载体是机甲的“内骨架”，承担运动、操作与安全闭环；壳体围绕载体标准化，不围绕人体尺寸做极致封闭。
   - t: ul
@@ -316,6 +318,8 @@ sections:
   - t: callout
     kind: note
     text: 本需求域为 v1.4 新增（附录 G 缺口 G-02）。没有整机指标与预算分配，各分系统指标无法收敛，模块拆解缺少边界条件。
+  - t: review
+    group: RD18
   - t: p
     text: <strong>定位</strong>：整机指标是“总盘子”，预算分配表是模块拆解的边界；每级分配须留余量，余量消耗到阈值以下时触发架构评审。
   - t: ul
