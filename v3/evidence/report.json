@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-15T04:16:33.760Z",
-  "base": "http://127.0.0.1:8899/prototype/site-v3/",
-  "site": "prototype/site-v3",
+  "generatedAt": "2026-12-15T06:10:59.894Z",
+  "base": "http://127.0.0.1:8899/v3/",
+  "site": "v3",
   "summary": {
     "pages": 18,
     "viewports": [
@@ -12,7 +12,7 @@
     "overflowFailures": 0,
     "consoleFailures": 0,
     "externalFailures": 0,
-    "budgetFailures": 0,
+    "budgetFailures": 1,
     "repairFailures": [],
     "screenshots": 39,
     "keyboard": {
@@ -114,43 +114,43 @@
         "assets": {
           "favicon.svg": 317,
           "assets/b/about.css": 6554,
-          "assets/data-core.js": 6094,
+          "assets/data-core.js": 7126,
           "assets/b/about.js": 4231
         },
-        "total": 22329,
+        "total": 23361,
         "over": 0
       },
       {
         "page": "chapter-01.html",
-        "html": 11889,
+        "html": 12642,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 25431,
+        "total": 26184,
         "over": 0
       },
       {
         "page": "chapter-02.html",
-        "html": 16392,
+        "html": 16705,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 29934,
+        "total": 30247,
         "over": 0
       },
       {
         "page": "chapter-03.html",
-        "html": 13478,
+        "html": 14475,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 27020,
+        "total": 28017,
         "over": 0
       },
       {
@@ -199,37 +199,37 @@
       },
       {
         "page": "chapter-08.html",
-        "html": 9747,
+        "html": 18297,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 23289,
-        "over": 0
+        "total": 31839,
+        "over": 1119
       },
       {
         "page": "decisions.html",
-        "html": 2842,
+        "html": 2820,
         "assets": {
           "favicon.svg": 317,
           "assets/b/decisions.css": 7102,
-          "assets/data-ledger.js": 8461,
+          "assets/data-ledger.js": 11000,
           "assets/b/decisions.js": 6315
         },
-        "total": 25037,
+        "total": 27554,
         "over": 0
       },
       {
         "page": "index.html",
-        "html": 6489,
+        "html": 6506,
         "assets": {
           "favicon.svg": 317,
           "assets/b/home.css": 7408,
           "assets/scene.js": 8432,
           "assets/b/home.js": 5578
         },
-        "total": 28224,
+        "total": 28241,
         "over": 0
       },
       {
@@ -574,7 +574,7 @@
       "models": 1,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 7421
+      "height": 12697
     },
     {
       "page": "chapter-08.html",
@@ -590,7 +590,7 @@
       "models": 1,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 8930
+      "height": 16867
     },
     {
       "page": "register.html",
@@ -670,7 +670,7 @@
       "models": 0,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 4834
+      "height": 5001
     },
     {
       "page": "about.html",
@@ -686,7 +686,7 @@
       "models": 0,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 6916
+      "height": 7145
     },
     {
       "page": "volume-01.html",
@@ -969,8 +969,8 @@
       "page": "index.html",
       "width": 1280,
       "sample": [
-        "[.WebGL-0x2064001bc400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-        "[.WebGL-0x2064001bc400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+        "[.WebGL-0x1124001bbe00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x1124001bbe00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
       ]
     }
   ],

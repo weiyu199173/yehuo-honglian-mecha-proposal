@@ -19,43 +19,43 @@
    "assets": {
     "favicon.svg": 317,
     "assets/b/about.css": 6554,
-    "assets/data-core.js": 6094,
+    "assets/data-core.js": 7126,
     "assets/b/about.js": 4231
    },
-   "total": 22329,
+   "total": 23361,
    "over": 0
   },
   {
    "page": "chapter-01.html",
-   "html": 11889,
+   "html": 12642,
    "assets": {
     "favicon.svg": 317,
     "assets/b/chapter.css": 8203,
     "assets/b/chapter.js": 5022
    },
-   "total": 25431,
+   "total": 26184,
    "over": 0
   },
   {
    "page": "chapter-02.html",
-   "html": 16392,
+   "html": 16705,
    "assets": {
     "favicon.svg": 317,
     "assets/b/chapter.css": 8203,
     "assets/b/chapter.js": 5022
    },
-   "total": 29934,
+   "total": 30247,
    "over": 0
   },
   {
    "page": "chapter-03.html",
-   "html": 13478,
+   "html": 14475,
    "assets": {
     "favicon.svg": 317,
     "assets/b/chapter.css": 8203,
     "assets/b/chapter.js": 5022
    },
-   "total": 27020,
+   "total": 28017,
    "over": 0
   },
   {
@@ -104,37 +104,37 @@
   },
   {
    "page": "chapter-08.html",
-   "html": 9747,
+   "html": 18297,
    "assets": {
     "favicon.svg": 317,
     "assets/b/chapter.css": 8203,
     "assets/b/chapter.js": 5022
    },
-   "total": 23289,
-   "over": 0
+   "total": 31839,
+   "over": 1119
   },
   {
    "page": "decisions.html",
-   "html": 2842,
+   "html": 2820,
    "assets": {
     "favicon.svg": 317,
     "assets/b/decisions.css": 7102,
-    "assets/data-ledger.js": 8461,
+    "assets/data-ledger.js": 11000,
     "assets/b/decisions.js": 6315
    },
-   "total": 25037,
+   "total": 27554,
    "over": 0
   },
   {
    "page": "index.html",
-   "html": 6489,
+   "html": 6506,
    "assets": {
     "favicon.svg": 317,
     "assets/b/home.css": 7408,
     "assets/scene.js": 8432,
     "assets/b/home.js": 5578
    },
-   "total": 28224,
+   "total": 28241,
    "over": 0
   },
   {
