@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>风格帧 05 · 猜想｜业火红莲 AT 视觉系统</title>
+<style>
+:root{
+  --void:#06070B; --bg:#0B0D12; --r1:#101319; --r2:#14171F;
+  --line:#242A34; --line-soft:#191E26;
+  --text:#F4F5F7; --text2:#B6BCC6; --text3:#8B9199;
+  --ember:#C8102E; --ember-hi:#FF3A24; --flame:#FF6A13; --gold:#E0A526; --steel-hi:#37D3E8;
+  --f-cjk:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-mono:ui-monospace,"JetBrains Mono","SFMono-Regular",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+  --e-out:cubic-bezier(.16,.84,.24,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-cjk);font-size:16px;
+  line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.26;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E")}
+.hud{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;gap:14px;
+  padding:14px 28px;font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--text3);background:linear-gradient(to bottom,rgba(6,7,11,.94),transparent)}
+.hud .mark{width:20px;height:20px}
+.hud .wm{color:var(--text);letter-spacing:.2em}
+.hud .nav{margin-left:auto;display:flex;gap:2px}
+.hud .nav a{padding:4px 7px;border:1px solid transparent;transition:color .12s,border-color .12s}
+.hud .nav a:hover{color:var(--text);border-color:var(--line)}
+.hud .nav a[aria-current]{color:var(--void);background:var(--ember-hi);border-color:var(--ember-hi)}
+.stage{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(380px,0.85fr) 1.15fr;
+  align-items:center;gap:0;padding:96px 0 0;overflow:hidden}.stage::before{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(60% 60% at 72% 48%,rgba(200,16,46,.20),transparent 64%),
+             radial-gradient(40% 40% at 20% 80%,rgba(255,106,19,.07),transparent 70%),
+             linear-gradient(165deg,#07080D,#0B0D12 60%,#120A0C)}
+.copy{position:relative;z-index:5;padding:0 24px 0 96px}
+.k{font-family:var(--f-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--flame);
+  margin:0 0 22px;display:flex;align-items:center;gap:10px}
+.k::before{content:"";width:34px;height:1px;background:var(--ember-hi)}
+h1{margin:0;font-size:clamp(38px,5.2vw,70px);line-height:1.02;letter-spacing:-.02em;font-weight:900}
+h1 em{display:block;font-style:normal;font-family:var(--f-mono);font-size:clamp(11px,1.2vw,15px);
+  letter-spacing:.34em;color:var(--text3);margin-top:16px;font-weight:400}
+.lede{margin:24px 0 0;color:var(--text2);font-size:15.5px;max-width:32em}
+.warn{margin:28px 0 0;border:1px solid rgba(255,58,36,.42);background:rgba(255,58,36,.07);
+  padding:12px 14px;display:flex;gap:10px;align-items:flex-start;max-width:34em}
+.warn b{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:var(--ember-hi);white-space:nowrap;
+  padding-top:3px;text-transform:uppercase}
+.warn span{font-size:12.5px;line-height:1.65;color:var(--text2)}
+.cost{margin:30px 0 0;border-top:1px solid var(--line);max-width:36em}
+.cost div{display:grid;grid-template-columns:74px 1fr auto;gap:12px;align-items:baseline;
+  padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px;color:var(--text3)}
+.cost b{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;color:var(--text2);font-weight:400}
+.cost i{font-style:normal;display:inline-block;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;
+  padding:2px 6px;border:1px solid currentColor}
+.cost .no{color:var(--ember-hi)}
+.cost .hard{color:var(--gold)}
+.cost .okc{color:var(--steel-hi)}
+.verdict{margin:26px 0 0;font-size:14px;color:var(--text2);max-width:34em}
+.verdict b{color:var(--text)}
+/* 舞台图形 */
+.figure{position:relative;z-index:4;height:100%;min-height:640px;display:flex;align-items:center;
+  justify-content:center;padding-right:48px}
+.figure svg{width:100%;max-width:760px;height:auto;overflow:visible}
+.holo{position:absolute;right:28px;top:76px;z-index:6;text-align:right;font-family:var(--f-mono);
+  font-size:10px;letter-spacing:.14em;color:#5A616B;line-height:2;text-transform:uppercase}
+.holo b{color:var(--text2);font-weight:400}
+/* SVG 层 */
+.floor{stroke:rgba(255,255,255,.10);stroke-width:.7;fill:none}
+.floor.hot{stroke:rgba(255,58,36,.28)}
+.layer{cursor:pointer;transition:transform .42s var(--e-out),opacity .3s}
+.layer text{font-family:var(--f-mono);font-size:7px;letter-spacing:.12em;fill:#8B9199}
+.layer .p{fill:none;stroke-width:1.2}
+.layer:hover{transform:translateY(6px)}
+.layer:hover .p{filter:drop-shadow(0 0 8px rgba(255,58,36,.6))}
+.l1 .p{stroke:#FF3A24}
+.l2 .p{stroke:#E0A526}
+.l3 .p{stroke:#37D3E8}
+.l4 .p{stroke:#F4F5F7;opacity:.75}
+.scan{animation:scanY 7s linear infinite}
+@keyframes scanY{0%{transform:translateY(-40px);opacity:0}12%{opacity:.8}88%{opacity:.8}100%{transform:translateY(320px);opacity:0}}
+.tagline{grid-column:1/-1;align-self:end;position:relative;z-index:6;padding:26px 28px 22px;
+  display:flex;gap:18px;flex-wrap:wrap;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;
+  color:#5A616B;text-transform:uppercase;border-top:1px solid var(--line-soft);margin-top:18px}
+.tagline b{color:var(--text3);font-weight:400}
+@media (max-width:1000px){
+  .stage{grid-template-columns:1fr;padding-top:80px;min-height:0}
+  .copy{padding:0 22px}
+  .figure{min-height:0;padding:28px 8px 72px}
+  .holo{display:none}
+  .hud{padding:12px 14px;font-size:10px}.hud .nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){.scan{display:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hud">
+  <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+    <path fill="#FF3A24" d="M2 58 L30 32 L52 32 L60 24 L68 32 L90 32 L118 58 L88 44 L32 44 Z M2 66 L30 92 L52 92 L60 100 L68 92 L90 92 L118 66 L88 76 L32 76 Z"/>
+    <path fill="#F4F5F7" fill-rule="evenodd" d="M60 42 L74 60 L60 78 L46 60 Z M60 51 L63.5 60 L60 69 L56.5 60 Z"/>
+    <path fill="#FF6A13" d="M37 53 L44 60 L37 67 L30 60 Z M83 53 L90 60 L83 67 L76 60 Z"/>
+  </svg>
+  <span class="wm">YHHL</span>
+  <span>案 C · 猜想 / 不可运行</span>
+  <nav class="nav" aria-label="风格帧导航">
+    <a href="frame-01-opener.html">01 开场</a>
+    <a href="frame-02-realm.html">02 章节</a>
+    <a href="frame-03-motion.html">03 动效</a>
+    <a href="frame-04-field.html">04 场</a>
+    <a href="frame-05-oracle.html" aria-current="page">05 猜想</a>
+  </nav>
+</header>
+
+<main class="stage">
+  <div class="copy">
+    <p class="k">Case C / WebGL · 猜想 · 2027</p>
+    <h1>全息评审场<em>HOLO REVIEW · WALK INSIDE</em></h1>
+    <p class="lede">滚动即相机路径，章节即空间位置；整机壳体拆成四层——结构、能源、热管理、防护——指针当探照灯，声音驱动辉光。</p>
+
+    <div class="warn">
+      <b>不可运行</b>
+      <span>本帧是静态构图，不含 WebGL。整机 3D 模型尚不存在，也没有 GLSL 构建链；所示透视与分层全部由 SVG 手绘示意。</span>
+    </div>
+
+    <div class="cost">
+      <div><b>资产</b><span>整机 SDF / 网格模型</span><i class="no">缺</i></div>
+      <div><b>运行时</b><span>WebGL2 + 内联 GLSL，需构建链</span><i class="hard">需突破</i></div>
+      <div><b>首屏</b><span>≥3s（4G），移动端发热明显</span><i class="no">超预算</i></div>
+      <div><b>无障碍</b><span>3D 内容难以等价降级</span><i class="no">高风险</i></div>
+      <div><b>内容</b><span>需先把 2D 方案重做成空间叙事</span><i class="hard">重做</i></div>
+    </div>
+
+    <p class="verdict"><b>判定：当前不可行</b>（不进方案册基线）。可作为对外展会／评审厅的独立路线：与 A/B 分开发布、单独做性能与无障碍评估。</p>
+  </div>
+
+  <div class="figure">
+    <div class="holo">
+      <div><b>projection</b> perspective / 1-point</div>
+      <div><b>layers</b> 04 · hover to explode</div>
+      <div><b>status</b> concept only</div>
+    </div>
+
+    <svg viewBox="0 0 560 420" role="img" aria-label="猜想：全息评审场中的分层壳体示意">
+      <!-- 透视地面 -->
+      <g>
+        <path class="floor" d="M40 330 L520 330"/>
+        <path class="floor" d="M110 392 L450 392"/>
+        <path class="floor hot" d="M120 330 L60 420"/>
+        <path class="floor" d="M200 330 L150 420"/>
+        <path class="floor" d="M280 330 L280 420"/>
+        <path class="floor" d="M360 330 L410 420"/>
+        <path class="floor" d="M440 330 L500 420"/>
+        <path class="floor" d="M60 348 L500 348"/>
+        <path class="floor" d="M46 368 L514 368"/>
+        <path class="floor" d="M34 392 L526 392"/>
+      </g>
+
+      <!-- 四层壳体（爆炸图） -->
+      <g class="layer l4" style="transform-origin:280px 210px">
+        <path class="p" d="M280 60 L344 92 L352 150 L382 172 L370 232 L330 254 L322 330 L288 350 L272 350 L264 330 L256 254 L216 232 L204 172 L234 150 L242 92 Z" opacity=".45"/>
+        <text x="392" y="88">L4 防护 / SHELL</text>
+      </g>
+      <g class="layer l3">
+        <path class="p" d="M280 74 L334 104 L341 156 L366 176 L356 226 L322 246 L315 316 L288 334 L275 334 L268 316 L261 246 L227 226 L217 176 L242 156 L249 104 Z"/>
+        <text x="392" y="120">L3 热管理 / THERMAL</text>
+      </g>
+      <g class="layer l2">
+        <path class="p" d="M280 88 L324 116 L330 162 L350 180 L342 220 L314 238 L308 302 L286 318 L276 318 L270 302 L264 238 L236 220 L228 180 L248 162 L254 116 Z"/>
+        <text x="392" y="152">L2 能源 / POWER</text>
+      </g>
+      <g class="layer l1">
+        <path class="p" d="M280 102 L314 128 L319 168 L334 184 L328 214 L306 230 L301 288 L284 302 L277 302 L272 288 L267 230 L245 214 L239 184 L254 168 L259 128 Z"/>
+        <text x="392" y="184">L1 结构 / FRAME</text>
+      </g>
+
+      <!-- 扫描与准星 -->
+      <g class="scan">
+        <rect x="150" y="150" width="260" height="1.2" fill="#FF3A24" opacity=".55"/>
+      </g>
+      <circle cx="280" cy="210" r="3" fill="#FF3A24"/>
+      <circle cx="280" cy="210" r="26" fill="none" stroke="rgba(255,58,36,.35)" stroke-width=".7"
+        stroke-dasharray="2 6"/>
+      <path d="M280 176v-10M280 244v10M246 210h-10M314 210h10" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>
+
+      <!-- 角标 -->
+      <g font-family="ui-monospace,monospace" font-size="7" fill="#5A616B" letter-spacing="1">
+        <text x="34" y="40">00 / ORIGIN</text>
+        <text x="470" y="40">CAM 01</text>
+        <text x="34" y="408">SCALE 1:24</text>
+        <text x="470" y="408">SDF · 4 LAYERS</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="tagline">
+    <span><b>STYLE FRAME 05</b></span>
+    <span>案 C 猜想 · 仅为构图</span>
+    <span>不引入 WebGL / three.js / 外部资产</span>
+    <span>2026-12-15 · 建议稿 / 待评审</span>
+  </div>
+</main>
+</body>
+</html>
