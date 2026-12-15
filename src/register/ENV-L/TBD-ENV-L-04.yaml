@@ -8,6 +8,6 @@ cat: 其他待确认
 deliver: 书面确认 + 评审结论
 prio: P0
 status: 待办
-owner: '总体环境组'
+owner: '方案架构'
 due: 'G3 前'
 note: ''

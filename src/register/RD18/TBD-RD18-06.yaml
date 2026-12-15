@@ -8,6 +8,6 @@ cat: 指标与目标值
 deliver: 指标目标值表 + 依据说明
 prio: P0
 status: 进行中
-owner: '总体环境组'
+owner: '方案架构'
 due: 'G2 前'
 note: 算力余量 20–30%（D-20）。

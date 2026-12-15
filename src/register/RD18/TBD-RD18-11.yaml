@@ -8,6 +8,6 @@ cat: 指标与目标值
 deliver: 指标目标值表 + 依据说明
 prio: P0
 status: 待办
-owner: '总体环境组'
+owner: '方案架构'
 due: 'G2 前'
 note: D-12 已确认按模式分级；具体数值待定。

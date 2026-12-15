@@ -8,6 +8,6 @@ cat: 安全与风险
 deliver: 风险登记册条目 + 缓解措施与验证记录
 prio: P0
 status: 待办
-owner: '技术预研组'
+owner: '方案架构'
 due: 'G2 前'
 note: ''

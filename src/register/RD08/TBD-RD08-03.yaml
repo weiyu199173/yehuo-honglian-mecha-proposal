@@ -8,6 +8,6 @@ cat: 接口与协议
 deliver: 接口控制文件（ICD）/ 协议规范
 prio: P0
 status: 待办
-owner: '感知控制组'
+owner: '控制感知'
 due: 'G2 前'
 note: ''

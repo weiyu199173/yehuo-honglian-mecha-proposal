@@ -8,6 +8,6 @@ cat: 指标与目标值
 deliver: 指标目标值表 + 依据说明
 prio: P0
 status: 待办
-owner: '需求管理组'
+owner: '方案架构'
 due: 'G3 前'
 note: 建议归入：新增需求域 RD-18（可并入 1.3）

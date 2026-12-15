@@ -8,6 +8,6 @@ cat: 选型与方案
 deliver: 选型报告 / 方案说明 + 评审结论
 prio: P0
 status: 进行中
-owner: '总体环境组'
+owner: '方案架构'
 due: 'G2 前'
 note: 评审已收口（D-26）：定为工位侧近场受能，不作机载自由空间传能；可行性判定见 state/research/WPT-01.md（“需突破”）。选型报告待按此口径补。

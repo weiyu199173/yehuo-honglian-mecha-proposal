@@ -8,6 +8,6 @@ cat: 计算与仿真
 deliver: 计算书 / 仿真报告
 prio: P0
 status: 待办
-owner: '需求管理组'
+owner: '方案架构'
 due: 'G3 前'
 note: 用于判断需求是否触及物理极限；需给出计算书或文献依据

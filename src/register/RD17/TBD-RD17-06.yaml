@@ -8,6 +8,6 @@ cat: 接口与协议
 deliver: 接口控制文件（ICD）/ 协议规范
 prio: P0
 status: 进行中
-owner: '结构载体组'
+owner: '结构工程'
 due: 'G2 前'
 note: 双路可切换：载体自带电池 + 壳体补能（D-14）。
