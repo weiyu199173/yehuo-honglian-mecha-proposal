@@ -16,7 +16,7 @@
 | 搜索 | `search.html` | 按卷分片（`search/v1–v4.json`） |
 | 404 | `404.html` | 静态错误页 |
 
-章页正文直接来自 `src/content/chapters/ch*.yaml`（v2.3 内容基线），构建时渲染，不手写正文。
+章页正文直接来自 `src/content/chapters/ch*.yaml`（v2.5 内容基线），构建时渲染，不手写正文。
 `chapter-02.html` 的 2.19 保留了源文件里的「图位占位」说明；资产已就位，但原稿文字不改。
 
 ## 本次升级（v2 → v3）
