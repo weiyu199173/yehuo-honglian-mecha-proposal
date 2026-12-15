@@ -24,10 +24,10 @@
    "assets": {
     "favicon.svg": 317,
     "assets/b/about.css": 6554,
-    "assets/data-core.js": 7678,
+    "assets/data-core.js": 7663,
     "assets/b/about.js": 4231
    },
-   "total": 23947,
+   "total": 23932,
    "limit": 30720,
    "over": 0
   },
@@ -57,25 +57,25 @@
   },
   {
    "page": "chapter-03.html",
-   "html": 14474,
+   "html": 14537,
    "assets": {
     "favicon.svg": 317,
     "assets/b/chapter.css": 8203,
     "assets/b/chapter.js": 5022
    },
-   "total": 28016,
+   "total": 28079,
    "limit": 30720,
    "over": 0
   },
   {
    "page": "chapter-04.html",
-   "html": 12301,
+   "html": 12465,
    "assets": {
     "favicon.svg": 317,
     "assets/b/chapter.css": 8203,
     "assets/b/chapter.js": 5022
    },
-   "total": 25843,
+   "total": 26007,
    "limit": 30720,
    "over": 0
   },
