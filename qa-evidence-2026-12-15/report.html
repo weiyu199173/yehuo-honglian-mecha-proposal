@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>线上双宽巡检报告 · 业火红莲方案册 · 2026-12-15</title>
+<style>
+:root{--ink:#16181d;--muted:#6b7280;--rule:#e5e7eb;--bg:#fff;--bg2:#f6f7f9;--accent:#C8102E;--ok:#0f7b3d;--fail:#b3121f;--warn:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;padding:2.2rem 1.4rem 4rem;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);max-width:1080px;margin-left:auto;margin-right:auto}
+h1{font-size:1.5rem;margin:0 0 .3rem}
+.sub{color:var(--muted);font-size:.9rem;margin-bottom:1.6rem}
+h2{font-size:1.12rem;margin:2.2rem 0 .7rem;padding-left:.6rem;border-left:4px solid var(--accent)}
+h3{font-size:.98rem;margin:1.4rem 0 .5rem}
+table{width:100%;border-collapse:collapse;font-size:.86rem;margin:.6rem 0 1rem}
+th,td{border-bottom:1px solid var(--rule);padding:.45rem .55rem;text-align:left;vertical-align:top}
+th{background:var(--bg2);font-weight:700;overflow-wrap:anywhere}
+td.num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84em;background:var(--bg2);padding:.08rem .3rem;border-radius:4px;word-break:break-all}
+.verdict{display:flex;gap:.9rem;flex-wrap:wrap;margin:1rem 0 1.6rem}
+.card{flex:1 1 240px;border:1px solid var(--rule);border-radius:10px;padding:.8rem 1rem;background:var(--bg2)}
+.card b{display:block;font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.card span{font-size:1.02rem;font-weight:700}
+.pass{color:var(--ok)}.fail{color:var(--fail)}.warn{color:var(--warn)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.05rem .4rem;border-radius:4px;color:#fff;vertical-align:middle}
+.t-p0{background:var(--fail)}.t-p1{background:#c2410c}.t-p2{background:#a16207}.t-p3{background:#4b5563}
+.issue{border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}
+.issue h3{margin-top:0;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.issue dl{display:grid;grid-template-columns:5.2rem 1fr;gap:.3rem .8rem;margin:.6rem 0 0;font-size:.88rem}
+.issue dt{color:var(--muted);font-weight:600}
+.issue dd{margin:0}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.shots figure{margin:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--bg2)}
+.shots img{display:block;width:100%;height:auto}
+.shots figcaption{font-size:.76rem;color:var(--muted);padding:.35rem .5rem}
+.note{font-size:.86rem;color:var(--muted);border-left:3px solid var(--rule);padding-left:.8rem;margin:.8rem 0}
+ul{padding-left:1.2rem}
+li{margin:.25rem 0}
+@media (max-width:760px){.shots{grid-template-columns:1fr}body{padding:1.2rem .9rem 3rem}}
+</style>
+</head>
+<body>
+<h1>线上双宽巡检报告 · 业火红莲方案册</h1>
+<p class="sub">受检地址 <code>https://weiyu199173.github.io/yehuo-honglian-mecha-proposal/</code> · 巡检时间 2026-12-15 08:46–09:12（Asia/Shanghai）· 只读巡检，未修改仓库任何文件</p>
+
+<div class="verdict">
+  <div class="card"><b>门禁结论</b><span class="fail">不通过（2 项 P0）</span></div>
+  <div class="card"><b>格式门</b><span class="pass">通过</span><span style="font-size:.8rem;font-weight:400;color:var(--muted)"> 双宽 0 横滚 / 0 报错 / 图表 3-3、5-5</span></div>
+  <div class="card"><b>内容门</b><span class="fail">不通过</span><span style="font-size:.8rem;font-weight:400;color:var(--muted)"> 编号列空白 418 行 / 38 处死链</span></div>
+</div>
+
+<h2>1. 部署核实</h2>
+<table>
+<tbody>
+<tr><th>HTTP 状态</th><td class="num">200（HTTP/2 · server GitHub.com · last-modified 2026-12-15 00:45:08 GMT）</td></tr>
+<tr><th>线上文档</th><td class="num">499,281 B · SHA256 <code>766db505505a4dad843675f33cc9b38941415df28b20c647a0563eab26fcd25e</code></td></tr>
+<tr><th>与 main 比对</th><td>与工作区 <code>d53b504</code>（分支 HEAD）构建产物 <b>逐字节相同</b>（cmp 无差异）→ 线上内容即 <code>d53b5042</code> 的构建结果</td></tr>
+<tr><th>Pages run 49431908205</th><td class="warn">未验证：GitHub API 匿名访问被限流（403 rate limit），无法读取 run 状态；部署一致性以上述哈希比对为准</td></tr>
+<tr><th>外链资源</th><td class="num">0（12 个请求全部同源：文档 / style.css / echarts.min.js / mermaid.min.js / 3 个自建脚本 / 2 个本地字体 / favicon）</td></tr>
+<tr><th>正文外链锚</th><td class="num">92 个（附录 C、资料事实中的引用链接，target=_blank，不自动加载，属内容设计）</td></tr>
+</tbody>
+</table>
+
+<h2>2. 巡检方法</h2>
+<ul>
+<li>真实设备模拟：Playwright + 本机 Chrome 157.0.8103.38，<code>viewport</code> + <code>deviceScaleFactor</code> + <code>isMobile</code> + <code>hasTouch</code> + 移动 UA 联合设定，<b>不使用 <code>--window-size</code> 近似</b>。</li>
+<li>桌面：1280×800 · DPR 1 · 非移动 · 无触摸。移动：390×844 · DPR 3 · isMobile · hasTouch · iPhone 17.5 UA。</li>
+<li>采集：<code>documentElement/body.scrollWidth vs clientWidth</code>、逐元素越界扫描（排除合法滚动容器）、console/pageerror/requestfailed/HTTP≥400、ECharts 实例与 SVG 形状数、Mermaid SVG 节点/边、内链目标存在性、真实点击跳转后的 scrollY 与落点坐标（等滚动停稳后测量）。</li>
+<li class="warn">网络：沙箱统一经 <code>127.0.0.1:18080</code> 代理，单次加载 26–31 s、DCL 47–79 s，<b>加载耗时不可作为性能结论</b>（已标注为未验证项）。</li>
+</ul>
+
+<h2>3. 双宽实测数值</h2>
+<table>
+<thead><tr><th>检查项</th><th>1280×800（DPR1）</th><th>390×844（DPR3 设备模拟）</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td>页面可打开</td><td class="num">200 / 标题正确</td><td class="num">200 / 标题正确</td><td class="pass">PASS</td></tr>
+<tr><td>版本标识 v2.2 · 2026-12-15</td><td class="num">封面元信息 · 目录品牌 · 页脚（v2.2×6 / 日期×4）</td><td class="num">同左</td><td class="pass">PASS</td></tr>
+<tr><td>innerWidth / visualViewport</td><td class="num">1280 / 1280</td><td class="num">390 / 390</td><td class="pass">PASS</td></tr>
+<tr><td>documentElement.scrollWidth / clientWidth</td><td class="num">1280 / 1280</td><td class="num">390 / 390</td><td class="pass">PASS（0 横滚）</td></tr>
+<tr><td>body.scrollWidth / clientWidth</td><td class="num">1280 / 1280</td><td class="num">390 / 390</td><td class="pass">PASS</td></tr>
+<tr><td>越界元素（排除滚动容器）</td><td class="num">0</td><td class="num">0</td><td class="pass">PASS</td></tr>
+<tr><td>console error / warning</td><td class="num">0 / 0</td><td class="num">0 / 0</td><td class="pass">PASS</td></tr>
+<tr><td>pageerror</td><td class="num">0</td><td class="num">0</td><td class="pass">PASS</td></tr>
+<tr><td>失败请求 / HTTP≥400</td><td class="num">0 / 0</td><td class="num">0 / 0</td><td class="pass">PASS</td></tr>
+<tr><td>ECharts</td><td class="num">5.5.1 · 3/3 实例 · SVG 形状 120/41/23 · 容器 916×640 / 916×380 / 916×300 · 无裁切</td><td class="num">3/3 · 358 宽 · 无裁切</td><td class="pass">PASS</td></tr>
+<tr><td>Mermaid</td><td class="num">5/5 SVG · 节点 10/8/4/3/4 · 边 11/10/4/4/4</td><td class="num">5/5 SVG · 同节点数</td><td class="pass">PASS</td></tr>
+<tr><td>外链资源请求</td><td class="num">0 / 12 请求</td><td class="num">0 / 12 请求</td><td class="pass">PASS</td></tr>
+<tr><td>章节跳转（10 章 + 6 附录 + 目录 + 9.3 + 登记分组 + 8.4）</td><td class="num">19/19 落点 top=0、hash 正确</td><td class="num">19/19 落点 top=0</td><td class="pass">PASS</td></tr>
+<tr><td>登记表筛选</td><td class="num">547/547 → 输入 RD01 → 2/547 → 复位 547/547</td><td class="num">同左</td><td class="pass">PASS</td></tr>
+<tr><td>页高 / DOM 节点</td><td class="num">86,689 px / 13,266</td><td class="num">128,245 px / 13,266</td><td class="warn">供参考</td></tr>
+<tr><td>表格容器横向滚动</td><td class="num">914 / 914（无溢出）</td><td class="num">client 356 / scroll 640（44% 需横滑，可滑至 284）</td><td class="pass">PASS（设计为容器内横滑）</td></tr>
+</tbody>
+</table>
+
+<h2>4. 问题清单</h2>
+
+<div class="issue">
+<h3><span class="tag t-p0">P0</span>登记表“编号”列整列空白：418/547 行缺失 TBD 编号</h3>
+<dl>
+<dt>现象</dt><dd>第 9 章登记表（8 列版：编号 / 待完善内容 / 类别 / 所需交付物 / 优先级 / 状态 / 责任人·计划 / 来源）每行首列<b>空白</b>，表头“编号”下方无任何内容；全页共 34 张 8 列表、418 行受影响（占 547 行的 76.4%）。5 列紧凑表 129 行编号显示正常（如 TBD-RD03-11）。</dd>
+<dt>根因</dt><dd>生成产物 HTML 中 <code>&lt;span&gt;</code> 漏写 <code>&gt;</code>：<br><code>&lt;span class="mono" id="tbd-rd01-01"TBD-RD01-01&lt;/span&gt;</code><br>浏览器把编号解析成伪属性，实际 DOM 变为 <code>&lt;span class="mono" id="tbd-rd01-01" tbd-rd01-01&lt;="" span=""&gt;&lt;/span&gt;</code>，编号文字被吞掉、单元格留空。列数与表头一致（无错位合并），仅文字丢失。</dd>
+<dt>复现</dt><dd>打开 <code>/#s9-3</code> → 查看“RD01 人工智能辅助系统”表首行“编号”列 → 空白；DevTools 检查该 <code>span</code> 可见伪属性。</dd>
+<dt>影响</dt><dd>正文 8.4 节、各章“待填写”链接都指向 TBD 编号，登记表却是空编号列，<b>无法完成编号到条目的肉眼核对</b>；属内容门失败项，非样式问题，需回到 <code>src/</code> 模板修 <code>&gt;</code> 后重建。</dd>
+<dt>证据</dt><dd><a href="desktop-1280x800-19-reg-empty-code.png">desktop-1280x800-19-reg-empty-code.png</a>、<a href="desktop-1280x800-14-ch9-register-rows.png">desktop-1280x800-14-ch9-register-rows.png</a>、<a href="mobile-390x844-14-ch9-register-rows.png">mobile-390x844-14-ch9-register-rows.png</a>；<code>verify-*.json → regDom / rowRender</code></dd>
+</dl>
+</div>
+
+<div class="issue">
+<h3><span class="tag t-p0">P0</span>38 处站内锚点指向不存在的 id，点击后页面不跳转</h3>
+<dl>
+<dt>现象</dt><dd>全页 504 个站内锚点中 38 个目标 id 不存在：
+<ul>
+<li>18 个 <code>href="#待填写 · tbd-proc-01…18"</code> —— 第 8 章“流程节点待填写项”（<code>a.todolink</code>）把显示文字拼进了 href；</li>
+<li>20 个 <code>href="#待填写"</code> —— 人形机器人流程步骤的“待填写”链接，目标 id 根本不存在。</li>
+</ul></dd>
+<dt>实测</dt><dd>点击 <code>#待填写 · tbd-proc-01</code>：scrollY 由 67,261 → 67,261（<b>位移 0</b>），hash 变成 <code>#%E5%BE%85%E5%A1%AB%E5%86%99%20%C2%B7%20tbd-proc-01</code>，目标元素不存在。正确目标应为 <code>#tbd-proc-01</code>（该 id 在登记表中确实存在）。</dd>
+<dt>复现</dt><dd>滚动到 8.4“流程节点待填写项”→ 点任一步骤右侧“待填写 · TBD-PROC-XX”→ 页面纹丝不动（桌面 / 移动均复现）。</dd>
+<dt>证据</dt><dd><a href="desktop-1280x800-12-ch8-steps-broken-links.png">desktop-1280x800-12-ch8-steps-broken-links.png</a>、<a href="mobile-390x844-12-ch8-steps-broken-links.png">mobile-390x844-12-ch8-steps-broken-links.png</a>；<code>verify-*.json → anchors / brokenLink</code></dd>
+</dl>
+</div>
+
+<div class="issue">
+<h3><span class="tag t-p1">P1</span>锚点落点被吸顶筛选栏遮挡</h3>
+<dl>
+<dt>现象</dt><dd>跳转到 <code>#reg-RD01</code> 或登记行 <code>#tbd-rd01-05</code> 时目标 <code>top=0</code>，而 <code>.reg-filter</code>（<code>position:sticky; top:0; z-index:5</code>，高约 60 px）正压在该位置，<b>落点行/标题不可见</b>。桌面、移动、两处跳转均复现；章节与附录跳转无此问题（那些位置没有吸顶栏）。</dd>
+<dt>原因</dt><dd>缺 <code>scroll-margin-top</code>（或未给吸顶栏预留偏移）。</dd>
+<dt>证据</dt><dd><a href="desktop-1280x800-13-ch9-register.png">desktop-1280x800-13-ch9-register.png</a>（顶部筛选栏压住表头）；<code>verify-*.json → jumps[reg-RD01].occludedByStickyBar=true</code></dd>
+</dl>
+</div>
+
+<div class="issue">
+<h3><span class="tag t-p1">P1</span>重复 id：<code>s8-4</code>×2、空 id 13 处、渐变 <code>yhhlg</code>×4</h3>
+<dl>
+<dt>现象</dt><dd>① “8.4 流程节点待填写项”与“8.4 C 路线流程调整（v1.4）”同为 <code>id="s8-4"</code>，目录两条 8.4 均跳到第一个，第二个 8.4 无法直达；② 文档控制三节 <code>h3 id=""</code> 等共 13 个空 id；③ 同一页内 SVG 线性渐变 <code>id="yhhlg"</code> 重复 4 次（封面、目录品牌、VI 页），渲染正常但违反 id 唯一性。</dd>
+<dt>证据</dt><dd><code>report-*.json → dupIds / emptyIds</code></dd>
+</dl>
+</div>
+
+<div class="issue">
+<h3><span class="tag t-p2">P2</span>移动端 Mermaid 图纸文字缩到约 2.5 px，不可读</h3>
+<dl>
+<dt>现象</dt><dd>图以 viewBox 等比缩放适配容器宽度，390 宽下缩放系数 0.189 / 0.243 / 0.248，13 px 字号的实际显示尺寸约 <b>2.5 / 3.2 / 3.2 px</b>（桌面 0.514 ≈ 6.7 px 也偏小）。图形结构完整（节点 10/8/4/3/4、边齐全），纯粹是字号不可读。</dd>
+<dt>建议方向</dt><dd>移动端允许图内横向滚动（保持 1:1 或 ≥0.6 缩放），或为窄屏提供纵向/分步版；不改正文语义。</dd>
+<dt>证据</dt><dd><a href="mobile-390x844-17-mermaid-detail.png">mobile-390x844-17-mermaid-detail.png</a>、<a href="mobile-390x844-15-charts-group.png">mobile-390x844-15-charts-group.png</a>；<code>verify-mobile-390x844.json → mermaid</code></dd>
+</dl>
+</div>
+
+<div class="issue">
+<h3><span class="tag t-p2">P2</span>移动端目录默认展开 4,220 px（约 5 屏）后才见封面</h3>
+<dl>
+<dt>现象</dt><dd><code>nav.toc details</code> 带 <code>open</code>，≤1000 px 断点下目录变为 static 全量展开，高度 4,220 px、127 个链接；首屏全部被目录占用（截图 01-top）。桌面端为 800 px 吸顶栏，正常。</dd>
+<dt>证据</dt><dd><a href="mobile-390x844-01-top.png">mobile-390x844-01-top.png</a>、<a href="mobile-390x844-11-cover.png">mobile-390x844-11-cover.png</a>（折叠后正常）；<code>verify-mobile-390x844.json → toc</code></dd>
+</dl>
+</div>
+
+<div class="issue">
+<h3><span class="tag t-p3">P3</span>目录侧栏文字溢出行盒 5 px（10 处）</h3>
+<dl>
+<dt>现象</dt><dd>桌面端 <code>nav.toc li</code> 的 <code>scrollWidth 260 vs clientWidth 255</code>（第 2 章长标题段），<code>overflow</code> 为 visible 故不产生横向滚动，仅文字贴边/略超出内容盒，视觉上靠近右边框。</dd>
+<dt>证据</dt><dd><code>report-desktop-1280x800.json → clipped</code></dd>
+</dl>
+</div>
+
+<div class="note">
+<b>资源体量（参考，非本轮门禁项）</b>：<code>echarts.min.js</code> 1,030,855 B（gzip 338,260）、<code>mermaid.min.js</code> 2,571,900 B（gzip 752,576），文档 gzip 101,787 B，合计约 1.26 MB gzip；DOM 13,266 节点，390 宽页高 128,245 px。
+</div>
+
+<h2>5. 未验证项</h2>
+<table>
+<thead><tr><th>项目</th><th>原因</th></tr></thead>
+<tbody>
+<tr><td>Pages run 49431908205 执行状态 / conclusion</td><td>GitHub API 匿名请求被限流（403 rate limit），本轮无法读取；改用“线上文档 SHA256 与 d53b504 构建产物逐字节一致”证明部署内容。</td></tr>
+<tr><td>加载性能（FCP / DCL / Load）</td><td>沙箱强制走 HTTP 代理，实测 DCL 47–79 s，不代表真实网络。</td></tr>
+<tr><td>Safari / Firefox / 真机 iOS 手势（橡皮筋、双击缩放、惯性滚动）</td><td>本轮仅 Chromium 设备模拟；触控合成事件未覆盖真实手势。</td></tr>
+<tr><td>暗色模式对比度</td><td>线上页面无主题切换入口，不存在暗色态可测。</td></tr>
+<tr><td>外链可达性（92 个引用链接）</td><td>内容侧引用，非本站资源；本轮按“不点开外部站点”执行，仅统计数量。</td></tr>
+</tbody>
+</table>
+
+<h2>6. 截图存证</h2>
+<div class="shots">
+  <figure><img src="desktop-1280x800-01-top.png" alt="1280 首屏"><figcaption>1280×800 · 首屏（吸顶目录 + 封面）</figcaption></figure>
+  <figure><img src="mobile-390x844-01-top.png" alt="390 首屏"><figcaption>390×844 · 首屏（目录默认展开）</figcaption></figure>
+  <figure><img src="desktop-1280x800-19-reg-empty-code.png" alt="登记表编号空列"><figcaption>1280×800 · 登记表“编号”列整列空白（P0）</figcaption></figure>
+  <figure><img src="mobile-390x844-14-ch9-register-rows.png" alt="移动端登记表"><figcaption>390×844 · 登记表（容器内横滑）</figcaption></figure>
+  <figure><img src="desktop-1280x800-12-ch8-steps-broken-links.png" alt="8.4 死链"><figcaption>1280×800 · 8.4 步骤“待填写”死链（P0）</figcaption></figure>
+  <figure><img src="mobile-390x844-17-mermaid-detail.png" alt="移动端流程图"><figcaption>390×844 · 流程图文字缩至约 2.5 px（P2）</figcaption></figure>
+  <figure><img src="desktop-1280x800-15-charts-group.png" alt="ECharts 分组图"><figcaption>1280×800 · ECharts 分组柱状图（3/3 正常）</figcaption></figure>
+  <figure><img src="mobile-390x844-16-charts-prio.png" alt="移动端饼图"><figcaption>390×844 · 优先级饼图（无裁切）</figcaption></figure>
+  <figure><img src="desktop-1280x800-17-mermaid-detail.png" alt="桌面流程图"><figcaption>1280×800 · 流程图（缩放 0.514）</figcaption></figure>
+  <figure><img src="desktop-1280x800-18-appF.png" alt="附录 F"><figcaption>1280×800 · 附录 F 跳转落点</figcaption></figure>
+</div>
+
+<h2>7. 只读声明</h2>
+<p class="note">巡检期间仓库工作区 <code>git status</code> 仅新增本证据目录 <code>qa-evidence-2026-12-15/</code>（未跟踪），<code>git diff --stat</code> 为空，HEAD 仍为 <code>d53b504</code>，未提交、未推送、未改动任何 tracked 文件与共享资产。可整目录删除以恢复洁净工作区。</p>
+</body>
+</html>

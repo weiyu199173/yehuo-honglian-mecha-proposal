@@ -1,0 +1,1468 @@
+{
+  "profile": "desktop-1280x800",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "dpr": 1,
+  "isMobile": false,
+  "attempt": 1,
+  "httpStatus": 200,
+  "loadMs": 30973,
+  "mermaidReady": true,
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "failedReq": [],
+  "badResp": [],
+  "requestCount": 12,
+  "title": "业火红莲 · 决胜未来 多功能用途可穿戴全封闭式外骨骼机甲 方案册",
+  "innerWidth": 1280,
+  "innerHeight": 800,
+  "visualViewportWidth": 1280,
+  "docScrollWidth": 1280,
+  "docClientWidth": 1280,
+  "bodyScrollWidth": 1280,
+  "bodyClientWidth": 1280,
+  "docScrollHeight": 86689,
+  "hOverflow": false,
+  "offenderCount": 0,
+  "offenders": [],
+  "clipped": [
+    {
+      "tag": "details",
+      "id": "",
+      "cls": "",
+      "scrollW": 260,
+      "clientW": 255
+    },
+    {
+      "tag": "ol",
+      "id": "",
+      "cls": "",
+      "scrollW": 260,
+      "clientW": 255
+    },
+    {
+      "tag": "li",
+      "id": "",
+      "cls": "",
+      "scrollW": 258,
+      "clientW": 255
+    },
+    {
+      "tag": "ol",
+      "id": "",
+      "cls": "",
+      "scrollW": 257,
+      "clientW": 254
+    },
+    {
+      "tag": "li",
+      "id": "",
+      "cls": "",
+      "scrollW": 246,
+      "clientW": 243
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "cls": "",
+      "scrollW": 246,
+      "clientW": 243
+    },
+    {
+      "tag": "li",
+      "id": "",
+      "cls": "",
+      "scrollW": 260,
+      "clientW": 255
+    },
+    {
+      "tag": "ol",
+      "id": "",
+      "cls": "",
+      "scrollW": 259,
+      "clientW": 254
+    },
+    {
+      "tag": "li",
+      "id": "",
+      "cls": "",
+      "scrollW": 248,
+      "clientW": 243
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "cls": "",
+      "scrollW": 248,
+      "clientW": 243
+    }
+  ],
+  "tables": [
+    {
+      "i": 0,
+      "tableCls": "kv",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 1,
+      "tableCls": "kv",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 2,
+      "tableCls": "kv",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 3,
+      "tableCls": "overview",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 4,
+      "tableCls": "kv",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 5,
+      "tableCls": "metrics",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 6,
+      "tableCls": "compare",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 7,
+      "tableCls": "milestone",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 8,
+      "tableCls": "common",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 9,
+      "tableCls": "proc",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 10,
+      "tableCls": "kv",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 11,
+      "tableCls": "kv",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 12,
+      "tableCls": "kv",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 13,
+      "tableCls": "kv",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 14,
+      "tableCls": "kv",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 15,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 16,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 17,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 18,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 19,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 20,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 21,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 22,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 23,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 24,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 25,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 26,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 27,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 28,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 29,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 30,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 31,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 32,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 33,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 34,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 35,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 36,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 37,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 38,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 39,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 40,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 41,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 42,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 43,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 44,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 45,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 46,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 47,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 48,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 49,
+      "tableCls": "risk",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 50,
+      "tableCls": "glossary",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 51,
+      "tableCls": "kv",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 52,
+      "tableCls": "kv",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 53,
+      "tableCls": "kv",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 54,
+      "tableCls": "kv",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 55,
+      "tableCls": "kv",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 56,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 57,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 58,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 59,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 60,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 61,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 62,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 63,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 64,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 65,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 66,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 67,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 68,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 69,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 70,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 71,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 72,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 73,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 74,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 75,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 76,
+      "tableCls": "reg",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 77,
+      "tableCls": "audit",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 78,
+      "tableCls": "audit",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 79,
+      "tableCls": "audit",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 80,
+      "tableCls": "audit",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    },
+    {
+      "i": 81,
+      "tableCls": "audit",
+      "scrollW": 914,
+      "clientW": 914,
+      "overflow": false
+    }
+  ],
+  "anchorsTotal": 504,
+  "missingAnchors": [
+    "#待填写 · tbd-proc-01",
+    "#待填写 · tbd-proc-02",
+    "#待填写 · tbd-proc-03",
+    "#待填写 · tbd-proc-04",
+    "#待填写 · tbd-proc-05",
+    "#待填写 · tbd-proc-06",
+    "#待填写 · tbd-proc-07",
+    "#待填写 · tbd-proc-08",
+    "#待填写 · tbd-proc-09",
+    "#待填写 · tbd-proc-10",
+    "#待填写 · tbd-proc-11",
+    "#待填写 · tbd-proc-12",
+    "#待填写 · tbd-proc-13",
+    "#待填写 · tbd-proc-14",
+    "#待填写 · tbd-proc-15",
+    "#待填写 · tbd-proc-16",
+    "#待填写 · tbd-proc-17",
+    "#待填写 · tbd-proc-18",
+    "#待填写"
+  ],
+  "dupHref": [
+    [
+      "#ch1",
+      2
+    ],
+    [
+      "#s1-1",
+      2
+    ],
+    [
+      "#s1-2",
+      2
+    ],
+    [
+      "#s1-3",
+      2
+    ],
+    [
+      "#s1-4",
+      2
+    ],
+    [
+      "#s1-5",
+      2
+    ],
+    [
+      "#s1-6",
+      2
+    ],
+    [
+      "#ch2",
+      2
+    ],
+    [
+      "#s2-1",
+      2
+    ],
+    [
+      "#s2-2",
+      3
+    ],
+    [
+      "#s2-3",
+      3
+    ],
+    [
+      "#s2-4",
+      3
+    ],
+    [
+      "#s2-5",
+      3
+    ],
+    [
+      "#s2-6",
+      3
+    ],
+    [
+      "#s2-7",
+      3
+    ],
+    [
+      "#s2-8",
+      3
+    ],
+    [
+      "#s2-9",
+      3
+    ],
+    [
+      "#s2-10",
+      3
+    ],
+    [
+      "#s2-11",
+      3
+    ],
+    [
+      "#s2-12",
+      3
+    ],
+    [
+      "#s2-13",
+      3
+    ],
+    [
+      "#s2-14",
+      3
+    ],
+    [
+      "#s2-15",
+      3
+    ],
+    [
+      "#s2-16",
+      3
+    ],
+    [
+      "#s2-17",
+      3
+    ],
+    [
+      "#s2-18",
+      3
+    ],
+    [
+      "#s2-19",
+      3
+    ],
+    [
+      "#ch3",
+      2
+    ],
+    [
+      "#s3-1",
+      2
+    ],
+    [
+      "#s3-2",
+      2
+    ],
+    [
+      "#ch4",
+      2
+    ],
+    [
+      "#s4-1",
+      2
+    ],
+    [
+      "#s4-2",
+      2
+    ],
+    [
+      "#s4-3",
+      2
+    ],
+    [
+      "#s4-4",
+      2
+    ],
+    [
+      "#s4-5",
+      2
+    ],
+    [
+      "#s4-6",
+      2
+    ],
+    [
+      "#s4-7",
+      2
+    ],
+    [
+      "#s4-8",
+      2
+    ],
+    [
+      "#s4-9",
+      2
+    ],
+    [
+      "#s4-10",
+      2
+    ],
+    [
+      "#ch5",
+      2
+    ],
+    [
+      "#s5-1",
+      2
+    ],
+    [
+      "#s5-2",
+      2
+    ],
+    [
+      "#s5-3",
+      2
+    ],
+    [
+      "#ch6",
+      2
+    ],
+    [
+      "#s6-1",
+      2
+    ],
+    [
+      "#s6-2",
+      2
+    ],
+    [
+      "#s6-3",
+      2
+    ],
+    [
+      "#s6-4",
+      2
+    ],
+    [
+      "#s6-5",
+      2
+    ],
+    [
+      "#s6-6",
+      2
+    ],
+    [
+      "#s6-7",
+      2
+    ],
+    [
+      "#s6-8",
+      2
+    ],
+    [
+      "#s6-9",
+      2
+    ],
+    [
+      "#ch7",
+      2
+    ],
+    [
+      "#s7-1",
+      2
+    ],
+    [
+      "#s7-2",
+      2
+    ],
+    [
+      "#s7-3",
+      2
+    ],
+    [
+      "#s7-4",
+      2
+    ],
+    [
+      "#s7-5",
+      2
+    ],
+    [
+      "#s7-6",
+      2
+    ],
+    [
+      "#s7-7",
+      2
+    ],
+    [
+      "#s7-8",
+      2
+    ],
+    [
+      "#s7-9",
+      2
+    ],
+    [
+      "#s7-10",
+      2
+    ],
+    [
+      "#s7-11",
+      2
+    ],
+    [
+      "#ch8",
+      2
+    ],
+    [
+      "#s8-1",
+      2
+    ],
+    [
+      "#s8-2",
+      2
+    ],
+    [
+      "#s8-3",
+      2
+    ],
+    [
+      "#s8-4",
+      4
+    ],
+    [
+      "#ch9",
+      2
+    ],
+    [
+      "#s9-1",
+      2
+    ],
+    [
+      "#s9-2",
+      2
+    ],
+    [
+      "#s9-3",
+      2
+    ],
+    [
+      "#s9-4",
+      2
+    ],
+    [
+      "#ch10",
+      2
+    ],
+    [
+      "#appA",
+      2
+    ],
+    [
+      "#appB",
+      2
+    ],
+    [
+      "#appC",
+      2
+    ],
+    [
+      "#appD",
+      2
+    ],
+    [
+      "#appE",
+      2
+    ],
+    [
+      "#appF",
+      2
+    ],
+    [
+      "#reg-RD01",
+      3
+    ],
+    [
+      "#reg-RD02",
+      3
+    ],
+    [
+      "#reg-RD03",
+      3
+    ],
+    [
+      "#reg-RD04",
+      3
+    ],
+    [
+      "#reg-RD05",
+      3
+    ],
+    [
+      "#reg-RD06",
+      3
+    ],
+    [
+      "#reg-RD07",
+      3
+    ],
+    [
+      "#reg-RD08",
+      3
+    ],
+    [
+      "#reg-RD09",
+      3
+    ],
+    [
+      "#reg-RD10",
+      3
+    ],
+    [
+      "#reg-RD11",
+      3
+    ],
+    [
+      "#reg-RD12",
+      3
+    ],
+    [
+      "#reg-RD13",
+      3
+    ],
+    [
+      "#reg-RD14",
+      3
+    ],
+    [
+      "#reg-RD15",
+      3
+    ],
+    [
+      "#reg-RD16",
+      3
+    ],
+    [
+      "#reg-RD17",
+      3
+    ],
+    [
+      "#reg-RD18",
+      3
+    ],
+    [
+      "#reg-PWR",
+      3
+    ],
+    [
+      "#reg-ENV-L",
+      2
+    ],
+    [
+      "#reg-ENV-S",
+      2
+    ],
+    [
+      "#reg-ENV-M",
+      2
+    ],
+    [
+      "#reg-ENV-C",
+      2
+    ],
+    [
+      "#reg-ENV-F",
+      2
+    ],
+    [
+      "#reg-ENV-P",
+      2
+    ],
+    [
+      "#reg-HMI",
+      12
+    ],
+    [
+      "#reg-DBD1",
+      10
+    ],
+    [
+      "#reg-DBD2",
+      3
+    ],
+    [
+      "#reg-DBD3",
+      3
+    ],
+    [
+      "#reg-AERO",
+      3
+    ],
+    [
+      "#reg-ARCH",
+      2
+    ],
+    [
+      "#reg-PROC",
+      2
+    ],
+    [
+      "#reg-COMMON",
+      2
+    ],
+    [
+      "#待填写",
+      20
+    ]
+  ],
+  "dupIds": [
+    [
+      "yhhlg",
+      4
+    ],
+    [
+      "",
+      13
+    ],
+    [
+      "s8-4",
+      2
+    ]
+  ],
+  "emptyIds": 13,
+  "echartsInfo": [
+    {
+      "id": "chart-group",
+      "present": true,
+      "hasInstance": true,
+      "w": 916,
+      "h": 640,
+      "svg": true,
+      "svgShapes": 120,
+      "rendered": true
+    },
+    {
+      "id": "chart-cat",
+      "present": true,
+      "hasInstance": true,
+      "w": 916,
+      "h": 380,
+      "svg": true,
+      "svgShapes": 41,
+      "rendered": true
+    },
+    {
+      "id": "chart-prio",
+      "present": true,
+      "hasInstance": true,
+      "w": 916,
+      "h": 300,
+      "svg": true,
+      "svgShapes": 23,
+      "rendered": true
+    }
+  ],
+  "diagramSvgs": [
+    {
+      "i": 0,
+      "hasSvg": true,
+      "w": 882,
+      "h": 214.9,
+      "viewBox": "0 0 1716.40625 418.25",
+      "nodes": 10,
+      "edges": 11
+    },
+    {
+      "i": 1,
+      "hasSvg": true,
+      "w": 882,
+      "h": 253.4,
+      "viewBox": "0 0 1334.9375 383.5",
+      "nodes": 8,
+      "edges": 10
+    },
+    {
+      "i": 2,
+      "hasSvg": true,
+      "w": 882,
+      "h": 94,
+      "viewBox": "0 0 1308.71875 139.5",
+      "nodes": 4,
+      "edges": 4
+    },
+    {
+      "i": 3,
+      "hasSvg": true,
+      "w": 276,
+      "h": 440,
+      "viewBox": "0 0 276 440",
+      "nodes": 3,
+      "edges": 4
+    },
+    {
+      "i": 4,
+      "hasSvg": true,
+      "w": 781.7,
+      "h": 139.5,
+      "viewBox": "0 0 781.6875 139.5",
+      "nodes": 4,
+      "edges": 4
+    }
+  ],
+  "mermaidPending": 5,
+  "resourceCount": 9,
+  "externalResources": [],
+  "externalAnchorCount": 92,
+  "regRows": 547,
+  "versionHits": {
+    "v22": 6,
+    "date": 4,
+    "coverHasV22": true,
+    "coverHasDate": true
+  },
+  "echartsVer": "5.5.1",
+  "tocDetailsOpen": true,
+  "h1": "决胜未来\n多功能用途可穿戴全封闭式外骨骼机甲 方案册",
+  "jumps": [
+    {
+      "id": "ch1",
+      "exists": true,
+      "top": 3575,
+      "h": 43
+    },
+    {
+      "id": "ch2",
+      "exists": true,
+      "top": 5783,
+      "h": 43
+    },
+    {
+      "id": "ch3",
+      "exists": true,
+      "top": 14795,
+      "h": 43
+    },
+    {
+      "id": "ch4",
+      "exists": true,
+      "top": 20640,
+      "h": 43
+    },
+    {
+      "id": "ch5",
+      "exists": true,
+      "top": 25315,
+      "h": 43
+    },
+    {
+      "id": "ch6",
+      "exists": true,
+      "top": 33259,
+      "h": 43
+    },
+    {
+      "id": "ch7",
+      "exists": true,
+      "top": 35159,
+      "h": 43
+    },
+    {
+      "id": "ch8",
+      "exists": true,
+      "top": 38325,
+      "h": 43
+    },
+    {
+      "id": "ch9",
+      "exists": true,
+      "top": 42573,
+      "h": 43
+    },
+    {
+      "id": "ch10",
+      "exists": true,
+      "top": 64079,
+      "h": 43
+    },
+    {
+      "id": "appA",
+      "exists": true,
+      "top": 64862,
+      "h": 43
+    },
+    {
+      "id": "appB",
+      "exists": true,
+      "top": 66192,
+      "h": 43
+    },
+    {
+      "id": "appC",
+      "exists": true,
+      "top": 66944,
+      "h": 43
+    },
+    {
+      "id": "appD",
+      "exists": true,
+      "top": 68828,
+      "h": 43
+    },
+    {
+      "id": "appE",
+      "exists": true,
+      "top": 69580,
+      "h": 43
+    },
+    {
+      "id": "appF",
+      "exists": true,
+      "top": 71951,
+      "h": 43
+    },
+    {
+      "id": "s9-3",
+      "exists": true,
+      "top": 46489,
+      "h": 26
+    },
+    {
+      "id": "tocpage",
+      "exists": true,
+      "top": 2077,
+      "h": 1445
+    }
+  ],
+  "regJump": {
+    "found": true,
+    "href": "#tbd-rd01-05",
+    "targetExists": true,
+    "tag": "SPAN",
+    "cls": "mono",
+    "hash": "#tbd-rd01-05",
+    "topAfterClick": 46997,
+    "inViewport": false
+  },
+  "filterTest": {
+    "present": true,
+    "before": "显示 547 / 547 条",
+    "during": "显示 2 / 547 条",
+    "visRowsAfterFilter": 2,
+    "after": "显示 547 / 547 条"
+  },
+  "chartInfo": [
+    {
+      "w": 916,
+      "h": 640,
+      "shapes": 121
+    },
+    {
+      "w": 916,
+      "h": 380,
+      "shapes": 42
+    },
+    {
+      "w": 916,
+      "h": 300,
+      "shapes": 24
+    }
+  ],
+  "shots": [
+    {
+      "name": "01-top",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/desktop-1280x800-01-top.png",
+      "bytes": 568184
+    },
+    {
+      "name": "02-ch1",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/desktop-1280x800-02-ch1.png",
+      "bytes": 182894
+    },
+    {
+      "name": "03-ch9-register",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/desktop-1280x800-03-ch9-register.png",
+      "bytes": 47179
+    },
+    {
+      "name": "04-charts",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/desktop-1280x800-04-charts.png",
+      "bytes": 154420
+    },
+    {
+      "name": "05-mermaid",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/desktop-1280x800-05-mermaid.png",
+      "bytes": 170668
+    },
+    {
+      "name": "06-footer",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/desktop-1280x800-06-footer.png",
+      "bytes": 15087
+    },
+    {
+      "name": "07-bottom",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/desktop-1280x800-07-bottom.png",
+      "bytes": 215399
+    },
+    {
+      "name": "00-full",
+      "skipped": "docScrollHeight=86689"
+    }
+  ]
+}

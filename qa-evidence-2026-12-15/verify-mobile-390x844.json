@@ -1,0 +1,933 @@
+{
+  "profile": "mobile-390x844",
+  "logs": {
+    "console": [],
+    "pageerror": [],
+    "failed": []
+  },
+  "toc": {
+    "open": true,
+    "height": 4220,
+    "position": "static",
+    "summaryVisible": "block",
+    "viewportH": 844,
+    "items": 127
+  },
+  "regDom": {
+    "tables": 55,
+    "rows": 547,
+    "cellHist": {
+      "5": 129,
+      "8": 418
+    },
+    "heads": [
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "优先级",
+        "状态",
+        "责任人 / 计划",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ],
+      [
+        "编号",
+        "待完善内容",
+        "类别",
+        "所需交付物（建议）",
+        "来源"
+      ]
+    ],
+    "sample": [
+      {
+        "cells": 8,
+        "td0": "",
+        "td1": "目标大模型与 Agent 架构（LLM+工具调用/多 Agent 协作）",
+        "tdLast": "原稿 2.1"
+      },
+      {
+        "cells": 8,
+        "td0": "",
+        "td1": "部署模式：本地推理芯片/算力平台",
+        "tdLast": "原稿 2.1"
+      },
+      {
+        "cells": 8,
+        "td0": "",
+        "td1": "部署模式：模型量化方案",
+        "tdLast": "原稿 2.1"
+      }
+    ],
+    "spansWithId": 418,
+    "firstIds": [
+      "tbd-rd01-01",
+      "tbd-rd01-02",
+      "tbd-rd01-03"
+    ],
+    "textContainsCode": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "anchors": {
+    "total": 504,
+    "badCount": 38,
+    "byKind": {
+      "带“·”拼接": 18,
+      "#待填写": 20
+    },
+    "samples": [
+      {
+        "href": "#待填写 · tbd-proc-01",
+        "text": "待填写 · TBD-PROC-01",
+        "cls": "todolink",
+        "in": ""
+      },
+      {
+        "href": "#待填写 · tbd-proc-02",
+        "text": "待填写 · TBD-PROC-02",
+        "cls": "todolink",
+        "in": ""
+      },
+      {
+        "href": "#待填写 · tbd-proc-03",
+        "text": "待填写 · TBD-PROC-03",
+        "cls": "todolink",
+        "in": ""
+      },
+      {
+        "href": "#待填写 · tbd-proc-04",
+        "text": "待填写 · TBD-PROC-04",
+        "cls": "todolink",
+        "in": ""
+      }
+    ]
+  },
+  "rowRender": {
+    "html": "<tr data-prio=\"P1\" data-cat=\"指标与目标值\" data-status=\"待办\"><td><span class=\"mono\" id=\"tbd-rd01-01\" tbd-rd01-01<=\"\" span=\"\"></span></td><td>目标大模型与 Agent 架构（LLM+工具调用/多 Agent 协作）</td><td>指标与目标值</td><td>指标目标值表 + 依据说明</td><td><span class=\"prio p1\">P1</span></td><td><span class=\"st st-待办\">待办</span></td><td><span class=\"todo\">待定</span></td><td>原稿 2.1</td></tr>"
+  },
+  "jumps": [
+    {
+      "id": "ch1",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 44,
+      "hash": "#ch1",
+      "scrollY": 9549,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "ch2",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 44,
+      "hash": "#ch2",
+      "scrollY": 12729,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "ch3",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 44,
+      "hash": "#ch3",
+      "scrollY": 26440,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "ch4",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 139,
+      "hash": "#ch4",
+      "scrollY": 35953,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "ch5",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 74,
+      "hash": "#ch5",
+      "scrollY": 45501,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "ch6",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 74,
+      "hash": "#ch6",
+      "scrollY": 59842,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "ch7",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 74,
+      "hash": "#ch7",
+      "scrollY": 63019,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "ch8",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 44,
+      "hash": "#ch8",
+      "scrollY": 67236,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "ch9",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 44,
+      "hash": "#ch9",
+      "scrollY": 73730,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "ch10",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 44,
+      "hash": "#ch10",
+      "scrollY": 98320,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "appA",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 109,
+      "hash": "#appA",
+      "scrollY": 99159,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "appB",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 43,
+      "hash": "#appB",
+      "scrollY": 101183,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "appC",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 77,
+      "hash": "#appC",
+      "scrollY": 101960,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "appD",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 43,
+      "hash": "#appD",
+      "scrollY": 103995,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "appE",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 74,
+      "hash": "#appE",
+      "scrollY": 104797,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "appF",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 74,
+      "hash": "#appF",
+      "scrollY": 109831,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "s9-3",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 25,
+      "hash": "#s9-3",
+      "scrollY": 77960,
+      "occludedByStickyBar": false
+    },
+    {
+      "id": "reg-RD01",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 22,
+      "hash": "#reg-RD01",
+      "scrollY": 78217,
+      "occludedByStickyBar": true
+    },
+    {
+      "id": "s8-4",
+      "label": "nav",
+      "clicked": true,
+      "exists": true,
+      "top": 0,
+      "h": 25,
+      "hash": "#s8-4",
+      "scrollY": 72016,
+      "occludedByStickyBar": false
+    }
+  ],
+  "tbdLink": {
+    "found": true,
+    "href": "#tbd-rd01-05",
+    "before": 111170,
+    "after": 78417,
+    "moved": true,
+    "targetExists": true,
+    "top": 0,
+    "occluded": true,
+    "hash": "#tbd-rd01-05"
+  },
+  "brokenLink": {
+    "found": true,
+    "href": "#待填写 · tbd-proc-01",
+    "before": 67261,
+    "after": 67261,
+    "moved": false,
+    "targetExists": false,
+    "hash": "#%E5%BE%85%E5%A1%AB%E5%86%99%20%C2%B7%20tbd-proc-01"
+  },
+  "mermaid": [
+    {
+      "i": 0,
+      "w": 324,
+      "vbW": 1716,
+      "scale": 0.189,
+      "fontPx": null,
+      "effectivePx": null
+    },
+    {
+      "i": 1,
+      "w": 324,
+      "vbW": 1335,
+      "scale": 0.243,
+      "fontPx": null,
+      "effectivePx": null
+    },
+    {
+      "i": 2,
+      "w": 324,
+      "vbW": 1309,
+      "scale": 0.248,
+      "fontPx": null,
+      "effectivePx": null
+    },
+    {
+      "i": 3,
+      "w": 276,
+      "vbW": 276,
+      "scale": 1,
+      "fontPx": null,
+      "effectivePx": null
+    },
+    {
+      "i": 4,
+      "w": 324,
+      "vbW": 782,
+      "scale": 0.414,
+      "fontPx": null,
+      "effectivePx": null
+    }
+  ],
+  "charts": [
+    {
+      "id": "chart-group",
+      "boxW": 358,
+      "contentL": 0,
+      "contentR": 0,
+      "clipped": false
+    },
+    {
+      "id": "chart-cat",
+      "boxW": 358,
+      "contentL": 0,
+      "contentR": 0,
+      "clipped": false
+    },
+    {
+      "id": "chart-prio",
+      "boxW": 358,
+      "contentL": 0,
+      "contentR": 0,
+      "clipped": false
+    }
+  ],
+  "tableScroll": {
+    "clientW": 356,
+    "scrollW": 640,
+    "reachable": true,
+    "maxLeft": 284,
+    "hiddenPct": 44
+  },
+  "shots": [
+    {
+      "name": "10-toc-collapsed-test",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/mobile-390x844-10-toc-collapsed-test.png",
+      "bytes": 301726
+    },
+    {
+      "name": "11-cover",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/mobile-390x844-11-cover.png",
+      "bytes": 1219168
+    },
+    {
+      "name": "12-ch8-steps-broken-links",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/mobile-390x844-12-ch8-steps-broken-links.png",
+      "bytes": 243272
+    },
+    {
+      "name": "13-ch9-register",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/mobile-390x844-13-ch9-register.png",
+      "bytes": 274865
+    },
+    {
+      "name": "14-ch9-register-rows",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/mobile-390x844-14-ch9-register-rows.png",
+      "bytes": 281338
+    },
+    {
+      "name": "15-charts-group",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/mobile-390x844-15-charts-group.png",
+      "bytes": 396111
+    },
+    {
+      "name": "16-charts-prio",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/mobile-390x844-16-charts-prio.png",
+      "bytes": 155231
+    },
+    {
+      "name": "17-mermaid-detail",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/mobile-390x844-17-mermaid-detail.png",
+      "bytes": 336591
+    },
+    {
+      "name": "18-appF",
+      "file": "/workspace/yehuo-honglian-mecha-proposal-6wc2ivxs/qa-evidence-2026-12-15/mobile-390x844-18-appF.png",
+      "bytes": 278245
+    }
+  ]
+}
