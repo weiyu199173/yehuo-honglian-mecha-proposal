@@ -25,6 +25,7 @@ meta:
 # ---------------------------------------------------------------- 实测基线
 baseline:
   measured_at: '2026-12-15'
+  note: v2.4 重测；本文件与 PROGRAM 其他位置仍引用 127 目录条目 / 499 KB 的为 v2.1–v2.3 旧值，由 WP-CONT-01 统一修正
   build:
     chapters: 9
     register_items: 418
@@ -32,19 +33,19 @@ baseline:
     risks: 26
     glossary: 34
     links: 53
-    toc_entries: 127
+    toc_entries: 128
     command: python3 src/build.py
   register:
-    status_todo: 401
-    status_doing: 17
+    status_todo: 400
+    status_doing: 18
     p0_total: 129
     p0_without_owner: 129
   weight:
-    index_html_bytes: 499281
-    assets_css: 15234
+    index_html_bytes: 522729
+    assets_css: 15385
     charts_js: 5102
-    diagrams_js: 688
-    register_js: 1878
+    diagrams_js: 811
+    register_js: 2456
     favicon_svg_bytes: 476
     shared_js: 3602755
     echarts_bytes: 1030855
@@ -52,23 +53,23 @@ baseline:
     unit: 内容字节（wc -c），非 du 块大小
   external_runtime_requests: 0
   decisions:
-    total: 24
-    decided: 20
-    pending: [D-02, D-03, D-04, D-05]
+    total: 26
+    decided: 23
+    pending: [D-02, D-04, D-05]
   roadmap:
     total: 15
-    done: [W-01, W-02, W-03, W-04, W-05, W-09, W-10]
-    in_progress: [W-12]
-    pending: [W-06, W-07, W-08, W-11, W-13, W-14, W-15]
+    done: [W-01, W-02, W-03, W-04, W-05, W-06, W-09, W-10, W-11, W-12]
+    in_progress: [W-15]
+    pending: [W-07, W-08, W-13, W-14]
     w15:
       id: W-15
       title: 网页形态与技术线评审（商业级呈现站点：单页/多页、WebGL、构建管线、降级）
       priority: P0
       round: 4
-      status: pending
-      depends_on: [W-10, W-12, W-11]
+      status: in_progress
+      depends_on: [W-10, W-12]
       decided_by: 用户 2026-12-15
-      note: 已写入 state/roadmap.yaml；W-14 保留给 W-10 的 D-02 动力架构入队，不得占用
+      note: W-11 已以 D-26 收口，解除依赖并启动评审；W-14 保留给 W-10 的 D-02 动力架构入队，不得占用
   drift:
     - item: 登记项数量与分组口径不一致
       workflow_md: 原 413 条 / 31 组 + REQ 组 → v2.2 已改为 418 条 / 34 组

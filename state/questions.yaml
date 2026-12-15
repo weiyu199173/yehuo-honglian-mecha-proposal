@@ -323,6 +323,9 @@ questions:
   why: 可测量、可在样机阶段验证，避免用主观描述验收。
   feasibility: 可行。
   risk: 指标过多会拖长首版周期。
+  answered: 首版验收 = 安全动起来（接口通过 + 三项硬指标达标 + 断链降级通过）；三项阈值引用 D-25 / BA-A，测量口径见 1.3 验收表
+  answered_at: '2026-12-15'
+  decision_ref: D-03
 - id: Q18-11
   round: 4
   topic: RD-18 奔跑实现路径
