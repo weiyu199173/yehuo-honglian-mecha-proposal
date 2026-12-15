@@ -159,7 +159,7 @@ def render_overview(sections):
     if not cards:
         return ""
     return ('<div class="rd-grid" role="list">' + "".join(cards) + "</div>"
-            '<p class="annot" style="margin-top:8px">16 个需求域；每域末尾给出登记组入口，正文不隐藏待确认项。</p>')
+            f'<p class="annot" style="margin-top:8px">{len(cards)} 个需求域；每域末尾给出登记组入口，正文不隐藏待确认项。</p>')
 
 
 def render_steps(block):

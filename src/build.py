@@ -217,7 +217,7 @@ def ch9():
     TOC.append((2, 's9-1', '9.1 登记规则'))
     o.append(h4('9.1.1', '编号规则'))
     o.append(raw_table(['编号形式', '含义', '说明'], [
-        ['<span class="mono">RD-01…RD-16</span>', '需求域', '第 2 章 16 个需求域'],
+        ['<span class="mono">RD-01…RD-%02d</span>' % len(RD), '需求域', '第 2 章 %d 个需求域' % len(RD)],
         ['<span class="mono">TBD-组码-序号</span>', '待完善项', '本表主编号，序号按组内出现顺序编排'],
         ['<span class="mono">R-01…</span>', '风险 / 约束条目', '第 10 章风险与约束汇总'],
         ['<span class="mono">PROC / COMMON</span>', '流程节点 / 跨流程共用项', '第 8 章流程相关登记组'],
