@@ -6,15 +6,16 @@ sections:
   blocks:
   - t: callout
     kind: note
-    text: <strong>说明</strong>：以下章节由碎片化原始需求整理而来，定位为“待验证版”。本章的待确认 / 待补充内容已统一登记于第 9 章登记表。
+    text: <strong>说明</strong>：以下章节由原稿分散需求整理而成，定位“待验证版”。本章的待确认 / 待补充内容统一登记于第 9 章登记表。
 - id: s4-1
   num: '4.1'
   title: 总体定位与推荐路线
   blocks:
   - t: p
-    text: <strong>总体定位</strong>：面向全封闭可穿戴外骨骼机甲的头盔级显示、声学与多模态指令输入系统，承担空间感知可视化、环境声场重建与穿戴者意图采集三大功能。推荐采用“视频透视
-      MR 主显示 + 可选全封闭 VR 沉浸模式 + 外部 AR 状态屏/EyeSight + 多传感器空间理解 + 本地实时 3D 合成”的路线，与动力、感知、控制、生命保障等机甲子系统通过统一总线（实时以太网/CAN
-      FD/TSN）耦合，作为人机交互与态势感知的主通道之一。
+    text: <strong>总体定位</strong>：面向全封闭可穿戴外骨骼机甲的头盔级显示、声学与多模态指令输入系统。系统承担空间感知可视化、环境声场重建与穿戴者意图采集三大功能。
+  - t: p
+    text: 推荐路线为“视频透视 MR 主显示 + 可选全封闭 VR 沉浸模式 + 外部 AR 状态屏 / EyeSight + 多传感器空间理解 + 本地实时 3D
+      合成”。该路线经统一总线（实时以太网 / CAN FD / TSN）与动力、感知、控制、生命保障等子系统耦合，是人机交互与态势感知的主通道之一。
 - id: s4-2
   num: '4.2'
   title: 用户原始想法
@@ -28,118 +29,138 @@ sections:
   title: 头盔系统集成架构
   blocks:
   - t: p
-    text: <strong>推荐的头盔系统集成架构</strong>：以轻量化头盔壳体（碳纤维/铝合金框架）为载体，内置双高分辨率主显示（Micro-OLED 或 Mini-LED，双屏共约 2300
-      万像素量级）、双外部跟踪相机、四颗眼动相机、TrueDepth 相机、LiDAR 扫描仪、环境光与闪烁传感器、IMU 组；主计算单元采用 M2+R1 类双芯片或等效异构平台（主控 SoC +
-      低延迟协处理器专责传感器融合与显示畸变校正）；显示驱动走视频透视（Video See-Through，VST）管线，必要时可切换至全封闭 VR 沉浸模式；外部配小型 AR 状态屏（EyeSight
-      类）用于向旁人呈现穿戴者注视与状态提示；空间理解由 12 个摄像头 + LiDAR + TrueDepth 输入经 R1 级协处理器做低延迟（&lt;12ms）时空对齐，输出给本地实时 3D
-      合成与渲染引擎。
+    text: <strong>推荐的头盔系统集成架构</strong>：以轻量化头盔壳体（碳纤维 / 铝合金框架）为载体，内置双高分辨率主显示（Micro-OLED 或 Mini-LED，双屏共约 2300
+      万像素量级）。另配双外部跟踪相机、四颗眼动相机、TrueDepth 相机、LiDAR 扫描仪、环境光与闪烁传感器与 IMU 组。
+  - t: p
+    text: 主计算单元采用 M2 + R1 类双芯片或等效异构平台：主控 SoC 加低延迟协处理器，专责传感器融合与显示畸变校正。显示驱动走视频透视（Video See-Through，VST）管线，必要时切换全封闭
+      VR 沉浸模式。
+  - t: p
+    text: 外部配小型 AR 状态屏（EyeSight 类），向旁人呈现穿戴者注视与状态提示。空间理解由 12 个摄像头 + LiDAR + TrueDepth 输入经 R1 级协处理器做低延迟时空对齐（&lt;12
+      ms）。对齐结果输出给本地实时 3D 合成与渲染引擎。
 - id: s4-4
   num: '4.4'
   title: 显示与空间感知技术清单
   blocks:
   - t: p
-    text: 显示与空间感知技术清单（含技术简介与链接）：
+    text: 显示与空间感知技术清单如下。读法：先看技术要点，再看原稿所附链接；链接可访问性未逐条复核（待核）。
   - t: ul
     items:
-    - Apple Vision Pro 空间计算平台：Apple 官方发布称 Vision Pro 是空间计算设备，采用 visionOS，通过眼睛、双手和语音自然输入，两个显示屏共 2300 万像素，M2+R1
-      双芯片，R1 处理 12 个摄像头、LiDAR、TrueDepth 等输入以降低延迟（链接：<a href="https://www.apple.com.cn/newsroom/2023/06/introducing-apple-vision-pro/"
+    - <strong>Apple Vision Pro 空间计算平台</strong>：Apple 官方称 Vision Pro 为空间计算设备，采用 visionOS，通过眼睛、双手与语音输入，两个显示屏共 2300
+      万像素，M2 + R1 双芯片。R1 处理 12 个摄像头、LiDAR、TrueDepth 等输入以降低延迟（链接：<a href="https://www.apple.com.cn/newsroom/2023/06/introducing-apple-vision-pro/"
       target="_blank" rel="noopener">https://www.apple.com.cn/newsroom/2023/06/introducing-apple-vision-pro/</a>）。Apple
-      香港产品页说明空间照片/视频、Mac 虚拟显示器、EyeSight、空间音频等能力（链接：<a href="https://www.apple.com/hk/apple-vision-pro/"
-      target="_blank" rel="noopener">https://www.apple.com/hk/apple-vision-pro/</a>）。Apple Vision Pro
-      技术拆解资料称当前规格包含两颗高分辨率主相机、六颗外部跟踪相机、四颗眼动相机、TrueDepth 相机、LiDAR 扫描仪、四个 IMU、闪烁传感器和环境光传感器（链接：见公开 Apple Newsroom
-      / 技术规格页面，待补）。
-    - LiDAR（激光雷达）深度扫描：通过飞行时间（ToF）或调频连续波（FMCW）获取高精度的点云深度，用于房间尺度三维重建、遮挡判断与 SLAM 定位；与 TrueDepth（结构光 + 红外泛光
-      + 点阵投影）配合可在近场（&lt;5m）实现高密人脸/手势几何捕获，支撑眼动、面部表情与手势识别（链接：见公开 Apple Newsroom / 技术规格页面，待补）。
-    - <strong>TrueDepth 相机系统</strong>：结构光 + 红外成像 + 点阵投影，用于高精度面部几何与表情捕捉、注视估计与活体检测，是眼部/面部读取与操控的空间基础（链接：见公开
-      Apple Newsroom / 技术规格页面，待补）。
-    - 视频透视（VST）与全封闭 VR 沉浸模式：VST 将外部摄像头画面经畸变校正、色彩匹配与深度叠加后呈现在近眼显示屏上，实现虚拟信息叠加真实世界（AR）；全封闭 VR 沉浸模式由计算机生成沉浸式三维环境，切断外部视觉以用于高保真训练或复杂场景作业（基础资料链接：<a
-      href="https://baike.baidu.com/item/%E5%A2%9E%E5%BC%BA%E7%8E%B0%E5%AE%9E" target="_blank" rel="noopener">https://baike.baidu.com/item/增强现实</a>
-      与 <a href="https://baike.baidu.com/item/%E8%99%9A%E6%8B%9F%E7%8E%B0%E5%AE%9E" target="_blank" rel="noopener">https://baike.baidu.com/item/虚拟现实</a>）。
-    - 外部 AR 状态屏（EyeSight 类）：向旁观者呈现穿戴者注视方向与简化状态，缓解社交隔离并辅助协同作业（链接：<a href="https://www.apple.com/hk/apple-vision-pro/"
+      香港产品页说明空间照片 / 视频、Mac 虚拟显示器、EyeSight 与空间音频等能力（链接：<a href="https://www.apple.com/hk/apple-vision-pro/"
+      target="_blank" rel="noopener">https://www.apple.com/hk/apple-vision-pro/</a>）。技术拆解资料称当前规格含两颗高分辨率主相机、六颗外部跟踪相机、四颗眼动相机、TrueDepth
+      相机、LiDAR 扫描仪、四个 IMU、闪烁传感器与环境光传感器（出处待核：公开 Apple Newsroom / 技术规格页面，原稿未附具体链接）。
+    - <strong>LiDAR（激光雷达）深度扫描</strong>：通过飞行时间（ToF）或调频连续波（FMCW）获取点云深度，用于房间尺度三维重建、遮挡判断与 SLAM
+      定位。与 TrueDepth（结构光 + 红外泛光 + 点阵投影）配合，可在近场（&lt;5 m）完成高密人脸 / 手势几何捕获，支撑眼动、面部表情与手势识别（出处待核：公开
+      Apple Newsroom / 技术规格页面，原稿未附具体链接）。
+    - <strong>TrueDepth 相机系统</strong>：结构光 + 红外成像 + 点阵投影，用于面部几何与表情捕捉、注视估计与活体检测，是眼部 / 面部读取与操控的空间基础（出处待核：公开
+      Apple Newsroom / 技术规格页面，原稿未附具体链接）。
+    - <strong>视频透视（VST）与全封闭 VR 沉浸模式</strong>：VST 把外部摄像头画面经畸变校正、色彩匹配与深度叠加后呈现在近眼显示屏上，实现虚拟信息叠加真实世界（AR）。全封闭 VR
+      沉浸模式由计算机生成三维环境，切断外部视觉，用于高保真训练或复杂场景作业（基础资料：<a href="https://baike.baidu.com/item/%E5%A2%9E%E5%BC%BA%E7%8E%B0%E5%AE%9E"
+      target="_blank" rel="noopener">https://baike.baidu.com/item/增强现实</a> 与 <a href="https://baike.baidu.com/item/%E8%99%9A%E6%8B%9F%E7%8E%B0%E5%AE%9E"
+      target="_blank" rel="noopener">https://baike.baidu.com/item/虚拟现实</a>）。
+    - <strong>外部 AR 状态屏（EyeSight 类）</strong>：向旁观者呈现穿戴者注视方向与简化状态，缓解社交隔离并辅助协同作业（链接：<a href="https://www.apple.com/hk/apple-vision-pro/"
       target="_blank" rel="noopener">https://www.apple.com/hk/apple-vision-pro/</a>）。
 - id: s4-5
   num: '4.5'
   title: 实时三维合成与实景重建路线
   blocks:
   - t: p
-    text: <strong>实时三维合成/实景重建路线</strong>：采用“传感器采集/定位 → 语义理解 → 3DGS/NeRF/网格混合表示 → 新视角合成 → 低延迟显示”的管线，并区分“可信可视化”与“生成式补全”，安全关键目标不能只靠生成式画面。技术谱系与关键资料如下：
+    text: <strong>实时三维合成 / 实景重建路线</strong>：管线为“传感器采集 / 定位 → 语义理解 → 3DGS / NeRF / 网格混合表示 → 新视角合成 → 低延迟显示”。管线区分“可信可视化”与“生成式补全”，安全关键目标不能只靠生成式画面。技术谱系与关键资料如下。
   - t: ul
     items:
-    - 3D Gaussian Splatting（3DGS）：由 Kerbl 等人在 SIGGRAPH 2023 提出，用显式三维高斯椭球集合表示场景，通过投影到二维图像并 alpha blending
-      实现实时高质量新视角渲染，应用包括数字孪生、影视特效、游戏、自动驾驶仿真、文化遗产保护（链接：<a href="https://baike.baidu.com/item/%E4%B8%89%E7%BB%B4%E9%AB%98%E6%96%AF%E6%B3%BC%E6%BA%85%E6%8A%80%E6%9C%AF"
+    - <strong>3D Gaussian Splatting（3DGS）</strong>：由 Kerbl 等人在 SIGGRAPH 2023 提出，用显式三维高斯椭球集合表示场景。方法把高斯投影到二维图像并 alpha
+      blending，实现实时高质量新视角渲染；应用包括数字孪生、影视特效、游戏、自动驾驶仿真与文化遗产保护（链接：<a href="https://baike.baidu.com/item/%E4%B8%89%E7%BB%B4%E9%AB%98%E6%96%AF%E6%B3%BC%E6%BA%85%E6%8A%80%E6%9C%AF"
       target="_blank" rel="noopener">https://baike.baidu.com/item/三维高斯泼溅技术</a>）。
-    - <strong>3DGS 综述</strong>：介绍 NeRF 到 3DGS 的技术谱系、原论文 arXiv:2308.04079、效率优化、几何质量、动态可动画可编辑、应用生态（链接：<a
+    - <strong>3DGS 综述</strong>：介绍 NeRF 到 3DGS 的技术谱系、原论文 arXiv:2308.04079、效率优化、几何质量、动态可动画可编辑与应用生态（链接：<a
       href="https://mp.weixin.qq.com/s/eh8h4969" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/eh8h4969</a>）。
-    - <strong>Spark 2.0</strong>：World Labs 开源 Web 端 3DGS 渲染引擎，基于 three.js 和 WebGL2，支持桌面、移动端、VR 设备上流式渲染上亿
-      splats，连续 LOD、虚拟内存和 .rad 格式（链接：<a href="https://baike.baidu.com/item/3D%E9%AB%98%E6%96%AF%E6%B3%BC%E6%BA%85%E5%BC%95%E6%93%8E"
+    - <strong>Spark 2.0</strong>：World Labs 开源 Web 端 3DGS 渲染引擎，基于 three.js 与 WebGL2。支持桌面、移动端与 VR
+      设备流式渲染上亿 splats，含连续 LOD、虚拟内存与 .rad 格式（链接：<a href="https://baike.baidu.com/item/3D%E9%AB%98%E6%96%AF%E6%B3%BC%E6%BA%85%E5%BC%95%E6%93%8E"
       target="_blank" rel="noopener">https://baike.baidu.com/item/3D高斯泼溅引擎</a>）。
-    - <strong>Proxy-GS</strong>：CVPR 2026 论文，用轻量代理网格生成遮挡深度图，在推理时剔除被遮挡 anchor、训练时引导 anchor 到可见表面，1000×1000
-      深度图低于 1ms，遮挡丰富城市场景最高约 3 倍 FPS 提升（链接：<a href="https://mp.weixin.qq.com/s/9sT2gRT5" target="_blank"
+    - <strong>Proxy-GS</strong>：CVPR 2026 论文，用轻量代理网格生成遮挡深度图，推理时剔除被遮挡 anchor、训练时引导 anchor 到可见表面。1000×1000
+      深度图低于 1 ms，遮挡丰富城市场景最高约 3 倍 FPS 提升（链接：<a href="https://mp.weixin.qq.com/s/9sT2gRT5" target="_blank"
       rel="noopener">https://mp.weixin.qq.com/s/9sT2gRT5</a> 与 <a href="https://mp.weixin.qq.com/s/xvZbOQyR"
       target="_blank" rel="noopener">https://mp.weixin.qq.com/s/xvZbOQyR</a>）。
-    - <strong>InstantSplat</strong>：稀疏视角无 SfM 3DGS，几秒内从稀疏视图构建大规模场景，通过 MVS 点、像素对齐、联合优化相机位姿和高斯参数（链接：<a href="https://blog.csdn.net/andy_bj5495/article/details/153709842"
-      target="_blank" rel="noopener">https://blog.csdn.net/andy_bj5495/article/details/153709842</a>）。
-    - Tesla Reality View（实景可视化）：FSD v15 的实景可视化不是摄像头原图也不是游戏引擎，而是基于视觉特征/端到端模型实时生成车辆上方虚拟视角，马斯克称实时 AI 视频生成、不用游戏引擎、仅用
-      AI4 一个 TRIP 加速器一半算力（链接：<a href="https://mp.weixin.qq.com/s/mO7ex9l2" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/mO7ex9l2</a>
-      、<a href="https://mp.weixin.qq.com/s/jGA7DBXZ" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/jGA7DBXZ</a>
-      、<a href="https://mp.weixin.qq.com/s/cJfS3yka" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/cJfS3yka</a>）。
+    - <strong>InstantSplat</strong>：稀疏视角无 SfM 3DGS，几秒内从稀疏视图构建大规模场景。通过 MVS 点、像素对齐、联合优化相机位姿与高斯参数实现（链接：<a
+      href="https://blog.csdn.net/andy_bj5495/article/details/153709842" target="_blank" rel="noopener">https://blog.csdn.net/andy_bj5495/article/details/153709842</a>）。
+    - <strong>Tesla Reality View（实景可视化）</strong>：FSD v15 的实景可视化不是摄像头原图，也不是游戏引擎，而是基于视觉特征 / 端到端模型实时生成车辆上方虚拟视角。马斯克称其为实时
+      AI 视频生成，不用游戏引擎，仅用 AI4 一个 TRIP 加速器一半算力（链接：<a href="https://mp.weixin.qq.com/s/mO7ex9l2" target="_blank"
+      rel="noopener">https://mp.weixin.qq.com/s/mO7ex9l2</a>、<a href="https://mp.weixin.qq.com/s/jGA7DBXZ"
+      target="_blank" rel="noopener">https://mp.weixin.qq.com/s/jGA7DBXZ</a>、<a href="https://mp.weixin.qq.com/s/cJfS3yka"
+      target="_blank" rel="noopener">https://mp.weixin.qq.com/s/cJfS3yka</a>）。
   - t: p
     text: <strong>管线要点</strong>：
   - t: ol
     cls: circ
     items:
-    - <span class="ctxt">采集与定位阶段融合双主相机、六外部跟踪相机、LiDAR 点云、IMU 与 TrueDepth 近场几何，跑紧耦合 VIO/SLAM 获得厘米级位姿与稠密深度</span>
-    - <span class="ctxt">语义理解阶段对场景做目标检测、可通行域与障碍物分割，输出语义掩码与关键要素（门、台阶、管线、人员）</span>
-    - <span class="ctxt">表示层采用 3DGS（静态背景）+ 轻量网格/神经辐射场（动态/刚体目标）混合表示，静态场景用 InstantSplat/增量 3DGS 在线建图，动态目标用可动画
-      3DGS 或网格跟踪</span>
-    - <span class="ctxt">新视角合成阶段用高斯泼溅光栅化做实时渲染（目标 &lt;12ms 显示延迟，90–120Hz），对遮挡/缺失区域按 Proxy-GS 的遮挡剔除降低无效渲染，必要时用
-      Tesla Reality View 类生成式补全填充非安全关键背景</span>
-    - <span class="ctxt">可信可视化与生成式补全严格分层——障碍物边界、可通行域、机械臂作业包络、生命保障告警等安全关键目标必须来自传感器几何与语义（点云/深度/网格），不得仅依赖生成式画面；生成式画面仅用于背景氛围、远场纹理、非安全参照的沉浸增强，并加置信度遮罩与人工复核通道</span>
+    - <span class="ctxt">采集与定位融合双主相机、六外部跟踪相机、LiDAR 点云、IMU 与 TrueDepth 近场几何，跑紧耦合 VIO / SLAM，得到厘米级位姿与稠密深度</span>
+    - <span class="ctxt">语义理解做目标检测、可通行域与障碍物分割，输出语义掩码与关键要素（门、台阶、管线、人员）</span>
+    - <span class="ctxt">表示层采用 3DGS（静态背景）+ 轻量网格 / 神经辐射场（动态 / 刚体目标）混合表示。静态场景用 InstantSplat / 增量 3DGS
+      在线建图，动态目标用可动画 3DGS 或网格跟踪</span>
+    - <span class="ctxt">新视角合成用高斯泼溅光栅化实时渲染，目标 &lt;12 ms 显示延迟、90–120 Hz。遮挡 / 缺失区域按 Proxy-GS
+      的遮挡剔除降低无效渲染；非安全关键背景可用 Tesla Reality View 类生成式补全</span>
+    - <span class="ctxt">可信可视化与生成式补全严格分层：障碍物边界、可通行域、机械臂作业包络、生命保障告警等安全关键目标，必须来自传感器几何与语义（点云
+      / 深度 / 网格），不得仅依赖生成式画面。生成式画面仅用于背景氛围、远场纹理与非安全参照的沉浸增强，并加置信度遮罩与人工复核通道</span>
 - id: s4-6
   num: '4.6'
   title: 声学输出与通信方案
   blocks:
   - t: p
-    text: <strong>声学输出与通信方案</strong>：推荐“骨传导主通道 + 定向气传导辅助 + 水下本地存储/有线或声学通信 + 降噪与加密”的组合，并明确各通道适用环境与权衡。骨传导通过振子将声音转为机械振动，经颅骨/颌骨传到内耳，不塞耳道、开放双耳、适合运动和防水场景，缺点低频弱、音质一般、漏音和震感（链接：<a
-      href="https://baike.baidu.com/item/%E9%AA%A8%E4%BC%A0%E5%AF%BC%E8%80%B3%E6%9C%BA" target="_blank"
-      rel="noopener">https://baike.baidu.com/item/骨传导耳机</a>）。骨传导水下适配：水下蓝牙信号衰减明显，专业游泳款依赖 IPX8 防水和本地内存；骨传导不依赖耳道空气，水的密度和人体软组织/骨骼更接近，振动传递损耗较小（链接：<a
-      href="https://mp.weixin.qq.com/s/9cXSGySV" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/9cXSGySV</a>）。气传导/开放式耳机：气传导音质更自然、佩戴轻、定向传音和反向声波可改善漏音，但防水通常弱于骨传导（链接：<a
-      href="https://mp.weixin.qq.com/s/l94jBM0a" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/l94jBM0a</a>
-      和 <a href="https://mp.weixin.qq.com/s/mEDYcrwb" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/mEDYcrwb</a>）。组合策略：陆地与开放环境以骨传导为主通道（保障双耳开放以接收环境告警、对讲与空间声场），辅以定向气传导提升语音/音乐保真与私密性；水下环境切换为骨传导主通道
-      + 本地存储回放或有线/水声通信（避免蓝牙衰减），并启用低通补偿以弥补骨传导低频弱；高噪声工业/战场环境叠加主动降噪（ANC）与波束成形麦克风阵列，对讲链路走加密语音（TLS/国密或专用语音加密），同时保留骨传导开放耳道告警能力以防掩蔽危险信号。
+    text: <strong>声学输出与通信方案</strong>：推荐“骨传导主通道 + 定向气传导辅助 + 水下本地存储 / 有线或声学通信 + 降噪与加密”的组合。各通道适用环境与权衡如下。
+  - t: ul
+    items:
+    - <strong>骨传导</strong>：通过振子把声音转为机械振动，经颅骨 / 颌骨传到内耳，不塞耳道、开放双耳，适合运动与防水场景。缺点是低频弱、音质一般、有漏音与震感（链接：<a
+      href="https://baike.baidu.com/item/%E9%AA%A8%E4%BC%A0%E5%AF%BC%E8%80%B3%E6%9C%BA" target="_blank" rel="noopener">https://baike.baidu.com/item/骨传导耳机</a>）。
+    - <strong>骨传导水下适配</strong>：水下蓝牙衰减明显，专业游泳款依赖 IPX8 防水与本地内存。骨传导不依赖耳道空气，水的密度与人体软组织 / 骨骼更接近，振动传递损耗较小（链接：<a
+      href="https://mp.weixin.qq.com/s/9cXSGySV" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/9cXSGySV</a>）。
+    - <strong>气传导 / 开放式</strong>：气传导音质更自然、佩戴轻，定向传音与反向声波可改善漏音，但防水通常弱于骨传导（链接：<a href="https://mp.weixin.qq.com/s/l94jBM0a"
+      target="_blank" rel="noopener">https://mp.weixin.qq.com/s/l94jBM0a</a> 与 <a href="https://mp.weixin.qq.com/s/mEDYcrwb"
+      target="_blank" rel="noopener">https://mp.weixin.qq.com/s/mEDYcrwb</a>）。
+    - <strong>组合策略</strong>：陆地与开放环境以骨传导为主通道，保障双耳开放以接收环境告警、对讲与空间声场，辅以定向气传导提升语音 / 音乐保真与私密性。水下切换为骨传导主通道 +
+      本地存储回放或有线 / 水声通信，避开蓝牙衰减，并启用低通补偿弥补骨传导低频弱。高噪声工业 / 战场环境叠加主动降噪（ANC）与波束成形麦克风阵列，对讲链路走加密语音（TLS
+      / 国密或专用语音加密）。同时保留骨传导开放耳道告警能力，防止掩蔽危险信号。
 - id: s4-7
   num: '4.7'
   title: 多模态输入控制方案
   blocks:
   - t: p
-    text: <strong>多模态输入控制方案</strong>：采用分层输入架构，各层互为冗余并由 AI Agent 做多模态融合和置信度仲裁，所有安全关键动作需二次确认。
+    text: <strong>多模态输入控制方案</strong>：采用分层输入架构，各层互为冗余，由 AI Agent 做多模态融合与置信度仲裁。所有安全关键动作需二次确认。
   - t: ol
     cls: circ
     items:
-    - <span class="ctxt"><strong>高可靠基础层——语音控制</strong>：覆盖唤醒、指令解析、对话确认与模式切换，配合近场麦克风阵列与波束成形、回声消除与噪声抑制，在
-      80 dB 以下环境词错误率目标 &lt;5%</span>
-    - <span class="ctxt">快速选择与意图预判层——眼动/面部读取与操控：利用四颗眼动相机 + TrueDepth 实现注视点定位（精度 ≤0.5° 视角）、眨眼/凝视 dwell
-      触发与面部表情映射（微笑/皱眉/口型辅助），用于菜单点选、目标锁定与意图预判，配合防误触去抖与凝视锁定（参考 0.8 秒凝视锁定防误触）</span>
-    - <span class="ctxt">低带宽状态/意图增强层——非侵入式脑机接口（BCI）：无需手术，通过头皮 EEG、fNIRS 等采集神经活动并解码为控制指令；EEG 时间分辨率高但空间分辨率低、易受肌肉伪影干扰，fNIRS
-      空间分辨率较好但时间分辨率低；主流范式包括 P300、SSVEP、运动想象（链接：<a href="https://baike.baidu.com/item/%E9%9D%9E%E4%BE%B5%E5%85%A5%E5%BC%8F%E8%84%91%E6%9C%BA%E6%8E%A5%E5%8F%A3"
+    - <span class="ctxt"><strong>高可靠基础层——语音控制</strong>：覆盖唤醒、指令解析、对话确认与模式切换，配合近场麦克风阵列与波束成形、回声消除与噪声抑制。目标：80
+      dB 以下环境词错误率 &lt;5%</span>
+    - <span class="ctxt"><strong>快速选择与意图预判层——眼动 / 面部读取与操控</strong>：用四颗眼动相机 + TrueDepth 做注视点定位（精度 ≤0.5°
+      视角）。眨眼 / 凝视 dwell 触发与面部表情映射（微笑 / 皱眉 / 口型辅助）用于菜单点选、目标锁定与意图预判，配合防误触去抖与凝视锁定（参考 0.8 秒凝视锁定防误触）</span>
+    - <span class="ctxt"><strong>低带宽状态 / 意图增强层——非侵入式脑机接口（BCI）</strong>：无需手术，通过头皮 EEG、fNIRS 等采集神经活动并解码为控制指令。EEG
+      时间分辨率高但空间分辨率低、易受肌肉伪影干扰；fNIRS 空间分辨率较好但时间分辨率低；主流范式包括 P300、SSVEP 与运动想象（链接：<a
+      href="https://baike.baidu.com/item/%E9%9D%9E%E4%BE%B5%E5%85%A5%E5%BC%8F%E8%84%91%E6%9C%BA%E6%8E%A5%E5%8F%A3"
       target="_blank" rel="noopener">https://baike.baidu.com/item/非侵入式脑机接口</a> 、<a href="https://baike.baidu.com/item/%E8%84%91%E7%94%B5%E6%B3%A2%E4%BA%A4%E4%BA%92"
-      target="_blank" rel="noopener">https://baike.baidu.com/item/脑电波交互</a>）。非侵入式 BCI 产业资料：EEG 仍是主流，fMRI/fNIRS/功能超声等提供空间定位、深部脑区观察、多模态解码补充（链接：<a
-      href="https://mp.weixin.qq.com/s/6cNkjVMu" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/6cNkjVMu</a>）。脑电+眼动多模态资料：四川
-      2026 代表性产品中有脑电+眼动多模态融合脑机接口神经闭环康复系统，5分钟个体神经特征建模、0.8秒凝视锁定防误触（链接：<a href="https://mp.weixin.qq.com/s/8ROSvvUm"
-      target="_blank" rel="noopener">https://mp.weixin.qq.com/s/8ROSvvUm</a>）。BCI 用于低带宽意图增强（如“确认/取消/模式切换/注意力唤醒”）与疲劳/负荷监测，不单独承担安全关键驱动；需做个体神经特征建模（约
-      5 分钟校准）并持续在线自适应</span>
-    - <span class="ctxt">冗余层——手势/肌电（sEMG）/控制器：在语音或视觉失效时接管，肌电可提前识别运动意图并与关节力矩/压力通道耦合</span>
-    - <span class="ctxt">融合仲裁——AI Agent（本地大模型 + 工具调用/多 Agent 协作）对多通道输出做置信度加权、冲突消解与上下文管理，输出统一意图指令至机甲控制器；所有安全关键动作（大功率出力、脱离锁定、武器/作业工具激活、舱门启闭、紧急停机）必须二次确认（语音复述/凝视+
-      dwell+BCI 确认三联或等效组合），并在低置信度或通道冲突时默认进入保守态（保持当前姿态或靠边停机）</span>
+      target="_blank" rel="noopener">https://baike.baidu.com/item/脑电波交互</a>）。非侵入式 BCI 产业资料显示，EEG 仍是主流，fMRI / fNIRS /
+      功能超声提供空间定位、深部脑区观察与多模态解码补充（链接：<a href="https://mp.weixin.qq.com/s/6cNkjVMu" target="_blank"
+      rel="noopener">https://mp.weixin.qq.com/s/6cNkjVMu</a>）。四川 2026 代表性产品中有脑电 + 眼动多模态融合的神经闭环康复系统，含 5
+      分钟个体神经特征建模与 0.8 秒凝视锁定防误触（链接：<a href="https://mp.weixin.qq.com/s/8ROSvvUm" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/8ROSvvUm</a>）。BCI
+      用于低带宽意图增强（如“确认 / 取消 / 模式切换 / 注意力唤醒”）与疲劳 / 负荷监测，不单独承担安全关键驱动。使用前需做个体神经特征建模（约 5
+      分钟校准），并持续在线自适应</span>
+    - <span class="ctxt"><strong>冗余层——手势 / 肌电（sEMG）/ 控制器</strong>：在语音或视觉失效时接管。肌电可提前识别运动意图，并与关节力矩 / 压力通道耦合</span>
+    - <span class="ctxt"><strong>融合仲裁——AI Agent</strong>（本地大模型 + 工具调用 / 多 Agent 协作）对多通道输出做置信度加权、冲突消解与上下文管理，输出统一意图指令至机甲控制器。所有安全关键动作（大功率出力、脱离锁定、武器
+      / 作业工具激活、舱门启闭、紧急停机）必须二次确认，组合方式为语音复述 / 凝视 + dwell + BCI 确认三联或等效组合。低置信度或通道冲突时默认进入保守态（保持当前姿态或靠边停机）</span>
 - id: s4-8
   num: '4.8'
   title: 不同环境适配
   blocks:
   - t: p
-    text: <strong>不同环境适配</strong>：陆地开放环境以 VST MR 主显示 + 骨传导开放耳道 + 语音/眼动主输入为主，叠加环境降噪与空间音频定位；高粉尘/烟雾/低照度环境启用红外/多光谱相机与
-      LiDAR 穿透，显示切换为伪彩/深度优先渲染，声学输出用定向气传导减少漏音干扰；水下环境显示转封闭 VR 沉浸或低延迟透视（依赖耐压相机与声呐辅助），声学转骨传导主通道 + 本地存储/有线或水声通信，输入优先语音（水密麦克风）与眼动/面部，BCI
-      在湿态电极下需防水封装；空中/宇宙低气压与稀薄空气下散热与扬声器效率下降，显示与计算走主动散热回路，声学以骨传导与有线耳内为主，通信切卫星/近场专网；强电磁环境（高压线、雷达、工业变频）下对显示驱动与麦克风/EEG
-      链路做屏蔽、滤波与光电隔离，并降低无线语音带宽以抗干扰；高/低引力环境重新标定注视-深度映射与空间音频距离衰减，避免深度误判引发姿态失稳。
+    text: <strong>不同环境适配</strong>：显示、声学与输入按环境切换，判据如下。
+  - t: ul
+    items:
+    - <strong>陆地开放环境</strong>：VST MR 主显示 + 骨传导开放耳道 + 语音 / 眼动主输入，叠加环境降噪与空间音频定位。
+    - <strong>高粉尘 / 烟雾 / 低照度</strong>：启用红外 / 多光谱相机与 LiDAR 穿透，显示切为伪彩 / 深度优先渲染，声学输出用定向气传导减少漏音干扰。
+    - <strong>水下</strong>：显示转封闭 VR 沉浸或低延迟透视（依赖耐压相机与声呐辅助）。声学转骨传导主通道 + 本地存储 / 有线或水声通信；输入优先语音（水密麦克风）与眼动
+      / 面部，BCI 在湿态电极下需防水封装。
+    - <strong>空中 / 宇宙低气压与稀薄空气</strong>：散热与扬声器效率下降。显示与计算走主动散热回路，声学以骨传导与有线耳内为主，通信切卫星 / 近场专网。
+    - <strong>强电磁环境</strong>（高压线、雷达、工业变频）：对显示驱动与麦克风 / EEG 链路做屏蔽、滤波与光电隔离，并降低无线语音带宽以抗干扰。
+    - <strong>高 / 低引力</strong>：重新标定注视-深度映射与空间音频距离衰减，避免深度误判引发姿态失稳。
 - id: s4-9
   num: '4.9'
   title: 关键风险与约束
@@ -149,16 +170,16 @@ sections:
   - t: ol
     cls: circ
     items:
-    - <span class="ctxt">视频透视延迟与畸变（目标 &lt;12ms，否则引发晕动与深度误判）</span>
-    - <span class="ctxt">生成式画面幻觉——安全关键目标若仅依赖 3DGS/Tesla Reality View 类生成补全，可能漏报障碍物或误绘可通行域，必须叠加点云/深度真值校验</span>
-    - <span class="ctxt">显示功耗与头盔热负荷——双高分辨率屏 + 协处理器 + 3D 实时渲染占整机功耗显著份额，需与电池/热管理联动降额</span>
+    - <span class="ctxt">视频透视延迟与畸变（目标 &lt;12 ms，否则引发晕动与深度误判）</span>
+    - <span class="ctxt">生成式画面幻觉——安全关键目标若仅依赖 3DGS / Tesla Reality View 类生成补全，可能漏报障碍物或误绘可通行域。必须叠加点云 / 深度真值校验</span>
+    - <span class="ctxt">显示功耗与头盔热负荷——双高分辨率屏 + 协处理器 + 3D 实时渲染是整机功耗的主要项之一，需与电池 / 热管理联动降额</span>
     - <span class="ctxt">骨传导音质与隐私——低频弱、漏音与震感在密闭或高私密场景不适用，需定向气传导兜底</span>
-    - <span class="ctxt">非侵入式 BCI 带宽低、易受肌电/眼电伪影与湿态干扰，单独不可控安全关键动作</span>
-    - <span class="ctxt">眼动/面部读取受光照、遮挡与佩戴位移影响，需在线重标定</span>
-    - <span class="ctxt">多模态融合仲裁在通道冲突或置信度不足时若处置不当会误触发大功率出力，须设保守默认态与二次确认</span>
-    - <span class="ctxt">水下蓝牙衰减与密封老化、宇宙真空冷焊与材料出气对相机/传感器窗口的影响</span>
-    - <span class="ctxt">数据与语音链路加密与密钥管理在断网/拒止环境下仍需可用</span>
-    - <span class="ctxt">法规与隐私——面部/眼动/脑电数据采集涉及生物识别合规，需最小必要采集与本地处理优先</span>
+    - <span class="ctxt">非侵入式 BCI 带宽低、易受肌电 / 眼电伪影与湿态干扰，单独不可控安全关键动作</span>
+    - <span class="ctxt">眼动 / 面部读取受光照、遮挡与佩戴位移影响，需在线重标定</span>
+    - <span class="ctxt">多模态融合仲裁在通道冲突或置信度不足时若处置不当，会误触发大功率出力，须设保守默认态与二次确认</span>
+    - <span class="ctxt">水下蓝牙衰减与密封老化；宇宙真空冷焊与材料出气影响相机 / 传感器窗口</span>
+    - <span class="ctxt">数据与语音链路加密与密钥管理在断网 / 拒止环境下仍需可用</span>
+    - <span class="ctxt">法规与隐私——面部 / 眼动 / 脑电数据采集涉及生物识别合规，需最小必要采集与本地处理优先</span>
 - id: s4-10
   num: '4.10'
   title: 验证优先级
@@ -168,12 +189,14 @@ sections:
   - t: ol
     cls: circ
     items:
-    - <span class="ctxt">近期优先（1–2 年可验证）——VST MR 主显示与双屏畸变校正 + 低延迟管线（&lt;12ms）在陆基场景跑通；骨传导主通道在开放/湿态/水下回放链路验证（IPX8
-      防水、频响与漏音测试）；语音控制 + 眼动/面部读取的注视点定位与防误触（≤0.5°、0.8s dwell）在陆基真人测试闭环；本地实时 3DGS 静态建图与可信可视化（障碍物/可通行域来自点云/深度，不依赖生成式画面）在室内外小场景达标</span>
-    - <span class="ctxt">中期验证（2–5 年）——全封闭 VR 沉浸模式与外部 AR 状态屏（EyeSight 类）集成；非侵入式 BCI（EEG/fNIRS）个体建模与低带宽意图增强（P300/SSVEP/运动想象）在受控环境达到可用吞吐与误触发率指标；3DGS+NeRF/网格混合表示与
-      Proxy-GS 遮挡剔除、InstantSplat 稀疏视角快速建图在遮挡丰富城市场景跑通并达到目标 FPS；定向气传导私密与漏音抑制、水声/有线水下通信、多模态融合仲裁与二次确认在典型任务剖面验证</span>
-    - <span class="ctxt">远期研究（5 年以上）——生成式补全的安全边界与幻觉率治理、脑电+眼动多模态神经闭环的高带宽控制、跨介质显示/声学单硬件共用、Tesla Reality
-      View 类端到端实时实景合成在机甲平台的工程化落地；以预研、TRL 评估与使能条件梳理为主，不进入本代机甲工程路线</span>
+    - <span class="ctxt">近期优先（1–2 年可验证）——VST MR 主显示与双屏畸变校正 + 低延迟管线（&lt;12 ms）在陆基场景跑通。骨传导主通道在开放 /
+      湿态 / 水下回放链路验证（IPX8 防水、频响与漏音测试）。语音控制 + 眼动 / 面部读取的注视点定位与防误触（≤0.5°、0.8 s
+      dwell）在陆基真人测试闭环。本地实时 3DGS 静态建图与可信可视化（障碍物 / 可通行域来自点云 / 深度，不依赖生成式画面）在室内外小场景达标</span>
+    - <span class="ctxt">中期验证（2–5 年）——全封闭 VR 沉浸模式与外部 AR 状态屏（EyeSight 类）集成。非侵入式 BCI（EEG / fNIRS）个体建模与低带宽意图增强（P300 /
+      SSVEP / 运动想象）在受控环境达到可用吞吐与误触发率指标。3DGS + NeRF / 网格混合表示与 Proxy-GS 遮挡剔除、InstantSplat
+      稀疏视角快速建图在遮挡丰富城市场景跑通并达到目标 FPS。定向气传导私密与漏音抑制、水声 / 有线水下通信、多模态融合仲裁与二次确认在典型任务剖面验证</span>
+    - <span class="ctxt">远期研究（5 年以上）——生成式补全的安全边界与幻觉率治理、脑电 + 眼动多模态神经闭环的高带宽控制、跨介质显示 / 声学单硬件共用。Tesla
+      Reality View 类端到端实时实景合成在机甲平台的工程化落地，同样列入远期。以预研、TRL 评估与使能条件梳理为主，不进入本代机甲工程路线</span>
   - t: tbdnote
     group: HMI
 badge:
