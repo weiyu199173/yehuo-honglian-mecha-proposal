@@ -186,6 +186,45 @@ async function main() {
     const d = document.querySelector('.palette');
     return !d || !d.open;
   });
+
+  // 登记抽屉 / 深链（1280）
+  await page.goto(BASE + 'register.html#tbd-pwr-01', { waitUntil: 'load' });
+  await sleep(1700);
+  const deepDesktop = await page.evaluate(() => {
+    const d = document.querySelector('#drawer');
+    return {
+      hash: location.hash,
+      open: !!d && d.open,
+      isOpen: !!d && d.classList.contains('is-open'),
+      visible: !!d && getComputedStyle(d).visibility === 'visible',
+      active: (document.querySelector('.reg-row.is-active') || {}).dataset
+        ? document.querySelector('.reg-row.is-active').dataset.id : null
+    };
+  });
+  await shoot(page, '36-register-deeplink');
+  await page.keyboard.press('Escape');
+  await sleep(500);
+  const drawerClosed = await page.evaluate(() => {
+    const d = document.querySelector('#drawer');
+    return { open: !!d && d.open, isOpen: !!d && d.classList.contains('is-open'), visible: !!d && getComputedStyle(d).visibility === 'visible' };
+  });
+  await page.goto(BASE + 'register.html', { waitUntil: 'load' });
+  await sleep(800);
+  await page.click('.reg-row');
+  await sleep(700);
+  const drawerDesktop = await page.evaluate(() => {
+    const d = document.querySelector('#drawer');
+    const r = d.getBoundingClientRect();
+    return {
+      open: d.open,
+      visible: getComputedStyle(d).visibility === 'visible',
+      transform: getComputedStyle(d).transform,
+      inViewport: r.top < window.innerHeight && r.bottom > 0 && r.left < window.innerWidth && r.right > 0,
+      width: Math.round(r.width)
+    };
+  });
+  await shoot(page, '37-register-drawer');
+
   await page.goto(BASE + 'decisions.html', { waitUntil: 'load' });
   await sleep(400);
   await shoot(page, '15-decisions');
@@ -237,6 +276,18 @@ async function main() {
     const el = document.activeElement;
     return { tag: el.tagName, cls: el.className, href: el.getAttribute('href') };
   });
+  await page.goto(BASE + 'chapter-03.html', { waitUntil: 'load' });
+  await sleep(400);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await sleep(500);
+  const chapterSkip = await page.evaluate(() => ({
+    hash: location.hash,
+    target: !!document.querySelector('#article'),
+    focusId: document.activeElement.id,
+    skipHref: (document.querySelector('.skip') || {}).getAttribute ? document.querySelector('.skip').getAttribute('href') : null
+  }));
+  await shoot(page, '39-chapter-skip');
   await ctx.close();
 
   // ---------- 3. reduced-motion ----------
@@ -258,6 +309,17 @@ async function main() {
     };
   });
   await shoot(rpage, '21-reduced-motion');
+  await rpage.goto(BASE + 'register.html#tbd-pwr-01', { waitUntil: 'load' });
+  await sleep(1700);
+  const reducedDrawer = await rpage.evaluate(() => {
+    const d = document.querySelector('#drawer');
+    return {
+      hash: location.hash,
+      open: !!d && d.open,
+      visible: !!d && getComputedStyle(d).visibility === 'visible',
+      isOpen: !!d && d.classList.contains('is-open')
+    };
+  });
   await rctx.close();
 
   // ---------- 4. no-gl ----------
@@ -324,6 +386,22 @@ async function main() {
   await mp.goto(BASE + 'register.html', { waitUntil: 'load' });
   await sleep(300);
   await shoot(mp, '31-m-register');
+  await mp.goto(BASE + 'register.html#tbd-aero-03', { waitUntil: 'load' });
+  await sleep(1700);
+  const deepMobile = await mp.evaluate(() => {
+    const d = document.querySelector('#drawer');
+    const r = d ? d.getBoundingClientRect() : null;
+    return {
+      hash: location.hash,
+      open: !!d && d.open,
+      isOpen: !!d && d.classList.contains('is-open'),
+      visible: !!d && getComputedStyle(d).visibility === 'visible',
+      active: (document.querySelector('.reg-row.is-active') || {}).dataset
+        ? document.querySelector('.reg-row.is-active').dataset.id : null,
+      inViewport: !!r && r.top < window.innerHeight && r.bottom > 0
+    };
+  });
+  await shoot(mp, '38-m-register-deeplink');
   await mp.goto(BASE + 'decisions.html', { waitUntil: 'load' });
   await sleep(300);
   await shoot(mp, '32-m-decisions');
@@ -347,6 +425,15 @@ async function main() {
   const consoleFail = allChecks.filter((c) => c.consoleErrors.length);
   const externalFail = allChecks.filter((c) => c.externalRequests || c.externalLinks);
   const budgetFail = budget ? budget.pages.filter((p) => p.over) : [];
+  const repairs = { drawerDesktop, drawerClosed, deepDesktop, deepMobile, chapterSkip, reducedDrawer };
+  const repairFailures = [
+    !drawerDesktop.open || !drawerDesktop.visible || !drawerDesktop.inViewport || drawerDesktop.transform !== 'none' ? 'drawer-1280' : '',
+    drawerClosed.open || drawerClosed.visible ? 'drawer-close' : '',
+    deepDesktop.hash !== '#tbd-pwr-01' || !deepDesktop.visible || deepDesktop.active !== 'TBD-PWR-01' ? 'deep-tbd-pwr-01' : '',
+    deepMobile.hash !== '#tbd-aero-03' || !deepMobile.visible || deepMobile.active !== 'TBD-AERO-03' ? 'deep-tbd-aero-03' : '',
+    chapterSkip.hash !== '#article' || chapterSkip.focusId !== 'article' ? 'chapter-skip' : '',
+    !reducedDrawer.open || !reducedDrawer.visible ? 'reduced-drawer' : ''
+  ].filter(Boolean);
   const summary = {
     pages: PAGES.length,
     viewports: [1280, 390],
@@ -355,13 +442,15 @@ async function main() {
     consoleFailures: consoleFail.length,
     externalFailures: externalFail.length,
     budgetFailures: budgetFail.length,
+    repairFailures,
     screenshots: shots.length,
     keyboard: kb,
     a11y,
     firstFocus,
     palette: { ...paletteState, closed: paletteClosed },
     reducedMotion: reduced,
-    noWebGL: nogl
+    noWebGL: nogl,
+    repairs
   };
   const report = {
     generatedAt: new Date().toISOString(),
@@ -376,13 +465,14 @@ async function main() {
     palette: { ...paletteState, closed: paletteClosed },
     reducedMotion: reduced,
     noWebGL: nogl,
+    repairs,
     consoleErrors: { desktop: err, reduced: rerr, noGL: nerr, mobile: merr },
     consoleWarnings: consoleNotes,
     screenshots: shots
   };
   fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 2));
   console.log(JSON.stringify(summary, null, 2));
-  if (overflowFail.length || consoleFail.length || externalFail.length || (budget && budgetFail.length)) {
+  if (overflowFail.length || consoleFail.length || externalFail.length || (budget && budgetFail.length) || repairFailures.length) {
     process.exitCode = 1;
   }
 }

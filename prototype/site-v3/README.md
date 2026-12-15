@@ -32,7 +32,7 @@
    风险图为 L×I 相对暴露分值，明确标注「非概率」。
 4. **补章**：第 2 / 4 / 5 / 7 / 8 章接入，连同 1 / 3 / 6 共 8 章；卷页、搜索分片、登记与决策页同步到 25 项决策。
 5. **按需加载与预算**：命令面板 / 移动目录拆成 `assets/b/palette.{js,css}`，首次打开才请求；
-   载入器只在首页打包；章页 JS 不再包含目录逻辑。单页 gzip 全部 ≤30 KiB（最大 29,926 B，约 29.2 KiB）。
+   载入器只在首页打包；章页 JS 不再包含目录逻辑。单页 gzip 全部 ≤30 KiB（最大 29,934 B，约 29.2 KiB）。
 
 ### 图版 → 章节
 
@@ -77,13 +77,21 @@ NODE_PATH=$(npm root -g) \
 node prototype/site-v3/tools/shoot.mjs
 ```
 
-产物在 `evidence/`：`report.json`、`budget.json`、35 张截图（1280 / 390 两套）。
+产物在 `evidence/`：`report.json`、`budget.json`、39 张截图（1280 / 390 两套）。
 当前结果：18 页 × 2 宽度 = 36 项检查，**0 溢出 / 0 console error / 0 外链 / 0 预算失败**；
 `Ctrl+K` 命令面板、`Ctrl+B` 收左栏、整机方向键、Esc 关闭均通过；Skip link 是首个焦点，图版链接可 Tab，图表为 `role="img"` 带文字摘要；
 `prefers-reduced-motion` 跳过载入器并直接显示正文；`--disable-webgl` 下隐藏 canvas、显示静态海报。
 
 预算（gzip / 页，含 HTML + 首屏 CSS + JS + favicon）：
-最大章页 29,926 B（`chapter-02`），首页 28,224 B；图版、图表、整机、命令面板资源不计入首屏。
+最大章页 29,934 B（`chapter-02`），首页 28,224 B；图版、图表、整机、命令面板资源不计入首屏。
+
+## 本轮缺陷修复
+
+1. **登记抽屉可见**：`openDrawer()` 增加 `.is-open`，关闭事件移除；CSS 增加 `dialog.drawer[open].is-open` 高优先级规则，覆盖 `@starting-style` 的 `translateX(102%)`。1280 右侧抽屉、390 底部 sheet 均可见，Esc 关闭后 `visibility:hidden`。
+2. **登记深链**：`writeURL()` 不再清空 `location.hash`；`deepLink()` 兼容 URL 编码，载入与 `hashchange` 时按 `#tbd-*` 找到条目、翻到所在页、开抽屉并高亮行。`#tbd-pwr-01`、`#tbd-aero-03` 的 hash、抽屉、高亮均保留。
+3. **章页 skip link**：8 个章页改为 `href="#article"`，正文 `article` 加 `tabindex="-1"`。Tab + Enter 后 hash 为 `#article`，焦点落在正文。
+
+回归结果见 `report.json` 的 `repairs` 字段：`repairFailures: []`；抽屉在 reduced-motion 下同样直接可见；`?no-gl=1` 仍显示静态海报；1280/390 无新增溢出。
 
 ## 资源与边界
 

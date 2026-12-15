@@ -2223,6 +2223,8 @@ dialog.drawer {
   transition: transform 0.42s var(--ease), overlay 0.42s allow-discrete, display 0.42s allow-discrete;
 }
 dialog.drawer[open] { transform: none; visibility: visible; }
+dialog.drawer[open].is-open,
+dialog.drawer.is-open { transform: none; visibility: visible; }
 dialog.drawer::backdrop { background: rgba(3, 4, 6, 0.66); backdrop-filter: blur(2px); }
 @starting-style {
   dialog.drawer[open] { transform: translateX(102%); }
@@ -2248,6 +2250,8 @@ body.review-on .ctx-block.review-only { display: block; }
     border-top: 1px solid var(--line);
     transform: translateY(102%);
   }
+  dialog.drawer[open].is-open,
+  dialog.drawer.is-open { transform: none; }
   .drawer-body { max-height: calc(86svh - 58px); }
 }
 
