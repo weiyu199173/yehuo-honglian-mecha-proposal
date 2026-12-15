@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BA-A 图表系统 · 质量 / 功率 / 成本 / 风险</title>
+<meta name="description" content="业火红莲 BA-A 外骨骼方案图表组件演示：质量、功率、成本、风险与功率流桑基图，纯 SVG、0 外链、暗场/纸面双主题。">
+<meta name="theme-color" content="#0B0D12">
+<link rel="stylesheet" href="charts.css">
+<style>
+  :root{
+    --bg:#0B0D12;--panel:#101319;--line:#242A34;--line2:#3A424F;
+    --ink:#F4F5F7;--ink2:#B6BCC6;--ink3:#8B9199;
+    --red:#FF3A24;--gold:#E0A526;--cyan:#37D3E8;--ok:#3FB27F;
+    --mono:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+    --sans:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7}
+  body.paper{--bg:#FBFAF8;--panel:#FFFFFF;--line:#E2E0DB;--line2:#CFCCC5;--ink:#16181D;--ink2:#4A505B;--ink3:#6B7280;--red:#C8102E;--gold:#8A5A00;--cyan:#0E6E8C;--ok:#1F7A55}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+  .top{position:sticky;top:0;z-index:10;background:rgba(11,13,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  body.paper .top{background:rgba(251,250,248,.9)}
+  .top .wrap{display:flex;align-items:center;gap:18px;height:58px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+  .brand svg{width:26px;height:26px}
+  .brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--ink3);font-weight:400}
+  .top nav{display:flex;gap:16px;margin-left:auto;font-size:12px;color:var(--ink3)}
+  .top nav a{color:var(--ink3)}
+  .top nav a:hover{color:var(--red)}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;
+    border:1px solid var(--line2);padding:3px 8px;color:var(--ink3);white-space:nowrap}
+  .chip i{width:6px;height:6px;background:var(--red);display:inline-block;border-radius:50%;box-shadow:0 0 8px var(--red)}
+  .hero{padding-top:56px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--red);margin:0 0 10px}
+  h1{font-size:clamp(30px,5vw,56px);line-height:1.06;letter-spacing:-.02em;margin:0 0 12px;font-weight:900}
+  .lede{max-width:760px;color:var(--ink2);font-size:15px;margin:0 0 18px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:10px;color:var(--ink3)}
+  .meta b{color:var(--ink2);font-weight:700}
+  main{padding:32px 0 64px}
+  section{margin:0 0 44px;scroll-margin-top:80px}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:0 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  h2{font-size:20px;margin:0;letter-spacing:.01em}
+  .sec-head .num{font-family:var(--mono);font-size:11px;color:var(--red)}
+  .sec-head p{margin:0;color:var(--ink3);font-size:11px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .grid.one{grid-template-columns:1fr}
+  .yh-chart{height:100%}
+  .yh-chart .yh-chart__body{flex:1}
+  .stack{display:grid;gap:18px;min-width:0}
+  .btn{font:inherit;font-size:11px;color:var(--ink2);background:transparent;border:1px solid var(--line2);padding:5px 10px;cursor:pointer}
+  .btn:hover{border-color:var(--red);color:var(--red)}
+  .btn:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .note{font-size:11px;color:var(--ink3);line-height:1.65}
+  .note b{color:var(--ink2)}
+  .swatches{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .swatches i{width:26px;height:14px;display:inline-block;border:1px solid var(--line2)}
+  .snippet{background:var(--panel);border:1px solid var(--line);padding:16px;overflow-x:auto;
+    font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--ink2);white-space:pre}
+  .snippet b{color:var(--cyan);font-weight:400}
+  footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--ink3);font-size:11px}
+  .h1br{display:none}
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    .top nav{display:none}
+    .hero{padding-top:36px;padding-bottom:22px}
+    .wrap{padding:0 16px}
+  }
+  @media (max-width:640px){
+    .top .wrap{height:54px;gap:10px}
+    .brand small{display:none}
+    .brand{font-size:14px}
+    .top .chip{display:none}
+    #theme{font-size:9px;padding:5px 7px;white-space:nowrap}
+    .hero h1{font-size:26px;line-height:1.18}
+    .h1br{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='12px';this.style.top='8px';this.style.background='#fff';this.style.color='#000';this.style.padding='6px 10px';this.style.zIndex='99'">跳到正文</a>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#C8102E" d="M2 58 L30 32 L52 32 L60 24 L68 32 L90 32 L118 58 L88 44 L32 44 Z M2 66 L30 92 L52 92 L60 100 L68 92 L90 92 L118 66 L88 76 L32 76 Z"/><path fill="#FF6A13" fill-rule="evenodd" d="M60 42 L74 60 L60 78 L46 60 Z M60 51 L63.5 60 L60 69 L56.5 60 Z"/><path fill="#FF6A13" d="M37 53 L44 60 L37 67 L30 60 Z M83 53 L90 60 L83 67 L76 60 Z"/></svg>
+      <span>业火红莲<small>BA-A / CHART SYSTEM</small></span>
+    </div>
+    <nav>
+      <a href="#mass">质量</a><a href="#power">功率</a><a href="#cost">成本</a><a href="#risk">风险</a><a href="#sankey">桑基</a><a href="#embed">嵌入</a>
+    </nav>
+    <span class="chip"><i></i>研究稿 · 未入基线</span>
+    <button class="btn" id="theme" type="button" aria-pressed="false">纸面 / 暗场</button>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <p class="kicker">BA-A / CHARTS / 0 EXTERNAL / PURE SVG</p>
+  <h1>图表组件：<br class="h1br">质量、功率、成本、风险</h1>
+  <p class="lede">同一套 VI 令牌，表格与柱状 / 曲线 / 区间 / 桑基四种图型。无 ECharts、无外部字体、无网络请求；暗场与纸面双主题，直接嵌入方案页。</p>
+  <div class="meta">
+    <span>整机 <b>127.0 kg</b>（典型 126–129）</span>
+    <span>能源 <b>3 kWh / 15 kg</b></span>
+    <span>热 <b>2.0 m² / 1.6 kW</b></span>
+    <span>行走 <b>0.9 kW</b></span>
+    <span>日期 <b>2026-12-15</b></span>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+
+  <section id="mass">
+    <div class="sec-head"><span class="num">01</span><h2>质量分配</h2><p>分项柱状 + 表格 · 127.0 kg = 45.0 + 66.0 + 16.0</p></div>
+    <div class="grid">
+      <div class="yh-chart" id="c-mass">
+        <div class="yh-chart__head">
+          <div class="yh-chart__title">整机质量分项</div>
+          <div class="yh-chart__sub">kg · 基准 127.0 · 包络 125–140</div>
+        </div>
+        <div class="yh-chart__legend">
+          <span class="yh-legend v"><i></i>V 已核 / 基线</span>
+          <span class="yh-legend e"><i></i>E 估算 / 待验证</span>
+          <span class="yh-legend"><i style="background:#E0A526"></i>能源 / 快拆为 V</span>
+        </div>
+        <div class="yh-chart__body" id="mass-bar"></div>
+        <div class="yh-chart__foot">余量 16.0 kg = 壳体 66.0 的 24.2%，落在 D-20 的 15–25%。</div>
+      </div>
+      <div class="yh-chart" id="mass-table-card">
+        <div class="yh-chart__head">
+          <div class="yh-chart__title">质量表</div>
+          <div class="yh-chart__sub">与柱状同源 · 可直接嵌入正文</div>
+        </div>
+        <div class="yh-chart__body" id="mass-table"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="power">
+    <div class="sec-head"><span class="num">02</span><h2>功率与续航</h2><p>曲线 + 柱状 + 表格 · 3 kWh / 2.7 kWh 可用</p></div>
+    <div class="grid">
+      <div class="yh-chart">
+        <div class="yh-chart__head"><div class="yh-chart__title">续航曲线</div><div class="yh-chart__sub">2.7 kWh ÷ 功率</div></div>
+        <div class="yh-chart__body" id="power-line"></div>
+        <div class="yh-chart__foot">待机 7.7 h · 工位 6.0 h · 行走 3.0 h · 奔跑 1.35 h；不含无线补能。</div>
+      </div>
+      <div class="yh-chart">
+        <div class="yh-chart__head"><div class="yh-chart__title">模式功率</div><div class="yh-chart__sub">kW · 峰值 6.0 kW / 5 s</div></div>
+        <div class="yh-chart__body" id="power-bar"></div>
+        <div class="yh-chart__foot">峰值 6 kW 由 3 kWh 电池 2C 放电提供；持续奔跑 2.0 kW 需液冷。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cost">
+    <div class="sec-head"><span class="num">03</span><h2>成本结构</h2><p>区间条 + 表格 · 万元 · 未询价，全部为 E</p></div>
+    <div class="grid">
+      <div class="yh-chart">
+        <div class="yh-chart__head"><div class="yh-chart__title">A 案 BOM 结构占比</div><div class="yh-chart__sub">% · 各项为区间估计，不严格加总</div></div>
+        <div class="yh-chart__body" id="cost-structure"></div>
+      </div>
+      <div class="yh-chart">
+        <div class="yh-chart__head"><div class="yh-chart__title">三案 BOM 区间</div><div class="yh-chart__sub">万元 · 样机 1–3 台</div></div>
+        <div class="yh-chart__body" id="cost-cases"></div>
+        <div class="yh-chart__foot">A 31–79 · B 71–152 · C 14–30；C 需 1,500–3,000 万元 NRE。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="risk">
+    <div class="sec-head"><span class="num">04</span><h2>风险暴露</h2><p>柱状 + 表格 · 暴露 = 可能性 × 影响（1–5）</p></div>
+    <div class="grid">
+      <div class="yh-chart">
+        <div class="yh-chart__head"><div class="yh-chart__title">风险暴露排序</div><div class="yh-chart__sub">分 · 评审用，非概率模型</div></div>
+        <div class="yh-chart__body" id="risk-bar"></div>
+      </div>
+      <div class="yh-chart">
+        <div class="yh-chart__head"><div class="yh-chart__title">风险与缓解</div><div class="yh-chart__sub">Top 8 · 来源 cost-01 / risks.yaml</div></div>
+        <div class="yh-chart__body" id="risk-table"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sankey">
+    <div class="sec-head"><span class="num">05</span><h2>功率流桑基</h2><p>行走 900 W · 机械 595 W · 废热 305 W</p></div>
+    <div class="grid one">
+      <div class="yh-chart">
+        <div class="yh-chart__head"><div class="yh-chart__title">行走工况能流</div><div class="yh-chart__sub">W · 电池 → 母线 → 驱动 / 算力 / 热管理 → 机械 / 废热</div></div>
+        <div class="yh-chart__body" id="sankey"></div>
+        <div class="yh-chart__foot">壳体无执行器：700 W 驱动功率经 5 点快拆盲插全部送往载体关节。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="embed">
+    <div class="sec-head"><span class="num">06</span><h2>嵌入方式</h2><p>三个本地文件，无构建、无依赖</p></div>
+    <div class="snippet">&lt;link rel="stylesheet" href="charts/charts.css"&gt;
+&lt;script src="charts/chart-data.js"&gt;&lt;/script&gt;
+&lt;script src="charts/charts.js"&gt;&lt;/script&gt;
+
+&lt;div class="yh-chart"&gt;
+  &lt;div class="yh-chart__head"&gt;&lt;div class="yh-chart__title"&gt;整机质量分项&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="yh-chart__body" id="mass-bar"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  <b>YHCharts.mount</b>(document.getElementById('mass-bar'), {
+    type:'bar', unit:'kg', max:130, total:127,
+    items: YH_DATA.mass.items
+  });
+&lt;/script&gt;</div>
+    <p class="note" style="margin-top:14px">图表只读取容器宽度并重绘，无全局布局依赖；深色页用默认令牌，纸面页给 <b>.yh-chart[data-theme="paper"]</b> 即可。表格与图共用同一份数据，避免图文不一致。</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 6px">业火红莲 · BA-A 外骨骼方案册 / 图表组件 v0.1 · 2026-12-15 · 视觉设计线</p>
+    <p style="margin:0">数据性质：V = BA-A 基线或可直接复算；E = 工程估算，待验证。成本未询价，风险分为评审用相对分值。0 外部请求；不提交、不 push、不发布。</p>
+  </div>
+</footer>
+
+<script src="chart-data.js"></script>
+<script src="charts.js"></script>
+<script>
+(function () {
+  var D = window.YH_DATA, specs = [];
+  var params = new URLSearchParams(location.search);
+  var only = params.get('only');
+  var paperParam = params.get('theme') === 'paper';
+  if (paperParam) {
+    document.body.classList.add('paper');
+    document.querySelectorAll('.yh-chart').forEach(function (el) { el.setAttribute('data-theme', 'paper'); });
+  }
+  if (only) {
+    document.querySelectorAll('main section').forEach(function (sec) { if (sec.id !== only) sec.remove(); });
+    var hero = document.querySelector('.hero'); if (hero) hero.style.display = 'none';
+  }
+  function reg(id, spec) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    specs.push({ el: el, spec: spec });
+    YHCharts.mount(el, spec);
+  }
+  var massNotes = {
+    "载体": "公开 35–69 kg", "承力框架": "7075-T6 + CFRP", "防护 / 蒙皮": "必需档",
+    "能源 3 kWh": "200 Wh/kg", "热管理": "冷板 / 风道", "算力 / 感知": "Orin NX",
+    "任务载荷": "单工具", "5 点快拆": "含盲插", "未分配余量": "24.2%"
+  };
+  reg('mass-bar', { type: 'bar', unit: 'kg', max: 128, total: 127, items: D.mass.items });
+  reg('mass-table', {
+    type: 'table', caption: '整机质量分项（kg）',
+    columns: [{ key: 'name', label: '分项' }, { key: 'value', label: 'kg', num: true }, { key: 'status', label: '档', status: true }, { key: 'note', label: '依据' }],
+    rows: D.mass.items.map(function (d) { return { name: d.label, value: d.value.toFixed(1), status: d.status, note: massNotes[d.label] }; }),
+    foot: { name: '合计', value: '127.0', status: 'V', note: '45.0 + 66.0 + 16.0' }
+  });
+  reg('power-line', {
+    type: 'line', points: D.power.points, xMax: 2.0, yMax: 10,
+    xLabel: '功率 kW', yLabel: '续航 h', xUnit: 'kW',
+    note: '2.7 kWh 可用（3 kWh × 90% DoD）'
+  });
+  reg('power-bar', {
+    type: 'bar', unit: 'kW', max: 8,
+    items: D.power.modes.map(function (m) { return { label: m.label, value: m.value, status: 'E', color: m.label === '行走' ? 'cyan' : m.label === '奔跑' ? 'gold' : 'slate' }; }).concat([{ label: '峰值 5 s', value: 6.0, status: 'E', color: 'ember' }])
+  });
+  reg('cost-structure', { type: 'range', unit: '%', max: 40, items: D.cost.structure });
+  reg('cost-cases', {
+    type: 'range', unit: '万元', max: 160,
+    items: D.cost.cases.map(function (c) { return { label: c.label, min: c.min, max: c.max }; })
+  });
+  reg('risk-bar', {
+    type: 'bar', unit: '分', max: 24, labelWidth: 168,
+    items: D.risks.map(function (r) {
+      var s = r.l * r.i;
+      return { label: r.label, value: s, status: 'E', color: s >= 20 ? 'ember' : s >= 15 ? 'flame' : 'gold' };
+    }).sort(function (a, b) { return b.value - a.value; })
+  });
+  reg('risk-table', {
+    type: 'table', caption: '风险暴露与缓解（1–5 × 1–5）',
+    columns: [{ key: 'id', label: 'ID', id: true }, { key: 'label', label: '风险' }, { key: 'score', label: '暴露', num: true }, { key: 'mitigation', label: '缓解' }],
+    rows: D.risks.map(function (r) { return { id: r.id, label: r.label, score: r.l * r.i, mitigation: r.mitigation }; })
+      .sort(function (a, b) { return b.score - a.score; })
+  });
+  reg('sankey', { type: 'sankey', nodes: D.sankey.nodes, links: D.sankey.links });
+
+  var btn = document.getElementById('theme');
+  btn.addEventListener('click', function () {
+    var paper = !document.body.classList.contains('paper');
+    document.body.classList.toggle('paper', paper);
+    btn.setAttribute('aria-pressed', paper ? 'true' : 'false');
+    specs.forEach(function (s) {
+      s.el.setAttribute('data-theme', paper ? 'paper' : '');
+    });
+    window.requestAnimationFrame(function () {
+      specs.forEach(function (s) { YHCharts.mount(s.el, s.spec); });
+    });
+  });
+})();
+</script>
+</body>
+</html>

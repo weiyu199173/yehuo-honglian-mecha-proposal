@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "name": "BA-A 外骨骼设计图版 · 事实基线",
+    "version": "0.1",
+    "date": "2026-12-15",
+    "owner": "视觉设计线",
+    "status": "研究稿 / 未入基线",
+    "scope": "只服务 state/research/visual/ 与 prototype/model-3d/，不改共享 YAML、index.html、assets/",
+    "source_of_truth": [
+      "BA-A 任务基线（父任务给定，2026-12-15）",
+      "state/research/Q18-02.md（质量分项口径）",
+      "state/research/power/power-01.md（3 kWh / 1.6 kW 热 / 功率模式）",
+      "state/research/control/control-01.md（控制分层与环路）",
+      "state/research/cost/cost-01.md（BOM 与成本结构）",
+      "src/content/risks.yaml 与 state/research/cost/cost-01.md 风险表"
+    ],
+    "status_rule": {
+      "verified": "V：BA-A 基线给定，或由基线数值按物理/几何关系直接推出并可复算；不等于第三方独立复核",
+      "estimate": "E：工程估算或按公开量级推算，待样机/台架/询价验证；不得当定值引用"
+    }
+  },
+
+  "baseline": {
+    "mass": {
+      "typical": { "min": 126, "max": 129, "unit": "kg", "status": "verified", "note": "整机典型质量区间（BA-A）" },
+      "envelope": { "min": 125, "max": 140, "unit": "kg", "status": "verified", "note": "包络；140 为单一硬上限（暂定，待评审）" },
+      "point": { "value": 127.0, "unit": "kg", "status": "verified", "note": "图版与图表的基准点，落在典型区间内" }
+    },
+    "shell_actuators": { "value": 0, "unit": "个", "status": "verified", "note": "壳体不设独立执行器；关节运动全部由载体提供" },
+    "interface": {
+      "cones": { "value": 3, "unit": "处", "status": "verified", "note": "锥面承力：轴向 + 弯矩" },
+      "pins": { "value": 2, "unit": "处", "status": "verified", "note": "锥销定位" },
+      "anti_error": { "value": 1, "unit": "处", "status": "verified", "note": "防错：唯一角向" },
+      "quick_release_points": { "value": 5, "unit": "点", "status": "verified", "note": "5 点快拆" },
+      "quick_release_mass": { "value": 7.0, "unit": "kg", "status": "verified", "note": "5 点快拆总成质量（含法兰/销/锁/盲插）" }
+    },
+    "energy": {
+      "mass": { "value": 15.0, "unit": "kg", "status": "verified" },
+      "capacity": { "value": 3.0, "unit": "kWh", "status": "verified" },
+      "pack_specific": { "value": 200, "unit": "Wh/kg", "status": "verified", "note": "3000 Wh ÷ 15 kg，派生值" },
+      "usable_dod": { "value": 0.9, "unit": "—", "status": "estimate", "note": "放电深度按 90% 计" }
+    },
+    "torque": {
+      "walk": {
+        "value": [330, 290, 350],
+        "unit": "N·m",
+        "order": ["髋", "膝", "踝"],
+        "status": "verified",
+        "note": "BA-A 行走关节扭矩；顺序按基线默认映射，若定义不同只改此字段"
+      }
+    },
+    "thermal": {
+      "area": { "value": 2.0, "unit": "m²", "status": "verified" },
+      "natural": { "value": 440, "unit": "W", "status": "verified", "note": "自然对流排热能力" },
+      "walking": { "value": 880, "unit": "W", "status": "verified", "note": "行走强化对流排热能力" },
+      "liquid_threshold": { "value": 1600, "unit": "W", "status": "verified", "note": "1.6 kW 及以上需液冷" },
+      "flux": { "value": [220, 440, 800], "unit": "W/m²", "status": "verified", "note": "440/2.0、880/2.0、1600/2.0，派生值" }
+    },
+    "power": {
+      "bus_voltage": { "value": 60, "unit": "V", "status": "estimate", "note": "S-A 低压母线口径" },
+      "peak": { "value": 6.0, "unit": "kW", "status": "estimate", "note": "奔跑/瞬时峰值，持续 5 s 量级" },
+      "modes": [
+        { "id": "standby", "label": "待机", "kw": 0.35, "status": "estimate" },
+        { "id": "station", "label": "工位精细操作", "kw": 0.45, "status": "estimate" },
+        { "id": "walk", "label": "行走 1.2 m/s", "kw": 0.9, "status": "estimate" },
+        { "id": "run", "label": "奔跑 3 m/s（平均）", "kw": 2.0, "status": "estimate" }
+      ]
+    }
+  },
+
+  "mass": {
+    "carrier": { "value": 45.0, "unit": "kg", "status": "estimate", "note": "外购人形载体基准（公开规格 35–69，待实测复核）" },
+    "items": [
+      { "id": "carrier", "label": "载体（内嵌人形）", "value": 45.0, "status": "estimate", "color": "steel" },
+      { "id": "frame", "label": "承力框架", "value": 16.0, "status": "estimate", "color": "silver" },
+      { "id": "protection", "label": "防护 / 蒙皮", "value": 12.0, "status": "estimate", "color": "slate" },
+      { "id": "energy", "label": "能源 3 kWh", "value": 15.0, "status": "verified", "color": "gold" },
+      { "id": "thermal", "label": "热管理", "value": 5.5, "status": "estimate", "color": "flame" },
+      { "id": "compute", "label": "算力 / 感知", "value": 4.5, "status": "estimate", "color": "cyan" },
+      { "id": "payload", "label": "任务载荷 / 工具", "value": 6.0, "status": "estimate", "color": "violet" },
+      { "id": "quickrelease", "label": "5 点快拆", "value": 7.0, "status": "verified", "color": "ember" },
+      { "id": "margin", "label": "未分配余量", "value": 16.0, "status": "estimate", "color": "muted" }
+    ],
+    "rollup": {
+      "shell": { "value": 66.0, "unit": "kg", "status": "estimate", "note": "框架+防护+能源+热+算力+载荷+快拆" },
+      "margin_ratio": { "value": 0.242, "unit": "—", "status": "estimate", "note": "16.0 / 66.0；D-20 要求 15–25%" },
+      "total": { "value": 127.0, "unit": "kg", "status": "verified", "note": "45 + 66 + 16" }
+    },
+    "option_stack": [
+      { "id": "dual_tool", "label": "双工具 / 专用末端", "value": 4.0, "status": "estimate" },
+      { "id": "protection_plus", "label": "防护期望档", "value": 4.0, "status": "estimate" },
+      { "id": "station_power", "label": "工位受能口", "value": 2.0, "status": "estimate" },
+      { "id": "run_reserve", "label": "结构预留（不含奔跑增强）", "value": 3.0, "status": "estimate" }
+    ],
+    "sensitivity": {
+      "carrier_min": 35,
+      "carrier_max": 69,
+      "total_min": 117,
+      "total_max": 151,
+      "max_carrier_at_140": 58,
+      "status": "verified",
+      "note": "其余分项与余量不变时，整机 = 载体 + 66 + 16；140 上限对应载体 ≤58 kg"
+    },
+    "loads": {
+      "weight_kn": { "value": 1.25, "unit": "kN", "status": "verified", "note": "127 kg × 9.81" },
+      "single_side_design_kn": { "value": 3.1, "unit": "kN", "status": "estimate", "note": "动载系数 2.5 × 单支撑包络" },
+      "root_moment_knm": { "value": 0.47, "unit": "kN·m", "status": "estimate", "note": "0.15 m 背侧偏置 × 3.1 kN" }
+    }
+  },
+
+  "power_flow": {
+    "walk_input_w": 900,
+    "nodes": [
+      { "id": "battery", "label": "电池 3 kWh", "w": 900, "status": "estimate" },
+      { "id": "bus", "label": "60 V 母线", "w": 880, "status": "estimate" },
+      { "id": "drive", "label": "载体关节驱动", "w": 700, "status": "estimate" },
+      { "id": "compute", "label": "算力 / 感知", "w": 100, "status": "estimate" },
+      { "id": "thermal", "label": "热管理泵 / 风", "w": 80, "status": "estimate" },
+      { "id": "mech", "label": "机械输出", "w": 595, "status": "estimate" },
+      { "id": "heat", "label": "废热", "w": 305, "status": "estimate" }
+    ],
+    "links": [
+      { "source": "battery", "target": "bus", "w": 880, "status": "estimate" },
+      { "source": "battery", "target": "heat", "w": 20, "status": "estimate" },
+      { "source": "bus", "target": "drive", "w": 700, "status": "estimate" },
+      { "source": "bus", "target": "compute", "w": 100, "status": "estimate" },
+      { "source": "bus", "target": "thermal", "w": 80, "status": "estimate" },
+      { "source": "drive", "target": "mech", "w": 595, "status": "estimate" },
+      { "source": "drive", "target": "heat", "w": 105, "status": "estimate" },
+      { "source": "compute", "target": "heat", "w": 100, "status": "estimate" },
+      { "source": "thermal", "target": "heat", "w": 80, "status": "estimate" }
+    ],
+    "endurance_h": [
+      { "id": "standby", "label": "待机", "kw": 0.35, "h": 7.7 },
+      { "id": "station", "label": "工位", "kw": 0.45, "h": 6.0 },
+      { "id": "walk", "label": "行走", "kw": 0.9, "h": 3.0 },
+      { "id": "run", "label": "奔跑", "kw": 2.0, "h": 1.35 }
+    ],
+    "derived": {
+      "usable_kwh": 2.7,
+      "peak_current_a": 100,
+      "status": "verified"
+    }
+  },
+
+  "thermal_loads": [
+    { "id": "standby", "label": "待机", "w": 120, "status": "estimate" },
+    { "id": "station", "label": "工位", "w": 260, "status": "estimate" },
+    { "id": "walk", "label": "行走", "w": 305, "status": "estimate" },
+    { "id": "run", "label": "奔跑（平均）", "w": 1100, "status": "estimate" },
+    { "id": "peak", "label": "峰值 / 快充", "w": 1600, "status": "verified" }
+  ],
+
+  "control": {
+    "no_shell_actuator": { "value": true, "status": "verified" },
+    "layers": [
+      { "id": "safety", "label": "安全层", "detail": "独立 MCU · 双通道急停 · STO · 抱闸 · 看门狗", "rate": "<10 ms", "status": "estimate" },
+      { "id": "realtime", "label": "实时层", "detail": "状态估计 1 kHz · EtherCAT 1 kHz · WBC 500 Hz", "rate": "1 ms", "status": "estimate" },
+      { "id": "motion", "label": "运动层", "detail": "MPC 100 Hz · 阻抗 500 Hz · 步态", "rate": "10 ms", "status": "estimate" },
+      { "id": "smart", "label": "智能层", "detail": "Orin NX 100 TOPS · 感知 15–30 Hz", "rate": "33–66 ms", "status": "verified" },
+      { "id": "task", "label": "任务 / HMI", "detail": "遥操作 · 行为树 · 语音 / 头盔", "rate": "10–50 Hz", "status": "estimate" }
+    ],
+    "hardware": [
+      { "id": "orin", "label": "Jetson Orin NX 16GB", "value": "100 TOPS / 10–25 W", "status": "verified" },
+      { "id": "mcu", "label": "STM32H743 ×2", "value": "480 MHz / 实时 + 安全", "status": "verified" },
+      { "id": "bus", "label": "EtherCAT + CAN FD", "value": "1 kHz / 5 Mbit/s", "status": "verified" },
+      { "id": "foc", "label": "关节驱动 FOC", "value": "20 kHz", "status": "verified" }
+    ],
+    "degrade": [
+      { "id": "d1", "trigger": "主算力失效", "action": "实时层接管，站立/阻尼，抱闸待命", "time": "<10 ms" },
+      { "id": "d2", "trigger": "通信丢失", "action": "本地阻抗 + 零力脱开，禁止新任务", "time": "1 周期" },
+      { "id": "d3", "trigger": "急停 / 失电", "action": "STO + 抱闸，重力自锁", "time": "<10 ms" }
+    ]
+  },
+
+  "cost": {
+    "bom": { "min": 31.0, "max": 79.1, "unit": "万元", "status": "estimate" },
+    "first_unit": { "min": 49, "max": 137, "unit": "万元", "status": "estimate" },
+    "nre": { "min": 30, "max": 90, "unit": "万元", "status": "estimate" },
+    "structure": [
+      { "id": "carrier", "label": "载体", "min": 30, "max": 35, "status": "estimate" },
+      { "id": "quickrelease", "label": "快拆接口", "min": 8, "max": 20, "status": "estimate" },
+      { "id": "joint", "label": "关节 / 执行器", "min": 5, "max": 8, "status": "estimate" },
+      { "id": "structure", "label": "结构 / 复材", "min": 13, "max": 18, "status": "estimate" },
+      { "id": "energy", "label": "能源", "min": 2, "max": 4, "status": "estimate" },
+      { "id": "sense", "label": "感知 / 算力", "min": 11, "max": 15, "status": "estimate" },
+      { "id": "helmet", "label": "头盔", "min": 6, "max": 9, "status": "estimate" },
+      { "id": "thermal", "label": "热 / 线束 / 防护", "min": 7, "max": 10, "status": "estimate" },
+      { "id": "tool", "label": "末端 / 工具", "min": 3, "max": 5, "status": "estimate" },
+      { "id": "std", "label": "标准件 / 辅材", "min": 1, "max": 3, "status": "estimate" }
+    ],
+    "cases": [
+      { "id": "A", "label": "A 可行性", "bom": [31.0, 79.1], "first": [49, 137], "nre": [30, 90], "status": "estimate" },
+      { "id": "B", "label": "B 突破", "bom": [71, 152], "first": [142, 330], "nre": [100, 220], "status": "estimate" },
+      { "id": "C", "label": "C 猜想", "bom": [14, 30], "first": [18, 42], "nre": [1500, 3000], "status": "estimate" }
+    ]
+  },
+
+  "risks": [
+    { "id": "R-C02", "label": "载体价格口径错误", "likelihood": 4, "impact": 5, "status": "estimate", "mitigation": "按 2026 公开价重算 + 询价" },
+    { "id": "R-PLAT", "label": "平台接口封闭（1 kHz / 力矩模式）", "likelihood": 4, "impact": 5, "status": "estimate", "mitigation": "选型前索取 SDK 与接口清单，合同约定" },
+    { "id": "R-THERM", "label": "1.6 kW 热负荷触顶", "likelihood": 4, "impact": 4, "status": "estimate", "mitigation": "液冷 + 工位对接；降额策略" },
+    { "id": "R-C04", "label": "整机质量超 140 kg", "likelihood": 3, "impact": 5, "status": "estimate", "mitigation": "锁定载体 ≤58 kg；余量口径定稿" },
+    { "id": "R-C17", "label": "B 案超预算", "likelihood": 3, "impact": 5, "status": "estimate", "mitigation": "分阶段投入；奔跑二期立项" },
+    { "id": "R-QR", "label": "快拆精度 ↔ 质量/成本取舍", "likelihood": 3, "impact": 4, "status": "estimate", "mitigation": "2 锥销 + 端面方案；1 万次插拔试验" },
+    { "id": "R-C13", "label": "无线输电成本 / 安全", "likelihood": 3, "impact": 4, "status": "estimate", "mitigation": "工位侧受能；首版仅预留接口" },
+    { "id": "R-CERT", "label": "认证与合规缺口", "likelihood": 3, "impact": 4, "status": "estimate", "mitigation": "提前做认证路径与预算" }
+  ]
+}
