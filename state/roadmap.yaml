@@ -1,6 +1,6 @@
 meta:
   project: 业火红莲 · 决胜未来（多功能用途可穿戴全封闭式外骨骼机甲）
-  current_version: v2.2
+  current_version: v2.3
   route: C（内嵌机器人载体 + 模块化外挂机甲壳体，D-01 已决）
   protocol: WORKFLOW.md
   last_updated: 2026-12-15
@@ -103,7 +103,7 @@ queue:
   type: decision
   priority: P0
   round: 3
-  status: pending
+  status: done
   depends_on:
   - W-04
   - W-10
@@ -114,12 +114,13 @@ queue:
   - src/content/chapters/ch1.yaml
   done_when: 1.3 第一版样机目标改为可测量指标
   note: 速度项的验收阈值依赖 W-12 的奔跑结论，故加依赖 W-12（工作假设 H-06）；否则验收表会留空项。
+  result: 1.3 已按 BA-A 基线改为可测验收表（质量 125–140 kg、行走 1.2 m/s、续航 ≥2 h、扭矩 330/290/350 N·m、热限 20–25 min@40 ℃、快拆 ≤5 min、直接成本 28.2–63.5 万元 + NRE 30–90 万元单列）；首版不跑。Q18-10 的验收口径正式答复与 D-03 交付边界仍待用户确认。
 - id: W-12
   title: 奔跑能力实现路径评审（自研下肢 / 定制平台 / 降低目标 / 上调上限）
   type: decision
   priority: P0
   round: 3
-  status: in_progress
+  status: done
   depends_on:
   - W-04
   - W-10
@@ -132,6 +133,7 @@ queue:
   - state/research/Q18-02.md
   done_when: 奔跑实现路径与预算影响已确认，RD-18 速度指标与质量预算口径一致
   note: 队列前置说明（2026-12-15）：W-12 阻塞下一轮验收基线 W-06，影响面大于 W-11（只阻塞 TBD-RD18-11…14），故按影响面前移。状态改 in_progress；四选项对比与推荐见 state/research/Q18-11.md（建议稿·待评审）。不改 D-18 / D-11，冲突只列选项。
+  result: 按 Q18-11 A 案收口：首版维持 140 kg 上限、BA-A 不跑；奔跑转 BA-B 变型单独立项（B-1 定制下肢 145–159 kg / B-2 自研下肢 165–180 kg），另立上限与验收线，不占首版质量与预算。D-25 已立；D-11 / D-18 原文未改。
 - id: W-07
   title: 剩余需求缺口评审（G-03…G-14）
   type: review
@@ -213,9 +215,12 @@ queue:
   question_refs:
   - Q18-08
   refs:
-  - state/research/Q18-08.md
+  - state/research/Q18-08.md（待补占位，2026-12-15 登记）
+  - state/research/cost/cost-01.md
+  - state/research/cost/cost-02.md
   - src/register/RD18
   done_when: 给出分模块成本预算与样机 / 量产两套量级，写入 state/research/Q18-08.md
+  note: Q18-08.md 原缺失，已建占位并登记；正式结论回填前，成本数字以 cost-01 / cost-02 为准。
 - id: W-14
   title: D-02 动力架构 18 项关键指标目标值（峰值功率、能量密度、扭矩密度、切换时延等）
   type: decision
@@ -237,7 +242,7 @@ queue:
   type: decision
   priority: P0
   round: 4
-  status: pending
+  status: in_progress
   depends_on:
   - W-10
   - W-12
@@ -250,6 +255,7 @@ queue:
     明确 WebGL 渲染栈、构建管线、性能预算与降级阶梯，并签字进入 G4
   note: 站点定位已由用户定为商业级呈现站点（非内部评审册），单页/多页不做预设；编号 W-15，W-14 保留给 D-02
     动力架构（W-10 关联），不得占用。
+  review: v2.3 基线收口后启动形态评审：W-10 / W-12 已收口，1.7 的 BA-A 基线可作为正文内容与性能预算的输入；W-11 无线输电定位仍待决，只影响受能模块展示，不改变单页 / 多页 / 混合三案。待 IA / AT 技术线结论与 W-11 后定案。
 research:
 - id: Q17-03
   file: state/research/Q17-03.md

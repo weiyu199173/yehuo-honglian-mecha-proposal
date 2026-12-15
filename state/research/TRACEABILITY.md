@@ -62,7 +62,7 @@
 | 19 | 风险有**条目级**关联 | **0 / 26** | 没有一条挂到具体 TBD |
 | 20 | 研究被正文引用 | **2 处 / 18 份** | WPT-01、Q18-02（均在 ch2） |
 | 21 | 工作项有研究产物 | 4 / 15 | W-09、W-10、W-12、W-13 |
-| 22 | 工作项 `refs` 路径失效 | **1 处** | W-13 → `state/research/Q18-08.md` 不存在 |
+| 22 | 工作项 `refs` 路径失效 | **0 处（1 处已建占位）** | W-13 → `state/research/Q18-08.md` 曾不存在；2026-12-15 已建占位并标"待补" |
 
 **读法**：第 2 行看起来"100% 有归属"，第 3–6 行说明**这个 100% 是章级的**；第 7–13 行说明"有归属"不等于"有人负责、有决策托底"。**真正的断点在 8、10、11–13、15–16、19–22**。
 
@@ -182,11 +182,11 @@
 | W-10 | done | W-02 | Q18-02 | ✓ | ✓（与 structure-02 差 4 kg） |
 | W-11 | pending | W-02 | WPT-01 | ✓ | 部分（"需突破"已写） |
 | W-12 | in_progress | W-04/10 | Q18-11 | ✓ | ✗（"转 W-12 处置"） |
-| W-13 | pending | W-05 | **Q18-08.md 不存在** | **✗** | ✗ |
+| W-13 | pending | W-05 | **Q18-08.md 待补占位**（实际依据 cost-01/02） | **✓（占位）** | ✗ |
 | W-14 | pending | W-02/10 | power-01（已有 18 项建议值） | ✓ | ✗（3.1.10 全占位） |
 | W-15 | pending | W-10/11/12 | AT-ia / AT-visual / ux-spec-v2 | ✓ | 不适用 |
 
-断点：**W-13 的 `refs` 指向不存在的 `state/research/Q18-08.md`**（【实测】`os.path.exists` 返回 False）；实际成本结论在 `cost/cost-01.md` 与 `cost/cost-02.md`。这不影响结论有效性，但会让"按 refs 找依据"的流程空转。
+断点：**W-13 的 `refs` 曾指向不存在的 `state/research/Q18-08.md`**（2026-12-15 复测 `os.path.exists` 返回 False）；已建同名占位并标"待补"，占位文件不含新数据，实际成本结论仍在 `cost/cost-01.md` 与 `cost/cost-02.md`。W-13 完成前引用成本一律以这两份为准。
 
 ---
 
@@ -287,7 +287,7 @@
 | 决策覆盖 | 解析 `decisions.yaml` 的 `blocks`：显式 `TBD-*` + 组级（RDxx / ARCH / PWR / PROC / REQ）+ "全部 P0"，得 231 条 |
 | 正文引用 | 正则 `(?<![A-Za-z])D-\d\d(?![0-9])` 扫 `src/content/chapters/*.yaml`，排除 `RD-xx` |
 | 研究覆盖 | 18 份研究正文的 `TBD-*`（含 `01…62` 区间展开）→ 116 条 |
-| refs 有效性 | 逐条 `os.path.exists`，W-13 的 `state/research/Q18-08.md` 为 False |
+| refs 有效性 | 逐条 `os.path.exists`；W-13 的 `state/research/Q18-08.md` 曾为 False，2026-12-15 已建占位（待补） |
 | 锚点 | 解析 `index.html`：664 唯一 id、504 页内链接、38 死链 |
 
 来源档位：本文件所有数字为【实测】；`AT-ia.md` 的页高/屏位、【引用】共享目录的 `ux-spec-v2.md` / `control-02.md` / `cost-02.md` / `structure-02.md` 均为建议稿，未进入主干基线。
