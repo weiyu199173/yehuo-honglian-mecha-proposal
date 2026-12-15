@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>业火红莲 · 方案册 v2</title>
+<meta name="description" content="业火红莲·决胜未来，多功能用途可穿戴全封闭式外骨骼机甲总体方案册（v2.2）。AT 体验语言多页原型：镜头索引、章页三栏、登记控制台与台账。">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduce-motion');
+  }
+</script>
+</head>
+<body data-page="home">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="正在加载方案册">
+  <div class="loader-top">
+    <span class="l-brand">YEHOU HONGLIAN / MK-7</span>
+    <span>PROPOSAL V2.2 · 2026-12-15 · SHEET 00</span>
+  </div>
+  <div class="loader-core">
+    <div>
+      <p class="loader-stage" id="load-stage">初始化渲染器</p>
+      <div class="loader-glyphs" id="load-glyphs" aria-hidden="true"></div>
+    </div>
+    <div class="loader-readout" aria-hidden="true">
+      <span class="loader-num" id="load-num">000</span>
+      <span class="loader-pct">%</span>
+    </div>
+    <button class="loader-enter" id="load-enter" type="button">进入方案册 <span>ESC 跳过</span></button>
+    <div class="loader-bar" aria-hidden="true"><i id="load-bar"></i></div>
+  </div>
+  <svg class="loader-sigil" viewBox="0 0 200 200" aria-hidden="true">
+    <defs>
+      <g id="petal">
+        <path d="M100 100 C 76 74, 76 36, 100 12 C 124 36, 124 74, 100 100" fill="none" stroke="currentColor" stroke-width="0.8"/>
+      </g>
+    </defs>
+    <g class="spin" opacity=".4">
+      <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="1 7"/>
+      <circle cx="100" cy="100" r="72" fill="none" stroke="currentColor" stroke-width="0.4" stroke-dasharray="26 12 2 12"/>
+    </g>
+    <g class="spin-rev" opacity=".7">
+      <use href="#petal"/><use href="#petal" transform="rotate(45 100 100)"/>
+      <use href="#petal" transform="rotate(90 100 100)"/><use href="#petal" transform="rotate(135 100 100)"/>
+      <use href="#petal" transform="rotate(180 100 100)"/><use href="#petal" transform="rotate(225 100 100)"/>
+      <use href="#petal" transform="rotate(270 100 100)"/><use href="#petal" transform="rotate(315 100 100)"/>
+    </g>
+    <circle cx="100" cy="100" r="8" fill="none" stroke="currentColor" stroke-width="0.8"/>
+    <circle cx="100" cy="100" r="2" fill="currentColor"/>
+  </svg>
+</div>
+
+<div class="stage" aria-hidden="true">
+  <canvas id="gl"></canvas>
+  <div class="stage-poster">
+    <div class="poster-grid"></div>
+    <svg viewBox="0 0 600 600" role="img" aria-label="业火红莲线稿：八瓣莲花、档案环与刻度">
+      <g fill="none" stroke="#ff3b30" stroke-width="0.7" opacity=".65">
+        <circle cx="300" cy="300" r="254" stroke-dasharray="1 9"/>
+        <circle cx="300" cy="300" r="212" stroke-dasharray="42 12 2 12"/>
+        <circle cx="300" cy="300" r="118" opacity=".4"/>
+      </g>
+      <g fill="none" stroke="#d9dde3" stroke-width="0.65" opacity=".5">
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(45 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(90 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(135 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(180 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(225 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(270 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(315 300 300)"/>
+        <circle cx="300" cy="300" r="14"/>
+        <path d="M300 18 V 68 M300 532 V 582 M18 300 H 68 M532 300 H 582"/>
+      </g>
+      <g fill="#ff3b30" opacity=".7">
+        <circle cx="300" cy="300" r="2.4"/>
+        <circle cx="300" cy="96" r="1.6"/><circle cx="300" cy="504" r="1.6"/>
+        <circle cx="96" cy="300" r="1.6"/><circle cx="504" cy="300" r="1.6"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="read-bar" id="read-bar" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html" data-nav aria-label="业火红莲 · 返回首页">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.1">
+        <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+        <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+        <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+        <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+        <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+      </g>
+      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+    </svg>
+    <span class="brand-txt"><b>业火红莲</b><em>YEHOU HONGLIAN · V2.2</em></span>
+  </a>
+
+  <nav class="topnav" aria-label="主导航">
+    <a href="index.html" data-nav aria-current="page">首页</a>
+    <a href="chapter.html" data-nav>章页</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="cmd-btn" type="button" data-cmd aria-label="打开快速索引，快捷键 Ctrl 或 Command 加 K">
+      索引 <span class="kbd">⌘K</span>
+    </button>
+    <div class="progress-ring" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ring">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><circle id="ring-fill" cx="19" cy="19" r="17.5"/></svg>
+      <span id="ring-pct">0%</span>
+    </div>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-haspopup="dialog" aria-label="打开目录">≡</button>
+  </div>
+</header>
+
+<main class="main" id="main">
+
+  <section class="hero" data-shot="0" aria-labelledby="hero-title">
+    <div class="hero-head">
+      <span class="annot">总体方案册 / PROPOSAL · REV.C</span>
+      <span class="annot">SHEET 00 — 10 个镜头中的 3 个 / 2026-12</span>
+    </div>
+
+    <p class="kicker reveal" style="--i:0">多功能用途可穿戴全封闭式外骨骼机甲</p>
+    <h1 class="hero-title reveal" id="hero-title" style="--delay:80">
+      <span class="line">业火</span>
+      <span class="line outline">红莲</span>
+    </h1>
+    <p class="hero-sub reveal">决胜未来 · 路线 C · 内嵌机器人载体 + 模块化壳体</p>
+
+    <div class="hero-grid">
+      <div>
+        <p class="hero-lead reveal">这不是一台更大的机器，而是一套<strong>能被评审、被分解、被制造</strong>的边界。先让载体安全地动起来并收集数据，再让壳体承担防护、任务载荷与跨环境能力。方案册不承诺答案，它负责把问题钉在桌面上。</p>
+        <div class="hero-cta reveal">
+          <a class="btn is-primary" href="#index" data-cursor="索引">进入索引 <span>↓</span></a>
+          <a class="btn" href="chapter.html" data-nav data-cursor="阅读">看一章内页</a>
+          <a class="btn is-ghost" href="register.html" data-nav data-cursor="控制台">登记控制台</a>
+        </div>
+      </div>
+      <aside class="hero-spec corner reveal" aria-label="方案册概要">
+        <span class="annot">档案 / DOSSIER</span>
+        <dl>
+          <div><dt>版本</dt><dd>2.2</dd></div>
+          <div><dt>卷 / 章</dt><dd>04<small>/</small>08</dd></div>
+          <div><dt>决策 / 待决</dt><dd>24<small>/ 4</small></dd></div>
+          <div><dt>登记项 / P0</dt><dd>418<small>/ 129</small></dd></div>
+          <div><dt>最近决议</dt><dd>12-13</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="hero-nums reveal" aria-label="方案册数字">
+      <div><b>04</b><span>卷 / VOLUMES</span></div>
+      <div><b>08</b><span>章 / CHAPTERS</span></div>
+      <div><b>24</b><span>决策 / DECISIONS</span></div>
+      <div><b>418</b><span>登记项 / ITEMS</span></div>
+      <div><b>129</b><span>P0 / CRITICAL</span></div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true"><span></span>SCROLL · 3 SHOTS</div>
+  </section>
+
+  <section class="section" id="shots" data-shot="1" aria-labelledby="shots-title">
+    <div class="section-head">
+      <span class="num">01 / SHOTS</span>
+      <div>
+        <p class="kicker">转场镜头 / TRANSITION</p>
+        <h2 class="display reveal" id="shots-title">三次摄影机运动，<span class="thin">不是三次翻页。</span></h2>
+        <p class="section-lead reveal">镜头只做三件事：把黑场点着、把索引铺开、把正文交出来。每一次都可用 Esc 或「跳过镜头」中止；系统偏好减少动态时，三者退化为同一张静态构图。</p>
+      </div>
+    </div>
+
+    <div class="shots reveal">
+      <article class="shot">
+        <div class="shot-top"><span class="shot-code">SHOT 01</span><span class="tag">2.4s</span></div>
+        <h3>点火</h3>
+        <span class="en">IGNITION / 黑场 → 第一束光</span>
+        <p>加载器退场后，莲花只露轮廓，余烬从地面上升；摄影机在极慢的推入中揭示标题，红色只出现在花心。</p>
+        <button class="shot-play" type="button" data-play-shot="0" data-cursor="播放">播放镜头 01 <span>▶</span></button>
+        <span class="shot-glyph" aria-hidden="true">01</span>
+      </article>
+      <article class="shot">
+        <div class="shot-top"><span class="shot-code">SHOT 02</span><span class="tag">2.4s</span></div>
+        <h3>索引</h3>
+        <span class="en">INDEX / 侧移 → 档案环展开</span>
+        <p>相机侧移并拉远，档案环、刻度与地面网格同时入画；卷册大编号成为主体，邻项降对比而不是位移抖动。</p>
+        <button class="shot-play" type="button" data-play-shot="1" data-cursor="播放">播放镜头 02 <span>▶</span></button>
+        <span class="shot-glyph" aria-hidden="true">02</span>
+      </article>
+      <article class="shot">
+        <div class="shot-top"><span class="shot-code">SHOT 03</span><span class="tag">2.4s</span></div>
+        <h3>入章</h3>
+        <span class="en">DIVE / 推入花心 → 交出正文</span>
+        <p>摄影机推入花心，线框出画；章节标题、情境栏与登记控制台接管画面。进入内页时由幕布承接，不闪白。</p>
+        <button class="shot-play" type="button" data-play-shot="2" data-cursor="播放">播放镜头 03 <span>▶</span></button>
+        <span class="shot-glyph" aria-hidden="true">03</span>
+      </article>
+    </div>
+
+    <p class="annot" style="margin-top:14px">相机参数在 <b>assets/scene.js</b> 内以 <b>SHOTS</b> 表声明 · 无 WebGL 时显示静态线稿 · reduced-motion 只渲染一帧</p>
+  </section>
+
+  <section class="section" id="index" data-shot="2" aria-labelledby="index-title">
+    <div class="section-head">
+      <span class="num">02 / INDEX</span>
+      <div>
+        <p class="kicker">卷册索引 / VOLUMES</p>
+        <h2 class="display reveal" id="index-title">四卷，<span class="thin">八个章节编号。</span></h2>
+        <p class="section-lead reveal">索引即内容：编号、标题、一句判断，展开后才给章节。第 3 章已接入可运行样张，其余章节标注「待接入」，不伪造内容。</p>
+      </div>
+    </div>
+
+    <div class="volumes" id="volumes">
+      <div class="vrow" data-vol="1">
+        <span class="v-num">01</span>
+        <div>
+          <h3>立题与需求</h3>
+          <span class="v-en">THESIS &amp; REQUIREMENTS</span>
+        </div>
+        <p class="v-note">路线 C 为什么成立；需求基线如何从“想法”收敛成可测条目。</p>
+        <span class="v-meta">2 章 · ≈21 min
+          <button class="v-toggle" type="button" aria-expanded="false" aria-controls="vol-1-ch">章节 <span>＋</span></button>
+        </span>
+        <div class="v-chapters" id="vol-1-ch">
+          <span>1 方案总论</span><span>2 需求体系</span><span>状态：待接入</span>
+        </div>
+      </div>
+
+      <div class="vrow" data-vol="2">
+        <span class="v-num">02</span>
+        <div>
+          <h3>分系统</h3>
+          <span class="v-en">SUBSYSTEMS</span>
+        </div>
+        <p class="v-note">动力、头盔、DBD、短时飞行：四条最硬的技术主线，各有独立的指标与风险。</p>
+        <span class="v-meta">4 章 · ≈57 min
+          <button class="v-toggle" type="button" aria-expanded="false" aria-controls="vol-2-ch">章节 <span>＋</span></button>
+        </span>
+        <div class="v-chapters" id="vol-2-ch">
+          <span>3 动力与推进</span><span>4 头盔显示 · 多模态</span><span>5 DBD / 离子风</span><span>6 短时飞行 · 吸附</span>
+          <a href="chapter.html" data-nav style="color:#ff8b84">打开第 3 章样张 →</a>
+        </div>
+      </div>
+
+      <div class="vrow" data-vol="3">
+        <span class="v-num">03</span>
+        <div>
+          <h3>总体与流程</h3>
+          <span class="v-en">ARCHITECTURE &amp; PROCESS</span>
+        </div>
+        <p class="v-note">平台形态与总体架构；研发阶段的准出条件与里程碑。</p>
+        <span class="v-meta">2 章 · ≈14 min
+          <button class="v-toggle" type="button" aria-expanded="false" aria-controls="vol-3-ch">章节 <span>＋</span></button>
+        </span>
+        <div class="v-chapters" id="vol-3-ch">
+          <span>7 平台形态 · 总体架构</span><span>8 研发流程 · 里程碑</span><span>状态：待接入</span>
+        </div>
+      </div>
+
+      <div class="vrow" data-vol="4">
+        <span class="v-num">04</span>
+        <div>
+          <h3>附录与规范</h3>
+          <span class="v-en">APPENDIX</span>
+        </div>
+        <p class="v-note">术语、来源、VI、迭代记录与审查；查阅型，不计入通读进度。</p>
+        <span class="v-meta">A–G · 查阅
+          <button class="v-toggle" type="button" aria-expanded="false" aria-controls="vol-4-ch">章节 <span>＋</span></button>
+        </span>
+        <div class="v-chapters" id="vol-4-ch">
+          <span>A 术语</span><span>B 资料来源</span><span>C 迭代</span><span>D 版本记录</span><span>E VI 规范</span><span>G 审查</span>
+          <a href="about.html" data-nav style="color:#ff8b84">打开关于页 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ledger" aria-labelledby="ledger-title">
+    <div class="section-head">
+      <span class="num">03 / LEDGER</span>
+      <div>
+        <p class="kicker">台账摘要 / LEDGER</p>
+        <h2 class="display reveal" id="ledger-title">评审先看<span class="em">未决</span>，再看风险。</h2>
+      </div>
+    </div>
+
+    <div class="strip reveal">
+      <div><b class="is-red">04</b><span>待决决策 / 24 项中</span></div>
+      <div><b>129</b><span>P0 登记项 / 418 条中</span></div>
+      <div><b>34</b><span>登记组 / 责任人待指派</span></div>
+      <div class="strip-cta"><a class="btn is-primary" href="register.html" data-nav data-cursor="控制台">打开登记控制台 <span>→</span></a></div>
+    </div>
+
+    <div class="recent reveal">
+      <span>最近决议</span>
+      <a href="decisions.html#decisions-D-21" data-nav>D-21 载体与壳体耦合方式</a>
+      <a href="decisions.html#decisions-D-22" data-nav>D-22 载体开发节奏</a>
+      <a href="decisions.html#decisions-D-23" data-nav>D-23 成本目标与量产口径</a>
+      <a href="decisions.html#risks" data-nav>R-01–R-26 风险汇总 →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-mark">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.1">
+        <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+        <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+        <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+        <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+        <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+      </g>
+      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+    </svg>
+    <div><b>业火红莲 · 决胜未来</b>内部评审稿 / 未发布 / 2026-12</div>
+  </div>
+  <nav class="foot-nav" aria-label="页脚导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter.html" data-nav>第 3 章</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+  <p class="foot-note">多页原型 v2 · 视觉语言参照 Active Theory 的公开体验原则<br>原创代码与图形 · 0 外部请求 · 场景为示意，不对应真实结构</p>
+</footer>
+
+<nav class="tabbar" aria-label="移动端导航">
+  <a href="index.html" data-nav aria-current="page"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10" stroke="currentColor" fill="none"/></svg>首页</a>
+  <a href="chapter.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h8v10H3z M3 6h8" stroke="currentColor" fill="none"/></svg>章页</a>
+  <a href="register.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h10M2 11h6" stroke="currentColor" fill="none"/></svg>登记</a>
+  <a href="decisions.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2v10M11 2v10M3 7h8" stroke="currentColor" fill="none"/></svg>决策</a>
+</nav>
+
+<div class="shot-overlay" id="shot-overlay" aria-hidden="true">
+  <div class="bar top"></div>
+  <div class="bar bot"></div>
+  <p class="caption" id="shot-caption"></p>
+  <button class="skip" type="button" id="shot-skip">跳过镜头 ESC</button>
+</div>
+
+<div class="curtain" id="wipe" aria-hidden="true">
+  <div class="curtain-mark" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="0.9">
+      <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".5"/>
+      <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+      <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+      <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+      <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+    </g></svg>
+    <span>业火红莲 / LOADING</span>
+  </div>
+</div>
+
+<script src="assets/data-core.js"></script>
+<script src="assets/scene.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 3 章 动力与推进系统 · 业火红莲方案册</title>
+<meta name="description" content="第 3 章 动力与推进系统：混合动力架构、跨环境动力装置可行性与方案路线；含指标表、拓扑图与关联台账。">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduce-motion');
+  }
+</script>
+</head>
+<body data-page="chapter">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<div class="stage" aria-hidden="true">
+  <canvas id="gl"></canvas>
+  <div class="stage-poster">
+    <div class="poster-grid"></div>
+    <svg viewBox="0 0 600 600" role="img" aria-label="业火红莲线稿">
+      <g fill="none" stroke="#ff3b30" stroke-width="0.7" opacity=".6">
+        <circle cx="300" cy="300" r="254" stroke-dasharray="1 9"/>
+        <circle cx="300" cy="300" r="212" stroke-dasharray="42 12 2 12"/>
+      </g>
+      <g fill="none" stroke="#d9dde3" stroke-width="0.65" opacity=".45">
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(45 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(90 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(135 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(180 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(225 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(270 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(315 300 300)"/>
+      </g>
+      <circle cx="300" cy="300" r="2.4" fill="#ff3b30" opacity=".8"/>
+    </svg>
+  </div>
+</div>
+
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="read-bar" id="read-bar" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html" data-nav aria-label="业火红莲 · 返回首页">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.1">
+        <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+        <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+        <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+        <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+        <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+      </g>
+      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+    </svg>
+    <span class="brand-txt"><b>业火红莲</b><em>YEHOU HONGLIAN · V2.2</em></span>
+  </a>
+
+  <nav class="topnav" aria-label="主导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter.html" data-nav aria-current="page">章页</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="cmd-btn" type="button" data-cmd aria-label="打开快速索引，快捷键 Ctrl 或 Command 加 K">索引 <span class="kbd">⌘K</span></button>
+    <div class="progress-ring" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ring">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><circle id="ring-fill" cx="19" cy="19" r="17.5"/></svg>
+      <span id="ring-pct">0%</span>
+    </div>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-haspopup="dialog" aria-label="打开目录">≡</button>
+  </div>
+</header>
+
+<div class="chapter-body">
+  <div class="shell">
+    <div class="chapter-top">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="index.html" data-nav>首页</a><span>/</span>
+        <a href="index.html#index" data-nav>卷二 分系统</a><span>/</span>
+        <span aria-current="page">第 3 章</span>
+      </nav>
+
+      <div class="chapter-head">
+        <div>
+          <p class="kicker">核心系统 / CORE SYSTEM</p>
+          <h1 id="ch-title">动力与推进系统</h1>
+          <p class="ch-meta">
+            <span>03</span><span>2 节 · <!--META-SUBS--> 小节</span><span>≈<!--META-MIN--> min</span>
+            <span>PWR 62 项登记</span><span>风险 <!--META-RISKS--> 条</span><span>路线 C</span>
+          </p>
+        </div>
+        <span class="ch-num" aria-hidden="true">03</span>
+      </div>
+
+      <div class="chapter-tools" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">
+        <button class="btn is-ghost" type="button" data-toc-sheet id="toc-btn">目录</button>
+        <button class="btn is-ghost" type="button" data-ctx-sheet id="ctx-btn">情境</button>
+        <button class="btn" type="button" data-review aria-pressed="false">评审模式</button>
+        <button class="btn is-ghost" type="button" data-copy="page">复制本章链接 <span>⌘</span></button>
+        <span class="annot" style="margin-left:auto;align-self:center">目录可 Ctrl / ⌘ + B 收起</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <aside class="toc-col" aria-label="本章目录">
+      <div class="annot">
+        <span>目录 / CONTENTS</span>
+        <button type="button" data-toc-toggle aria-pressed="false" aria-controls="toc">收起</button>
+      </div>
+      <p class="toc-vol">卷二 分系统 · 第 03 章</p>
+      <nav class="toc-list" id="toc" aria-label="章内导航">
+<!--TOC-->
+      </nav>
+      <div class="side-progress">
+        <div class="row"><span>本章进度</span><span id="side-val">0%</span></div>
+        <div class="track"><i id="side-fill"></i></div>
+        <p class="annot" style="margin-top:12px;line-height:1.9">滚动高亮当前小节<br>地址栏同步 #s3-1-2</p>
+      </div>
+    </aside>
+
+    <article class="article" id="article" aria-labelledby="ch-title">
+      <p class="annot" style="margin-bottom:14px">原稿保留 · 待确认内容以登记项标注 · 图表为结构示意</p>
+<!--ARTICLE-->
+
+      <div class="chapter-foot">
+        <a href="index.html#index" data-nav><span>← 上一章</span>第 2 章 需求体系 · 待接入</a>
+        <a href="index.html#index" data-nav style="text-align:right"><span>下一章 →</span>第 4 章 头盔显示 · 待接入</a>
+      </div>
+    </article>
+
+    <aside class="context-col" aria-label="本章情境">
+      <div class="ctx-block">
+        <span class="annot">本页 / ON THIS PAGE</span>
+        <nav class="ctx-toc" aria-label="本页小节">
+<!--CTX-TOC-->
+        </nav>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联决策 / DECISIONS</span>
+        <div class="ctx-links">
+<!--CTX-DECISIONS-->
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联风险 / RISKS</span>
+        <div class="ctx-links">
+<!--CTX-RISKS-->
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">登记组 / REGISTER · 共 <!--META-ITEMS--> 条</span>
+        <div class="ctx-links">
+<!--CTX-REGISTER-->
+        </div>
+      </div>
+
+      <div class="ctx-block review-only">
+        <span class="annot">评审视图 / REVIEW</span>
+        <div class="ctx-stat"><span>本章 P0</span><b><!--META-P0--> 条</b></div>
+        <div class="ctx-stat"><span>责任人</span><b>待指派</b></div>
+        <div class="ctx-stat"><span>开口决策</span><b>D-02 待决</b></div>
+        <p class="annot" style="margin-top:8px;line-height:1.9">评审模式只增加台账信息，不改变排版与阅读宽度。</p>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">操作 / ACTIONS</span>
+        <div class="ctx-actions">
+          <button class="btn" type="button" data-copy="section">复制本节链接 <span>↗</span></button>
+          <button class="btn is-ghost" type="button" onclick="window.print()">打印本章</button>
+          <button class="btn is-ghost" type="button" data-review aria-pressed="false">切换评审模式</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-mark">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.1">
+        <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+        <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+        <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+        <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+        <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+      </g>
+      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+    </svg>
+    <div><b>业火红莲 · 决胜未来</b>内部评审稿 / 未发布 / 2026-12</div>
+  </div>
+  <nav class="foot-nav" aria-label="页脚导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter.html" data-nav aria-current="page">第 3 章</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+  <p class="foot-note">本章内容取自 src/content/chapters/ch3.yaml<br>图表为结构示意 · 0 外部请求</p>
+</footer>
+
+<nav class="tabbar" aria-label="移动端导航">
+  <a href="index.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10" stroke="currentColor" fill="none"/></svg>首页</a>
+  <a href="chapter.html" data-nav aria-current="page"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h8v10H3z M3 6h8" stroke="currentColor" fill="none"/></svg>章页</a>
+  <a href="register.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h10M2 11h6" stroke="currentColor" fill="none"/></svg>登记</a>
+  <a href="decisions.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2v10M11 2v10M3 7h8" stroke="currentColor" fill="none"/></svg>决策</a>
+</nav>
+
+<dialog class="sheet" id="toc-sheet" aria-label="本章目录">
+  <div class="sheet-head"><span class="annot">目录 / CONTENTS</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body">
+    <nav class="toc-mini" aria-label="章内导航（移动）">
+<!--MINITOC-->
+    </nav>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="ctx-sheet" aria-label="本章情境">
+  <div class="sheet-head"><span class="annot">情境 / CONTEXT</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body" id="ctx-sheet-body"></div>
+</dialog>
+
+<div class="curtain" id="wipe" aria-hidden="true">
+  <div class="curtain-mark" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="0.9">
+      <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".5"/>
+      <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+      <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+      <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+      <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+    </g></svg>
+    <span>业火红莲 / LOADING</span>
+  </div>
+</div>
+
+<script src="assets/data-core.js"></script>
+<script src="assets/scene.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

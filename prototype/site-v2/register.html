@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>登记控制台 · 业火红莲方案册</title>
+<meta name="description" content="业火红莲方案册登记控制台：418 条登记项的静态可筛选样例，按分组、优先级、状态与类别过滤，支持条目深链。">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduce-motion');
+  }
+</script>
+</head>
+<body data-page="register">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<div class="stage" aria-hidden="true">
+  <canvas id="gl"></canvas>
+  <div class="stage-poster">
+    <div class="poster-grid"></div>
+    <svg viewBox="0 0 600 600" role="img" aria-label="业火红莲线稿">
+      <g fill="none" stroke="#ff3b30" stroke-width="0.7" opacity=".55">
+        <circle cx="300" cy="300" r="250" stroke-dasharray="1 9"/>
+        <circle cx="300" cy="300" r="206" stroke-dasharray="40 12 2 12"/>
+      </g>
+      <circle cx="300" cy="300" r="2.4" fill="#ff3b30" opacity=".8"/>
+    </svg>
+  </div>
+</div>
+
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="read-bar" id="read-bar" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html" data-nav aria-label="业火红莲 · 返回首页">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.1">
+        <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+        <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+        <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+        <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+        <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+      </g>
+      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+    </svg>
+    <span class="brand-txt"><b>业火红莲</b><em>YEHOU HONGLIAN · V2.2</em></span>
+  </a>
+
+  <nav class="topnav" aria-label="主导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter.html" data-nav>章页</a>
+    <a href="register.html" data-nav aria-current="page">登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="cmd-btn" type="button" data-cmd aria-label="打开快速索引，快捷键 Ctrl 或 Command 加 K">索引 <span class="kbd">⌘K</span></button>
+    <div class="progress-ring" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ring">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><circle id="ring-fill" cx="19" cy="19" r="17.5"/></svg>
+      <span id="ring-pct">0%</span>
+    </div>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-haspopup="dialog" aria-label="打开目录">≡</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <p class="kicker">台账 / LEDGER · 静态样例</p>
+    <h1>登记控制台</h1>
+    <p class="lead">418 条登记项全部来自 <b>src/register/*</b>，一条一文件。筛选、分页与条目深链都在本页完成；责任人保持空值，不编造姓名。</p>
+    <div class="head-stats">
+      <span><b>418</b>登记项</span>
+      <span class="is-red"><b>129</b>P0</span>
+      <span><b>34</b>登记组</span>
+      <span><b>418</b>责任人待指派</span>
+      <span class="hide-sm"><b>50</b>每页</span>
+      <span class="hide-sm">URL 记忆筛选</span>
+    </div>
+  </div>
+
+  <div class="console">
+    <aside class="groups" aria-label="按登记组筛选">
+      <span class="annot">分组 / GROUPS</span>
+      <div class="group-list" id="group-list" role="group" aria-label="登记组"></div>
+    </aside>
+
+    <section class="console-main" aria-label="登记项列表">
+      <form class="toolbar" role="search" aria-label="筛选登记项" onsubmit="return false">
+        <div class="field field-search">
+          <label class="sr-only" for="f-q">搜索登记项</label>
+          <input id="f-q" type="search" placeholder="搜索编号、内容、章节或交付物" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-p">优先级</label>
+          <select id="f-p" aria-label="按优先级筛选"></select>
+        </div>
+        <div class="field">
+          <label for="f-s">状态</label>
+          <select id="f-s" aria-label="按状态筛选"></select>
+        </div>
+        <div class="field">
+          <label for="f-c">类别</label>
+          <select id="f-c" aria-label="按类别筛选"></select>
+        </div>
+        <button class="tool-toggle" id="f-only" type="button" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>仅 P0
+        </button>
+        <button class="reset" id="f-reset" type="button">重置 / RESET</button>
+      </form>
+
+      <div class="result-bar">
+        <span id="reg-count">共 <b>418</b> 条</span>
+        <span class="live"><i aria-hidden="true"></i><span id="reg-live" role="status" aria-live="polite">筛选结果 418 条</span></span>
+        <span>深链示例 <b>#tbd-pwr-01</b></span>
+      </div>
+
+      <div class="reg-table" id="reg-table" role="group" aria-label="登记项">
+        <div class="reg-head" id="reg-head">
+          <span>编号</span><span>内容</span><span>类别</span><span>优先级</span><span>状态</span>
+        </div>
+        <ul id="reg-list"></ul>
+      </div>
+
+      <div class="empty" id="reg-empty" hidden>
+        <h3>没有符合条件的登记项</h3>
+        <p>当前筛选组合过窄。可以清除筛选、只看 P0，或按动力组浏览。</p>
+        <div class="exits">
+          <button class="btn" type="button" data-clear>清除筛选</button>
+          <button class="btn is-ghost" type="button" data-only-p0>只看 P0（129）</button>
+          <button class="btn is-ghost" type="button" data-group-jump="PWR">按 PWR 组浏览</button>
+        </div>
+      </div>
+
+      <nav class="pager" id="pager" aria-label="分页"></nav>
+
+      <p class="annot" style="margin-top:24px;line-height:1.9">
+        数据口径：418 条登记项 / 129 条 P0 / 34 组（与 src/register 一致）· 责任人字段为空时显示「待指派」<br>
+        打印：浏览器打印将输出当前筛选页；全量打印走原单页 index.html，不在本原型内重复实现。
+      </p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-mark">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.1">
+        <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+        <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+        <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+        <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+        <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+      </g>
+      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+    </svg>
+    <div><b>业火红莲 · 决胜未来</b>内部评审稿 / 未发布 / 2026-12</div>
+  </div>
+  <nav class="foot-nav" aria-label="页脚导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter.html" data-nav>第 3 章</a>
+    <a href="register.html" data-nav aria-current="page">登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+  <p class="foot-note">静态样例 · 418 条 · 0 外部请求<br>筛选状态写入 URL，可直接分享</p>
+</footer>
+
+<nav class="tabbar" aria-label="移动端导航">
+  <a href="index.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10" stroke="currentColor" fill="none"/></svg>首页</a>
+  <a href="chapter.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h8v10H3z M3 6h8" stroke="currentColor" fill="none"/></svg>章页</a>
+  <a href="register.html" data-nav aria-current="page"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h10M2 11h6" stroke="currentColor" fill="none"/></svg>登记</a>
+  <a href="decisions.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2v10M11 2v10M3 7h8" stroke="currentColor" fill="none"/></svg>决策</a>
+</nav>
+
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+  <div class="drawer-head" id="drawer-head">
+    <span class="annot">登记项 / REGISTER ITEM</span>
+    <button class="icon-btn" type="button" data-close aria-label="关闭详情">✕</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</dialog>
+
+<div class="curtain" id="wipe" aria-hidden="true">
+  <div class="curtain-mark" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="0.9">
+      <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".5"/>
+      <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+      <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+      <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+      <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+    </g></svg>
+    <span>业火红莲 / LOADING</span>
+  </div>
+</div>
+
+<script src="assets/data-core.js"></script>
+<script src="assets/data-register.js"></script>
+<script src="assets/scene.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
