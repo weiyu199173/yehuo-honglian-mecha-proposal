@@ -7,7 +7,7 @@ kind: 确认
 cat: 安全与风险
 deliver: 风险登记册条目 + 缓解措施与验证记录
 prio: P0
-status: 待办
+status: 进行中
 owner: '质量校验'
 due: 'G2 前'
-note: ''
+note: '8.6 评审结论 A（建议稿）：SIL 2 / PL d 目标，安全 MCU 带功能安全手册 + 硬件 STO；判据 Cat 3、安全链 ≤10 ms、诊断覆盖率 ≥90%；ISO 13482 仅参照，标准空白入风险登记。'

@@ -7,7 +7,7 @@ kind: 确认
 cat: 选型与方案
 deliver: 选型报告 / 方案说明 + 评审结论
 prio: P0
-status: 待办
+status: 进行中
 owner: '动力能源'
 due: 'G2 前'
-note: ''
+note: '8.6 评审结论 A（建议稿）：高镍三元或 LFP，16S/48 V，3 kWh 双包 2×1.5 kWh，包级 200 Wh/kg；判据 ≥180 Wh/kg、−20 ℃ ≥70%、循环 ≥1,000 次；B 半固态 / C 全固态列备选。'

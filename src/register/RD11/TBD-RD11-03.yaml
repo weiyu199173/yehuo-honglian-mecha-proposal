@@ -7,7 +7,7 @@ kind: 补充
 cat: 安全与风险
 deliver: 风险登记册条目 + 缓解措施与验证记录
 prio: P0
-status: 待办
+status: 进行中
 owner: '质量校验'
 due: 'G2 前'
-note: ''
+note: '8.6 评审结论 A（建议稿）：台式接口 FMEA → 1:3 子系统 FTA → 全尺寸整机 FMEA/FTA + PL d 验证，G3 前出报告；判据 高风险项 RPN 降 ≥50%。'

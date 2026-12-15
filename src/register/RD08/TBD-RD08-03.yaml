@@ -7,7 +7,7 @@ kind: 确认
 cat: 接口与协议
 deliver: 接口控制文件（ICD）/ 协议规范
 prio: P0
-status: 待办
+status: 进行中
 owner: '控制感知'
 due: 'G2 前'
-note: ''
+note: '8.6 评审结论 A（建议稿）：实时域 p99.9 <100 µs、max <500 µs、DC <1 µs、时间戳 ≤25 µs、PTP ≤50 µs；智能域抖动不承诺；判据 端到端抖动 ≤300 µs、72 h 无死锁。'

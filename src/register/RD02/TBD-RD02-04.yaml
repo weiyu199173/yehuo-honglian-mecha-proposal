@@ -7,7 +7,7 @@ kind: 补充
 cat: 指标与目标值
 deliver: 指标目标值表 + 依据说明
 prio: P0
-status: 待办
+status: 进行中
 owner: '动力能源'
 due: 'G2 前'
-note: ''
+note: '8.6 评审结论 A（建议稿）：包级 200 Wh/kg（电芯 230–260），3 kWh/15 kg；判据 ≥180 Wh/kg 下限、质量 ≤16 kg；3 kWh 已顶 16 kg 上沿，余量 11% 不足 D-20。'

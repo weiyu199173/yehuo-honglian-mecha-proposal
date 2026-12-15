@@ -7,7 +7,7 @@ kind: 确认
 cat: 接口与协议
 deliver: 接口控制文件（ICD）/ 协议规范
 prio: P0
-status: 待办
+status: 进行中
 owner: '控制感知'
 due: 'G2 前'
-note: ''
+note: '8.6 评审结论 A（建议稿）：EtherCAT 1 kHz + 1 GbE 感知网，总流量 ≈54 Mbit/s（占 5.4%）；判据 总流量 ≤60 Mbit/s、利用率 ≤10%、DC 抖动 <1 µs；10 GbE/TSN 不解决控制抖动。'
