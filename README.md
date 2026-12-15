@@ -14,7 +14,7 @@
 | 路径 | 说明 |
 | --- | --- |
 | `src/content/chapters/*.yaml` | 章节正文，一章一个文件（`ch1`…`ch8`、`appA`） |
-| `src/register/<组码>/*.yaml` | 待完善事项登记表，**一条一个文件**（31 组、371 条） |
+| `src/register/<组码>/*.yaml` | 待完善事项登记表，**一条一个文件**（34 组、418 条） |
 | `src/content/*.yaml` | 需求域总览、登记分组、风险、术语、链接、迭代记录、登记规则 |
 | `src/templates/` | 版式：样式表与前端脚本模板 |
 | `src/build.py` | 构建脚本：读数据 → 生成 `index.html` 与 `assets/` |

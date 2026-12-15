@@ -6,6 +6,7 @@
 """
 import glob
 import os
+import sys
 
 import yaml
 
@@ -17,6 +18,57 @@ STATE = os.path.join(ROOT, 'state')
 def load(path):
     with open(path, encoding='utf-8') as f:
         return yaml.safe_load(f)
+
+
+def pick_next(queue, decisions):
+    """按 WORKFLOW 第 2 节选下一步：先筛依赖全部满足的项，再按 P0>P1>P2 排序（同级 in_progress 优先，其次保持队列顺序）。
+
+    依赖可取 W-xx（队列项，须 status=done）或 D-xx（决策点，须 status=已决）。
+    候选状态为 in_progress / pending / asking；done 与 deferred 不参与。
+    返回 (可推进列表, 被阻塞列表)；被阻塞元素为 (工作项, 未满足依赖列表)。
+    """
+    done = {w['id'] for w in queue if w.get('status') == 'done'}
+    decided = {d.get('id'): d.get('status') for d in decisions}
+    rank = {'P0': 0, 'P1': 1, 'P2': 2}
+    ready, blocked = [], []
+    for w in queue:
+        if w.get('status') not in ('in_progress', 'pending', 'asking'):
+            continue
+        unmet = []
+        for dep in w.get('depends_on') or []:
+            if dep.startswith('D-'):
+                if decided.get(dep) != '已决':
+                    unmet.append(dep)
+            elif dep not in done:
+                unmet.append(dep)
+        if unmet:
+            blocked.append((w, unmet))
+        else:
+            ready.append(w)
+    ready.sort(key=lambda w: (rank.get(w.get('priority'), 9),
+                              0 if w.get('status') == 'in_progress' else 1))
+    return ready, blocked
+
+
+def selftest():
+    """最小自测：阻塞项不得被选中；可推进项 P0 优先，同级 in_progress 先行。用例镜像当前队列形状。"""
+    queue = [
+        {'id': 'W-02', 'priority': 'P0', 'status': 'done', 'depends_on': []},
+        {'id': 'W-06', 'priority': 'P0', 'status': 'pending', 'depends_on': ['W-04', 'W-12']},
+        {'id': 'W-12', 'priority': 'P0', 'status': 'in_progress', 'depends_on': ['W-04', 'W-10']},
+        {'id': 'W-04', 'priority': 'P0', 'status': 'done', 'depends_on': []},
+        {'id': 'W-10', 'priority': 'P0', 'status': 'done', 'depends_on': ['W-02']},
+        {'id': 'W-07', 'priority': 'P1', 'status': 'pending', 'depends_on': ['W-02']},
+        {'id': 'W-08', 'priority': 'P0', 'status': 'pending', 'depends_on': ['W-03', 'D-04']},
+        {'id': 'W-11', 'priority': 'P0', 'status': 'pending', 'depends_on': ['W-02']},
+    ]
+    decisions = [{'id': 'D-04', 'status': '待决'}, {'id': 'D-01', 'status': '已决'}]
+    ready, blocked = pick_next(queue, decisions)
+    assert [w['id'] for w in ready] == ['W-12', 'W-11', 'W-07'], ready
+    assert [w['id'] for w, _ in blocked] == ['W-06', 'W-08'], blocked
+    assert ready[0]['id'] == 'W-12' and 'W-06' not in [w['id'] for w in ready]
+    print('selftest 通过：W-06 因缺 W-12 被阻塞、W-08 因 D-04 待决被阻塞；'
+          '可推进顺序 W-12（in_progress，P0）→ W-11（P0）→ W-07（P1）')
 
 
 def main():
@@ -72,17 +124,29 @@ def main():
     else:
         print('  无')
 
-    nxt = [w for w in road['queue'] if w['status'] in ('pending', 'asking')]
+    nxt, blocked = pick_next(road['queue'], dec)
     print('\n[下一步]')
     if nxt:
         w = nxt[0]
-        print('  按队列应推进 %s：%s（%s）' % (w['id'], w['title'], w['priority']))
-        print('  提问前先读 state/questions.yaml 的 %s，并补齐建议 / 理由 / 可行性 / 风险' % ', '.join(w.get('question_refs') or []))
+        print('  可推进 %s：%s（%s，第%s轮，%s）'
+              % (w['id'], w['title'], w['priority'], w['round'], w['status']))
+        if w.get('question_refs'):
+            print('  提问前先读 state/questions.yaml 的 %s，并补齐建议 / 理由 / 可行性 / 风险'
+                  % ', '.join(w['question_refs']))
+        else:
+            print('  该项无提问：直接执行；要问的取舍先补进 state/questions.yaml')
         print('  完成后按 WORKFLOW.md 第 4、5 节执行并回写状态')
+        if len(nxt) > 1:
+            print('  其余可推进：%s' % '，'.join('%s(%s)' % (x['id'], x['priority']) for x in nxt[1:]))
     else:
-        print('  队列已清空：请把新发现的工作补进 state/roadmap.yaml 后再推进')
+        print('  队列无可推进项：请把新发现的工作补进 state/roadmap.yaml 后再推进')
+    if blocked:
+        print('  被依赖阻塞：%s' % '；'.join('%s 待 %s' % (w['id'], ', '.join(u)) for w, u in blocked))
     print()
 
 
 if __name__ == '__main__':
-    main()
+    if '--selftest' in sys.argv:
+        selftest()
+    else:
+        main()
