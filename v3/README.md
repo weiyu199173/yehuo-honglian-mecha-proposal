@@ -1,7 +1,10 @@
-# site-v3 · 业火红莲方案册（正式主站候选）
+# v3 · 业火红莲方案册（根入口）
 
-`prototype/site-v3/` 是 v2 原型的多页升级版：18 个静态页、8 章正文、8 张设计图版、整机 2.5D 演示与 YHCharts 图表。
+`v3/` 是 v2 原型的多页升级版：18 个静态页、8 章正文、8 张设计图版、整机 2.5D 演示与 YHCharts 图表。
 全部离线运行，0 外部请求；首屏不加载图版 / 模型 / 图表，交互后才按需请求。
+
+站点根 `index.html` 跳转到这里；旧地址 `prototype/site-v3/` 保留一个跳转页，旧链接不断。
+v2.5 单页方案册（原根 `index.html`）移到根 `classic.html`，旧锚点（`#ch1`…`#appG` 等）仍在。
 
 ## 页面
 
@@ -52,7 +55,7 @@
 依赖 Python 3 + `pyyaml>=6.0`（不依赖 Node 构建）。
 
 ```bash
-cd prototype/site-v3
+cd v3
 python3 tools/build-data.py      # src → assets/data-*.js 与搜索分片
 python3 tools/render-chapter.py  # 8 个章页
 python3 tools/build-assets.py    # assets/site.{css,js} → assets/b/*（按页拆包）
@@ -64,17 +67,17 @@ python3 tools/budget.py          # gzip 预算 → evidence/budget.json
 
 ```bash
 python3 -m http.server 8899 --bind 127.0.0.1
-# http://127.0.0.1:8899/prototype/site-v3/
+# http://127.0.0.1:8899/v3/
 ```
 
 ## 验收
 
 ```bash
 cd <repo>
-BASE=http://127.0.0.1:8899/prototype/site-v3/ \
+BASE=http://127.0.0.1:8899/v3/ \
 CHROME=/opt/google/chrome/chrome \
 NODE_PATH=$(npm root -g) \
-node prototype/site-v3/tools/shoot.mjs
+node v3/tools/shoot.mjs
 ```
 
 产物在 `evidence/`：`report.json`、`budget.json`、39 张截图（1280 / 390 两套）。
@@ -95,7 +98,7 @@ node prototype/site-v3/tools/shoot.mjs
 
 ## 资源与边界
 
-- 只改 `prototype/site-v3/`；未改动 `src/**`、根 `index.html`、`assets/`。
+- 只改 `v3/`；未改动 `src/**`、根 `index.html`/`classic.html`、`assets/`。
 - 图版来源于 `state/research/visual/design-plates/plates/`，原样复制到 `assets/plates/`。
 - 图表来源于 `state/research/visual/design-plates/charts/`，原样复制到 `assets/charts/`。
 - 整机组件依据 `prototype/model-3d/` 的图层、热点与投影参数改写，未修改原目录。

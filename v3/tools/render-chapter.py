@@ -2,7 +2,7 @@
 """把 src/content/chapters/ch*.yaml 渲染为 8 个静态章页。
 
 模板：tools/chapter.template.html
-输出：prototype/site-v3/chapter-01…08.html
+输出：v3/chapter-01…08.html
 只读 src/content/chapters/*.yaml、decisions.yaml、risks.yaml、register/*。
 """
 
@@ -16,7 +16,7 @@ import re
 import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 SRC = os.path.join(ROOT, "src")
 BASE = os.path.abspath(os.path.join(HERE, ".."))
 TEMPLATE = os.path.join(HERE, "chapter.template.html")

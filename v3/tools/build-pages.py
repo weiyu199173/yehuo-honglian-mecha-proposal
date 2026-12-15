@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成卷页、404、搜索页与搜索分片。只读 src 下的 YAML，写 prototype/site-v3。"""
+"""生成卷页、404、搜索页与搜索分片。只读 src 下的 YAML，写 v3。"""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.abspath(os.path.join(HERE, ".."))
-ROOT = os.path.abspath(os.path.join(BASE, "..", ".."))
+ROOT = os.path.abspath(os.path.join(BASE, ".."))
 SRC = os.path.join(ROOT, "src")
 
 SAMPLES = {n: f"chapter-{n:02d}.html" for n in range(1, 9)}

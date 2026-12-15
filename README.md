@@ -7,6 +7,9 @@
 ## 在线访问
 
 - GitHub Pages：<https://weiyu199173.github.io/yehuo-honglian-mecha-proposal/>
+  - 站点根 `index.html` 自动跳转到 [`v3/`](v3/index.html)（多页主站，保留 hash）
+  - v2.5 单页版方案册保留在 [`classic.html`](classic.html)，旧锚点（`#ch1`…`#appG`）可直达
+  - 旧地址 `prototype/site-v3/` 保留跳转页，旧链接不断
 - 备用站点：<https://37phkt4a0458zijm0ny.traesite.cn>
 
 ## 目录结构（内容与版式分离）
@@ -17,16 +20,17 @@
 | `src/register/<组码>/*.yaml` | 待完善事项登记表，**一条一个文件**（34 组、418 条） |
 | `src/content/*.yaml` | 需求域总览、登记分组、风险、术语、链接、迭代记录、登记规则 |
 | `src/templates/` | 版式：样式表与前端脚本模板 |
-| `src/build.py` | 构建脚本：读数据 → 生成 `index.html` 与 `assets/` |
+| `src/build.py` | 构建脚本：读数据 → 生成 `classic.html`（方案册正文）、`index.html`（跳转入口）与 `assets/` |
 | `src/vi.py` | 标志、配色与视觉识别系统（附录 E） |
 | `WORKFLOW.md` | **推进协议**：任何 AI 收到「继续推进项目」时的执行流程与标准 |
 | `state/roadmap.yaml` | 推进队列：待推进工作、优先级、轮次、依赖、完成判据 |
 | `state/questions.yaml` | 问题库：每个问题的建议、理由、可行性、风险 |
 | `state/research/` | 待研究问题的调研结论（研究稿 · 未入基线） |
-| `prototype/` | 交互与视觉原型（原型 · 未入基线），随 Pages 公开 |
+| `v3/` | **主站**（根入口）：18 页多页版，8 章正文 + 图版 + 整机 2.5D + 图表，离线 0 外链 |
+| `prototype/` | 其余交互与视觉原型（原型 · 未入基线），随 Pages 公开；`prototype/site-v3/` 只留跳转页 |
 | `tools/status.py` | 一键状态报告（推进前先跑） |
 | `tools/` | 迁移与导入工具（一次性使用） |
-| `index.html`、`assets/` | 构建产物，由 `src/` 生成，**不要手改** |
+| `index.html`、`classic.html`、`assets/` | 构建产物，由 `src/` 生成，**不要手改** |
 | `_shared/` | ECharts、Mermaid 运行时与字体 |
 | `.nojekyll` | 关闭 Jekyll 处理，保证 `_shared/` 可被直接访问 |
 
@@ -43,10 +47,10 @@
 
 ## 公开边界
 
-- 本仓库与 GitHub Pages 站点为公开可访问。`prototype/**`（交互原型）与 `state/research/**`（调研稿）随 Pages 一并公开，页面（1.4 节）统一标注「**研究稿 / 原型 · 未入基线**」。
-- 这两部分只作过程证据与评审参考，**不构成本方案册的验收依据**；与正文冲突时，以 `src/content/**` 与 `state/roadmap.yaml` 为准。
+- 本仓库与 GitHub Pages 站点为公开可访问。`v3/`（主站）与 `prototype/**`（其余原型）、`state/research/**`（调研稿）随 Pages 一并公开。`v3/` 之外的页面统一标注「**研究稿 / 原型 · 未入基线**」。
+- 这些部分只作过程证据与评审参考，**不构成本方案册的验收依据**；与正文冲突时，以 `src/content/**` 与 `state/roadmap.yaml` 为准。
 - `state/research/**` 的结论稿以**主干仓库版本为准**；共享盘或其他副本可能滞后（如 `state/research/structure/cases.md` 即按主干保留，不用较旧的共享版覆盖）。
-- 构建产物 `index.html` 与 `assets/` 由 `src/` 生成，禁止手改，CI 会覆盖。
+- 构建产物 `index.html`（跳转）、`classic.html`（单页方案册）与 `assets/` 由 `src/` 生成，禁止手改，CI 会覆盖。
 
 ## 推进方式
 
@@ -61,7 +65,7 @@ pip install -r requirements.txt
 python3 src/build.py
 ```
 
-推送 `src/` 或 `tools/` 的改动后，GitHub Actions 会自动重新构建并提交产物，Pages 随之更新。
+推送 `src/` 或 `tools/` 的改动后，GitHub Actions 会自动重新构建并提交产物（`index.html`、`classic.html`、`assets/`），Pages 随之更新。
 
 ## 版本
 

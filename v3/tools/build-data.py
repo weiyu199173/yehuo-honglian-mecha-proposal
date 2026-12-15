@@ -14,9 +14,9 @@ import re
 
 import yaml
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SRC = os.path.join(ROOT, "src")
-OUT = os.path.join(ROOT, "prototype", "site-v3", "assets")
+OUT = os.path.join(ROOT, "v3", "assets")
 
 EN = {
     "1": "POSITIONING",

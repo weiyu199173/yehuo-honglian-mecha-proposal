@@ -6,9 +6,9 @@
  * 前置：仓库根目录起静态服务器
  *   python3 -m http.server 8899 --bind 127.0.0.1
  * 运行：
- *   NODE_PATH=$(npm root -g) node prototype/site-v3/tools/shoot.mjs
+ *   NODE_PATH=$(npm root -g) node v3/tools/shoot.mjs
  * 可选环境变量：
- *   BASE=http://127.0.0.1:8899/prototype/site-v3/
+ *   BASE=http://127.0.0.1:8899/v3/
  *   CHROME=/opt/google/chrome/chrome
  */
 import fs from 'node:fs';
@@ -21,7 +21,7 @@ const { chromium } = require('playwright');
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, '..', 'evidence');
-const BASE = process.env.BASE || 'http://127.0.0.1:8899/prototype/site-v3/';
+const BASE = process.env.BASE || 'http://127.0.0.1:8899/v3/';
 const CHROME = process.env.CHROME || '/opt/google/chrome/chrome';
 const DPR = 1;
 
@@ -455,7 +455,7 @@ async function main() {
   const report = {
     generatedAt: new Date().toISOString(),
     base: BASE,
-    site: 'prototype/site-v3',
+    site: 'v3',
     summary,
     budget,
     checks,
