@@ -1,0 +1,944 @@
+# 业火红莲 · 商业级项目总控台账（WBS）
+# 配套说明：state/program/PROGRAM.md（本文件是它的结构化副本）
+# 权威关系：推进队列仍以 state/roadmap.yaml 为准；本文件只登记任务、门禁、判据与状态
+# 编制：方案架构（总师角色）｜ 日期：2026-12-15 ｜ 版本：1.0（建议稿 · 待评审）
+# 边界：仅写 state/program/；未改 src/**、state/roadmap.yaml、index.html、assets/；未提交、未推送
+
+meta:
+  id: YHHL-PROGRAM-WBS
+  version: '1.0'
+  date: '2026-12-15'
+  status: 建议稿
+  author: 方案架构（总师角色）
+  base_version: v2.1
+  base_branch: trae/agent-b5fc769c39266a5e
+  base_commit: 330baf2
+  protocol: WORKFLOW.md（推进协议，本文件不改其规则）
+  source_of_truth: state/roadmap.yaml（推进队列唯一权威）
+  companion: state/program/PROGRAM.md
+  rule: 每轮 1 个主题、一次提问 ≤ 4 问；先总后分再细；已决决策不得擅改
+  sprint:
+    S1: D1–D5（对齐与收敛，交会 G1）
+    S2: D6–D10（闭合与验收，交会 G2 / G4）
+    note: 工作日为相对编号，绝对日期见工作假设 H-06
+
+# ---------------------------------------------------------------- 实测基线
+baseline:
+  measured_at: '2026-12-15'
+  build:
+    chapters: 9
+    register_items: 418
+    register_groups: 34
+    risks: 26
+    glossary: 34
+    links: 53
+    toc_entries: 127
+    command: python3 src/build.py
+  register:
+    status_todo: 401
+    status_doing: 17
+    p0_total: 129
+    p0_without_owner: 129
+  weight:
+    index_html_bytes: 495377
+    assets_css: 16K
+    charts_js: 8K
+    diagrams_js: 4K
+    register_js: 4K
+    shared_js: 3.5M
+    echarts_bytes: 1030855
+    mermaid_bytes: 2571900
+  external_runtime_requests: 0
+  decisions:
+    total: 24
+    decided: 20
+    pending: [D-02, D-03, D-04, D-05]
+  roadmap:
+    total: 13
+    done: [W-01, W-02, W-03, W-04, W-05, W-09]
+    pending: [W-06, W-07, W-08, W-10, W-11, W-12, W-13]
+  drift:
+    - item: 登记项数量与分组口径不一致
+      workflow_md: 413 条 / 31 组 + REQ 组
+      readme_md: 31 组 / 371 条
+      measured: 418 条 / 34 组
+      owner: WP-CONT-01
+      note: 本轮只记录，不改文档
+
+# ---------------------------------------------------------------- 四条工作流
+streams:
+  - code: ENG
+    name: 工程
+    mission: 把 RD-17 载体与 RD-18 整机指标收敛成可测、预算闭合、接口可冻结的工程基线
+    writes: state/research/ENG/
+    reads: [src/content/decisions.yaml, src/content/rd.yaml, src/content/audit.yaml, src/register/RD17, src/register/RD18, src/register/ARCH, state/research/Q17-03.md, state/research/WPT-01.md]
+  - code: WEB
+    name: 网页
+    mission: 在 0 外部请求与性能预算内，把方案册展示层做到 Active Theory 级观感与交互
+    writes: state/research/WEB/
+    reads: [src/build.py, src/templates/, src/content/chapters/, state/roadmap.yaml]
+  - code: CONT
+    name: 内容
+    mission: 保证决策、章节、登记项、来源四方一致，且叙事与信息架构可直接支撑评审
+    writes: state/research/CONTENT/
+    reads: [src/content/, src/register/, src/audit.py, state/questions.yaml]
+  - code: QA
+    name: 质量
+    mission: 用可自动化的闸门替代人工感觉，每次交付留下可复核证据
+    writes: state/research/QA/
+    reads: [tools/status.py, .github/workflows/build.yml, src/build.py, index.html]
+  - code: PMO
+    name: 总师
+    mission: 合并研究线产出、守门禁、维护本台账与 roadmap 同步提案
+    writes: state/program/
+    reads: [state/roadmap.yaml, state/questions.yaml, src/content/decisions.yaml]
+
+# ---------------------------------------------------------------- 决策门
+gates:
+  - id: G0
+    name: 基线冻结
+    owner: PMO
+    depends_on: []
+    criteria:
+      - v2.1 基线、分支与 HEAD 记录在案
+      - python3 src/build.py 0 错误（418 登记项 / 127 目录条目）
+      - 本轮只写 state/program/ 的边界声明
+    unlocks: [ENG, WEB, CONT, QA]
+  - id: G1
+    name: 指标门
+    owner: ENG
+    depends_on: [W-04]
+    criteria:
+      - 1.3 每条样机目标含指标值、测量方法、判定阈值（W-06）
+      - D-11 三项硬指标（操作能力、整机质量、续航）各有目标值与验证方法
+      - 无可测判据的条目须显式标注“暂缺判据”，不得用主观描述代填
+    unlocks: [S2-ENG, WP-WEB-02, WP-CONT-04]
+    roadmap_ref: W-06
+  - id: G2
+    name: 预算门
+    owner: ENG
+    depends_on: [W-02, W-05]
+    criteria:
+      - 质量（W-10）、奔跑（W-12）、无线输电（W-11）三线口径一致
+      - 分项质量 + 余量 ≤ 整机上限（D-20 阈值）
+      - 功率、算力、散热余量同步给出，且不因单项压缩而突破 D-20
+    unlocks: [WP-ENG-06, W-13]
+    roadmap_ref: [W-10, W-11, W-12]
+  - id: G3
+    name: 需求闭合门
+    owner: CONT
+    depends_on: [W-02]
+    criteria:
+      - G-03…G-14 逐项判定为基线化 / 预备 / 拦截，并落到需求域或登记组
+      - 判定结论写回登记项 note，附依据
+    unlocks: [WP-CONT-01, WP-CONT-04]
+    roadmap_ref: W-07
+  - id: G4
+    name: 网页形态门
+    owner: WEB
+    depends_on: [G1]
+    criteria:
+      - W-14 三案择一（单页/多页 + WebGL 预算 + 降级）
+      - 性能预算与降级阶梯签字（四级，L3 内容零损失）
+      - 构建管线不改 CI 依赖（工作假设 H-03）
+    unlocks: [WP-WEB-04, WP-WEB-05]
+    roadmap_ref: W-14
+  - id: G5
+    name: 交付门
+    owner: QA
+    depends_on: [G1, G2, G3, G4]
+    criteria:
+      - 构建 0 错误；结构校验（编号唯一、锚点有效、统计一致）全过
+      - 浏览器巡检 0 报错；1280 / 390 双宽通过
+      - 性能预算达标（0 外链、首屏 gzip ≤ 400 KB、LCP 目标）
+      - 来源可追溯（每条数值有 实测 / 来源 / 待核实 标注）
+    unlocks: [评审, 发布（需用户确认）]
+
+# ---------------------------------------------------------------- 关键依赖
+dependency_chains:
+  - chain: D-01 → 全部（路线 C 已定，不再讨论形态路线）
+  - chain: W-04 → W-06 → G1 → WP-ENG-02
+  - chain: W-02 → W-10 → G2
+  - chain: W-04 → W-12 → G2
+  - chain: W-02 → W-11 → G2
+  - chain: G2 → WP-ENG-06（接口冻结）→ W-13（成本）
+  - chain: W-02 → W-07 → G3 → WP-CONT-01 / WP-CONT-04
+  - chain: W-03 + W-04 → W-08 → 排期可执行（129 条 P0 当前 0 指派）
+  - chain: G1 + 内容骨架 → W-14 → G4 → WP-WEB-04 / WP-WEB-05
+  - chain: G1 + G2 + G3 + G4 → G5 → 评审
+
+# ---------------------------------------------------------------- 三案矩阵
+three_case_template:
+  fields: [物理极限, 成熟度, 依赖, 预算影响, 周期影响, 验证方式, 回退方案]
+  A:
+    name: 可行性案
+    entry: 附录 G.4「理论可行」
+    criteria:
+      - 物理极限校核通过
+      - 有可采购件或已有工程先例
+      - 不新增共用基线接口（承力框架、能源接口、数据总线、快拆）
+      - 占用预算余量在 D-20 阈值内
+      - 验收可测
+    fallback: 任一不成立降级 B
+  B:
+    name: 突破案
+    entry: 附录 G.4「需突破」
+    criteria:
+      - 原理可行但无现成件
+      - 已预设验证实验与量化通过线
+      - 强制绑定回退 A 案
+      - 必须过 G2 或 G4
+    fallback: 验证未达通过线即回退 A，并在附录 D 登记
+  C:
+    name: 猜想案
+    entry: 附录 G.4「当前不可行 / 低可行性」
+    criteria:
+      - 只登记、不进指标、不进预算
+      - 允许作为叙事页或远期储备
+    fallback: 仅设升级触发条件（出现公开先例或 TRL 提升）
+
+three_case:
+  - id: TC-01
+    topic: 载体形态与来源
+    stream: ENG
+    decision_refs: [D-07, D-09]
+    A: 外购人形平台 + 自研接口与末端执行器
+    B: 自研下肢 + 自研力控（换取奔跑与精度）
+    C: 轮腿 / 多模态可重构底盘（R-01 线储备）
+    judge:
+      - 力控与重复定位精度能否实测达标（D-11，厂商普遍不公开）
+      - 整机质量是否落 G2 上限
+      - 成本是否在 D-23 待研究量级内
+    research_ref: state/research/Q17-03.md
+  - id: TC-02
+    topic: 奔跑实现路径
+    stream: ENG
+    decision_refs: [D-18, D-09, D-11]
+    roadmap_ref: W-12
+    A: 降速目标（需改 D-18，用户拍板）
+    B: 定制下肢 + 功率与结构加强
+    C: 步态-轮式混合（改动 D-07 形态）
+    judge:
+      - 现成平台 5–12 km/h 行走 vs 奔跑的差距
+      - 质量与功率余量是否被吃穿（D-20）
+      - 与 D-09 混合来源的张力是否可解
+    research_ref: state/research/Q17-03.md
+  - id: TC-03
+    topic: 无线输电定位
+    stream: ENG
+    decision_refs: [D-12]
+    roadmap_ref: W-11
+    A: 固定工位增强补能（WPT-01 建议）
+    B: 近距伴随千瓦级（需突破）
+    C: 作为续航唯一依赖（无公开先例）
+    judge:
+      - 30 m 移动目标 143 W 与百米级 20.8% 效率的换算差距
+      - 接收口径与散热对质量预算的挤占
+      - 安全距离与人员暴露限值
+    research_ref: state/research/WPT-01.md
+  - id: TC-04
+    topic: 样机验收口径
+    stream: ENG
+    decision_refs: [D-03, D-11]
+    roadmap_ref: W-06
+    A: 接口通过 + 三项硬指标达标 + 断链降级达标
+    B: 加严（MTBF、环境分级全项、认证预演）
+    C: 主观描述验收（禁止）
+    judge:
+      - 每条指标可测量、可在样机阶段验证
+      - 不引入尚未定值的指标（D-02 未决项不得前置）
+      - 与 8.4 验证分层（D-22）一致
+  - id: TC-05
+    topic: 网页形态（多页 / 单页 / 沉浸）
+    stream: WEB
+    roadmap_ref: W-14
+    A: 单页长篇 + 轻量 WebGL hero 与章节转场（渐进增强）
+    B: 单页沉浸（全屏 WebGL 场景 + 章节转场）
+    C: 多页 + 每页独立 WebGL
+    judge:
+      - 页内锚点是否失效（418 条登记项与正文互链，127 目录条目）
+      - 首屏 gzip ≤ 400 KB 与 LCP ≤ 2.5 s
+      - CI 只装 pyyaml，无 Node（H-03）
+      - 0 外部请求（现状实测已满足）
+      - 低端设备、投屏评审、打印场景可用
+  - id: TC-06
+    topic: 渲染技术选型
+    stream: WEB
+    A: CSS / Canvas2D 动效（≤ 15 KB 量级）
+    B: 原生 WebGL2 + 手写 shader（40–60 KB 目标）
+    C: three.js / 生态库（数百 KB 起）
+    judge:
+      - WebGL 场景 JS ≤ 60 KB（gzip）
+      - 单场景帧预算 ≤ 8 ms，整页 60 fps
+      - L2/L3 降级可用
+      - 现网已占 3.5 MB 运行时库，不得再加 3D 库
+  - id: TC-07
+    topic: 构建管线
+    stream: WEB
+    A: Python + YAML 单一事实来源，产物按需拆分
+    B: 引入 Node 打包产出预构建资源
+    C: 运行时 CDN 拉取
+    judge:
+      - CI 依赖不扩张（pyyaml only）
+      - 产物可复现、可单文件回滚
+      - 不手改 index.html / assets
+      - gzip 预算内
+  - id: TC-08
+    topic: 内容组织
+    stream: CONT
+    decision_refs: [D-06]
+    A: 现有 10 章 + 附录结构，补 C 路线改写
+    B: 按“操作者侧 / 本体侧”重排需求域
+    C: 叙事化重构（作品集式章节）
+    judge:
+      - 与 D-06 已决方向一致
+      - 418 条登记项编号不重编
+      - 评审可读性与交叉查表效率
+  - id: TC-09
+    topic: QA 闸门组成
+    stream: QA
+    A: 脚本闸门（构建 + 结构 + 统计）
+    B: 脚本 + 浏览器巡检 + 性能预算
+    C: 人工评审清单
+    judge:
+      - 可自动化率
+      - 误报率与 CI 时长
+      - 证据留存完整度
+
+# ---------------------------------------------------------------- 工作包
+work_packages:
+  # ---- ENG
+  - id: WP-ENG-01
+    stream: ENG
+    title: 指标台账（D-11 三项硬指标 + D-12/13/17/18/19/20/21/24 转可验证条目）
+    priority: P0
+    sprint: S1
+    status: planned
+    depends_on: []
+    gate: G1
+    outputs: [state/research/ENG/WP-ENG-01/FINDINGS.md]
+    done_when: 每条指标含指标值、测量方法、判定阈值；缺口显式标注
+    decision_refs: [D-11, D-12, D-13, D-17, D-18, D-19, D-20, D-21, D-24]
+  - id: WP-ENG-02
+    stream: ENG
+    title: 1.3 第一版样机目标可测化
+    priority: P0
+    sprint: S1
+    status: planned
+    depends_on: [WP-ENG-01]
+    gate: G1
+    roadmap_ref: W-06
+    outputs: [state/research/ENG/WP-ENG-02/FINDINGS.md, state/research/ENG/WP-ENG-02/PATCH.yaml]
+    done_when: 1.3 无主观描述，可对照验收；PATCH 只改 chapters/ch1.yaml 的 1.3 块
+    decision_refs: [D-03]
+  - id: WP-ENG-03
+    stream: ENG
+    title: 整机质量分项预算（载体 + 壳体 + 余量）
+    priority: P0
+    sprint: [S1, S2]
+    status: planned
+    depends_on: [WP-ENG-01]
+    gate: G2
+    roadmap_ref: W-10
+    outputs: [state/research/ENG/WP-ENG-03/FINDINGS.md]
+    done_when: 分项 + 余量 ≤ 上限建议值；与 W-11/W-12 口径一致
+    decision_refs: [D-11, D-20]
+  - id: WP-ENG-04
+    stream: ENG
+    title: 奔跑实现路径三案（自研下肢 / 定制平台 / 降速）
+    priority: P0
+    sprint: S1
+    status: planned
+    depends_on: [WP-ENG-01]
+    gate: G2
+    roadmap_ref: W-12
+    outputs: [state/research/ENG/WP-ENG-04/FINDINGS.md]
+    done_when: 三案给出质量、功率、成本影响与回退路径；与 D-09 张力写明
+    decision_refs: [D-18, D-09]
+  - id: WP-ENG-05
+    stream: ENG
+    title: 无线输电定位与预算口径
+    priority: P0
+    sprint: S2
+    status: planned
+    depends_on: [WP-ENG-03]
+    gate: G2
+    roadmap_ref: W-11
+    outputs: [state/research/ENG/WP-ENG-05/FINDINGS.md]
+    done_when: 核心 / 增强 / 暂缓三选一 + 预留口径 + 对质量散热的挤占量化
+    decision_refs: [D-12]
+    research_ref: state/research/WPT-01.md
+  - id: WP-ENG-06
+    stream: ENG
+    title: 接口控制文件草案（快拆、双路能源、四类接口、版本兼容矩阵）
+    priority: P1
+    sprint: S2
+    status: planned
+    depends_on: [WP-ENG-03]
+    gate: G2
+    outputs: [state/research/ENG/WP-ENG-06/FINDINGS.md]
+    done_when: 机械 / 电气 / 数据 / 热工四类接口与版本兼容矩阵骨架成形
+    decision_refs: [D-14, D-21]
+    register_ref: [TBD-ARCH-08]
+  - id: WP-ENG-07
+    stream: ENG
+    title: 验证分层计划（台式 → 小比例 → 全尺寸）与试验大纲骨架
+    priority: P1
+    sprint: S2
+    status: planned
+    depends_on: [WP-ENG-02]
+    gate: G1
+    outputs: [state/research/ENG/WP-ENG-07/FINDINGS.md]
+    done_when: 每层准入与准出判据可判定
+    decision_refs: [D-22]
+  - id: WP-ENG-08
+    stream: ENG
+    title: 成本口径输入（样机 vs 量产）
+    priority: P1
+    sprint: S2
+    status: planned
+    depends_on: [WP-ENG-06]
+    gate: G2
+    roadmap_ref: W-13
+    outputs: [state/research/ENG/WP-ENG-08/FINDINGS.md]
+    done_when: 分模块量级 + 两套口径；所有数值标 估算 / 待核实
+    decision_refs: [D-23]
+  # ---- WEB
+  - id: WP-WEB-01
+    stream: WEB
+    title: 现状盘点与性能基线
+    priority: P0
+    sprint: S1
+    status: planned
+    depends_on: []
+    gate: G0
+    outputs: [state/research/WEB/WP-WEB-01/FINDINGS.md]
+    done_when: 基线表（体积、请求数、渲染路径）+ 瓶颈清单
+  - id: WP-WEB-02
+    stream: WEB
+    title: 复刻边界与网页形态三案
+    priority: P0
+    sprint: S1
+    status: planned
+    depends_on: [WP-WEB-01]
+    gate: G4
+    roadmap_ref: W-14
+    outputs: [state/research/WEB/WP-WEB-02/FINDINGS.md]
+    done_when: 三案 + 判据 + 推荐；明确不借的资产与体量
+  - id: WP-WEB-03
+    stream: WEB
+    title: 渲染技术选型（WebGL2 / Canvas2D / 库）
+    priority: P0
+    sprint: S1
+    status: planned
+    depends_on: [WP-WEB-01]
+    gate: G4
+    outputs: [state/research/WEB/WP-WEB-03/FINDINGS.md]
+    done_when: 体积与帧预算对照表，给出推荐与回退
+  - id: WP-WEB-04
+    stream: WEB
+    title: hero 场景原型（滚动编排 + 四级降级）
+    priority: P0
+    sprint: [S1, S2]
+    status: planned
+    depends_on: [WP-WEB-03]
+    gate: G4
+    outputs: [state/research/WEB/proto/, state/research/WEB/WP-WEB-04/VERIFY.md]
+    done_when: 1280 / 390 双宽可跑；reduced-motion 与 WebGL 缺失均可用；有截图
+  - id: WP-WEB-05
+    stream: WEB
+    title: 构建管线方案（按需加载 ECharts/Mermaid、产物切分）
+    priority: P1
+    sprint: S2
+    status: planned
+    depends_on: [WP-WEB-02]
+    gate: G4
+    outputs: [state/research/WEB/WP-WEB-05/FINDINGS.md, state/research/WEB/WP-WEB-05/PATCH.yaml]
+    done_when: 不改 CI 依赖即可落地；可单点回滚；预估 gzip 收益
+  - id: WP-WEB-06
+    stream: WEB
+    title: 性能预算与降级规格
+    priority: P0
+    sprint: S2
+    status: planned
+    depends_on: [WP-WEB-04]
+    gate: G5
+    outputs: [state/research/WEB/WP-WEB-06/FINDINGS.md]
+    done_when: 预算表可被 QA 脚本机械判定；四级降级触发条件明确
+  - id: WP-WEB-07
+    stream: WEB
+    title: 可达性验收清单（键盘、无 JS、打印、双宽）
+    priority: P1
+    sprint: S2
+    status: planned
+    depends_on: [WP-WEB-04]
+    gate: G5
+    outputs: [state/research/WEB/WP-WEB-07/VERIFY.md]
+    done_when: 每项有通过 / 失败判据与截图证据
+  # ---- CONT
+  - id: WP-CONT-01
+    stream: CONT
+    title: 决策—章节—登记项三方一致性审计
+    priority: P0
+    sprint: S1
+    status: planned
+    depends_on: []
+    gate: G3
+    outputs: [state/research/CONTENT/WP-CONT-01/FINDINGS.md, state/research/CONTENT/WP-CONT-01/PATCH.yaml]
+    done_when: 冲突清单无遗漏；每条给补丁建议与影响条目数
+  - id: WP-CONT-02
+    stream: CONT
+    title: 待决决策 D-02…D-05 清单化与所需输入
+    priority: P1
+    sprint: S1
+    status: planned
+    depends_on: []
+    gate: G3
+    outputs: [state/research/CONTENT/WP-CONT-02/FINDINGS.md]
+    done_when: 每条写明“为什么现在不能决”与所需输入 / 责任人
+  - id: WP-CONT-03
+    stream: CONT
+    title: 数值来源与“待核实”标注审计
+    priority: P0
+    sprint: S2
+    status: planned
+    depends_on: [WP-CONT-01]
+    gate: G5
+    outputs: [state/research/CONTENT/WP-CONT-03/FINDINGS.md]
+    done_when: 无来源数值清单为 0，或全部已标 待核实
+  - id: WP-CONT-04
+    stream: CONT
+    title: 叙事结构与信息架构对齐（127 目录条目 vs 网页导航）
+    priority: P1
+    sprint: S2
+    status: planned
+    depends_on: [WP-CONT-01]
+    gate: G4
+    outputs: [state/research/CONTENT/WP-CONT-04/FINDINGS.md]
+    done_when: 导航与目录 1:1；章节转场有叙事脚本
+  - id: WP-CONT-05
+    stream: CONT
+    title: v2.2 迭代记录与附录 D 更新提案
+    priority: P2
+    sprint: S2
+    status: planned
+    depends_on: [WP-CONT-01]
+    gate: G5
+    outputs: [state/research/CONTENT/WP-CONT-05/PATCH.yaml]
+    done_when: PATCH 只追加 iterations.yaml，交由基座在轮次内执行
+  # ---- QA
+  - id: WP-QA-01
+    stream: QA
+    title: 构建闸门脚本设计（编号唯一、锚点有效、统计一致）
+    priority: P0
+    sprint: S1
+    status: planned
+    depends_on: []
+    gate: G5
+    outputs: [state/research/QA/WP-QA-01/FINDINGS.md]
+    done_when: 检查项清单 + 期望输出样例；可在 CI 内运行
+  - id: WP-QA-02
+    stream: QA
+    title: 内容闸门（来源必填、禁止编造、待核实标注）
+    priority: P0
+    sprint: S1
+    status: planned
+    depends_on: []
+    gate: G5
+    outputs: [state/research/QA/WP-QA-02/FINDINGS.md]
+    done_when: 规则可机械判定；给出误报样例与豁免白名单
+  - id: WP-QA-03
+    stream: QA
+    title: 浏览器巡检（控制台 0 报错、双宽截图、降级路径）
+    priority: P0
+    sprint: S2
+    status: planned
+    depends_on: [WP-QA-01]
+    gate: G5
+    outputs: [state/research/QA/WP-QA-03/VERIFY.md]
+    done_when: 截图与日志留存；失败项可定位到文件
+  - id: WP-QA-04
+    stream: QA
+    title: 性能守门（0 外链、KB 阈值、LCP）
+    priority: P0
+    sprint: S2
+    status: planned
+    depends_on: [WP-WEB-06]
+    gate: G5
+    outputs: [state/research/QA/WP-QA-04/VERIFY.md]
+    done_when: 超阈值即失败并给出定位；报告含测量环境
+  - id: WP-QA-05
+    stream: QA
+    title: 验收报告模板与证据留档规范
+    priority: P1
+    sprint: S2
+    status: planned
+    depends_on: [WP-QA-03]
+    gate: G5
+    outputs: [state/research/QA/WP-QA-05/FINDINGS.md]
+    done_when: 模板可直接用于 G5；证据路径规范统一
+  # ---- PMO
+  - id: WP-PMO-01
+    stream: PMO
+    title: 台账建立与合并
+    priority: P0
+    sprint: [S1, S2]
+    status: in_progress
+    depends_on: []
+    gate: G0
+    outputs: [state/program/PROGRAM.md, state/program/WBS.yaml]
+    done_when: 两文档 ID 交叉一致；状态变更可追踪
+  - id: WP-PMO-02
+    stream: PMO
+    title: 决策门记录与工作假设台账
+    priority: P1
+    sprint: S2
+    status: planned
+    depends_on: [WP-PMO-01]
+    gate: G5
+    outputs: [state/program/PROGRAM.md]
+    done_when: 每次门的通过 / 不通过留痕，假设被推翻时同步修订
+  - id: WP-PMO-03
+    stream: PMO
+    title: roadmap 同步提案（W-14 新增、W-10/W-12 联合评审）
+    priority: P0
+    sprint: S1
+    status: planned
+    depends_on: [WP-PMO-01]
+    gate: G0
+    outputs: [state/program/PROGRAM.md]
+    done_when: 提案成文待用户确认；未擅自改 roadmap.yaml
+    note: 对应用户指定工作项 W-14；当前 roadmap.yaml 只到 W-13，本提案不落盘到 roadmap
+
+# ---------------------------------------------------------------- 网页技术架构（Active Theory 复刻）
+web_architecture:
+  reference_note: 下列外部事实均为第三方页面描述，未独立核实，只用于界定“复刻什么”
+  reference_facts:
+    - fact: 工作室定位为 WebGL / 实时交互型创意工作室
+      source: 第三方行业榜单与评测页（2026）
+      verified: false
+    - fact: 使用自研框架 Hydra，近年为 state-based / 函数式风格
+      source: WebGPU 展示站对作品集的技术描述
+      verified: false
+    - fact: WebGL2 + 自定义 shader + 粒子 + 后处理
+      source: 第三方 3D 站点索引站
+      verified: false
+    - fact: 有页面总重 72.3 MB；另有测量称首页 LCP 约 1.3 s 桌面 / 1.7 s 4G，网格 Draco 压缩，视频 idle 懒加载，reduced-motion 冻结循环
+      source: 第三方性能拆解与索引页面
+      verified: false
+  borrow:
+    - 全屏 WebGL 主视觉
+    - 基于滚动的镜头编排
+    - 噪点 / 粒子 / 后处理质感
+    - 章节转场
+    - 指针与陀螺仪响应
+    - 克制的排版层级
+  not_borrow:
+    - 具体作品资产与音视频
+    - 品牌文案
+    - 72 MB 级资产策略
+    - 需要服务端或 Node 的构建链
+  form_decision:
+    chosen: A
+    name: 单页长篇 + 轻量 WebGL hero 与章节转场（渐进增强）
+    reasons:
+      - 现有产物即单页（8 章 + 附录 + 第 9 章），127 目录条目
+      - build.py 生成 #reg-* / #tbd-* 页内锚点，拆页会使 418 条登记项互链失效
+      - 评审场景需要 Ctrl+F、打印、单文件分享
+      - 多页仅在“对外公开官网”成为明确需求时成立，须走 G.5 门禁
+    rejected:
+      B: 低端设备与投屏评审风险高，保留为首页 hero 增强项
+      C: 保留为公开版官网可选项，触发条件是工作假设 H-07 被推翻
+  render_stack:
+    chosen: B
+    name: 原生 WebGL2 + 手写 shader
+    compare:
+      A: CSS / Canvas2D，量级 ≤ 15 KB，质感天花板低
+      B: 原生 WebGL2，40–60 KB 目标，单场景 ≤ 8 ms
+      C: three.js 等库，数百 KB 起，与现状 3.5 MB 运行时库冲突
+  pipeline:
+    chosen: A
+    name: Python + YAML 单一事实来源，产物按需拆分
+    steps:
+      - src/** 数据 → src/build.py → index.html + assets/**
+      - CI 只装 pyyaml，不引 Node（.github/workflows/build.yml 现状）
+      - WebGL 产物作为 assets/ 独立文件，由模板生成，不手改 index.html
+      - ECharts / Mermaid 改为进入图表区再加载（IntersectionObserver）
+      - 回滚以“摘掉一行接入”为粒度
+    rejected:
+      B: 引入 Node 打包会扩张 CI 依赖，需走新需求门禁
+      C: 运行时 CDN 违反 0 外部请求
+  performance_budget:
+    external_requests: 0
+    first_screen_gzip_kb: 400
+    webgl_scene_js_kb: 60
+    texture_max: 2 × 1024²
+    particles_max: 20000
+    frame_budget_ms: 16.7
+    degrade_fps_threshold: 45
+    degrade_sustain_s: 2
+    lcp_s: 2.5
+    cls: 0.1
+    inp_ms: 200
+    dpr_cap: 1.5
+    note: 全部为目标值，实测后按 H-05 修订
+  degradation:
+    - level: L0
+      condition: 默认
+      behavior: WebGL2 + 后处理 + 粒子
+    - level: L1
+      condition: 低端 GPU / 省电 / FPS 持续不足
+      behavior: 关后处理，粒子降至 30%
+    - level: L2
+      condition: WebGL2 不可用 / prefers-reduced-motion
+      behavior: Canvas2D 静态帧 + CSS 过渡，无循环动画
+    - level: L3
+      condition: 无 JS / 打印 / 屏幕阅读器
+      behavior: 纯 HTML 正文 + 目录 + 表格全可读，内容零损失
+
+# ---------------------------------------------------------------- 验收指标
+metrics:
+  - id: M-ENG-01
+    stream: ENG
+    metric: 1.3 样机目标可测率
+    threshold: 100%
+    measure: 人工核对 + CONT 审计
+  - id: M-ENG-02
+    stream: ENG
+    metric: D-11 三项硬指标验证方法覆盖率
+    threshold: 3/3
+    measure: 指标台账
+  - id: M-ENG-03
+    stream: ENG
+    metric: 预算闭合
+    threshold: 分项 + 余量 ≤ 上限（D-20）
+    measure: 预算表交叉验算
+  - id: M-ENG-04
+    stream: ENG
+    metric: P0 登记项 owner / due 填写率
+    threshold: 100%
+    baseline: 0/129
+    measure: python3 tools/status.py
+  - id: M-WEB-01
+    stream: WEB
+    metric: 外部运行时请求
+    threshold: '0'
+    baseline: '0'
+    measure: 资源引用审计
+  - id: M-WEB-02
+    stream: WEB
+    metric: 首屏 gzip 体积
+    threshold: ≤ 400 KB
+    measure: 构建产物测量
+  - id: M-WEB-03
+    stream: WEB
+    metric: LCP / CLS / INP
+    threshold: 2.5 s / 0.1 / 200 ms
+    measure: 本地静态服务器 + 浏览器性能面板
+  - id: M-WEB-04
+    stream: WEB
+    metric: 降级可用
+    threshold: L2 叙事不丢、L3 内容零损失
+    measure: 手动 + 巡检脚本
+  - id: M-WEB-05
+    stream: WEB
+    metric: 双宽适配
+    threshold: 1280 / 390 无横向滚动与遮挡
+    measure: 截图对比
+  - id: M-CONT-01
+    stream: CONT
+    metric: 决策—章节—登记项冲突数
+    threshold: '0'
+    measure: 一致性审计
+  - id: M-CONT-02
+    stream: CONT
+    metric: 无来源数值数
+    threshold: '0'
+    measure: 来源审计清单
+  - id: M-CONT-03
+    stream: CONT
+    metric: 登记项编号稳定性
+    threshold: 418 条不重编
+    measure: 构建前后 diff
+  - id: M-QA-01
+    stream: QA
+    metric: 构建
+    threshold: 0 错误
+    measure: python3 src/build.py
+  - id: M-QA-02
+    stream: QA
+    metric: 结构校验
+    threshold: 编号唯一、锚点有效、统计一致
+    measure: 闸门脚本
+  - id: M-QA-03
+    stream: QA
+    metric: 浏览器控制台
+    threshold: 0 报错
+    measure: 巡检脚本 + 截图
+  - id: M-QA-04
+    stream: QA
+    metric: 证据留存
+    threshold: 每次验收有截图 + 命令输出
+    measure: VERIFY.md 抽查
+
+# ---------------------------------------------------------------- 风险
+risks:
+  - id: R-P01
+    title: 复刻目标漂移导致网页变成炫技重页
+    trigger: 首屏超 400 KB 或 LCP 超 2.5 s
+    mitigation: 性能预算作硬门禁；超限即冻结新增效果
+    links: [G4, G5, TC-05, TC-06]
+  - id: R-P02
+    title: 质量 / 奔跑 / 无线输电三线预算互相打架
+    trigger: G2 连续三次不通过
+    mitigation: W-10 与 W-12 联合评审；无线输电只作增强补能
+    links: [D-11, D-12, D-18, TC-02, TC-03]
+  - id: R-P03
+    title: 验收口径空转
+    trigger: W-06 反复延期
+    mitigation: 先出可测性清单再谈数值；缺判据条目显式标注
+    links: [W-06, D-03, TC-04]
+  - id: R-P04
+    title: 129 条 P0 全部无责任人
+    trigger: tools/status.py 输出不变
+    mitigation: W-08 单独立项；先指派关键路径 20 条
+    links: [W-08, D-04, M-ENG-04]
+  - id: R-P05
+    title: 技术选型被构建链锁死
+    trigger: 方案要求 Node / Vite
+    mitigation: 锁定 A 案管线；需要 Node 时按新需求走 G.5
+    links: [TC-07, H-03]
+  - id: R-P06
+    title: 内容与决策脱节
+    trigger: CONT 审计出冲突
+    mitigation: 每轮末尾强制回写章节与登记项；审计进 CI
+    links: [WP-CONT-01, R-P07]
+  - id: R-P07
+    title: 已决决策与工程可行性存在张力
+    trigger: 评审指出“做不到”
+    mitigation: 只走改路线 / 加约束 / 否决三选项；先算代价再提
+    links: [D-12, D-18, D-21, D-24]
+  - id: R-P08
+    title: 来源不可追溯
+    trigger: 出现无标注数值
+    mitigation: 全部标 实测 / 来源 / 待核实；第三方标未独立核实
+    links: [M-CONT-02]
+  - id: R-P09
+    title: 发布与凭据风险
+    trigger: token 落盘或入库
+    mitigation: 发布只在用户确认后执行；token 不入库
+    links: [G5]
+  - id: R-P10
+    title: 并行写冲突
+    trigger: 同一文件被多线修改
+    mitigation: 目录隔离 + 本台账 + 总师裁决
+    links: [ownership]
+
+# ---------------------------------------------------------------- 文件所有权
+ownership:
+  - path: state/program/
+    writer: PMO
+    rule: 本方案与台账；其他角色只读
+  - path: state/research/ENG/、WEB/、CONTENT/、QA/
+    writer: 各研究线
+    rule: 只写自己目录，不跨目录，不写根级 state/research/*.md
+  - path: state/research/Q17-03.md、WPT-01.md
+    writer: 基座 / PMO
+    rule: 既有调研结论，研究线只读引用
+  - path: src/content/、src/register/、src/templates/、src/build.py
+    writer: 基座（串行）
+    rule: 研究线只出 PATCH.yaml 提案，不直接改
+  - path: state/roadmap.yaml、state/questions.yaml
+    writer: PMO 按 WORKFLOW 轮次改
+    rule: 研究线只提交变更提案
+  - path: tools/
+    writer: 基座
+    rule: QA 线可提案脚本，落地由基座执行
+  - path: index.html、assets/、_shared/
+    writer: 无（禁止手改）
+    rule: 构建产物，CI 会覆盖
+  - path: WORKFLOW.md、src/content/decisions.yaml
+    writer: 无（只读）
+    rule: 已决决策不得擅改
+
+interfaces:
+  delivery_contract:
+    root: state/research/<DEPT>/<WP-ID>/
+    files:
+      - name: FINDINGS.md
+        rule: 结论先行，每条结尾标 [实测] / [公开来源] / [待核实]
+      - name: PATCH.yaml
+        rule: 字段 target / before / after / refs / impact / requires_decision
+      - name: VERIFY.md
+        rule: 验证方式、测量结果、截图与命令；未验证须写明原因
+  patch_allowed_targets:
+    - src/content/chapters/*.yaml 的 blocks
+    - src/register/**/*.yaml 的 status / owner / due / note
+    - src/content/iterations.yaml 追加
+  patch_forbidden:
+    - src/content/decisions.yaml
+    - index.html / assets/ / _shared/
+    - src/build.py 的结构性改动（须由基座执行）
+  merge_flow:
+    - 研究线产出 → PMO 校验 PATCH 合法性 → 基座在 roadmap 轮次内执行
+    - 构建 → QA 闸门 → 回写 roadmap / questions / iterations
+
+# ---------------------------------------------------------------- 工作假设
+hypotheses:
+  - id: H-01
+    assumption: W-14 为网页交付形态与复刻边界评审（新增 W 项），作为 G4 决策门
+    default: 采纳
+    impact: 网页全流程
+    overturn_cost: 低
+  - id: H-02
+    assumption: W-10 与 W-12 联合评审
+    default: 采纳
+    impact: G2
+    overturn_cost: 低
+  - id: H-03
+    assumption: 构建管线维持 Python + YAML，不引入 Node
+    default: 采纳
+    impact: 技术选型与 CI
+    overturn_cost: 中
+  - id: H-04
+    assumption: AT 复刻只借视觉语言与交互编排，不含资产与体量
+    default: 采纳
+    impact: 网页范围
+    overturn_cost: 中
+  - id: H-05
+    assumption: 性能预算按 web_architecture.performance_budget 执行
+    default: 采纳，实测后修订
+    impact: 网页验收
+    overturn_cost: 低
+  - id: H-06
+    assumption: 冲刺为 S1（D1–D5）+ S2（D6–D10），绝对日期由用户定
+    default: 采纳
+    impact: 排期
+    overturn_cost: 低
+  - id: H-07
+    assumption: 网页定位为内部评审用方案册，不是商业官网
+    default: 采纳；若改官网须走 G.5
+    impact: 单页 / 多页选择
+    overturn_cost: 高
+  - id: H-08
+    assumption: 三案命名与附录 G.4 分级一一对应
+    default: 采纳
+    impact: 全部门禁表述
+    overturn_cost: 低
+
+# ---------------------------------------------------------------- 本轮交付与状态
+delivery:
+  date: '2026-12-15'
+  files:
+    - state/program/PROGRAM.md
+    - state/program/WBS.yaml
+  untouched:
+    - src/**
+    - state/roadmap.yaml
+    - state/questions.yaml
+    - index.html
+    - assets/
+    - _shared/
+  committed: false
+  pushed: false
+  note: 本文件不改变 roadmap 的推进顺序；W-14 仅为提案，未写入 roadmap.yaml
