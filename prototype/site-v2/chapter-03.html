@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>第 3 章 动力与推进系统 · 业火红莲方案册</title>
-<meta name="description" content="第 3 章 动力与推进系统：混合动力架构、跨环境动力装置可行性与方案路线；含指标表、拓扑图与关联台账。">
+<meta name="description" content="第 3 章 动力与推进系统：核心系统；静态样例，含目录、关联台账与登记入口。">
 <meta name="theme-color" content="#07080a">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/b/chapter.css">
 <script>
   document.documentElement.classList.replace('no-js', 'js');
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -16,12 +16,24 @@
   }
 </script>
 </head>
-<body data-page="chapter">
+<body data-page="chapter" data-chapter="3">
 
 <a class="skip" href="#main">跳到正文</a>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40">
+    <g fill="none" stroke="currentColor" stroke-width="1.1">
+      <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+      <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+      <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+      <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+      <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+    </g>
+    <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+  </symbol>
+</svg>
+
 <div class="stage" aria-hidden="true">
-  <canvas id="gl"></canvas>
   <div class="stage-poster">
     <div class="poster-grid"></div>
     <svg viewBox="0 0 600 600" role="img" aria-label="业火红莲线稿">
@@ -50,22 +62,13 @@
 
 <header class="topbar">
   <a class="brand" href="index.html" data-nav aria-label="业火红莲 · 返回首页">
-    <svg viewBox="0 0 40 40" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="1.1">
-        <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
-        <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
-        <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
-        <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
-        <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
-      </g>
-      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
-    </svg>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
     <span class="brand-txt"><b>业火红莲</b><em>YEHOU HONGLIAN · V2.2</em></span>
   </a>
 
   <nav class="topnav" aria-label="主导航">
     <a href="index.html" data-nav>首页</a>
-    <a href="chapter.html" data-nav aria-current="page">章页</a>
+    <a href="chapter-03.html" data-nav aria-current="page">章页</a>
     <a href="register.html" data-nav>登记项</a>
     <a href="decisions.html" data-nav>决策 / 风险</a>
     <a href="about.html" data-nav>关于</a>
@@ -86,7 +89,7 @@
     <div class="chapter-top">
       <nav class="crumbs" aria-label="面包屑">
         <a href="index.html" data-nav>首页</a><span>/</span>
-        <a href="index.html#index" data-nav>卷二 分系统</a><span>/</span>
+        <a href="volume-02.html" data-nav>卷二 分系统</a><span>/</span>
         <span aria-current="page">第 3 章</span>
       </nav>
 
@@ -95,7 +98,7 @@
           <p class="kicker">核心系统 / CORE SYSTEM</p>
           <h1 id="ch-title">动力与推进系统</h1>
           <p class="ch-meta">
-            <span>03</span><span>2 节 · 16 小节</span><span>≈12 min</span>
+            <span>03</span><span>2 节 · 16 小节</span><span>≈11 min</span>
             <span>PWR 62 项登记</span><span>风险 5 条</span><span>路线 C</span>
           </p>
         </div>
@@ -146,7 +149,7 @@
       <div class="side-progress">
         <div class="row"><span>本章进度</span><span id="side-val">0%</span></div>
         <div class="track"><i id="side-fill"></i></div>
-        <p class="annot" style="margin-top:12px;line-height:1.9">滚动高亮当前小节<br>地址栏同步 #s3-1-2</p>
+        <p class="annot" style="margin-top:12px;line-height:1.9">滚动高亮当前小节<br>地址栏同步 #s3-1</p>
       </div>
     </aside>
 
@@ -258,7 +261,7 @@
 <p><strong>接口关系</strong>：与能源系统（储能化学体系与功率接口、充放/输能耦合）、与控制系统（力矩/速度/位置指令与反馈、模式切换与故障上报总线）、与信息输入/感知系统（工况感知输入用于动力分配）、与热管理系统（废热回收与散热联动）、与任务载荷（对外做功功率包络与快换法兰/耦合器标准化）、与生命保障系统（动力余量对环控功耗的挤占管理）。</p>
 <h3 id="s3-1-10"><span class="h4-num">3.1.10</span>关键指标体系</h3>
 <p>下表按原稿 3.1.10 的指标清单展开；目标值与验证方法均属待完善项（见 <a href="register.html?g=PWR" data-nav>TBD-PWR</a>）。</p>
-<div class="table-wrap"><div class="table-head"><span>表 3-1 · 关键指标体系</span><span>18 项 / 目标值待填</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div><table class="data metrics"><colgroup><col style="width:7%"><col style="width:33%"><col style="width:18%"><col style="width:21%"><col style="width:21%"></colgroup><thead><tr><th scope="col">序号</th><th scope="col">指标</th><th scope="col">单位</th><th scope="col">目标值</th><th scope="col">验证方法</th></tr></thead><tbody><tr><td>01</td><td>峰值功率</td><td>kW</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>02</td><td>持续功率</td><td>kW</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>03</td><td>峰值/持续转矩</td><td>Nm</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>04</td><td>转速范围</td><td>rpm</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>05</td><td>动力链综合效率</td><td>%</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>06</td><td>再生制动回收效率</td><td>%</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>07</td><td>液压功率密度</td><td>kW/kg</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>08</td><td>气压响应时延</td><td>ms</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>09</td><td>弹性储能容量</td><td>J</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>10</td><td>模式切换时延</td><td>ms</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>11</td><td>失效降级时间</td><td>s</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>12</td><td>功率密度与扭矩密度</td><td>kW/kg、Nm/kg</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>13</td><td>重量</td><td>kg</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>14</td><td>续航/作业时长</td><td>min 或 km</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>15</td><td>MTBF</td><td>h</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>16</td><td>MTTR</td><td>min</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>17</td><td>环境适应温域</td><td>℃</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>18</td><td>防护等级</td><td>IP/气密</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr></tbody></table></div>
+<div class="table-wrap"><div class="table-head"><span>表 3-1 · 序号</span><span>18 项</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div><table class="data metrics"><colgroup><col style="width:7%"><col style="width:33%"><col style="width:18%"><col style="width:21%"><col style="width:21%"></colgroup><thead><tr><th scope="col">序号</th><th scope="col">指标</th><th scope="col">单位</th><th scope="col">目标值</th><th scope="col">验证方法</th></tr></thead><tbody><tr><td>01</td><td>峰值功率</td><td>kW</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>02</td><td>持续功率</td><td>kW</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>03</td><td>峰值/持续转矩</td><td>Nm</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>04</td><td>转速范围</td><td>rpm</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>05</td><td>动力链综合效率</td><td>%</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>06</td><td>再生制动回收效率</td><td>%</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>07</td><td>液压功率密度</td><td>kW/kg</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>08</td><td>气压响应时延</td><td>ms</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>09</td><td>弹性储能容量</td><td>J</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>10</td><td>模式切换时延</td><td>ms</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>11</td><td>失效降级时间</td><td>s</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>12</td><td>功率密度与扭矩密度</td><td>kW/kg、Nm/kg</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>13</td><td>重量</td><td>kg</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>14</td><td>续航/作业时长</td><td>min 或 km</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>15</td><td>MTBF</td><td>h</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>16</td><td>MTTR</td><td>min</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>17</td><td>环境适应温域</td><td>℃</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>18</td><td>防护等级</td><td>IP/气密</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr></tbody></table></div>
 <div class="tbd-note"><span>本节尚有 <b>62</b> 条待确认 / 待补充项，登记于 <b>PWR</b> 组（混合动力架构）。</span><a href="register.html?g=PWR" data-nav>打开登记控制台 →</a></div>
 <h2 id="s3-2"><span class="sec-num">3.2</span>跨环境动力装置可行性与方案路线</h2>
 <div class="callout note"><span class="co-label">说明 / NOTE</span><strong>说明</strong>：以下内容为面向陆地、天空、海洋及跨环境共用场景的动力装置可行性猜想与方案路线梳理，定位为“待验证版”。在保留用户原始猜想的前提下，补充了科学可行性分析、主要限制与验证优先级，不覆盖既有 2.17 节“动力系统（待完善版）”的混合动力主框架，仅作为多环境专项拆解与后续研究入口。本章的待确认 / 待补充内容已统一登记于第 9 章登记表。</div>
@@ -295,8 +298,8 @@
 <div class="tbd-note"><span>本节尚有 <b>3</b> 条待确认 / 待补充项，登记于 <b>ENV-P</b> 组（验证优先级）。</span><a href="register.html?g=ENV-P" data-nav>打开登记控制台 →</a></div>
 
       <div class="chapter-foot">
-        <a href="index.html#index" data-nav><span>← 上一章</span>第 2 章 需求体系 · 待接入</a>
-        <a href="index.html#index" data-nav style="text-align:right"><span>下一章 →</span>第 4 章 头盔显示 · 待接入</a>
+        <a href="volume-01.html" data-nav><span>← 上一章</span>第 2 章 · 待接入</a>
+        <a href="volume-02.html" data-nav><span>下一章 →</span>第 4 章 · 待接入</a>
       </div>
     </article>
 
@@ -325,7 +328,7 @@
       <div class="ctx-block">
         <span class="annot">登记组 / REGISTER · 共 91 条</span>
         <div class="ctx-links">
-<a href="register.html?g=PWR" data-nav><b>PWR</b><span>62 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-L" data-nav><b>ENV-L</b><span>6 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-S" data-nav><b>ENV-S</b><span>6 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-M" data-nav><b>ENV-M</b><span>7 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-C" data-nav><b>ENV-C</b><span>4 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-F" data-nav><b>ENV-F</b><span>3 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-P" data-nav><b>ENV-P</b><span>3 条 · 待确认 / 待补充</span></a>
+<a href="register.html?g=PWR" data-nav><b>PWR</b><span>62 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-M" data-nav><b>ENV-M</b><span>7 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-S" data-nav><b>ENV-S</b><span>6 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-L" data-nav><b>ENV-L</b><span>6 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-C" data-nav><b>ENV-C</b><span>4 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-F" data-nav><b>ENV-F</b><span>3 条 · 待确认 / 待补充</span></a>
         </div>
       </div>
 
@@ -351,21 +354,12 @@
 
 <footer class="foot">
   <div class="foot-mark">
-    <svg viewBox="0 0 40 40" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="1.1">
-        <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
-        <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
-        <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
-        <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
-        <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
-      </g>
-      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
-    </svg>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
     <div><b>业火红莲 · 决胜未来</b>内部评审稿 / 未发布 / 2026-12</div>
   </div>
   <nav class="foot-nav" aria-label="页脚导航">
     <a href="index.html" data-nav>首页</a>
-    <a href="chapter.html" data-nav aria-current="page">第 3 章</a>
+    <a href="chapter-03.html" data-nav aria-current="page">第 3 章</a>
     <a href="register.html" data-nav>登记项</a>
     <a href="decisions.html" data-nav>决策 / 风险</a>
     <a href="about.html" data-nav>关于</a>
@@ -375,7 +369,7 @@
 
 <nav class="tabbar" aria-label="移动端导航">
   <a href="index.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10" stroke="currentColor" fill="none"/></svg>首页</a>
-  <a href="chapter.html" data-nav aria-current="page"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h8v10H3z M3 6h8" stroke="currentColor" fill="none"/></svg>章页</a>
+  <a href="chapter-03.html" data-nav aria-current="page"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h8v10H3z M3 6h8" stroke="currentColor" fill="none"/></svg>章页</a>
   <a href="register.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h10M2 11h6" stroke="currentColor" fill="none"/></svg>登记</a>
   <a href="decisions.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2v10M11 2v10M3 7h8" stroke="currentColor" fill="none"/></svg>决策</a>
 </nav>
@@ -384,7 +378,24 @@
   <div class="sheet-head"><span class="annot">目录 / CONTENTS</span><button type="button" data-close>关闭 ESC</button></div>
   <div class="sheet-body">
     <nav class="toc-mini" aria-label="章内导航（移动）">
-<a href="#s3-1"><small>3.1</small><span>混合动力架构</span></a><a class="sub" href="#s3-1-1"><small></small><span>3.1.1 总体定位与拓扑</span></a><a class="sub" href="#s3-1-2"><small></small><span>3.1.2 主要子系统</span></a><a class="sub" href="#s3-1-3"><small></small><span>3.1.3 能源管理</span></a><a class="sub" href="#s3-1-4"><small></small><span>3.1.4 多模式切换</span></a><a class="sub" href="#s3-1-5"><small></small><span>3.1.5 失效保护</span></a><a class="sub" href="#s3-1-6"><small></small><span>3.1.6 环境适应</span></a><a class="sub" href="#s3-1-7"><small></small><span>3.1.7 轻量化与载荷约束</span></a><a class="sub" href="#s3-1-8"><small></small><span>3.1.8 可维护性</span></a><a class="sub" href="#s3-1-9"><small></small><span>3.1.9 接口关系</span></a><a class="sub" href="#s3-1-10"><small></small><span>3.1.10 关键指标体系</span></a><a href="#s3-2"><small>3.2</small><span>跨环境动力装置可行性与方案路线</span></a><a class="sub" href="#s3-2-1"><small></small><span>3.2.1 陆地环境</span></a><a class="sub" href="#s3-2-2"><small></small><span>3.2.2 天空环境</span></a><a class="sub" href="#s3-2-3"><small></small><span>3.2.3 海洋环境</span></a><a class="sub" href="#s3-2-4"><small></small><span>3.2.4 跨环境共用方案（待验证猜想）</span></a><a class="sub" href="#s3-2-5"><small></small><span>3.2.5 远期 / 非当前工程目标（低可行性）</span></a><a class="sub" href="#s3-2-6"><small></small><span>3.2.6 验证优先级</span></a>
+<a href="#s3-1"><small>3.1</small><span>混合动力架构</span></a>
+<a class="sub" href="#s3-1-1"><small></small><span>3.1.1 总体定位与拓扑</span></a>
+<a class="sub" href="#s3-1-2"><small></small><span>3.1.2 主要子系统</span></a>
+<a class="sub" href="#s3-1-3"><small></small><span>3.1.3 能源管理</span></a>
+<a class="sub" href="#s3-1-4"><small></small><span>3.1.4 多模式切换</span></a>
+<a class="sub" href="#s3-1-5"><small></small><span>3.1.5 失效保护</span></a>
+<a class="sub" href="#s3-1-6"><small></small><span>3.1.6 环境适应</span></a>
+<a class="sub" href="#s3-1-7"><small></small><span>3.1.7 轻量化与载荷约束</span></a>
+<a class="sub" href="#s3-1-8"><small></small><span>3.1.8 可维护性</span></a>
+<a class="sub" href="#s3-1-9"><small></small><span>3.1.9 接口关系</span></a>
+<a class="sub" href="#s3-1-10"><small></small><span>3.1.10 关键指标体系</span></a>
+<a href="#s3-2"><small>3.2</small><span>跨环境动力装置可行性与方案路线</span></a>
+<a class="sub" href="#s3-2-1"><small></small><span>3.2.1 陆地环境</span></a>
+<a class="sub" href="#s3-2-2"><small></small><span>3.2.2 天空环境</span></a>
+<a class="sub" href="#s3-2-3"><small></small><span>3.2.3 海洋环境</span></a>
+<a class="sub" href="#s3-2-4"><small></small><span>3.2.4 跨环境共用方案（待验证猜想）</span></a>
+<a class="sub" href="#s3-2-5"><small></small><span>3.2.5 远期 / 非当前工程目标（低可行性）</span></a>
+<a class="sub" href="#s3-2-6"><small></small><span>3.2.6 验证优先级</span></a>
     </nav>
   </div>
 </dialog>
@@ -396,19 +407,12 @@
 
 <div class="curtain" id="wipe" aria-hidden="true">
   <div class="curtain-mark" aria-hidden="true">
-    <svg viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="0.9">
-      <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".5"/>
-      <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
-      <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
-      <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
-      <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
-    </g></svg>
+    <svg viewBox="0 0 40 40"><use href="#mark"/></svg>
     <span>业火红莲 / LOADING</span>
   </div>
 </div>
 
 <script src="assets/data-core.js"></script>
-<script src="assets/scene.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/b/chapter.js"></script>
 </body>
 </html>

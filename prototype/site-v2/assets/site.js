@@ -192,6 +192,8 @@
   /* ---------------- 进场 / 光标 / 滚动 ---------------- */
 
   let revealObserver = null;
+  let overlayActive = false;
+  let overlayTimer = 0;
   function initReveal() {
     const items = $$('.reveal');
     if (!items.length) return;
@@ -332,9 +334,6 @@
   }
 
   /* ---------------- 首页镜头 ---------------- */
-
-  let overlayActive = false;
-  let overlayTimer = 0;
 
   function initShots() {
     const overlay = $('#shot-overlay');

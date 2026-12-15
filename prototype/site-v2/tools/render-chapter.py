@@ -18,8 +18,9 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SRC = os.path.join(ROOT, "src")
-OUT = os.path.join(ROOT, "prototype", "site-v2", "chapter.html")
+OUT = os.path.join(ROOT, "prototype", "site-v2")
 TEMPLATE = os.path.join(HERE, "chapter.template.html")
+BASE = OUT
 
 
 def load(path):
@@ -164,124 +165,272 @@ def render_tbd(group, counts):
     )
 
 
+CHAPTERS = {
+    1: {"file": "ch1.yaml", "page": "chapter-01.html", "vol": ("v1", "01", "卷一 立题与需求", "volume-01.html"),
+        "kicker": "总论 / THESIS", "anchor": "s1-1"},
+    3: {"file": "ch3.yaml", "page": "chapter-03.html", "vol": ("v2", "02", "卷二 分系统", "volume-02.html"),
+        "kicker": "核心系统 / CORE SYSTEM", "anchor": "s3-1"},
+    6: {"file": "ch6.yaml", "page": "chapter-06.html", "vol": ("v2", "02", "卷二 分系统", "volume-02.html"),
+        "kicker": "辅助方案 / AUXILIARY", "anchor": "s6-1"},
+}
+
+VOL_OF = {1: 1, 2: 1, 3: 2, 4: 2, 5: 2, 6: 2, 7: 3, 8: 3}
+
+
+def figure_ch1():
+    return """
+<figure class="figure" id="fig-architecture">
+  <div class="figure-head"><span>FIG. 01 / 系统总体架构</span><span>依据原稿 1.6 重绘 · 非工程图</span></div>
+  <svg viewBox="0 0 760 440" role="img" aria-label="系统总体架构示意：穿戴者与操控者经信息输入、AI 辅助与运动控制形成指令闭环，能源系统向动力系统供能，动力驱动执行器与骨架，环境适应、热管理与通信作为支撑。">
+    <defs>
+      <marker id="a1" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#ff3b30" opacity=".8"/></marker>
+      <marker id="a2" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8d939b" opacity=".7"/></marker>
+    </defs>
+    <g font-family="monospace">
+      <rect x="20" y="18" width="720" height="404" fill="none" stroke="#767e87" stroke-width="0.6" opacity=".3"/>
+      <rect x="300" y="34" width="160" height="44" fill="rgba(216,32,43,.08)" stroke="#d8202b" stroke-width="1"/>
+      <text x="380" y="62" fill="#ece9e3" font-size="16" text-anchor="middle">穿戴者 / 操控者</text>
+
+      <rect x="40" y="118" width="190" height="56" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="52" y="142" fill="#ece9e3" font-size="14">信息输入系统</text>
+      <text x="52" y="162" fill="#8d939b" font-size="11">光学 / 毫米波 / 力与压力</text>
+
+      <rect x="290" y="118" width="180" height="56" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="302" y="142" fill="#ece9e3" font-size="14">AI 辅助系统</text>
+      <text x="302" y="162" fill="#8d939b" font-size="11">本地大模型 + Agent</text>
+
+      <rect x="530" y="118" width="190" height="56" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="542" y="142" fill="#ece9e3" font-size="14">通信与数据安全</text>
+      <text x="542" y="162" fill="#8d939b" font-size="11">链路 / 权限 / 审计</text>
+
+      <rect x="290" y="212" width="180" height="50" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="302" y="243" fill="#ece9e3" font-size="14">运动与姿态控制</text>
+
+      <rect x="40" y="296" width="170" height="54" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="52" y="320" fill="#ece9e3" font-size="14">能源系统</text>
+      <text x="52" y="340" fill="#8d939b" font-size="11">储能 / 产能 / 无线输能</text>
+
+      <rect x="290" y="296" width="180" height="54" fill="rgba(216,32,43,.07)" stroke="#d8202b" stroke-width="1"/>
+      <text x="302" y="320" fill="#ece9e3" font-size="14">动力系统</text>
+      <text x="302" y="340" fill="#8d939b" font-size="11">电驱为主 + 液压 / 气压 / 弹性</text>
+
+      <rect x="530" y="296" width="170" height="54" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="542" y="320" fill="#ece9e3" font-size="14">热管理与散热</text>
+      <text x="542" y="340" fill="#8d939b" font-size="11">余热回收 / 峰值抑制</text>
+
+      <rect x="290" y="378" width="180" height="38" fill="rgba(255,255,255,.02)" stroke="#c9ced4" stroke-width="0.9"/>
+      <text x="380" y="402" fill="#ece9e3" font-size="14" text-anchor="middle">执行器与骨架 · 对外做功接口</text>
+
+      <rect x="530" y="378" width="170" height="38" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="615" y="402" fill="#ece9e3" font-size="13" text-anchor="middle">环境适应与生命保障</text>
+    </g>
+    <g stroke="#ff3b30" stroke-width="1" fill="none" marker-end="url(#a1)" opacity=".9">
+      <path d="M380 78 V 112"/>
+      <path d="M300 56 V 100 H 300 V 118"/>
+      <path d="M230 146 H 284"/>
+      <path d="M530 146 H 476"/>
+      <path d="M380 174 V 206"/>
+      <path d="M380 262 V 290"/>
+      <path d="M210 323 H 284"/>
+      <path d="M530 323 H 476"/>
+      <path d="M380 350 V 372"/>
+    </g>
+    <g stroke="#8d939b" stroke-width="0.8" fill="none" stroke-dasharray="4 4" marker-end="url(#a2)" opacity=".7">
+      <path d="M290 398 H 20 V 56 H 294"/>
+      <path d="M700 398 H 740 V 56 H 466"/>
+    </g>
+  </svg>
+  <figcaption>图 1：系统总体架构（依据原稿 1.6 的节点与关系重绘；实线为主链路，虚线为支撑与回流，不代表接口细节）。</figcaption>
+</figure>"""
+
+
+def render_table(block, num, idx):
+    headers = block.get("headers") or []
+    rows = block.get("rows") or []
+    widths = block.get("widths") or []
+    caption = block.get("caption") or (headers[0] if headers else "指标")
+    colgroup = ""
+    if widths:
+        cols = "".join(f'<col style="width:{attr(w)}">' for w in widths)
+        colgroup = f"<colgroup>{cols}</colgroup>"
+    head = "".join(f"<th scope=\"col\">{h}</th>" for h in headers)
+    body = "".join(
+        "<tr>" + "".join(f"<td>{cell}</td>" for cell in row) + "</tr>" for row in rows
+    )
+    return (
+        '<div class="table-wrap">'
+        f'<div class="table-head"><span>表 {num}-{idx} · {html.escape(str(caption))}</span>'
+        f'<span>{len(rows)} 项</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div>'
+        f'<table class="data metrics">{colgroup}<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
+        "</div>"
+    )
+
+
+def chapter_matches(value, num):
+    text = str(value or "").strip()
+    return bool(re.match(rf"^{num}([.\s/]|$)", text))
+
+
 def main():
-    chap = load(os.path.join(SRC, "content", "chapters", "ch3.yaml"))
+    template = open(TEMPLATE, encoding="utf-8").read()
     decisions = load(os.path.join(SRC, "content", "decisions.yaml")) or []
     risks = load(os.path.join(SRC, "content", "risks.yaml")) or []
-
-    register = []
-    for path in glob.glob(os.path.join(SRC, "register", "*", "*.yaml")):
-        register.append(load(path))
+    register = [load(p) for p in glob.glob(os.path.join(SRC, "register", "*", "*.yaml"))]
     counts = {}
     for row in register:
         counts[row.get("group", "")] = counts.get(row.get("group", ""), 0) + 1
-    ch_items = [r for r in register if str(r.get("chapter", "")).startswith("3.")]
-    ch_p0 = [r for r in ch_items if r.get("prio") == "P0"]
 
-    toc = []
-    article = []
-    section_meta = []
+    for num, meta in CHAPTERS.items():
+        chap = load(os.path.join(SRC, "content", "chapters", meta["file"]))
+        title = chap.get("title", "")
+        ch_items = [r for r in register if chapter_matches(r.get("chapter"), num)]
+        ch_p0 = [r for r in ch_items if r.get("prio") == "P0"]
+        ch_groups = {}
+        for row in ch_items:
+            ch_groups[row.get("group", "")] = ch_groups.get(row.get("group", ""), 0) + 1
+        group_pairs = sorted(ch_groups.items(), key=lambda x: -x[1])
 
-    for section in chap.get("sections", []):
-        sid = section.get("id")
-        num = section.get("num")
-        title = section.get("title", "")
-        short = re.split(r"[（(]", title)[0]
-        toc.append(
-            f'<a href="#{attr(sid)}"><span class="n">{attr(num)}</span><span>{attr(short)}</span></a>'
+        toc, article, section_meta, mini_parts = [], [], [], []
+        table_idx = 0
+        preamble = []
+        for section in chap.get("sections", []):
+            sid = section.get("id")
+            sec_num = section.get("num")
+            sec_title = section.get("title", "")
+            short = re.split(r"[（(]", sec_title)[0]
+            if not sec_num:
+                for block in section.get("blocks", []):
+                    if block.get("t") == "callout":
+                        preamble.append(render_callout(block))
+                continue
+            toc.append(
+                f'<a href="#{attr(sid)}"><span class="n">{attr(sec_num)}</span><span>{attr(short)}</span></a>'
+            )
+            subs = [b for b in section.get("blocks", []) if b.get("t") == "h4"]
+            if subs:
+                toc.append('<div class="toc-sub">')
+                for sub in subs:
+                    toc.append(f'<a href="#{attr(sub.get("id"))}">{html.escape(sub.get("title"))}</a>')
+                toc.append("</div>")
+            section_meta.append({"id": sid, "num": sec_num, "title": short, "subs": len(subs)})
+            article.append(
+                f'<h2 id="{attr(sid)}"><span class="sec-num">{attr(sec_num)}</span>{html.escape(short)}</h2>'
+            )
+            for block in section.get("blocks", []):
+                kind = block.get("t")
+                if kind == "h4":
+                    parts = block.get("title", "").split(" ")
+                    article.append(
+                        f'<h3 id="{attr(block.get("id"))}"><span class="h4-num">{attr(parts[0])}</span>'
+                        f'{html.escape(" ".join(parts[1:]))}</h3>'
+                    )
+                elif kind == "p":
+                    text = re.sub(r'href="#reg-([A-Za-z0-9]+)"', r'href="register.html?g=\1" data-nav', block.get("text", ""))
+                    article.append(f"<p>{text}</p>")
+                elif kind == "callout":
+                    article.append(render_callout(block))
+                elif kind == "ul":
+                    article.append('<ul class="list">' + "".join(f"<li>{i}</li>" for i in block.get("items", [])) + "</ul>")
+                elif kind == "ol":
+                    article.append('<ol class="list is-ol">' + "".join(f"<li>{i}</li>" for i in block.get("items", [])) + "</ol>")
+                elif kind == "table":
+                    table_idx += 1
+                    article.append(render_table(block, num, table_idx))
+                elif kind == "mermaid":
+                    article.append(figure_ch1() if num == 1 else (render_figure() if num == 3 else ""))
+                elif kind == "tbdnote":
+                    article.append(render_tbd(block.get("group", ""), counts))
+                else:
+                    article.append(f"<p>（未渲染内容块：{html.escape(str(kind))}）</p>")
+
+        related_decisions = [d for d in decisions if chapter_matches(d.get("chapter"), num)]
+        related_risks = [r for r in risks if chapter_matches(r.get("chapter"), num)]
+        open_dec = [d for d in related_decisions if d.get("status") == "待决"]
+        dec_links = "".join(
+            f'<a href="decisions.html#decisions-{attr(d["id"])}" data-nav><b>{attr(d["id"])}</b>'
+            f'<span>{html.escape(d["title"])} · {attr(d["status"])}</span></a>'
+            for d in related_decisions
+        ) or '<p class="annot">本章暂无关联决策</p>'
+        risk_links = "".join(
+            f'<a href="decisions.html#risk-{attr(r["id"].lower())}" data-nav><b>{attr(r["id"])}</b>'
+            f'<span>{html.escape(str(r["desc"])[:26])}…</span></a>'
+            for r in related_risks
+        ) or '<p class="annot">本章暂无关联风险</p>'
+        reg_links = "".join(
+            f'<a href="register.html?g={code}" data-nav><b>{code}</b><span>{n} 条 · 待确认 / 待补充</span></a>'
+            for code, n in group_pairs[:6]
+        ) or '<p class="annot">本章暂无登记项</p>'
+        ctx_toc = "".join(
+            f'<a href="#{attr(s["id"])}"><span>{attr(s["num"])} {html.escape(s["title"])}</span><span>{s["subs"]}</span></a>'
+            for s in section_meta
         )
-        subs = [b for b in section.get("blocks", []) if b.get("t") == "h4"]
-        if subs:
-            toc.append('<div class="toc-sub">')
-            for sub in subs:
-                toc.append(f'<a href="#{attr(sub.get("id"))}">{attr(sub.get("title"))}</a>')
-            toc.append("</div>")
-        section_meta.append({"id": sid, "num": num, "title": short, "subs": len(subs)})
-        article.append(
-            f'<h2 id="{attr(sid)}"><span class="sec-num">{attr(num)}</span>{html.escape(short)}</h2>'
-        )
-        for block in section.get("blocks", []):
-            kind = block.get("t")
-            if kind == "h4":
-                block_html = (
-                    f'<h3 id="{attr(block.get("id"))}">'
-                    f'<span class="h4-num">{attr(block.get("title", "").split(" ")[0])}</span>'
-                    f'{html.escape(" ".join(block.get("title", "").split(" ")[1:]))}</h3>'
-                )
-                article.append(block_html)
-            elif kind == "p":
-                text = re.sub(r'href="#reg-([A-Za-z0-9]+)"', r'href="register.html?g=\1" data-nav', block.get("text", ""))
-                article.append(f"<p>{text}</p>")
-            elif kind == "callout":
-                article.append(render_callout(block))
-            elif kind == "ul":
-                items = "".join(f"<li>{item}</li>" for item in block.get("items", []))
-                article.append(f'<ul class="list">{items}</ul>')
-            elif kind == "table":
-                article.append(render_table(block))
-            elif kind == "mermaid":
-                article.append(render_figure())
-            elif kind == "tbdnote":
-                article.append(render_tbd(block.get("group", ""), counts))
-            else:
-                article.append(f"<p>（未渲染内容块：{html.escape(str(kind))}）</p>")
+        for s in section_meta:
+            mini_parts.append(
+                f'<a href="#{attr(s["id"])}"><small>{attr(s["num"])}</small><span>{html.escape(s["title"])}</span></a>'
+            )
+            for block in next(x for x in chap["sections"] if x.get("id") == s["id"]).get("blocks", []):
+                if block.get("t") == "h4":
+                    mini_parts.append(
+                        f'<a class="sub" href="#{attr(block.get("id"))}"><small></small><span>{html.escape(block.get("title", ""))}</span></a>'
+                    )
+        total_subs = sum(m["subs"] for m in section_meta)
+        reg_summary = (f"{group_pairs[0][0]} {group_pairs[0][1]} 项登记" if group_pairs else "0 项登记")
+        chars = sum(len(str(b.get("text", ""))) + sum(len(str(i)) for i in b.get("items", [])) for s in chap.get("sections", []) for b in s.get("blocks", []))
+        minutes = max(4, round(chars / 480))
 
-    related_decisions = [d for d in decisions if str(d.get("chapter", "")).startswith("3") or "TBD-PWR" in str(d.get("blocks", ""))]
-    related_risks = [r for r in risks if str(r.get("chapter", "")).startswith("3")]
-    dec_links = "".join(
-        f'<a href="decisions.html#decisions-{attr(d["id"])}" data-nav><b>{attr(d["id"])}</b>'
-        f'<span>{html.escape(d["title"])} · {attr(d["status"])}</span></a>'
-        for d in related_decisions
-    )
-    risk_links = "".join(
-        f'<a href="decisions.html#risk-{attr(r["id"].lower())}" data-nav><b>{attr(r["id"])}</b>'
-        f'<span>{html.escape(str(r["desc"])[:26])}…</span></a>'
-        for r in related_risks
-    )
-    env_groups = ["PWR", "ENV-L", "ENV-S", "ENV-M", "ENV-C", "ENV-F", "ENV-P"]
-    reg_links = "".join(
-        f'<a href="register.html?g={code}" data-nav><b>{code}</b><span>{counts.get(code, 0)} 条 · 待确认 / 待补充</span></a>'
-        for code in env_groups
-    )
-    ctx_toc = "".join(
-        f'<a href="#{attr(s["id"])}"><span>{attr(s["num"])} {html.escape(s["title"])}</span><span>{s["subs"]}</span></a>'
-        for s in section_meta
-    )
-    mini_parts = []
-    for section in chap.get("sections", []):
-        mini_parts.append(
-            f'<a href="#{attr(section.get("id"))}"><small>{attr(section.get("num"))}</small>'
-            f'<span>{html.escape(re.split(r"[（(]", section.get("title", ""))[0])}</span></a>'
-        )
-        for block in section.get("blocks", []):
-            if block.get("t") == "h4":
-                mini_parts.append(
-                    f'<a class="sub" href="#{attr(block.get("id"))}"><small></small>'
-                    f'<span>{html.escape(block.get("title", ""))}</span></a>'
-                )
-    mini_toc = "".join(mini_parts)
-    charter_sections = sum(len(s.get("blocks", [])) for s in chap.get("sections", []))
-    total_subs = sum(m["subs"] for m in section_meta)
+        prev_num = num - 1 if num > 1 else None
+        next_num = num + 1 if num < 8 else None
 
-    template = open(TEMPLATE, encoding="utf-8").read()
-    out = (
-        template.replace("<!--TOC-->", "\n".join(toc))
-        .replace("<!--MINITOC-->", mini_toc)
-        .replace("<!--ARTICLE-->", "\n".join(article))
-        .replace("<!--CTX-TOC-->", ctx_toc)
-        .replace("<!--CTX-DECISIONS-->", dec_links)
-        .replace("<!--CTX-RISKS-->", risk_links)
-        .replace("<!--CTX-REGISTER-->", reg_links)
-        .replace("<!--META-SUBS-->", str(total_subs))
-        .replace("<!--META-BLOCKS-->", str(charter_sections))
-        .replace("<!--META-ITEMS-->", str(len(ch_items)))
-        .replace("<!--META-P0-->", str(len(ch_p0)))
-        .replace("<!--META-RISKS-->", str(len(related_risks)))
-        .replace("<!--META-MIN-->", "12")
-    )
-    with open(OUT, "w", encoding="utf-8") as fh:
-        fh.write(out)
-    print(f"chapter.html {len(out.encode('utf-8'))} B · 节 {len(section_meta)} · 小节 {total_subs} · 登记 {len(ch_items)} / P0 {len(ch_p0)} · 风险 {len(related_risks)}")
+        def nav(num_other, label):
+            if not num_other:
+                return f'<a href="{meta["vol"][3]}" data-nav><span>{label}</span>{meta["vol"][2]}</a>'
+            other = CHAPTERS.get(num_other)
+            href = other["page"] if other else f'volume-{VOL_OF[num_other]:02d}.html'
+            suffix = "" if other else " · 待接入"
+            return f'<a href="{href}" data-nav><span>{label}</span>第 {num_other} 章{suffix}</a>'
+
+        prev_html = nav(prev_num, "← 上一章")
+        next_html = nav(next_num, "下一章 →")
+        vol = meta["vol"]
+
+        out = template
+        for key, value in {
+            "TITLE": f"第 {num} 章 {title} · 业火红莲方案册",
+            "DESC": f"第 {num} 章 {title}：{chap.get('badge', {}).get('text', '')}；静态样例，含目录、关联台账与登记入口。",
+            "CSS": "assets/b/chapter.css",
+            "JS": "assets/b/chapter.js",
+            "NUM": str(num),
+            "NUM2": f"{num:02d}",
+            "CH_TITLE": title,
+            "KICKER": meta["kicker"],
+            "VOL_PAGE": vol[3],
+            "VOL_TITLE": vol[2],
+            "SEC_COUNT": str(len(section_meta)),
+            "SUBS": str(total_subs),
+            "MIN": str(minutes),
+            "REG_SUMMARY": reg_summary,
+            "RISK_COUNT": str(len(related_risks)),
+            "CH_PAGE": meta["page"],
+            "SRC": meta["file"],
+            "ANCHOR": meta["anchor"],
+            "TOC": "\n".join(toc),
+            "MINITOC": "\n".join(mini_parts),
+            "ARTICLE": "\n".join(preamble + article),
+            "CTX_TOC": ctx_toc,
+            "CTX_DECISIONS": dec_links,
+            "CTX_RISKS": risk_links,
+            "CTX_REGISTER": reg_links,
+            "ITEM_COUNT": str(len(ch_items)),
+            "P0": str(len(ch_p0)),
+            "OPEN_DEC": (f'{open_dec[0]["id"]} 待决' if open_dec else "无"),
+            "PREV": prev_html,
+            "NEXT": next_html,
+        }.items():
+            out = out.replace("{{" + key + "}}", value)
+        path = os.path.join(BASE, meta["page"])
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(out)
+        print(f'{meta["page"]:<18}{len(out.encode()):>7} B  · {len(section_meta)} 节 · {total_subs} 小节 · 登记 {len(ch_items)} / P0 {len(ch_p0)}')
 
 
 if __name__ == "__main__":
