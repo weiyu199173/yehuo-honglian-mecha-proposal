@@ -1,0 +1,353 @@
+{
+  "generated": "2026-12-15T01:13:30.718Z",
+  "base": "http://127.0.0.1:4174/prototype/motion/",
+  "chrome": "Chrome/157.0.8103.38",
+  "files": [
+    {
+      "file": "motion.css",
+      "bytes": 9907,
+      "gzip": 3884
+    },
+    {
+      "file": "motion.js",
+      "bytes": 11180,
+      "gzip": 4158
+    },
+    {
+      "file": "index.html",
+      "bytes": 16009,
+      "gzip": 6105
+    },
+    {
+      "file": "opening.html",
+      "bytes": 14703,
+      "gzip": 5452
+    },
+    {
+      "file": "chapter.html",
+      "bytes": 15214,
+      "gzip": 5454
+    },
+    {
+      "file": "register.html",
+      "bytes": 12789,
+      "gzip": 4740
+    }
+  ],
+  "sourceExternalRefs": [],
+  "pages": [
+    {
+      "page": "index.html",
+      "viewport": "1280",
+      "screenshot": "1280-index.png",
+      "consoleErrors": [],
+      "externalRequests": [],
+      "shots": [],
+      "fps": null
+    },
+    {
+      "page": "opening.html",
+      "viewport": "1280",
+      "screenshot": "1280-opening.png",
+      "consoleErrors": [],
+      "externalRequests": [],
+      "shots": [
+        {
+          "t": 1740,
+          "type": "shot",
+          "name": "entry",
+          "planned": 640,
+          "actual": 661,
+          "mode": "full",
+          "over": false
+        },
+        {
+          "t": 3089,
+          "type": "shot",
+          "name": "blackout",
+          "planned": 400,
+          "actual": 432,
+          "mode": "full",
+          "over": false
+        }
+      ],
+      "fps": 62
+    },
+    {
+      "page": "chapter.html",
+      "viewport": "1280",
+      "screenshot": "1280-chapter.png",
+      "consoleErrors": [],
+      "externalRequests": [],
+      "shots": [
+        {
+          "t": 1257,
+          "type": "shot",
+          "name": "change",
+          "planned": 480,
+          "actual": 497,
+          "mode": "full",
+          "over": false
+        }
+      ],
+      "fps": 62
+    },
+    {
+      "page": "register.html",
+      "viewport": "1280",
+      "screenshot": "1280-register.png",
+      "consoleErrors": [],
+      "externalRequests": [],
+      "shots": [
+        {
+          "t": 460,
+          "type": "shot",
+          "name": "rows-in",
+          "planned": 400,
+          "actual": 435,
+          "mode": "full",
+          "over": false
+        },
+        {
+          "t": 1293,
+          "type": "shot",
+          "name": "accent-out",
+          "planned": 120,
+          "actual": 147,
+          "mode": "full",
+          "over": false
+        },
+        {
+          "t": 1527,
+          "type": "shot",
+          "name": "accent",
+          "planned": 224,
+          "actual": 232,
+          "mode": "full",
+          "over": false
+        }
+      ],
+      "fps": null
+    },
+    {
+      "page": "index.html",
+      "viewport": "390",
+      "screenshot": "390-index.png",
+      "consoleErrors": [],
+      "externalRequests": [],
+      "shots": [],
+      "fps": null
+    },
+    {
+      "page": "opening.html",
+      "viewport": "390",
+      "screenshot": "390-opening.png",
+      "consoleErrors": [],
+      "externalRequests": [],
+      "shots": [
+        {
+          "t": 1724,
+          "type": "shot",
+          "name": "entry",
+          "planned": 640,
+          "actual": 659,
+          "mode": "full",
+          "over": false
+        },
+        {
+          "t": 3058,
+          "type": "shot",
+          "name": "blackout",
+          "planned": 400,
+          "actual": 415,
+          "mode": "full",
+          "over": false
+        }
+      ],
+      "fps": 62
+    },
+    {
+      "page": "chapter.html",
+      "viewport": "390",
+      "screenshot": "390-chapter.png",
+      "consoleErrors": [],
+      "externalRequests": [],
+      "shots": [
+        {
+          "t": 1229,
+          "type": "shot",
+          "name": "change",
+          "planned": 480,
+          "actual": 498,
+          "mode": "full",
+          "over": false
+        }
+      ],
+      "fps": 62
+    },
+    {
+      "page": "register.html",
+      "viewport": "390",
+      "screenshot": "390-register.png",
+      "consoleErrors": [],
+      "externalRequests": [],
+      "shots": [
+        {
+          "t": 431,
+          "type": "shot",
+          "name": "rows-in",
+          "planned": 400,
+          "actual": 418,
+          "mode": "full",
+          "over": false
+        },
+        {
+          "t": 1281,
+          "type": "shot",
+          "name": "accent-out",
+          "planned": 120,
+          "actual": 147,
+          "mode": "full",
+          "over": false
+        },
+        {
+          "t": 1514,
+          "type": "shot",
+          "name": "accent",
+          "planned": 224,
+          "actual": 233,
+          "mode": "full",
+          "over": false
+        }
+      ],
+      "fps": null
+    },
+    {
+      "page": "index.html",
+      "viewport": "1280-reduced",
+      "probe": {
+        "mode": "reduced",
+        "moving": 0,
+        "total": 0,
+        "log": []
+      }
+    },
+    {
+      "page": "opening.html",
+      "viewport": "1280-reduced",
+      "probe": {
+        "mode": "reduced",
+        "moving": 0,
+        "total": 1,
+        "log": [
+          {
+            "t": 213,
+            "type": "shot",
+            "name": "entry",
+            "planned": 120,
+            "actual": 139,
+            "mode": "reduced",
+            "over": false
+          },
+          {
+            "t": 980,
+            "type": "shot",
+            "name": "blackout",
+            "planned": 120,
+            "actual": 148,
+            "mode": "reduced",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "page": "chapter.html",
+      "viewport": "1280-reduced",
+      "probe": {
+        "mode": "reduced",
+        "moving": 0,
+        "total": 2,
+        "log": [
+          {
+            "t": 982,
+            "type": "shot",
+            "name": "change",
+            "planned": 120,
+            "actual": 148,
+            "mode": "reduced",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "page": "register.html",
+      "viewport": "1280-reduced",
+      "probe": {
+        "mode": "reduced",
+        "moving": 0,
+        "total": 4,
+        "log": [
+          {
+            "t": 161,
+            "type": "shot",
+            "name": "rows-in",
+            "planned": 120,
+            "actual": 147,
+            "mode": "reduced",
+            "over": false
+          },
+          {
+            "t": 978,
+            "type": "shot",
+            "name": "accent-out",
+            "planned": 120,
+            "actual": 148,
+            "mode": "reduced",
+            "over": false
+          }
+        ]
+      }
+    }
+  ],
+  "perf": {
+    "viewport": "1280",
+    "note": "headless + SwiftShader 软件光栅，非真机 GPU 数据",
+    "idle": {
+      "n": 50,
+      "p50": 17,
+      "p95": 17,
+      "max": 17
+    },
+    "shotWithGrain": {
+      "n": 50,
+      "p50": 17,
+      "p95": 17,
+      "max": 17
+    },
+    "shotNoGrain": {
+      "n": 50,
+      "p50": 17,
+      "p95": 17,
+      "max": 17
+    }
+  },
+  "summary": {
+    "externalRefs": 0,
+    "externalRequests": 0,
+    "consoleErrors": 0,
+    "shots": 12,
+    "overBudget": 0,
+    "maxDeviationPct": "22.5",
+    "reducedMoving": 0,
+    "gzipKB": {
+      "motion.css": 3.8,
+      "motion.js": 4.1,
+      "index.html": 6,
+      "opening.html": 5.3,
+      "chapter.html": 5.3,
+      "register.html": 4.6
+    }
+  }
+}

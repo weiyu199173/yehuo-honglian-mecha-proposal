@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L2 换场镜头 · 动效原型｜业火红莲</title>
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="motion.css">
+<style>
+/* ── L2 换场：12° 斜切擦除 480ms，遮罩内完成交接，抬起时无残余运动 ── */
+.stage{--pad:clamp(20px,6.4vw,96px)}
+.frame{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) 66px;
+  align-content:center;gap:clamp(16px,3vw,48px);padding:64px var(--pad) 132px;overflow:hidden}
+
+.realm{position:relative;z-index:2;min-width:0;grid-area:1/1;align-self:center}
+.realm.is-out{pointer-events:none}
+.ghost{position:absolute;right:-3vw;top:-16vh;z-index:-1;font-family:var(--f-mono);
+  font-size:clamp(150px,25vw,340px);line-height:.78;letter-spacing:-.05em;color:transparent;
+  -webkit-text-stroke:1px rgba(244,245,247,.2);user-select:none}
+.realm .eyebrow{margin-bottom:16px}
+.rname{margin:0;font-size:clamp(42px,6.2vw,78px);line-height:1;letter-spacing:-.02em;font-weight:900;
+  display:flex;align-items:baseline;gap:.42em;flex-wrap:wrap}
+.rname em{font-style:normal;font-family:var(--f-mono);font-size:clamp(11px,1.1vw,13px);
+  letter-spacing:.32em;color:var(--flame);font-weight:400;transform:translateY(-.2em)}
+.rline{margin:18px 0 0;max-width:30em;color:var(--text2);font-size:clamp(14px,1.35vw,17px)}
+.rmetrics{display:flex;gap:0;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}
+.rmetrics>div{flex:1;padding:14px 0 0;border-right:1px solid var(--line)}
+.rmetrics>div:last-child{border-right:0}
+.rmetrics dt{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--text3)}
+.rmetrics dd{margin:6px 0 0;font-family:var(--f-mono);font-size:clamp(24px,2.6vw,34px);line-height:1;
+  color:var(--gold);font-variant-numeric:tabular-nums}
+
+.spine{position:relative;display:flex;justify-content:flex-end;align-items:stretch;height:100%;min-height:240px;
+  grid-area:1/2}
+.spine .axis{width:1px;background:linear-gradient(180deg,transparent,var(--line) 18%,var(--line) 82%,transparent);
+  transform-origin:top center}
+.spine .cap{position:absolute;top:18%;right:0;width:1px;height:34px;background:var(--ember-hi);
+  box-shadow:0 0 14px rgba(255,58,36,.6)}
+.spine .tag{position:absolute;top:50%;right:6px;transform:translateY(-50%) rotate(180deg);
+  writing-mode:vertical-rl;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--text3);white-space:nowrap}
+
+/* 斜切擦除：单层纸色斜板 + 一道业火刃线，全部走 transform */
+.blade{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.blade .panel,.blade .edge{position:absolute;top:-40%;bottom:-40%;left:-40%;width:180%;
+  transform-origin:0 0;will-change:transform}
+.blade .panel{background:linear-gradient(100deg,#FBFAF8 0 76%,#EFEBE2);
+  transform:translate3d(-130%,0,0) rotate(12deg)}
+.blade .edge{width:6px;background:linear-gradient(90deg,rgba(255,58,36,0),#FF3A24);
+  transform:translate3d(-130%,0,0) rotate(12deg)}
+
+.rail{position:absolute;left:var(--pad);bottom:78px;z-index:8;display:flex;align-items:center;gap:6px}
+.rail button{width:26px;height:30px;display:grid;place-items:center;border:0;background:none;
+  cursor:pointer;padding:0}
+.rail button i{display:block;width:9px;height:9px;background:#3C434D;border-radius:50%;
+  transform:scale(.42);transition:transform var(--mt-5) var(--e-out),background var(--mt-5) var(--e-out)}
+.rail button:hover i{transform:scale(.68);background:#6B727C}
+.rail button[aria-current="true"] i{transform:scale(1);background:var(--ember-hi);
+  box-shadow:0 0 12px rgba(255,58,36,.8)}
+.rail .cnt{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--text3);
+  margin-left:10px;text-transform:uppercase}
+
+.fnav{position:absolute;right:var(--pad);bottom:78px;z-index:8;display:flex;gap:8px}
+.fnav .btn{padding:8px 13px;font-size:10px}
+.fnav .btn[disabled]{opacity:.34;pointer-events:none}
+
+@media (max-width:860px){
+  .stage{min-height:680px}
+  .frame{grid-template-columns:1fr;padding:48px var(--pad) 190px;align-content:center}
+  .spine{display:none}
+  .ghost{right:-2vw;top:-10vh;font-size:clamp(110px,34vw,160px);opacity:.55}
+  .rmetrics>div{padding-top:10px}
+  .rmetrics dd{font-size:22px}
+  .rline{margin-top:14px}
+  .rail{bottom:150px;left:var(--pad)}
+  .fnav{bottom:96px;right:auto;left:var(--pad);top:auto}
+  .fnav .btn span{display:none}
+}
+</style>
+</head>
+<body data-page="chapter" data-tone="dark">
+<div class="grain" aria-hidden="true"></div>
+
+<header class="mt-hud">
+  <svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.6 12 8.8 5.6h6.4L22.4 12l-7.2 6.4H8.8z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M12 8.4 15.6 12 12 15.6 8.4 12z" fill="currentColor"/></svg>
+  <span class="nm">MOTION / L2</span>
+  <nav aria-label="动效原型">
+    <a href="index.html">索引</a>
+    <a href="opening.html">入场</a>
+    <a href="chapter.html" aria-current="page">换场</a>
+    <a href="register.html">点睛</a>
+  </nav>
+  <span class="grow"></span>
+  <div class="read">
+    <span>shot <b data-hud="shot">—</b></span>
+    <span>mode <b data-hud="mode">full</b></span>
+    <span>fps <b data-hud="fps">60</b></span>
+  </div>
+  <div class="mt-toggle" role="group" aria-label="动效等级">
+    <button type="button" data-mode="full">FULL</button>
+    <button type="button" data-mode="reduced">REDUCED</button>
+    <button type="button" data-mode="off">OFF</button>
+  </div>
+  <button class="rpl" type="button" data-act="replay">REPLAY R</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="frame">
+    <article class="realm" id="realmA" aria-live="polite">
+      <span class="ghost" data-f="num" aria-hidden="true">03</span>
+      <p class="eyebrow">第 <span data-f="num">03</span> 章<span class="sep">/</span>八境之三</p>
+      <h1 class="rname"><span data-f="name">熔炉</span><em data-f="en">FURNACE</em></h1>
+      <p class="rline" data-f="line">四条能量通路并行，功率预算与热负荷一起调度。</p>
+      <dl class="rmetrics">
+        <div><dt>节</dt><dd data-f="sec">2</dd></div>
+        <div><dt>子节</dt><dd data-f="sub">16</dd></div>
+        <div><dt>登记项</dt><dd data-f="reg">91</dd></div>
+      </dl>
+    </article>
+    <article class="realm is-out" id="realmB" aria-hidden="true" style="visibility:hidden">
+      <span class="ghost" data-f="num" aria-hidden="true">04</span>
+      <p class="eyebrow">第 <span data-f="num">04</span> 章<span class="sep">/</span>八境之四</p>
+      <h1 class="rname"><span data-f="name">信号</span><em data-f="en">SIGNAL</em></h1>
+      <p class="rline" data-f="line">显示、声学与多模态输入：先把人接进回路。</p>
+      <dl class="rmetrics">
+        <div><dt>节</dt><dd data-f="sec">10</dd></div>
+        <div><dt>子节</dt><dd data-f="sub">0</dd></div>
+        <div><dt>登记项</dt><dd data-f="reg">69</dd></div>
+      </dl>
+    </article>
+    <div class="spine" aria-hidden="true">
+      <i class="axis"></i><i class="cap"></i>
+      <span class="tag" data-f="tag">REALM 03 / 08</span>
+    </div>
+  </div>
+
+  <div class="blade" aria-hidden="true"><i class="panel"></i><i class="edge"></i></div>
+
+  <div class="rail" role="group" aria-label="八境">
+    <button type="button" data-i="0" aria-current="false" aria-label="01 起源"><i></i></button>
+    <button type="button" data-i="1" aria-current="false" aria-label="02 蓝图"><i></i></button>
+    <button type="button" data-i="2" aria-current="true" aria-label="03 熔炉"><i></i></button>
+    <button type="button" data-i="3" aria-current="false" aria-label="04 信号"><i></i></button>
+    <button type="button" data-i="4" aria-current="false" aria-label="05 电离"><i></i></button>
+    <button type="button" data-i="5" aria-current="false" aria-label="06 悬浮"><i></i></button>
+    <button type="button" data-i="6" aria-current="false" aria-label="07 骨架"><i></i></button>
+    <button type="button" data-i="7" aria-current="false" aria-label="08 时间轴"><i></i></button>
+    <span class="cnt" id="cnt">03 / 08</span>
+  </div>
+
+  <div class="fnav">
+    <button class="btn" type="button" id="prev" aria-label="上一章">← <span>上一章</span></button>
+    <button class="btn solid" type="button" id="next" aria-label="下一章"><span>下一章</span> →</button>
+  </div>
+
+  <div class="tl" aria-hidden="true">
+    <span class="cap">L2 CHANGE</span>
+    <div class="axis" id="axis">
+      <i class="rail"></i>
+      <span class="tick" style="left:0"><span>0</span></span>
+      <span class="tick" style="left:33.3%"><span>160</span></span>
+      <span class="tick" style="left:50%"><span>240</span></span>
+      <span class="tick" style="left:100%"><span>480</span></span>
+      <i class="ph" id="ph"></i>
+    </div>
+    <span class="ms" data-hud="tl">planned 480ms</span>
+  </div>
+</main>
+
+<script src="motion.js"></script>
+<script>
+(() => {
+  const M = window.MOTION;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const REALMS = [
+    { num: '01', name: '起源', en: 'SPARK', line: '从一句定位开始：先立题，再谈参数。', sec: 6, sub: 0, reg: 0 },
+    { num: '02', name: '蓝图', en: 'LATTICE', line: '需求先成栅格：四类读者、四类任务、可验收指标。', sec: 19, sub: 0, reg: 107 },
+    { num: '03', name: '熔炉', en: 'FURNACE', line: '四条能量通路并行，功率预算与热负荷一起调度。', sec: 2, sub: 16, reg: 91 },
+    { num: '04', name: '信号', en: 'SIGNAL', line: '显示、声学与多模态输入：先把人接进回路。', sec: 10, sub: 0, reg: 69 },
+    { num: '05', name: '电离', en: 'ION', line: 'DBD 与离子风：把“推力”拆成可验证的物理量。', sec: 3, sub: 26, reg: 63 },
+    { num: '06', name: '悬浮', en: 'LEVITATE', line: '短时飞行与吸附辅助：先解决十秒，再谈分钟。', sec: 9, sub: 0, reg: 16 },
+    { num: '07', name: '骨架', en: 'CHASSIS', line: '平台形态与总体架构：把分系统装回一副骨架。', sec: 11, sub: 0, reg: 21 },
+    { num: '08', name: '时间轴', en: 'TIMELINE', line: '研发流程与里程碑：把风险摊到时间上。', sec: 5, sub: 4, reg: 29 }
+  ];
+  const panel = $('.blade .panel');
+  const edge = $('.blade .edge');
+  const axis = $('#axis');
+  const ph = $('#ph');
+  const cnt = $('#cnt');
+  const railBtns = $$('.rail button');
+  const realms = [$('#realmA'), $('#realmB')];
+  let cur = 2;
+  let shown = 0;
+  let busy = false;
+
+  function paint(el, r) {
+    $$('[data-f="num"]', el).forEach((n) => { n.textContent = r.num; });
+    $('[data-f="name"]', el).textContent = r.name;
+    $('[data-f="en"]', el).textContent = r.en;
+    $('[data-f="line"]', el).textContent = r.line;
+    $('[data-f="sec"]', el).textContent = r.sec;
+    $('[data-f="sub"]', el).textContent = r.sub;
+    $('[data-f="reg"]', el).textContent = r.reg;
+    $('[data-f="tag"]', document).textContent = 'REALM ' + r.num + ' / 08';
+  }
+
+  function paintRail(i) {
+    railBtns.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+    cnt.textContent = REALMS[i].num + ' / 08';
+    $('#prev').disabled = i === 0;
+    $('#next').disabled = i === 7;
+  }
+
+  function parts(el) {
+    return {
+      ghost: $('.ghost', el),
+      name: $('.rname', el),
+      en: $('.rname em', el),
+      line: $('.rline', el),
+      metrics: $$('.rmetrics > div', el),
+      spine: $('.spine .axis', document),
+      cap: $('.spine .cap', document)
+    };
+  }
+
+  function primeIn(el) {
+    const p = parts(el);
+    M.prime(p.ghost, { y: 18 });
+    M.prime(p.name, { y: 14 });
+    M.prime(p.en, { y: 10 });
+    M.prime(p.line, { y: 10 });
+    p.metrics.forEach((m) => M.prime(m, { y: 10 }));
+    if (p.spine) { p.spine.style.transform = 'scaleY(0)'; p.spine.style.transformOrigin = 'top center'; }
+    if (p.cap) { p.cap.style.transform = 'scaleY(0)'; p.cap.style.transformOrigin = 'top center'; }
+  }
+
+  function playhead(ms) {
+    if (M.mode !== 'full') { ph.style.transform = 'translateX(' + axis.clientWidth + 'px)'; return; }
+    ph.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + axis.clientWidth + 'px)' }],
+      { duration: ms, easing: 'linear', fill: 'both' });
+    $('[data-hud="tl"]').textContent = 'actual ' + ms + 'ms';
+  }
+
+  async function go(next) {
+    if (busy || next === cur || next < 0 || next > 7) return;
+    busy = true;
+    const fromEl = realms[shown];
+    const toEl = realms[1 - shown];
+    const p = parts(toEl);
+    paint(toEl, REALMS[next]);
+    toEl.style.visibility = 'visible';
+    toEl.style.opacity = '1';
+    toEl.setAttribute('aria-hidden', 'false');
+    fromEl.setAttribute('aria-hidden', 'true');
+    fromEl.classList.add('is-out');
+    toEl.classList.remove('is-out');
+    primeIn(toEl);
+
+    const start = -130;
+    const end = 130;
+    const steps = [
+      M.fade(fromEl, { from: 1, to: 0, token: 3, at: 0 }),
+      { el: panel, kf: [{ transform: 'translate3d(' + start + '%,0,0) rotate(12deg)' }, { transform: 'translate3d(' + end + '%,0,0) rotate(12deg)' }], token: 8, ease: 'blade', at: 0 },
+      { el: edge, kf: [{ transform: 'translate3d(' + start + '%,0,0) rotate(12deg)' }, { transform: 'translate3d(' + (end + 4) + '%,0,0) rotate(12deg)' }], token: 8, ease: 'blade', at: 0 },
+      M.enter(p.ghost, { token: 4, at: 240, y: 18 }),
+      M.enter(p.name, { token: 4, at: 260, y: 14 }),
+      M.enter(p.en, { token: 3, at: 280, y: 10 }),
+      M.enter(p.line, { token: 3, at: 300, y: 10 }),
+      ...p.metrics.map((m, k) => M.enter(m, { token: 2, at: 300 + k * 30, y: 10 })),
+      { el: p.spine, kf: [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], token: 5, ease: 'out', at: 240 },
+      { el: p.cap, kf: [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], token: 4, ease: 'out', at: 280 }
+    ];
+
+    panel.style.transform = 'translate3d(' + start + '%,0,0) rotate(12deg)';
+    edge.style.transform = 'translate3d(' + (start + 4) + '%,0,0) rotate(12deg)';
+
+    const rec = await M.play('change', steps);
+    cur = next;
+    shown = 1 - shown;
+    polyHide(realms[1 - shown]);
+    paintRail(next);
+    playhead(rec.actual);
+    busy = false;
+  }
+
+  function polyHide(el) {
+    el.style.visibility = 'hidden';
+    el.classList.add('is-out');
+  }
+
+  $('#next').addEventListener('click', () => go(cur + 1));
+  $('#prev').addEventListener('click', () => go(cur - 1));
+  railBtns.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  document.addEventListener('motion:replay', () => {
+    if (busy) return;
+    const target = cur === 7 ? 2 : cur + 1;
+    go(target);
+  });
+
+  paint(realms[0], REALMS[cur]);
+  paintRail(cur);
+  panel.style.transform = 'translate3d(-130%,0,0) rotate(12deg)';
+  edge.style.transform = 'translate3d(-126%,0,0) rotate(12deg)';
+})();
+</script>
+</body>
+</html>

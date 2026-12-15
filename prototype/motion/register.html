@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L3 点睛镜头 · 动效原型｜业火红莲</title>
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="motion.css">
+<style>
+/* ── L3 点睛：纸面台账。单点强调 240ms，不整屏、不位移版心 ── */
+body{background:var(--paper);color:var(--ink)}
+.stage.tall{padding:clamp(30px,5vh,64px) 0 90px;background:var(--paper)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+
+.reg-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;
+  padding-bottom:22px;border-bottom:1px solid var(--line-paper)}
+.reg-head .eyebrow{color:var(--ember)}
+.reg-head h1{margin:12px 0 0;font-size:clamp(26px,3.4vw,40px);line-height:1.16;letter-spacing:-.01em;
+  font-weight:800;color:var(--ink)}
+.reg-head .src{margin:10px 0 0;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;
+  color:var(--ink2);text-transform:uppercase}
+.kpi{display:flex;gap:clamp(16px,3vw,40px);text-align:right}
+.kpi div{display:flex;flex-direction:column-reverse;gap:4px}
+.kpi dt{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.18em;color:var(--ink2);
+  text-transform:uppercase}
+.kpi dd{margin:0;font-family:var(--f-mono);font-size:clamp(28px,3.6vw,44px);line-height:.9;
+  color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi dd.is-p0{color:var(--ember)}
+
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+.chip{border:1px solid #D6D2CA;background:none;color:var(--ink2);cursor:pointer;padding:5px 11px;
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  transition:color var(--mt-2) var(--e-snap),border-color var(--mt-2) var(--e-snap),
+             background var(--mt-2) var(--e-snap)}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.toolbar .note{margin-left:auto;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;
+  color:var(--ink2);text-transform:none;max-width:44em}
+.toolbar .note b{color:var(--ember);font-weight:400}
+
+.rows{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line-paper)}
+.row{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) 132px 74px;
+  gap:16px;align-items:center;padding:14px 8px 14px 14px;
+  border-bottom:1px solid var(--line-paper);cursor:pointer;
+  transition:background var(--mt-3) var(--e-snap)}
+.row[hidden]{display:none}
+.row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--ember);
+  transform:scaleY(0);transform-origin:top center;
+  transition:transform var(--mt-3) var(--e-out)}
+.row:hover{background:var(--paper2)}
+.row:hover::before{transform:scaleY(1)}
+.row .id{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.02em;color:var(--ink2)}
+.row .tx{font-size:15px;line-height:1.55;color:var(--ink);min-width:0}
+.row .cat{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;color:var(--ink2);
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pri{justify-self:end;display:flex;align-items:center;gap:8px}
+.pri .st{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;color:var(--warn-paper);
+  white-space:nowrap}
+.pri .bd{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;padding:2px 6px;
+  border:1px solid #CFCBC3;color:var(--ink2)}
+.pri .bd.p0{border-color:var(--ember);color:var(--ember)}
+.ring{position:absolute;inset:-1px;border:1px solid var(--ember);opacity:0;pointer-events:none}
+
+.foot{margin:26px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink2);max-width:60em}
+.foot b{color:var(--ink);font-weight:700}
+
+@media (max-width:860px){
+  .reg-head{grid-template-columns:1fr;align-items:start;gap:16px}
+  .kpi{text-align:left;gap:24px}
+  .row{grid-template-columns:1fr 72px;grid-template-areas:"id pri" "tx pri";gap:4px 12px;padding:12px 4px 12px 12px}
+  .row .id{grid-area:id}
+  .row .tx{grid-area:tx;font-size:14px}
+  .row .cat{display:none}
+  .row .pri{grid-area:pri;flex-direction:column;align-items:flex-end;gap:4px}
+  .toolbar .note{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body data-page="register" data-tone="paper">
+<div class="grain" aria-hidden="true"></div>
+
+<header class="mt-hud">
+  <svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.6 12 8.8 5.6h6.4L22.4 12l-7.2 6.4H8.8z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M12 8.4 15.6 12 12 15.6 8.4 12z" fill="currentColor"/></svg>
+  <span class="nm">MOTION / L3</span>
+  <nav aria-label="动效原型">
+    <a href="index.html">索引</a>
+    <a href="opening.html">入场</a>
+    <a href="chapter.html">换场</a>
+    <a href="register.html" aria-current="page">点睛</a>
+  </nav>
+  <span class="grow"></span>
+  <div class="read">
+    <span>shot <b data-hud="shot">—</b></span>
+    <span>mode <b data-hud="mode">full</b></span>
+    <span>fps <b data-hud="fps">60</b></span>
+  </div>
+  <div class="mt-toggle" role="group" aria-label="动效等级">
+    <button type="button" data-mode="full">FULL</button>
+    <button type="button" data-mode="reduced">REDUCED</button>
+    <button type="button" data-mode="off">OFF</button>
+  </div>
+  <button class="rpl" type="button" data-act="replay">REPLAY R</button>
+</header>
+
+<main class="stage tall" id="stage">
+  <div class="wrap">
+    <header class="reg-head">
+      <div>
+        <p class="eyebrow">登记台账<span class="sep">/</span>组 PWR<span class="sep">/</span>第 03 章</p>
+        <h1>动力与推进系统 · 待完善项</h1>
+        <p class="src">来源 src/register/PWR/*.yaml · 一条一文件 · 冻结于 v2.1</p>
+      </div>
+      <dl class="kpi">
+        <div><dt>本组条目</dt><dd id="kTotal">62</dd></div>
+        <div><dt>P0</dt><dd id="kP0" class="is-p0">9</dd></div>
+        <div><dt>当前筛选</dt><dd id="kShown">6</dd></div>
+      </dl>
+    </header>
+
+    <div class="toolbar" role="group" aria-label="按优先级筛选">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">全部 6</button>
+      <button class="chip" type="button" data-filter="P0" aria-pressed="false">P0 3</button>
+      <button class="chip" type="button" data-filter="P1" aria-pressed="false">P1 3</button>
+      <p class="note">点睛 = 计数落定 <b>480</b> + 首行描边环 <b>240</b> + 徽章色 <b>120</b>，三层叠化，总计不超过 480 ms。</p>
+    </div>
+
+    <ol class="rows" id="rows">
+      <li class="row" data-prio="P0" data-id="TBD-PWR-08">
+        <span class="id">TBD-PWR-08</span>
+        <span class="tx">编码器分辨率与冗余</span>
+        <span class="cat">指标与目标值</span>
+        <span class="pri"><span class="st">待办</span><span class="bd p0">P0</span></span>
+        <i class="ring" aria-hidden="true"></i>
+      </li>
+      <li class="row" data-prio="P0" data-id="TBD-PWR-30">
+        <span class="id">TBD-PWR-30</span>
+        <span class="tx">模式切换判据（工况、SOC、温度、故障标志）与切换时延上限（ms）</span>
+        <span class="cat">安全与风险</span>
+        <span class="pri"><span class="st">待办</span><span class="bd p0">P0</span></span>
+        <i class="ring" aria-hidden="true"></i>
+      </li>
+      <li class="row" data-prio="P1" data-id="TBD-PWR-01">
+        <span class="id">TBD-PWR-01</span>
+        <span class="tx">整机峰值功率与持续功率目标（kW）</span>
+        <span class="cat">指标与目标值</span>
+        <span class="pri"><span class="st">待办</span><span class="bd">P1</span></span>
+        <i class="ring" aria-hidden="true"></i>
+      </li>
+      <li class="row" data-prio="P0" data-id="TBD-PWR-32">
+        <span class="id">TBD-PWR-32</span>
+        <span class="tx">单点失效清单与容错目标（SIL/ASIL 级别）</span>
+        <span class="cat">安全与风险</span>
+        <span class="pri"><span class="st">待办</span><span class="bd p0">P0</span></span>
+        <i class="ring" aria-hidden="true"></i>
+      </li>
+      <li class="row" data-prio="P1" data-id="TBD-PWR-04">
+        <span class="id">TBD-PWR-04</span>
+        <span class="tx">拓扑选型依据与通道耦合控制方案</span>
+        <span class="cat">选型与方案</span>
+        <span class="pri"><span class="st">待办</span><span class="bd">P1</span></span>
+        <i class="ring" aria-hidden="true"></i>
+      </li>
+      <li class="row" data-prio="P1" data-id="TBD-PWR-23">
+        <span class="id">TBD-PWR-23</span>
+        <span class="tx">弹性势能辅助：刚度范围</span>
+        <span class="cat">指标与目标值</span>
+        <span class="pri"><span class="st">待办</span><span class="bd">P1</span></span>
+        <i class="ring" aria-hidden="true"></i>
+      </li>
+    </ol>
+
+    <p class="foot"><b>为什么点睛只在台账里出现</b>：正文的长阅读段落不动画面，只有“筛选、落定、确认”这三类有结果的动作才配一次单点强调；<b>不动版心、不加粒子、不循环</b>。P0 徽章与“待办”文字本身就是信息载体，关掉动效后语义不丢。</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<script src="motion.js"></script>
+<script>
+(() => {
+  const M = window.MOTION;
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const rows = $$('.row');
+  const toast = $('#toast');
+  const kShown = $('#kShown');
+  const tok = M.tokens;
+  let busy = false;
+  let filter = 'all';
+
+  function countTo(el, to, token) {
+    const dur = M.mode === 'full' ? tok[token] : 0;
+    const from = parseInt(el.textContent, 10) || 0;
+    if (!dur) { el.textContent = to; return; }
+    const t0 = performance.now();
+    (function step(t) {
+      const k = Math.min(1, (t - t0) / dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  function flash(row) {
+    const ring = $('.ring', row);
+    if (!ring) return;
+    if (M.mode !== 'full') { ring.style.opacity = 0; return; }
+    ring.animate(
+      [{ opacity: 0, transform: 'scale(1.006)' }, { opacity: .9, transform: 'scale(1)', offset: .35 }, { opacity: 0, transform: 'scale(1)' }],
+      { duration: tok[5], easing: 'cubic-bezier(.2,0,0,1)' }
+    );
+  }
+
+  async function applyFilter(next) {
+    if (busy || next === filter) return;
+    busy = true;
+    filter = next;
+    $$('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === next)));
+    const keep = rows.filter((r) => next === 'all' || r.dataset.prio === next);
+
+    await M.play('accent-out', rows.map((r) => M.out(r, { token: 2, at: 0, y: 6 })));
+    rows.forEach((r) => { r.hidden = !keep.includes(r); });
+
+    const rec = await M.play('accent', [
+      ...keep.map((r, i) => M.enter(r, { token: 3, at: i * 32, y: 8 })),
+      M.enter($('#kShown'), { token: 2, at: 0, y: 0 })
+    ]);
+    countTo($('#kShown'), keep.length, 8);
+    if (keep[0]) flash(keep[0]);
+    busy = false;
+  }
+
+  function showToast(text) {
+    toast.textContent = text;
+    if (M.mode === 'off') { toast.style.opacity = 1; return; }
+    toast.getAnimations().forEach((a) => a.cancel());
+    const dur = M.mode === 'full' ? 1200 : 0;
+    toast.animate([{ opacity: 0, transform: 'translate(-50%,8px)' }, { opacity: 1, transform: 'translate(-50%,0)' }],
+      { duration: tok[5], easing: 'cubic-bezier(.16,.84,.24,1)', fill: 'both' }).finished.then(() => {
+      setTimeout(() => {
+        toast.animate([{ opacity: 1 }, { opacity: 0 }], { duration: tok[5], easing: 'linear', fill: 'both' });
+      }, dur);
+    });
+  }
+
+  $$('.chip').forEach((c) => c.addEventListener('click', () => applyFilter(c.dataset.filter)));
+
+  rows.forEach((r) => {
+    r.addEventListener('click', () => {
+      flash(r);
+      showToast(r.dataset.id + ' · ' + $('.cat', r).textContent + ' · 建议稿状态不变');
+    });
+    r.setAttribute('tabindex', '0');
+    r.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); r.click(); }
+    });
+  });
+
+  async function intro() {
+    rows.forEach((r) => M.prime(r, { y: 8 }));
+    rows.forEach((r) => { r.hidden = false; });
+    const rec = await M.play('rows-in', rows.map((r, i) => M.enter(r, { token: 4, at: i * 40, y: 8 })));
+    countTo($('#kTotal'), 62, 8);
+    countTo($('#kP0'), 9, 8);
+    kShown.textContent = rows.length;
+  }
+
+  document.addEventListener('motion:replay', () => { if (!busy) intro(); });
+  intro();
+})();
+</script>
+</body>
+</html>

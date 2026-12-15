@@ -1,0 +1,166 @@
+/* 业火红莲 · 动效原型共享样式  v0.1（建议稿）
+   约束：0 外链、0 图片请求、0 字体文件；grain 为内联 SVG data URI。
+   令牌唯一来源 = 本文件 :root 的 --mt-* / --e-*；motion.js 运行时读取它们。 */
+
+:root{
+  /* 明暗两套底（取自 at-tokens.json color.dark / color.paper） */
+  --void:#06070B; --bg:#0B0D12; --r1:#101319; --r2:#14171F; --r3:#1B1F28;
+  --line:#242A34; --line-soft:#191E26;
+  --text:#F4F5F7; --text2:#B6BCC6; --text3:#8B9199;
+  --ember:#C8102E; --ember-hi:#FF3A24; --flame:#FF6A13; --gold:#E0A526; --steel-hi:#37D3E8;
+  --paper:#FBFAF8; --paper2:#F3F1EC; --ink:#16181D; --ink2:#5F6672; --line-paper:#E2E0DB; --warn-paper:#8a5a00;
+  --f-cjk:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-mono:ui-monospace,"JetBrains Mono","SFMono-Regular",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+
+  /* ── 时长令牌：80–480 ms，八档，只增不跳 ── */
+  --mt-1:80ms;  /* 状态瞬变：hover 描边、按下、徽章色 */
+  --mt-2:120ms; /* 焦点环、光标形态、行淡出 */
+  --mt-3:160ms; /* 行高亮、tab 指示、tooltip */
+  --mt-4:200ms; /* 交叉淡入、列表落位 */
+  --mt-5:240ms; /* 移焦、按钮位移、珠链 */
+  --mt-6:320ms; /* 面板展开、窄脊生长 */
+  --mt-7:400ms; /* 换灯遮罩 */
+  --mt-8:480ms; /* 斜切擦除、整屏入场尾帧 */
+
+  /* ── 缓动：四条，够用即不加 ── */
+  --e-out:cubic-bezier(.16,.84,.24,1);   /* 入场默认 */
+  --e-io:cubic-bezier(.62,.02,.2,1);     /* 遮罩 / 换灯 */
+  --e-blade:cubic-bezier(.7,0,.2,1);     /* 斜切擦除 */
+  --e-snap:cubic-bezier(.2,0,0,1);       /* 80–160ms 微交互 */
+
+  /* ── 位移与错帧 ── */
+  --mt-stagger:60ms;   /* 默认错帧；8 项 × 60 = 480，正好等于令牌上限 */
+  --mt-rise:12px;      /* 入场位移上限 */
+  --mt-blur:1.2px;     /* 移焦模糊上限 */
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-cjk);
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* 焦点：永不移除，2px 环 + 3px 偏移 */
+:focus-visible{outline:2px solid var(--ember-hi);outline-offset:3px}
+
+.skip{position:fixed;left:12px;top:-60px;z-index:99;padding:8px 12px;background:var(--ember-hi);
+  color:var(--void);font-family:var(--f-mono);font-size:11px;letter-spacing:.12em}
+.skip:focus{top:10px}
+
+/* ── 颗粒：内联 SVG，无请求 ── */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.26;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+body[data-tone="paper"] .grain{opacity:.16;mix-blend-mode:multiply}
+
+/* ── HUD ── */
+.mt-hud{position:sticky;top:0;z-index:70;display:flex;align-items:center;gap:12px;
+  min-height:44px;padding:0 20px;background:rgba(6,7,11,.94);border-bottom:1px solid var(--line-soft);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3)}
+.mt-hud .mk{width:18px;height:18px;flex:0 0 auto;color:var(--ember-hi)}
+.mt-hud .nm{color:var(--text);letter-spacing:.2em;white-space:nowrap}
+.mt-hud nav{display:flex;gap:1px;margin-left:4px;min-width:0}
+.mt-hud nav a{padding:5px 8px;border:1px solid transparent;color:var(--text3);
+  transition:color var(--mt-2) var(--e-snap),border-color var(--mt-2) var(--e-snap)}
+.mt-hud nav a:hover{color:var(--text);border-color:var(--line)}
+.mt-hud nav a[aria-current="page"]{color:var(--void);background:var(--ember-hi);border-color:var(--ember-hi)}
+.mt-hud .grow{margin-left:auto}
+.mt-hud .read{display:flex;gap:12px;white-space:nowrap;color:var(--text3)}
+.mt-hud .read b{color:var(--steel-hi);font-weight:400}
+.mt-hud .read em{font-style:normal;color:var(--gold)}
+.mt-hud .read.is-warn b{color:var(--flame)}
+.mt-toggle{display:flex;border:1px solid var(--line);flex:0 0 auto}
+.mt-toggle button{border:0;background:none;color:var(--text3);padding:4px 7px;cursor:pointer;
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  transition:color var(--mt-2) var(--e-snap),background var(--mt-2) var(--e-snap)}
+.mt-toggle button+button{border-left:1px solid var(--line)}
+.mt-toggle button:hover{color:var(--text)}
+.mt-toggle button[aria-pressed="true"]{color:var(--void);background:var(--steel-hi)}
+.mt-hud .rpl{flex:0 0 auto;border:1px solid var(--line);background:none;color:var(--text3);
+  padding:4px 9px;cursor:pointer;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;transition:color var(--mt-2) var(--e-snap),border-color var(--mt-2) var(--e-snap),
+  background var(--mt-2) var(--e-snap)}
+.mt-hud .rpl:hover{color:var(--void);background:var(--ember-hi);border-color:var(--ember-hi)}
+@media (max-width:720px){
+  .mt-hud{flex-wrap:wrap;gap:8px;padding:7px 14px 8px;letter-spacing:.1em}
+  .mt-hud nav{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none}
+  .mt-hud nav::-webkit-scrollbar{display:none}
+  .mt-hud .read{order:4;width:100%;justify-content:space-between;font-size:10px}
+  .mt-hud .grow{display:none}
+}
+
+/* ── 舞台 ── */
+.stage{position:relative;height:calc(100vh - 45px);height:calc(100svh - 45px);min-height:540px;
+  overflow:hidden;isolation:isolate;background:var(--void)}
+.stage.tall{height:auto;min-height:calc(100svh - 45px);overflow:visible}
+.grain{z-index:60}
+
+/* ── 通用排版件 ── */
+.eyebrow{margin:0;font-family:var(--f-mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--flame)}
+.eyebrow .sep{color:var(--text3);padding:0 .5em}
+.display{margin:0;font-weight:900;letter-spacing:-.03em;line-height:.94;font-size:clamp(52px,9vw,124px)}
+.display .ln{display:block}
+.sub{margin:0;color:var(--text2);font-size:clamp(14px,1.4vw,17px);max-width:36em}
+.hair{height:1px;background:var(--line);border:0;margin:0}
+
+/* ── 按钮 ── */
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:11px 18px;border:1px solid var(--line);
+  background:none;color:var(--text);cursor:pointer;font-family:var(--f-mono);font-size:11px;
+  letter-spacing:.18em;text-transform:uppercase;
+  transition:background var(--mt-2) var(--e-snap),border-color var(--mt-2) var(--e-snap),
+             color var(--mt-2) var(--e-snap),transform var(--mt-5) var(--e-out)}
+.btn:hover{border-color:var(--ember-hi);background:rgba(255,58,36,.1)}
+.btn:active{transform:translateY(1px)}
+.btn.solid{background:var(--ember-hi);border-color:var(--ember-hi);color:var(--void)}
+.btn.solid:hover{background:#ff5540}
+.btn.ghost{border-color:transparent;color:var(--text3)}
+.btn.ghost:hover{color:var(--text);border-color:var(--line);background:none}
+
+/* ── 时间轴标尺（转场编排的可视化证据） ── */
+.tl{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:14px;
+  padding:10px 20px 12px;border-top:1px solid var(--line-soft);background:rgba(6,7,11,.82);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;color:var(--text3);text-transform:uppercase}
+.tl .cap{flex:0 0 auto;color:var(--text2)}
+.tl .axis{position:relative;flex:1;height:16px;min-width:80px}
+.tl .axis .rail{position:absolute;left:0;right:0;top:11px;height:1px;background:var(--line)}
+.tl .axis .tick{position:absolute;top:6px;width:1px;height:11px;background:#39404C}
+.tl .axis .tick span{position:absolute;top:-9px;left:0;transform:translateX(-50%);color:#5A616C}
+.tl .axis .ph{position:absolute;top:2px;width:2px;height:16px;background:var(--ember-hi);
+  box-shadow:0 0 12px rgba(255,58,36,.8);transform:translateX(0)}
+.tl .ms{flex:0 0 auto;color:var(--gold);min-width:88px;text-align:right}
+@media (max-width:720px){.tl{padding:8px 14px 10px;gap:8px}.tl .cap{display:none}}
+
+/* ── toast ── */
+.toast{position:fixed;left:50%;bottom:26px;z-index:80;transform:translate(-50%,8px);opacity:0;
+  padding:9px 14px;border:1px solid var(--line);background:rgba(16,19,25,.96);color:var(--text2);
+  font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;pointer-events:none;white-space:nowrap}
+body[data-tone="paper"] .toast{background:rgba(22,24,29,.94);border-color:#16181D;color:var(--paper)}
+
+/* ── 无脚本兜底：一切内容默认可读，动效只是增强 ── */
+.nojs-note{position:fixed;left:0;right:0;bottom:0;z-index:85;padding:8px 16px;background:var(--r3);
+  color:var(--text2);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-align:center}
+
+/* ── 降级闸门：reduced 只留颜色/透明度，off 全停 ── */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after{
+  transition-property:color,background-color,border-color,fill,stroke,opacity!important;
+  transition-duration:120ms!important;
+  animation-duration:1ms!important;
+  animation-iteration-count:1!important;
+}
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after{transition:none!important;animation:none!important}
+
+@media print{
+  .mt-hud,.grain,.tl,.toast{display:none!important}
+  body{background:#fff;color:#000}
+  .stage{height:auto}
+}
