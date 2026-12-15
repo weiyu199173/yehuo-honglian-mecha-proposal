@@ -1,0 +1,113 @@
+{
+ "at": "2026-12-15T01:10:20.909Z",
+ "base": "http://127.0.0.1:8931/",
+ "total": 21,
+ "failed": 0,
+ "results": [
+  {
+   "name": "1280 首屏渲染",
+   "pass": true,
+   "detail": "{\"rows\":50,\"total\":\"418\",\"p0\":\"129\",\"groups\":34,\"count\":\"1–50 / 418 条\",\"scrollW\":1280,\"h1\":\"登记控制台\",\"tableH\":570}"
+  },
+  {
+   "name": "1280 无横向溢出",
+   "pass": true,
+   "detail": "scrollWidth=1280"
+  },
+  {
+   "name": "筛选联动（URL→chip/select/分组轨/行）",
+   "pass": true,
+   "detail": "{\"rows\":9,\"count\":\"1–9 / 9 条\",\"chip\":\"true\",\"selG\":\"PWR\",\"selP\":\"P0\",\"railCur\":\"PWR\",\"url\":\"?g=PWR&p=P0\",\"allP0\":true,\"allPWR\":true}"
+  },
+  {
+   "name": "搜索命中与高亮",
+   "pass": true,
+   "detail": "{\"count\":\"1–11 / 11 条\",\"marks\":7,\"url\":\"?q=热管理\",\"rows\":11}"
+  },
+  {
+   "name": "键盘全链路 / ↓ Enter Esc",
+   "pass": true,
+   "detail": "{\"k1\":\"q\",\"k2\":\"idlink|TBD-AERO-01\",\"k3\":{\"open\":true,\"hash\":\"#tbd-aero-01\",\"focus\":\"dTitle\",\"title\":\"冷气喷口矢量布局与推力分\"},\"k4\":{\"open\":false,\"hash\":\"\",\"focus\":\"q\"}}"
+  },
+  {
+   "name": "模态焦点陷阱与 inert 复位",
+   "pass": true,
+   "detail": "{\"trapStart\":{\"modal\":\"true\",\"mainInert\":true},\"stayIn\":true,\"afterClose\":{\"mainInert\":false,\"canClick\":true}}"
+  },
+  {
+   "name": "语义结构（h1/地标/当前页）",
+   "pass": true,
+   "detail": "{\"h1\":1,\"landmarks\":[[\"header\",1],[\"main\",1],[\"nav\",2],[\"footer\",1],[\"aside\",2]],\"current\":\"登记项\"}"
+  },
+  {
+   "name": "深链 #tbd-pwr-01 直达并展开",
+   "pass": true,
+   "detail": "{\"open\":true,\"ident\":\"TBD-PWR-01\",\"active\":true,\"norm\":\"#tbd-pwr-01\"}"
+  },
+  {
+   "name": "刷新式深链直达（启动路径）",
+   "pass": true,
+   "detail": "{\"open\":true,\"ident\":\"TBD-PWR-55\",\"active\":true,\"page\":6}"
+  },
+  {
+   "name": "空态三出口",
+   "pass": true,
+   "detail": "{\"empty\":true,\"acts\":3,\"table\":true}"
+  },
+  {
+   "name": "分页第 3 页",
+   "pass": true,
+   "detail": "{\"rows\":50,\"count\":\"101–150 / 418 条\",\"cur\":\"3\"}"
+  },
+  {
+   "name": "文本对比度 ≥4.5:1",
+   "pass": true,
+   "detail": "[[\"SPAN\",6.73],[\"SPAN\",6.73],[\"SPAN\",6.73],[\"SPAN\",6.73],[\"B\",5.38],[\"B\",5.38]]"
+  },
+  {
+   "name": "1280 控制台无报错",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "1280 零外部请求",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "390 无横向溢出",
+   "pass": true,
+   "detail": "{\"scrollW\":390,\"cards\":50,\"railScroll\":false,\"toggleShown\":\"flex\"}"
+  },
+  {
+   "name": "390 筛选 sheet 打开",
+   "pass": true,
+   "detail": "{\"open\":true,\"expanded\":\"true\",\"locked\":true,\"rect\":390}"
+  },
+  {
+   "name": "390 sheet Esc 关闭并回焦",
+   "pass": true,
+   "detail": "{\"open\":false,\"focus\":\"ftoggle\"}"
+  },
+  {
+   "name": "390 详情底部 sheet",
+   "pass": true,
+   "detail": "{\"open\":true,\"w\":390,\"bottom\":844,\"vh\":844}"
+  },
+  {
+   "name": "390 触控目标 ≥44px",
+   "pass": true,
+   "detail": "ok"
+  },
+  {
+   "name": "390 控制台无报错",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "390 零外部请求",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

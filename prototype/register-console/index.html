@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>登记控制台 · 业火红莲方案册</title>
+<meta name="description" content="业火红莲方案册登记控制台原型：418 条待完善事项的分组、优先级、状态收敛，支持搜索、深链与键盘操作。离线静态页，无外部请求。">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b0d12'/%3E%3Cg fill='none' stroke='%23ff6a13' stroke-width='1.3'%3E%3Cpath d='M20 20C14.5 15 14.5 8.5 20 3.5 25.5 8.5 25.5 15 20 20Z'/%3E%3Cpath d='M20 20C25.5 15 32 15 36.5 20 32 25 25.5 25 20 20Z'/%3E%3Cpath d='M20 20C25.5 25 25.5 31.5 20 36.5 14.5 31.5 14.5 25 20 20Z'/%3E%3Cpath d='M20 20C14.5 25 8 25 3.5 20 8 15 14.5 15 20 20Z'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='2' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="console.css">
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+<a class="skip" href="#rows">跳到登记项列表</a>
+
+<!-- 顶栏 -->
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="业火红莲 · 登记控制台">
+    <svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="viGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#c8102e"></stop>
+          <stop offset="1" stop-color="#ff6a13"></stop>
+        </linearGradient>
+      </defs>
+      <path fill="url(#viGrad)" d="M2 58 L30 32 L52 32 L60 24 L68 32 L90 32 L118 58 L88 44 L32 44 Z M2 66 L30 92 L52 92 L60 100 L68 92 L90 92 L118 66 L88 76 L32 76 Z"></path>
+      <path fill="url(#viGrad)" fill-rule="evenodd" d="M60 42 L74 60 L60 78 L46 60 Z M60 51 L63.5 60 L60 69 L56.5 60 Z"></path>
+      <path fill="url(#viGrad)" d="M37 53 L44 60 L37 67 L30 60 Z M83 53 L90 60 L83 67 L76 60 Z"></path>
+    </svg>
+    <span class="brand-txt">
+      <b>业火红莲</b>
+      <em>YEHOU HONGLIAN · REGISTER CONSOLE</em>
+    </span>
+  </a>
+
+  <nav class="topnav" aria-label="主导航">
+    <span class="off" aria-disabled="true" title="本原型只做登记控制台">方案</span>
+    <span class="off" aria-disabled="true" title="本原型只做登记控制台">技术域</span>
+    <span class="off" aria-disabled="true" title="本原型只做登记控制台">章节</span>
+    <a href="index.html" aria-current="page">登记项</a>
+    <span class="off" aria-disabled="true" title="本原型只做登记控制台">决策</span>
+  </nav>
+
+  <p class="topmeta">
+    <span class="topmeta-k">DOC</span> YHHL-REG-09
+    <span class="topmeta-sep" aria-hidden="true">/</span>
+    <span class="topmeta-k">SNAP</span> 2026-12-15
+  </p>
+</header>
+
+<main id="top">
+  <!-- 档案头 -->
+  <section class="dossier" aria-labelledby="pageTitle">
+    <div class="dossier-kicker">
+      <span class="k-num">09</span>
+      <span class="k-line" aria-hidden="true"></span>
+      <span class="k-txt">登记项 / REGISTER CONSOLE</span>
+      <span class="k-tag">原型 · 未接入构建</span>
+    </div>
+    <div class="dossier-head">
+      <h1 id="pageTitle">登记控制台</h1>
+      <p class="dossier-lead">418 条待完善事项的单一入口。按组、优先级、状态收敛到一屏，编号即深链，键盘全程可达。</p>
+    </div>
+
+    <div class="statbar">
+      <div class="stat">
+        <b id="stTotal">418</b>
+        <span>登记项 / ENTRIES</span>
+        <em>34 组，一条一文件</em>
+      </div>
+      <div class="stat">
+        <b id="stP0" class="is-p0">129</b>
+        <span>P0 / MUST CLOSE</span>
+        <em>影响总体方案成立</em>
+      </div>
+      <div class="stat">
+        <b id="stGroup">34</b>
+        <span>登记组 / GROUPS</span>
+        <em>RD01 — REQ</em>
+      </div>
+      <div class="stat">
+        <b id="stOwn" class="is-warn">418</b>
+        <span>责任人待指派 / UNASSIGNED</span>
+        <em id="stOwnNote">已指派责任人 0 条</em>
+      </div>
+      <div class="dist" aria-label="优先级分布">
+        <div class="dist-bar" aria-hidden="true">
+          <i class="seg p0" style="width:30.9%"></i><i class="seg p1" style="width:54.1%"></i><i class="seg p2" style="width:15.1%"></i>
+        </div>
+        <ul class="dist-legend">
+          <li><i class="dot p0" aria-hidden="true"></i>P0 <b id="lgP0">129</b></li>
+          <li><i class="dot p1" aria-hidden="true"></i>P1 <b id="lgP1">226</b></li>
+          <li><i class="dot p2" aria-hidden="true"></i>P2 <b id="lgP2">63</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 控制台 -->
+  <section class="console" aria-label="登记项控制台">
+    <div class="toolbar" id="toolbar">
+      <div class="search">
+        <svg class="search-ico" viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+          <path d="M12.8 12.8 L17.5 17.5" stroke="currentColor" stroke-width="1.4"></path>
+        </svg>
+        <label class="sr-only" for="q">搜索编号、内容或交付物</label>
+        <input id="q" type="search" placeholder="搜索编号 / 内容 / 交付物" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <button class="search-clear" id="qClear" type="button" aria-label="清除搜索" hidden>&times;</button>
+      </div>
+
+      <button class="ftoggle" id="ftoggle" type="button" aria-expanded="false" aria-controls="fpanel">
+        筛选<i class="ftoggle-n" id="fcount" aria-hidden="true">0</i>
+      </button>
+
+      <div class="fpanel" id="fpanel" role="group" aria-label="筛选条件">
+        <div class="fpanel-head">
+          <span>筛选 / FILTER</span>
+          <button id="fdone" type="button">完成</button>
+        </div>
+        <label class="sel"><span>分组</span><select id="fGroup"></select></label>
+        <label class="sel"><span>优先级</span><select id="fPrio"></select></label>
+        <label class="sel"><span>状态</span><select id="fStatus"></select></label>
+        <label class="sel"><span>类别</span><select id="fCat"></select></label>
+        <button class="chip" id="fP0" type="button" aria-pressed="false">仅 P0<b id="p0n">129</b></button>
+        <button class="reset" id="fReset" type="button">重置</button>
+      </div>
+
+    </div>
+
+    <div class="console-body">
+      <!-- 分组轨 -->
+      <aside class="rail" id="rail" aria-label="按登记组筛选">
+        <div class="rail-head">
+          <span class="rail-title">分组 <b id="railGroups">34</b></span>
+          <span class="rail-sub">GROUPS</span>
+        </div>
+        <div class="rail-scroll">
+          <button class="rail-all" id="railAll" type="button" data-g="">
+            <span>全部登记项</span><b id="railTotal">418</b>
+          </button>
+          <ul class="rail-list" id="railList"></ul>
+        </div>
+        <p class="rail-foot">组码与 <code>src/register/</code> 目录一一对应</p>
+      </aside>
+
+      <!-- 列表 -->
+      <div class="list" id="list">
+        <div class="list-head">
+          <p class="list-title">登记项 <b id="listTotal">418</b></p>
+          <p class="count" id="count" aria-live="polite">1–50 / 418 条</p>
+          <p class="list-url" id="listUrl" title="当前筛选可分享">无筛选参数</p>
+        </div>
+
+        <div class="tablewrap" id="tablewrap">
+          <table class="grid" id="grid">
+            <caption class="sr-only">登记项列表，共 418 条，按编号升序</caption>
+            <colgroup>
+              <col style="width:134px"><col><col style="width:100px"><col style="width:58px"><col style="width:76px"><col style="width:118px"><col style="width:64px">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">编号</th>
+                <th scope="col">待完善内容</th>
+                <th scope="col">类别</th>
+                <th scope="col">优先级</th>
+                <th scope="col">状态</th>
+                <th scope="col">责任人 / 计划</th>
+                <th scope="col">来源</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+
+        <div class="empty" id="empty" hidden>
+          <svg class="empty-sigil" viewBox="0 0 200 200" aria-hidden="true">
+            <g fill="none" stroke="currentColor">
+              <circle cx="100" cy="100" r="86" stroke-width=".6" stroke-dasharray="1 7"></circle>
+              <circle cx="100" cy="100" r="62" stroke-width=".5" stroke-dasharray="22 9 1 9"></circle>
+              <g stroke-width=".8">
+                <path d="M100 100 C 78 74, 78 40, 100 18 C 122 40, 122 74, 100 100"></path>
+                <path d="M100 100 C 78 74, 78 40, 100 18 C 122 40, 122 74, 100 100" transform="rotate(45 100 100)"></path>
+                <path d="M100 100 C 78 74, 78 40, 100 18 C 122 40, 122 74, 100 100" transform="rotate(90 100 100)"></path>
+                <path d="M100 100 C 78 74, 78 40, 100 18 C 122 40, 122 74, 100 100" transform="rotate(135 100 100)"></path>
+                <path d="M100 100 C 78 74, 78 40, 100 18 C 122 40, 122 74, 100 100" transform="rotate(180 100 100)"></path>
+                <path d="M100 100 C 78 74, 78 40, 100 18 C 122 40, 122 74, 100 100" transform="rotate(225 100 100)"></path>
+                <path d="M100 100 C 78 74, 78 40, 100 18 C 122 40, 122 74, 100 100" transform="rotate(270 100 100)"></path>
+                <path d="M100 100 C 78 74, 78 40, 100 18 C 122 40, 122 74, 100 100" transform="rotate(315 100 100)"></path>
+              </g>
+            </g>
+          </svg>
+          <p class="empty-title">没有匹配的登记项</p>
+          <p class="empty-desc" id="emptyDesc">当前筛选下 0 条。换一个条件，或回到全量视图。</p>
+          <div class="empty-acts">
+            <button class="btn primary" id="emptyReset" type="button">清除筛选</button>
+            <button class="btn" id="emptyP0" type="button">看全部 P0</button>
+            <button class="btn" id="emptyGroup" type="button">按组浏览</button>
+          </div>
+        </div>
+
+        <nav class="pager" id="pager" aria-label="分页">
+          <button class="pg-btn" id="pgPrev" type="button">‹ 上一页</button>
+          <div class="pg-nums" id="pgNums"></div>
+          <button class="pg-btn" id="pgNext" type="button">下一页 ›</button>
+          <p class="pg-size">每页 50</p>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-keys">
+      <span class="hk"><kbd>/</kbd><kbd>&#8984;K</kbd> 搜索</span>
+      <span class="hk"><kbd>&darr;</kbd><kbd>&uarr;</kbd> 选择</span>
+      <span class="hk"><kbd>Enter</kbd> 打开</span>
+      <span class="hk"><kbd>Esc</kbd> 关闭</span>
+    </div>
+    <p class="foot-note">
+      原型页：只读取 <code>src/register/</code> 数据快照，不写回、不改产物。<br>
+      0 外部请求 · 无第三方字体与图表库 · 深链格式 <code>#tbd-pwr-01</code>
+    </p>
+  </footer>
+</main>
+
+<!-- 详情：桌面右抽屉 / 移动底部 sheet -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true" inert>
+  <div class="dw-grip" aria-hidden="true"></div>
+  <div class="dw-head">
+    <p class="dw-kicker">登记项详情 / ENTRY</p>
+    <button class="dw-close" id="dClose" type="button" aria-label="关闭详情，Esc">关闭 <span aria-hidden="true">ESC</span></button>
+  </div>
+  <div class="dw-body">
+    <p class="dw-ident" id="dIdent">—</p>
+    <h2 class="dw-title" id="dTitle">—</h2>
+    <div class="dw-badges" id="dBadges"></div>
+    <dl class="dw-meta" id="dMeta"></dl>
+    <div class="dw-block">
+      <h3>交付物 / DELIVERABLE</h3>
+      <p id="dDeliver">—</p>
+    </div>
+    <div class="dw-block" id="dNoteWrap" hidden>
+      <h3>备注 / NOTE</h3>
+      <p id="dNote"></p>
+    </div>
+  </div>
+  <div class="dw-foot">
+    <button class="dw-copy" id="dCopy" type="button">复制深链</button>
+    <div class="dw-nav">
+      <button class="dw-step" id="dPrev" type="button">‹ 上一条</button>
+      <button class="dw-step" id="dNext" type="button">下一条 ›</button>
+    </div>
+  </div>
+</aside>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<script src="data/register.js"></script>
+<script src="console.js"></script>
+</body>
+</html>

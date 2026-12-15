@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 3 章 动力与推进系统 · 业火红莲方案册</title>
+<meta name="description" content="第 3 章 动力与推进系统：核心系统；静态样例，含目录、关联台账与登记入口。">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/b/chapter.css">
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduce-motion');
+  }
+</script>
+</head>
+<body data-page="chapter" data-chapter="3">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40">
+    <g fill="none" stroke="currentColor" stroke-width="1.1">
+      <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+      <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+      <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+      <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+      <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+    </g>
+    <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="stage" aria-hidden="true">
+  <div class="stage-poster">
+    <div class="poster-grid"></div>
+    <svg viewBox="0 0 600 600" role="img" aria-label="业火红莲线稿">
+      <g fill="none" stroke="#ff3b30" stroke-width="0.7" opacity=".6">
+        <circle cx="300" cy="300" r="254" stroke-dasharray="1 9"/>
+        <circle cx="300" cy="300" r="212" stroke-dasharray="42 12 2 12"/>
+      </g>
+      <g fill="none" stroke="#d9dde3" stroke-width="0.65" opacity=".45">
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(45 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(90 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(135 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(180 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(225 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(270 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(315 300 300)"/>
+      </g>
+      <circle cx="300" cy="300" r="2.4" fill="#ff3b30" opacity=".8"/>
+    </svg>
+  </div>
+</div>
+
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="read-bar" id="read-bar" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html" data-nav aria-label="业火红莲 · 返回首页">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="brand-txt"><b>业火红莲</b><em>YEHOU HONGLIAN · V2.2</em></span>
+  </a>
+
+  <nav class="topnav" aria-label="主导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-03.html" data-nav aria-current="page">章页</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="cmd-btn" type="button" data-cmd aria-label="打开快速索引，快捷键 Ctrl 或 Command 加 K">索引 <span class="kbd">⌘K</span></button>
+    <div class="progress-ring" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ring">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><circle id="ring-fill" cx="19" cy="19" r="17.5"/></svg>
+      <span id="ring-pct">0%</span>
+    </div>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-haspopup="dialog" aria-label="打开目录">≡</button>
+  </div>
+</header>
+
+<div class="chapter-body">
+  <div class="shell">
+    <div class="chapter-top">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="index.html" data-nav>首页</a><span>/</span>
+        <a href="volume-02.html" data-nav>卷二 分系统</a><span>/</span>
+        <span aria-current="page">第 3 章</span>
+      </nav>
+
+      <div class="chapter-head">
+        <div>
+          <p class="kicker">核心系统 / CORE SYSTEM</p>
+          <h1 id="ch-title">动力与推进系统</h1>
+          <p class="ch-meta">
+            <span>03</span><span>2 节 · 16 小节</span><span>≈11 min</span>
+            <span>PWR 62 项登记</span><span>风险 5 条</span><span>路线 C</span>
+          </p>
+        </div>
+        <span class="ch-num" aria-hidden="true">03</span>
+      </div>
+
+      <div class="chapter-tools" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">
+        <button class="btn is-ghost" type="button" data-toc-sheet id="toc-btn">目录</button>
+        <button class="btn is-ghost" type="button" data-ctx-sheet id="ctx-btn">情境</button>
+        <button class="btn" type="button" data-review aria-pressed="false">评审模式</button>
+        <button class="btn is-ghost" type="button" data-copy="page">复制本章链接 <span>⌘</span></button>
+        <span class="annot" style="margin-left:auto;align-self:center">目录可 Ctrl / ⌘ + B 收起</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <aside class="toc-col" aria-label="本章目录">
+      <div class="annot">
+        <span>目录 / CONTENTS</span>
+        <button type="button" data-toc-toggle aria-pressed="false" aria-controls="toc">收起</button>
+      </div>
+      <p class="toc-vol">卷二 分系统 · 第 03 章</p>
+      <nav class="toc-list" id="toc" aria-label="章内导航">
+<a href="#s3-1"><span class="n">3.1</span><span>混合动力架构</span></a>
+<div class="toc-sub">
+<a href="#s3-1-1">3.1.1 总体定位与拓扑</a>
+<a href="#s3-1-2">3.1.2 主要子系统</a>
+<a href="#s3-1-3">3.1.3 能源管理</a>
+<a href="#s3-1-4">3.1.4 多模式切换</a>
+<a href="#s3-1-5">3.1.5 失效保护</a>
+<a href="#s3-1-6">3.1.6 环境适应</a>
+<a href="#s3-1-7">3.1.7 轻量化与载荷约束</a>
+<a href="#s3-1-8">3.1.8 可维护性</a>
+<a href="#s3-1-9">3.1.9 接口关系</a>
+<a href="#s3-1-10">3.1.10 关键指标体系</a>
+</div>
+<a href="#s3-2"><span class="n">3.2</span><span>跨环境动力装置可行性与方案路线</span></a>
+<div class="toc-sub">
+<a href="#s3-2-1">3.2.1 陆地环境</a>
+<a href="#s3-2-2">3.2.2 天空环境</a>
+<a href="#s3-2-3">3.2.3 海洋环境</a>
+<a href="#s3-2-4">3.2.4 跨环境共用方案（待验证猜想）</a>
+<a href="#s3-2-5">3.2.5 远期 / 非当前工程目标（低可行性）</a>
+<a href="#s3-2-6">3.2.6 验证优先级</a>
+</div>
+      </nav>
+      <div class="side-progress">
+        <div class="row"><span>本章进度</span><span id="side-val">0%</span></div>
+        <div class="track"><i id="side-fill"></i></div>
+        <p class="annot" style="margin-top:12px;line-height:1.9">滚动高亮当前小节<br>地址栏同步 #s3-1</p>
+      </div>
+    </aside>
+
+    <article class="article" id="article" aria-labelledby="ch-title">
+      <p class="annot" style="margin-bottom:14px">原稿保留 · 待确认内容以登记项标注 · 图表为结构示意</p>
+<h2 id="s3-1"><span class="sec-num">3.1</span>混合动力架构</h2>
+<div class="callout note"><span class="co-label">说明 / NOTE</span><strong>说明</strong>：动力系统是本机甲的核心能量转换与做功枢纽，覆盖电驱、液压、气压与弹性势能辅助四条并行的能量通路，通过统一能源管理与多模式切换，实现以电驱为主、多源协同的动力输出。本章的待确认 / 待补充内容已统一登记于第 9 章登记表。</div>
+<h3 id="s3-1-1"><span class="h4-num">3.1.1</span>总体定位与拓扑</h3>
+<p><strong>总体定位</strong>：以电驱为主、液压/气压/弹性势能辅助的混合动力架构，面向全封闭可穿戴外骨骼机甲在陆地、水面/水下、空中、宇宙及不同引力环境下的高功率密度与高可靠性做功需求。</p>
+<div class="callout idea"><span class="co-label">原始想法 / USER NOTE</span><strong>用户原始想法</strong>：采用混合动力，电驱为主，但肯定会有液压、气压、弹性势能辅助等。</div>
+<p><strong>修正后的需求表述</strong>：建立"电驱主通道 + 液压高功率密度/大出力通道 + 气压快响应通道 + 弹性势能被动辅助通道"的混合动力拓扑，电驱承担稳态行进与精细力控，液压承担短时大负载举升与冲击吸收，气压承担快速启停与姿态微调，弹性势能承担能量回收、缓冲减振与无源助力；各通道通过统一能源管理按工况动态分配功率，并具备无缝多模式切换与失效隔离能力。</p>
+
+<figure class="figure" id="fig-topology">
+  <div class="figure-head"><span>FIG. 02 / 混合动力拓扑</span><span>依据原稿 3.1.1 重绘 · 非工程图</span></div>
+  <svg viewBox="0 0 760 430" role="img" aria-label="混合动力拓扑示意：能源系统经统一能源管理 EMS 分配到电驱、液压、气压与弹性势能四条通道，汇入关节执行器与对外做功接口，并与热管理联动。">
+    <defs>
+      <marker id="arr" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" fill="#ff3b30" opacity=".8"/>
+      </marker>
+      <marker id="arr-dim" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" fill="#8d939b" opacity=".7"/>
+      </marker>
+    </defs>
+    <g stroke="#d9dde3" stroke-width="0.6" fill="none" opacity=".26">
+      <path d="M20 28 H740"/>
+      <path d="M20 16 V 22 M740 16 V 22"/>
+    </g>
+    <text x="20" y="18" fill="#8d939b" font-family="monospace" font-size="9" letter-spacing="1.6">ENERGY → EMS → CHANNELS → ACTUATION</text>
+    <text x="740" y="18" fill="#8d939b" font-family="monospace" font-size="9" letter-spacing="1.6" text-anchor="end">SHEET 03 / FIG.02</text>
+
+    <g font-family="monospace">
+      <rect x="20" y="150" width="132" height="118" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.9"/>
+      <text x="30" y="172" fill="#ff8b84" font-size="10" letter-spacing="1.4">01 / SOURCE</text>
+      <text x="30" y="198" fill="#ece9e3" font-size="18">能源系统</text>
+      <text x="30" y="222" fill="#8d939b" font-size="12">储能 · 自主产能</text>
+      <text x="30" y="240" fill="#8d939b" font-size="12">无线输能</text>
+      <text x="30" y="258" fill="#5c626a" font-size="9">POWER SOURCE</text>
+
+      <rect x="186" y="132" width="168" height="154" fill="rgba(216,32,43,.07)" stroke="#d8202b" stroke-width="1"/>
+      <text x="196" y="154" fill="#ff8b84" font-size="10" letter-spacing="1.4">02 / EMS</text>
+      <text x="196" y="180" fill="#ece9e3" font-size="18">统一能源管理</text>
+      <text x="196" y="204" fill="#8d939b" font-size="12">功率分配 · 峰值限制</text>
+      <text x="196" y="222" fill="#8d939b" font-size="12">模式切换 · 状态估计</text>
+      <text x="196" y="240" fill="#8d939b" font-size="12">失效隔离</text>
+      <text x="196" y="268" fill="#5c626a" font-size="9">ENERGY MGMT</text>
+
+      <text x="490" y="48" fill="#ff8b84" font-size="10" letter-spacing="1.2" text-anchor="middle">四条并行通路 · 单一 EMS 调度</text>
+
+      <rect x="386" y="66" width="210" height="64" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="398" y="92" fill="#ece9e3" font-size="17">电驱主通道</text>
+      <text x="398" y="114" fill="#8d939b" font-size="12">稳态行进 · 精细力控</text>
+
+      <rect x="386" y="154" width="210" height="64" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="398" y="180" fill="#ece9e3" font-size="17">液压通道</text>
+      <text x="398" y="202" fill="#8d939b" font-size="12">短时大负载 · 冲击吸收</text>
+
+      <rect x="386" y="242" width="210" height="64" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="398" y="268" fill="#ece9e3" font-size="17">气压通道</text>
+      <text x="398" y="290" fill="#8d939b" font-size="12">快速启停 · 姿态微调</text>
+
+      <rect x="386" y="330" width="210" height="64" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="398" y="356" fill="#ece9e3" font-size="17">弹性势能通道</text>
+      <text x="398" y="378" fill="#8d939b" font-size="12">能量回收 · 缓冲减振</text>
+
+      <rect x="628" y="150" width="112" height="118" fill="rgba(255,255,255,.02)" stroke="#c9ced4" stroke-width="0.9"/>
+      <text x="638" y="172" fill="#ff8b84" font-size="10" letter-spacing="1.4">03 / OUTPUT</text>
+      <text x="638" y="198" fill="#ece9e3" font-size="17">关节执行器</text>
+      <text x="638" y="220" fill="#8d939b" font-size="12">对外做功接口</text>
+      <text x="638" y="238" fill="#8d939b" font-size="12">快换法兰 / 耦合器</text>
+      <text x="638" y="258" fill="#5c626a" font-size="9">ACTUATION</text>
+    </g>
+
+    <g stroke="#ff3b30" stroke-width="1" fill="none" marker-end="url(#arr)" opacity=".9">
+      <path d="M152 209 H 180"/>
+      <path d="M354 178 C 370 178, 370 98, 380 98"/>
+      <path d="M354 198 C 370 198, 370 186, 380 186"/>
+      <path d="M354 218 C 370 218, 370 274, 380 274"/>
+      <path d="M354 238 C 370 238, 370 362, 380 362"/>
+      <path d="M596 98 C 614 98, 614 178, 622 178"/>
+      <path d="M596 186 H 622"/>
+      <path d="M596 274 C 614 274, 614 218, 622 218"/>
+      <path d="M596 362 C 614 362, 614 246, 622 246"/>
+    </g>
+    <g stroke="#8d939b" stroke-width="0.8" fill="none" stroke-dasharray="4 4" marker-end="url(#arr-dim)" opacity=".7">
+      <path d="M684 268 V 404 H 270 V 292"/>
+    </g>
+    <text x="490" y="420" fill="#8d939b" font-family="monospace" font-size="10" letter-spacing="1.4" text-anchor="middle">热管理联动 / THERMAL LOOP</text>
+    <g fill="#ff3b30">
+      <circle cx="152" cy="209" r="2.2"/><circle cx="354" cy="208" r="2.2"/><circle cx="596" cy="208" r="2.2"/>
+    </g>
+  </svg>
+  <figcaption>图 2：混合动力拓扑（依据原稿 3.1.1 的通道与调度表述重绘；仅为结构示意，不代表接口细节与真实管路）。</figcaption>
+</figure>
+<h3 id="s3-1-2"><span class="h4-num">3.1.2</span>主要子系统</h3>
+<ul class="list"><li><strong>电驱系统</strong>：电机（永磁同步/无刷直流）、减速器（行星/谐波/摆线）、驱动器（矢量控制/FOC）、编码器（增量/绝对值）、力矩控制（力矩环带宽与零力/透明模式指标）、再生制动（能量回收效率与制动平稳性）。</li><li><strong>液压系统</strong>：泵/阀/缸/管路/蓄能器；高功率密度目标（kW/kg）；泄漏与维护风险（密封寿命、油液污染控制、换油周期、管路老化检查）。</li><li><strong>气压系统</strong>：空压机/储气罐/阀岛/气缸；响应快但能效与低温风险（压缩热损失、低温结露/结冰、容积效率下降）。</li><li><strong>弹性势能辅助</strong>：弹簧（螺旋/板簧/扭杆）、配重、能量回收（阻尼回收/变刚度机构）、缓冲与减振（冲击隔离、谐振规避）。</li></ul>
+<h3 id="s3-1-3"><span class="h4-num">3.1.3</span>能源管理</h3>
+<p><strong>能源管理</strong>：功率峰值限制与峰值持续时间（s）、多源能量分配（电-液-气-弹的功率预算与优先级）、热管理联动（动力链废热与电池/电控/生命保障热负荷统一调度）、储能状态估算（SOC/SOH、氢/气压/弹性储能状态联合估计）。</p>
+<h3 id="s3-1-4"><span class="h4-num">3.1.4</span>多模式切换</h3>
+<p><strong>多模式切换</strong>：纯电模式（城市/低负载、静音高精）、电+液压模式（大举升/冲击作业）、电+气压模式（快速启停/姿态微调）、被动弹性辅助模式（长距离低功耗行进、缓冲减振）、应急模式（单通道失效降额、机械备份驱动或纯被动助力）。</p>
+<h3 id="s3-1-5"><span class="h4-num">3.1.5</span>失效保护</h3>
+<p><strong>失效保护</strong>：动力冗余（双电驱通道/液压备份回路/气路与弹簧互为兜底）、泄压（液压与气压回路的受控泄压与过压释放）、急停（主回路与分回路两级切断）、隔离（单通道阀/接触器/离合器物理隔离）、锁止（失电自锁、机械抱闸、气动/液压保持阀）、故障降级（降功率、单关节隔离、靠边停机、纯被动弹性维持姿态）。</p>
+<h3 id="s3-1-6"><span class="h4-num">3.1.6</span>环境适应</h3>
+<p><strong>环境适应</strong>：水下（密封驱动、防水润滑、耐海水腐蚀、水压补偿）、空中（低气压与稀薄空气散热、轻质动力链）、宇宙（真空散热、冷焊与材料出气控制、辐射对磁性件与绝缘的影响）、不同重力（高/低引力下的力矩与功率重新标定）、粉尘（密封与过滤防尘）、低温/高温（电机与液压油/气动元件的宽温适配、预热与热控）、电磁干扰（动力线与信号线隔离、滤波与屏蔽、共地设计）。</p>
+<h3 id="s3-1-7"><span class="h4-num">3.1.7</span>轻量化与载荷约束</h3>
+<p><strong>轻量化与载荷约束</strong>：功率密度（kW/kg）、扭矩密度（Nm/kg）、整机与动力链载荷预算（含电池/能源折算质量）、模块化（动力单元独立可拆换、接口质量与体积标准化）。</p>
+<h3 id="s3-1-8"><span class="h4-num">3.1.8</span>可维护性</h3>
+<p><strong>可维护性</strong>：快拆（电驱/液压泵站/气源模组/弹簧模组快换法兰与锁紧接口）、诊断（BIT 机内自测试覆盖动力链、故障码与定位指引）、状态监测（电机温度/振动、液压压力与泄漏、气压露点与流量、弹簧疲劳与刚度漂移）、备件（关键易损件清单、现场更换流程与 MTTR 目标）。</p>
+<h3 id="s3-1-9"><span class="h4-num">3.1.9</span>接口关系</h3>
+<p><strong>接口关系</strong>：与能源系统（储能化学体系与功率接口、充放/输能耦合）、与控制系统（力矩/速度/位置指令与反馈、模式切换与故障上报总线）、与信息输入/感知系统（工况感知输入用于动力分配）、与热管理系统（废热回收与散热联动）、与任务载荷（对外做功功率包络与快换法兰/耦合器标准化）、与生命保障系统（动力余量对环控功耗的挤占管理）。</p>
+<h3 id="s3-1-10"><span class="h4-num">3.1.10</span>关键指标体系</h3>
+<p>下表按原稿 3.1.10 的指标清单展开；目标值与验证方法均属待完善项（见 <a href="register.html?g=PWR" data-nav>TBD-PWR</a>）。</p>
+<div class="table-wrap"><div class="table-head"><span>表 3-1 · 序号</span><span>18 项</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div><table class="data metrics"><colgroup><col style="width:7%"><col style="width:33%"><col style="width:18%"><col style="width:21%"><col style="width:21%"></colgroup><thead><tr><th scope="col">序号</th><th scope="col">指标</th><th scope="col">单位</th><th scope="col">目标值</th><th scope="col">验证方法</th></tr></thead><tbody><tr><td>01</td><td>峰值功率</td><td>kW</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>02</td><td>持续功率</td><td>kW</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>03</td><td>峰值/持续转矩</td><td>Nm</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>04</td><td>转速范围</td><td>rpm</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>05</td><td>动力链综合效率</td><td>%</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>06</td><td>再生制动回收效率</td><td>%</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>07</td><td>液压功率密度</td><td>kW/kg</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>08</td><td>气压响应时延</td><td>ms</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>09</td><td>弹性储能容量</td><td>J</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>10</td><td>模式切换时延</td><td>ms</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>11</td><td>失效降级时间</td><td>s</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>12</td><td>功率密度与扭矩密度</td><td>kW/kg、Nm/kg</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>13</td><td>重量</td><td>kg</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>14</td><td>续航/作业时长</td><td>min 或 km</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>15</td><td>MTBF</td><td>h</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>16</td><td>MTTR</td><td>min</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>17</td><td>环境适应温域</td><td>℃</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr><tr><td>18</td><td>防护等级</td><td>IP/气密</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr></tbody></table></div>
+<div class="tbd-note"><span>本节尚有 <b>62</b> 条待确认 / 待补充项，登记于 <b>PWR</b> 组（混合动力架构）。</span><a href="register.html?g=PWR" data-nav>打开登记控制台 →</a></div>
+<h2 id="s3-2"><span class="sec-num">3.2</span>跨环境动力装置可行性与方案路线</h2>
+<div class="callout note"><span class="co-label">说明 / NOTE</span><strong>说明</strong>：以下内容为面向陆地、天空、海洋及跨环境共用场景的动力装置可行性猜想与方案路线梳理，定位为“待验证版”。在保留用户原始猜想的前提下，补充了科学可行性分析、主要限制与验证优先级，不覆盖既有 2.17 节“动力系统（待完善版）”的混合动力主框架，仅作为多环境专项拆解与后续研究入口。本章的待确认 / 待补充内容已统一登记于第 9 章登记表。</div>
+<h3 id="s3-2-1"><span class="h4-num">3.2.1</span>陆地环境</h3>
+<div class="callout idea"><span class="co-label">原始想法 / USER NOTE</span><strong>用户原始猜想</strong>：主要依托关节自由度行走，辅助足底轮式或履带提升通过性与能效。</div>
+<p><strong>科学可行性与方案路线</strong>：陆地优先采用关节电驱（永磁同步/无刷直流电机 + 谐波/行星减速器）作为主驱动，以足底轮式或履带作为辅助推进/越障手段，适用于高可靠、低风险的验证路径。关节电驱承担稳态行进与精细力控，轮/履带辅助在松软地面、坡道或不平地形上降低单步能耗并提升持续通过性；必要时可配置轮-腿/履-腿可重构底盘（行驶-步态切换）。</p>
+<p><strong>主要限制</strong>：纯电驱关节在崎岖地形下峰值力矩与持续功率受电池热与电机散热约束；轮/履带引入额外质量、传动损耗与转向滑移，且对软基面压实与地面扰动敏感；多模态切换需解决轮-腿/履-腿过渡的力矩平滑度与冲击抑制。</p>
+<div class="tbd-note"><span>本节尚有 <b>6</b> 条待确认 / 待补充项，登记于 <b>ENV-L</b> 组（陆地环境）。</span><a href="register.html?g=ENV-L" data-nav>打开登记控制台 →</a></div>
+<h3 id="s3-2-2"><span class="h4-num">3.2.2</span>天空环境</h3>
+<div class="callout idea"><span class="co-label">原始想法 / USER NOTE</span><strong>用户原始猜想</strong>：类似飞行背包推进，现有产品多采用燃烧方式，需增加燃料仓；希望探索纯电驱、小型化电机方案，留待后续验证。</div>
+<p><strong>科学可行性与方案路线</strong>：天空推进路线包括以下候选，按成熟度与可实现性排列：</p>
+<ul class="list"><li><strong>燃气涡轮喷气背包</strong>：国产喷气背包自重 31 公斤、加满油 46 公斤、续航 3–5 分钟、五台喷气发动机、理论极限速度约 100 公里/小时，主要应用应急救援与特种作业；马丁飞行背包采用双导管风扇和 200 马力汽油发动机，续航约 30 分钟、最大速度 74 公里/小时、最大载荷 120 公斤、起飞重量设计值 330 公斤，并配有弹射降落伞与自动飞行控制等安全系统。</li><li><strong>汽油发动机导管风扇</strong>：结构与喷气背包相近，能量密度高，但需增加燃料仓，且存在热管理、噪声、安全与维护复杂等问题。</li><li><strong>纯电涵道风扇</strong>：由涵道风扇、驱动电机及控制器组成，较开放式螺旋桨具备更高安全性、更低噪声与布局灵活性，适用于 eVTOL 与低空场景；当前受限于电池能量密度与散热，航时短。</li><li><strong>分布式电推进</strong>：多台小型电涵道/多旋翼电机协同，控制精确、结构较简单、安全低噪，适合短时悬停与低空机动，但同样受电池能量密度与散热限制。</li><li><strong>氢燃料电池混合电推进</strong>：氢的质量比能量约 33.3 kWh/kg，约为航空煤油的三倍，但液氢体积能量密度低、储氢系统质量、水热管理和基础设施是瓶颈；与电推进耦合可提升航时与航程。</li><li><strong>油电/氢电混合推进</strong>：资料称油电混合推进系统能量密度约为纯电池的 3 倍以上；电池需提升到现有水平的 3 倍以上，纯电才有望在航时上本质飞跃。</li></ul>
+<p><strong>主要限制</strong>：燃烧方案能量密度高但燃料仓、热、噪声、安全与维护复杂；纯电方案控制精确、结构较简单、安全低噪，但受电池能量密度和散热限制。eVTOL 用航空级电池当前约 285 Wh/kg，预期 2030 年达 500 Wh/kg、2040 年达 1000 Wh/kg，固态电池与超级电容可作为未来方向。</p>
+<div class="tbd-note"><span>本节尚有 <b>6</b> 条待确认 / 待补充项，登记于 <b>ENV-S</b> 组（天空环境）。</span><a href="register.html?g=ENV-S" data-nav>打开登记控制台 →</a></div>
+<h3 id="s3-2-3"><span class="h4-num">3.2.3</span>海洋环境</h3>
+<div class="callout idea"><span class="co-label">原始想法 / USER NOTE</span><strong>用户原始猜想</strong>：机械电机为首选；如果解决了电机飞行，海洋会简单很多；另猜想类似无叶风扇的方式能否同时解决天空与海洋问题，留作后续验证与研究。</div>
+<p><strong>科学可行性与方案路线</strong>：水下推进首选无刷电机 + 导管螺旋桨或泵喷推进，配合防水密封、耐压电机舱、磁耦合传动与防腐材料（不锈钢/钛合金/复合材料），并需做好浮力与配平、噪声与空化控制。无叶/涵道/泵喷类气流或水流加速装置的本质更像涵道风扇或流体泵，并非凭空推进，必须明确工质（空气或水）、能量来源（电驱/油电/氢电）与动量交换方式（对工质加速产生反作用推力）；在水下表现为泵喷或导管螺旋桨，在天空表现为涵道风扇，两者共用的是“加速流体—反作用推力”这一动量交换原理，但介质密度、黏性与空化边界差异巨大，不能直接把空中无叶风扇方案套用到水下，也不能反过来。</p>
+<p><strong>主要限制</strong>：水下电机受密封与耐压制约，推进效率受空化、流阻与螺旋桨/泵喷设计影响；磁耦合传动与防水润滑增加复杂度与损耗；无叶/涵道/泵喷方案在低雷诺数或高背压工况下效率可能低于传统螺旋桨，且对工质流量与压升有明确需求，不是“无工质推进”；海洋生物附着与海水腐蚀要求材料与表面处理长期稳定。</p>
+<div class="tbd-note"><span>本节尚有 <b>7</b> 条待确认 / 待补充项，登记于 <b>ENV-M</b> 组（海洋环境）。</span><a href="register.html?g=ENV-M" data-nav>打开登记控制台 →</a></div>
+<h3 id="s3-2-4"><span class="h4-num">3.2.4</span>跨环境共用方案（待验证猜想）</h3>
+<div class="callout idea"><span class="co-label">原始想法 / USER NOTE</span><strong>用户原始猜想</strong>：类似无叶风扇的方式能否同时解决天空与海洋问题，留作后续验证与研究。</div>
+<p><strong>科学可行性分析</strong>：该猜想可改写为“无叶/涵道/泵喷类流体加速装置作为天空与海洋共用推进母题”的可验证猜想。其共用基础是“通过旋转叶轮或静/动叶栅对连续工质加速，产生反作用推力”，即涵道风扇（天空）与泵喷/导管螺旋桨（海洋）同属内罩式流体加速推进。但要实现跨环境共用，需解决介质切换带来的匹配问题：空气密度约为海水的 1/800，同等推力下水的流量需求低但压升需求高，且水介质存在空化与腐蚀，空气介质存在低雷诺数效率与噪声问题；因此“一套硬件同时高效驱动空气与海水”在当前材料、密封与能量密度条件下不可行，更现实的路线是“共用能量母体（电驱/油电/氢电）+ 可更换/可重构推进模块（天空用涵道风扇、海洋用泵喷/导管螺旋桨）”，并统一动量交换与控制接口。</p>
+<p><strong>主要限制</strong>：跨环境推进模块的结构与密封不兼容（航空轻质与水下耐压矛盾）、能量系统在两种介质散热边界差异大、工质切换需重新标定推力系数与效率图；当前不具备单硬件跨介质高效推进的工程基础。</p>
+<div class="tbd-note"><span>本节尚有 <b>4</b> 条待确认 / 待补充项，登记于 <b>ENV-C</b> 组（跨环境共用方案）。</span><a href="register.html?g=ENV-C" data-nav>打开登记控制台 →</a></div>
+<h3 id="s3-2-5"><span class="h4-num">3.2.5</span>远期 / 非当前工程目标（低可行性）</h3>
+<div class="callout idea"><span class="co-label">原始想法 / USER NOTE</span><strong>用户原始猜想</strong>：无工质发动机、微型量子计算机、微型反应堆等更科幻的方式，保留猜想但不急于在本时代攻克。</div>
+<p><strong>科学可行性分析</strong>：无工质推进（如电推进/光子推进等不依赖喷射工质的反作用推进）比冲极高但推力极低，仅适用于真空/微重力长期加速，无法支撑近地或大气内的外骨骼起降与水下作业；微型量子计算机目前仍处于基础研究与小规模原型阶段，作为机甲实时控制中枢的可工程化路径与功耗-可靠性指标远未成熟；微型裂变/聚变反应堆可提供极高能量密度，但涉及临界安全、辐射屏蔽、散热、材料辐照寿命与政治/法规许可，属于远期使能技术，不纳入近期工程路线。</p>
+<p><strong>标注</strong>：低可行性、高不确定性，仅作方向性储备；不纳入近期关节电驱、水下电机推进与低空电涵道/多旋翼短时飞行路线。</p>
+<div class="tbd-note"><span>本节尚有 <b>3</b> 条待确认 / 待补充项，登记于 <b>ENV-F</b> 组（远期 / 非当前工程目标）。</span><a href="register.html?g=ENV-F" data-nav>打开登记控制台 →</a></div>
+<h3 id="s3-2-6"><span class="h4-num">3.2.6</span>验证优先级</h3>
+<p><strong>近期优先（1–2 年可验证）</strong>：陆地关节电驱 + 轮/履带辅助；水下无刷电机 + 导管螺旋桨/泵喷推进；天空小型电涵道/多旋翼短时飞行。目标为高可靠、低风险、可快速搭建台架与样机验证，并建立基础测试数据集。</p>
+<p><strong>中期验证（2–5 年）</strong>：氢燃料电池混合电推进、油电混合推进、固态电池与超级电容、小型燃气轮机与电推进混合；同步推进 eVTOL 电池能量密度路线（2030 年 500 Wh/kg、2040 年 1000 Wh/kg）与储氢系统小型化。</p>
+<p><strong>远期研究（5 年以上）</strong>：无工质推进、微型反应堆、微型量子计算机、跨介质单硬件高效推进等；以预研、TRL 评估与使能条件梳理为主，不进入本代机甲工程路线。</p>
+<div class="tbd-note"><span>本节尚有 <b>3</b> 条待确认 / 待补充项，登记于 <b>ENV-P</b> 组（验证优先级）。</span><a href="register.html?g=ENV-P" data-nav>打开登记控制台 →</a></div>
+<figure class="slot slot-figure" data-slot="figure" data-src="" data-label="设计图版 · 待接入"><div class="slot-head"><span>FIG. SLOT / 设计图版</span><span>16:9</span><span data-slot-state>占位 · 待资产</span></div><div class="slot-body"><div class="slot-skel"><b>DESIGN BOARD / 待接入</b>资产契约：data-src → webp / avif，宽度 ≥ 1600 px<small>图位已预留，替换资产不改版式与首屏预算</small></div></div><div class="slot-foot"><span>设计图版由视觉资产线交付后替换；首屏不加载大图，进入视口才请求。</span></div></figure><div class="slot slot-3d" data-slot="model" data-model="" data-label="整机 3D 演示位"><div class="slot-head"><span>MODEL / 整机</span><span>2.5D PLACEHOLDER</span><span data-slot-state>占位 · 待资产</span></div><div class="slot-body"><canvas></canvas></div><div class="slot-foot"><span>整机模型位：data-model 指向本地 glb；与设计图版共用按需加载。</span></div></div>
+
+      <div class="chapter-foot">
+        <a href="volume-01.html" data-nav><span>← 上一章</span>第 2 章 · 待接入</a>
+        <a href="volume-02.html" data-nav><span>下一章 →</span>第 4 章 · 待接入</a>
+      </div>
+    </article>
+
+    <aside class="context-col" aria-label="本章情境">
+      <div class="ctx-block">
+        <span class="annot">本页 / ON THIS PAGE</span>
+        <nav class="ctx-toc" aria-label="本页小节">
+<a href="#s3-1"><span>3.1 混合动力架构</span><span>10</span></a><a href="#s3-2"><span>3.2 跨环境动力装置可行性与方案路线</span><span>6</span></a>
+        </nav>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联决策 / DECISIONS</span>
+        <div class="ctx-links">
+<a href="decisions.html#decisions-D-02" data-nav><b>D-02</b><span>动力架构关键指标目标值 · 待决</span></a>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联风险 / RISKS</span>
+        <div class="ctx-links">
+<a href="decisions.html#risk-r-01" data-nav><b>R-01</b><span>纯电驱关节在崎岖地形下峰值力矩与持续功率受电池热与电…</span></a><a href="decisions.html#risk-r-02" data-nav><b>R-02</b><span>燃烧方案能量密度高但燃料仓、热、噪声、安全与维护复杂…</span></a><a href="decisions.html#risk-r-03" data-nav><b>R-03</b><span>水下电机受密封与耐压制约，推进效率受空化、流阻与螺旋…</span></a><a href="decisions.html#risk-r-04" data-nav><b>R-04</b><span>跨环境推进模块的结构与密封不兼容（航空轻质与水下耐压…</span></a><a href="decisions.html#risk-r-05" data-nav><b>R-05</b><span>低可行性、高不确定性，仅作方向性储备；不纳入近期关节…</span></a>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">登记组 / REGISTER · 共 91 条</span>
+        <div class="ctx-links">
+<a href="register.html?g=PWR" data-nav><b>PWR</b><span>62 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-M" data-nav><b>ENV-M</b><span>7 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-S" data-nav><b>ENV-S</b><span>6 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-L" data-nav><b>ENV-L</b><span>6 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-C" data-nav><b>ENV-C</b><span>4 条 · 待确认 / 待补充</span></a><a href="register.html?g=ENV-F" data-nav><b>ENV-F</b><span>3 条 · 待确认 / 待补充</span></a>
+        </div>
+      </div>
+
+      <div class="ctx-block review-only">
+        <span class="annot">评审视图 / REVIEW</span>
+        <div class="ctx-stat"><span>本章 P0</span><b>17 条</b></div>
+        <div class="ctx-stat"><span>责任人</span><b>待指派</b></div>
+        <div class="ctx-stat"><span>开口决策</span><b>D-02 待决</b></div>
+        <p class="annot" style="margin-top:8px;line-height:1.9">评审模式只增加台账信息，不改变排版与阅读宽度。</p>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">操作 / ACTIONS</span>
+        <div class="ctx-actions">
+          <button class="btn" type="button" data-copy="section">复制本节链接 <span>↗</span></button>
+          <button class="btn is-ghost" type="button" onclick="window.print()">打印本章</button>
+          <button class="btn is-ghost" type="button" data-review aria-pressed="false">切换评审模式</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-mark">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+    <div><b>业火红莲 · 决胜未来</b>内部评审稿 / 未发布 / 2026-12</div>
+  </div>
+  <nav class="foot-nav" aria-label="页脚导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-03.html" data-nav aria-current="page">第 3 章</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+  <p class="foot-note">本章内容取自 src/content/chapters/ch3.yaml<br>图表为结构示意 · 0 外部请求</p>
+</footer>
+
+<nav class="tabbar" aria-label="移动端导航">
+  <a href="index.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10" stroke="currentColor" fill="none"/></svg>首页</a>
+  <a href="chapter-03.html" data-nav aria-current="page"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h8v10H3z M3 6h8" stroke="currentColor" fill="none"/></svg>章页</a>
+  <a href="register.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h10M2 11h6" stroke="currentColor" fill="none"/></svg>登记</a>
+  <a href="decisions.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2v10M11 2v10M3 7h8" stroke="currentColor" fill="none"/></svg>决策</a>
+</nav>
+
+<dialog class="sheet" id="toc-sheet" aria-label="本章目录">
+  <div class="sheet-head"><span class="annot">目录 / CONTENTS</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body">
+    <nav class="toc-mini" aria-label="章内导航（移动）">
+<a href="#s3-1"><small>3.1</small><span>混合动力架构</span></a>
+<a class="sub" href="#s3-1-1"><small></small><span>3.1.1 总体定位与拓扑</span></a>
+<a class="sub" href="#s3-1-2"><small></small><span>3.1.2 主要子系统</span></a>
+<a class="sub" href="#s3-1-3"><small></small><span>3.1.3 能源管理</span></a>
+<a class="sub" href="#s3-1-4"><small></small><span>3.1.4 多模式切换</span></a>
+<a class="sub" href="#s3-1-5"><small></small><span>3.1.5 失效保护</span></a>
+<a class="sub" href="#s3-1-6"><small></small><span>3.1.6 环境适应</span></a>
+<a class="sub" href="#s3-1-7"><small></small><span>3.1.7 轻量化与载荷约束</span></a>
+<a class="sub" href="#s3-1-8"><small></small><span>3.1.8 可维护性</span></a>
+<a class="sub" href="#s3-1-9"><small></small><span>3.1.9 接口关系</span></a>
+<a class="sub" href="#s3-1-10"><small></small><span>3.1.10 关键指标体系</span></a>
+<a href="#s3-2"><small>3.2</small><span>跨环境动力装置可行性与方案路线</span></a>
+<a class="sub" href="#s3-2-1"><small></small><span>3.2.1 陆地环境</span></a>
+<a class="sub" href="#s3-2-2"><small></small><span>3.2.2 天空环境</span></a>
+<a class="sub" href="#s3-2-3"><small></small><span>3.2.3 海洋环境</span></a>
+<a class="sub" href="#s3-2-4"><small></small><span>3.2.4 跨环境共用方案（待验证猜想）</span></a>
+<a class="sub" href="#s3-2-5"><small></small><span>3.2.5 远期 / 非当前工程目标（低可行性）</span></a>
+<a class="sub" href="#s3-2-6"><small></small><span>3.2.6 验证优先级</span></a>
+    </nav>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="ctx-sheet" aria-label="本章情境">
+  <div class="sheet-head"><span class="annot">情境 / CONTEXT</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body" id="ctx-sheet-body"></div>
+</dialog>
+
+<div class="curtain" id="wipe" aria-hidden="true">
+  <div class="curtain-mark" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><use href="#mark"/></svg>
+    <span>业火红莲 / LOADING</span>
+  </div>
+</div>
+<script src="assets/b/chapter.js"></script>
+</body>
+</html>

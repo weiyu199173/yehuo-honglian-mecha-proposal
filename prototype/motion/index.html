@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>动效原型索引 · 三镜头｜业火红莲</title>
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="motion.css">
+<style>
+.stage.tall{padding:0 0 110px;background:
+  radial-gradient(70% 50% at 50% 0%,#12161E,transparent 70%),var(--void)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+.hero{padding:clamp(52px,9vh,96px) 0 clamp(28px,5vh,44px);border-bottom:1px solid var(--line)}
+.hero .eyebrow{margin-bottom:16px}
+.hero .display{font-size:clamp(44px,7.4vw,96px)}
+.hero .display em{display:block;font-style:normal;font-family:var(--f-mono);font-size:clamp(10px,1.1vw,12px);
+  letter-spacing:.34em;color:var(--flame);margin-top:18px;font-weight:400}
+.hero .lead{margin:24px 0 0;max-width:40em;color:var(--text2);font-size:clamp(14px,1.4vw,17px)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:28px;font-family:var(--f-mono);
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text3)}
+.hero .meta b{color:var(--gold);font-weight:400}
+
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.card{position:relative;display:block;padding:20px 20px 22px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(20,23,31,.9),rgba(11,13,18,.9));
+  transition:border-color var(--mt-5) var(--e-out),transform var(--mt-5) var(--e-out),
+             filter var(--mt-5) var(--e-out),opacity var(--mt-5) var(--e-out)}
+.card .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--flame);
+  text-transform:uppercase}
+.card h2{margin:12px 0 0;font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.card p{margin:10px 0 0;font-size:13px;line-height:1.65;color:var(--text2)}
+.card .sp{display:flex;gap:14px;margin-top:18px;font-family:var(--f-mono);font-size:10px;
+  letter-spacing:.1em;color:var(--text3);text-transform:uppercase}
+.card .sp b{color:var(--gold);font-weight:400}
+.card:hover{border-color:rgba(255,58,36,.55);transform:translateY(-2px)}
+.card:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,var(--ember-hi),transparent)}
+.shots:hover .card:not(:hover){filter:blur(1.2px);transform:translateY(2px);opacity:.62}
+html[data-motion="reduced"] .shots:hover .card:not(:hover){filter:none;transform:none;opacity:1}
+
+.sec{margin-top:64px}
+.sec-h{display:flex;align-items:baseline;gap:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sec-h h2{margin:0;font-family:var(--f-mono);font-size:12px;font-weight:400;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--text2)}
+.sec-h span{margin-left:auto;font-family:var(--f-mono);font-size:10px;color:var(--text3);letter-spacing:.1em}
+.sec-note{margin:12px 0 20px;font-size:12.5px;color:var(--text3);max-width:62em;line-height:1.7}
+
+.ladder{margin-top:8px;border-top:1px solid var(--line-soft)}
+.lrow{display:grid;grid-template-columns:56px minmax(0,1fr) 120px 78px;gap:14px;align-items:center;
+  width:100%;padding:11px 2px;border:0;border-bottom:1px solid var(--line-soft);background:none;
+  text-align:left;cursor:pointer;color:var(--text2);
+  transition:background var(--mt-2) var(--e-snap)}
+.lrow:hover{background:rgba(255,255,255,.03)}
+.lrow .n{font-family:var(--f-mono);font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums}
+.lrow .u{font-size:12.5px;color:var(--text2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .track{position:relative;height:2px;background:#232A34;overflow:hidden}
+.lrow .track i{position:absolute;inset:0;background:linear-gradient(90deg,var(--ember),var(--ember-hi));
+  transform:scaleX(0);transform-origin:left center}
+.lrow .g{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;color:#5F666F;text-align:right}
+
+.eases{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.ease{border:1px solid var(--line);padding:14px 14px 10px;background:rgba(16,19,25,.55)}
+.ease svg{width:100%;height:auto;max-height:104px}
+.ease .nm{display:flex;justify-content:space-between;margin-top:8px;font-family:var(--f-mono);
+  font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.ease .nm b{color:var(--text2);font-weight:400}
+.ease p{margin:6px 0 0;font-size:11.5px;line-height:1.5;color:var(--text3)}
+
+.tbl{width:100%;border-collapse:collapse;margin-top:18px;font-size:12.5px}
+.tbl th,.tbl td{padding:11px 12px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+.tbl th{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--text3);font-weight:400;border-bottom-color:var(--line)}
+.tbl td:first-child{color:var(--text);white-space:nowrap}
+.tbl .yes{color:var(--steel-hi)}
+.tbl .no{color:var(--flame)}
+.tbl tr:last-child td{border-bottom:0}
+
+.check{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px;margin-top:18px;
+  font-size:12.5px;color:var(--text2)}
+.check div{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft)}
+.check i{font-family:var(--f-mono);font-style:normal;font-size:10px;color:var(--steel-hi);
+  letter-spacing:.06em;flex:0 0 auto;padding-top:2px}
+
+.log{list-style:none;margin:14px 0 0;padding:0;font-family:var(--f-mono);font-size:10.5px;
+  color:var(--text3);min-height:20px}
+.log .lg{padding:4px 0;border-bottom:1px dashed var(--line-soft)}
+.log b{color:var(--gold);font-weight:400}
+.log em{font-style:normal;color:var(--ember-hi)}
+
+@media (max-width:860px){
+  .shots{grid-template-columns:1fr}
+  .lrow{grid-template-columns:48px minmax(0,1fr) 90px;gap:10px}
+  .lrow .g{display:none}
+  .eases{grid-template-columns:1fr 1fr}
+  .check{grid-template-columns:1fr}
+  .tbl{font-size:11.5px}
+  .tbl th:nth-child(3),.tbl td:nth-child(3){display:none}
+}
+</style>
+</head>
+<body data-page="index" data-tone="dark">
+<div class="grain" aria-hidden="true"></div>
+
+<header class="mt-hud">
+  <svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.6 12 8.8 5.6h6.4L22.4 12l-7.2 6.4H8.8z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M12 8.4 15.6 12 12 15.6 8.4 12z" fill="currentColor"/></svg>
+  <span class="nm">MOTION / INDEX</span>
+  <nav aria-label="动效原型">
+    <a href="index.html" aria-current="page">索引</a>
+    <a href="opening.html">入场</a>
+    <a href="chapter.html">换场</a>
+    <a href="register.html">点睛</a>
+  </nav>
+  <span class="grow"></span>
+  <div class="read">
+    <span>mode <b data-hud="mode">full</b></span>
+    <span>fps <b data-hud="fps">60</b></span>
+  </div>
+  <div class="mt-toggle" role="group" aria-label="动效等级">
+    <button type="button" data-mode="full">FULL</button>
+    <button type="button" data-mode="reduced">REDUCED</button>
+    <button type="button" data-mode="off">OFF</button>
+  </div>
+  <button class="rpl" type="button" data-act="replay">REPLAY R</button>
+</header>
+
+<main class="stage tall">
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">动效系统 v0.1<span class="sep">/</span>建议稿 · 待评审</p>
+      <h1 class="display">三镜头<em>ENTRY · CHANGE · ACCENT</em></h1>
+      <p class="lead">入场只做一次，换场只做一屏，点睛只做一个点。三条镜头共用一套 80–480 ms 令牌；动效不承载唯一信息，关掉也读得懂。</p>
+      <p class="meta"><span>外部请求 <b>0</b></span><span>时长令牌 <b>8 档 / 80–480ms</b></span><span>缓动 <b>4 条</b></span><span>降级 <b>full / reduced / off</b></span></p>
+    </header>
+
+    <section class="shots" aria-label="三个原型">
+      <a class="card" href="opening.html">
+        <span class="k">L1 · ENTRY</span>
+        <h2>入场</h2>
+        <p>门控就绪 → 点火线 → 标题两行落位 → 换灯进纸面。首访只跑一次，随时可跳过。</p>
+        <span class="sp"><span>640ms</span><b>7 层</b></span>
+      </a>
+      <a class="card" href="chapter.html">
+        <span class="k">L2 · CHANGE</span>
+        <h2>换场</h2>
+        <p>12° 斜切擦除 480 ms，交接全在遮罩内完成；抬起时版心静止，无残余运动。</p>
+        <span class="sp"><span>480ms</span><b>9 层</b></span>
+      </a>
+      <a class="card" href="register.html">
+        <span class="k">L3 · ACCENT</span>
+        <h2>点睛</h2>
+        <p>台账筛选：计数落定 + 首行描边环 + 徽章换色，三层叠化不超过 480 ms。</p>
+        <span class="sp"><span>480ms</span><b>3 层</b></span>
+      </a>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>时长令牌</h2><span>点一行，用这个时长跑一次</span></div>
+      <p class="sec-note">八档覆盖 80–480 ms；相邻档位有可感知的差别，但没有“差不多”的重复档。每屏同时只跑一组入场，连续两次转场间隔 ≥ 400 ms。</p>
+      <div class="ladder" id="ladder">
+        <button class="lrow" type="button" data-token="1"><span class="n">080</span><span class="u">状态瞬变 · hover 描边 / 按下 / 徽章换色</span><span class="track"><i></i></span><span class="g">--mt-1</span></button>
+        <button class="lrow" type="button" data-token="2"><span class="n">120</span><span class="u">焦点环 / 光标形态 / 行淡出 / 收尾淡入</span><span class="track"><i></i></span><span class="g">--mt-2</span></button>
+        <button class="lrow" type="button" data-token="3"><span class="n">160</span><span class="u">行高亮 / tab 指示条 / tooltip 入场</span><span class="track"><i></i></span><span class="g">--mt-3</span></button>
+        <button class="lrow" type="button" data-token="4"><span class="n">200</span><span class="u">交叉淡入 / 列表落位 / 标题收束</span><span class="track"><i></i></span><span class="g">--mt-4</span></button>
+        <button class="lrow" type="button" data-token="5"><span class="n">240</span><span class="u">移焦 / 按钮位移 / 珠链 / 点睛环</span><span class="track"><i></i></span><span class="g">--mt-5</span></button>
+        <button class="lrow" type="button" data-token="6"><span class="n">320</span><span class="u">面板展开 / 窄脊生长 / 抽屉上滑</span><span class="track"><i></i></span><span class="g">--mt-6</span></button>
+        <button class="lrow" type="button" data-token="7"><span class="n">400</span><span class="u">换灯遮罩 / 章节标题组入场</span><span class="track"><i></i></span><span class="g">--mt-7</span></button>
+        <button class="lrow" type="button" data-token="8"><span class="n">480</span><span class="u">斜切擦除 / 整屏入场尾帧 / 错帧总预算</span><span class="track"><i></i></span><span class="g">--mt-8</span></button>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>缓动</h2><span>四条，够用即不加</span></div>
+      <div class="eases" id="eases">
+        <div class="ease" data-cp=".16,.84,.24,1"><svg viewBox="0 0 120 120" aria-hidden="true"></svg><div class="nm"><b>out</b><span>默认入场</span></div><p>起步快、收尾慢；所有落位类都用它。</p></div>
+        <div class="ease" data-cp=".62,.02,.2,1"><svg viewBox="0 0 120 120" aria-hidden="true"></svg><div class="nm"><b>inout</b><span>遮罩 / 换灯</span></div><p>两端都慢，中间快；避免遮罩突然压过来。</p></div>
+        <div class="ease" data-cp=".7,0,.2,1"><svg viewBox="0 0 120 120" aria-hidden="true"></svg><div class="nm"><b>blade</b><span>斜切擦除</span></div><p>起手极快，末端收住；擦除边不拖泥带水。</p></div>
+        <div class="ease" data-cp=".2,0,0,1"><svg viewBox="0 0 120 120" aria-hidden="true"></svg><div class="nm"><b>snap</b><span>80–160ms 微交互</span></div><p>几乎瞬时，只做状态的“确认”，不做表演。</p></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>三案</h2><span>覆盖 / 工程量 / 风险</span></div>
+      <table class="tbl">
+        <thead><tr><th>方案</th><th>做法</th><th>覆盖</th><th>结论</th></tr></thead>
+        <tbody>
+          <tr><td>A 可行</td><td>CSS 令牌 + WAAPI 编排；三镜头用 DOM 层完成；无 WebGL、无音频。</td><td>80%</td><td class="yes">采用（本原型即 A）</td></tr>
+          <tr><td>B 突破</td><td>可中断编排器 + 共享元素过渡 + 滚动驱动的场状态机；镜头可暂停、可倒退。</td><td>92%</td><td class="yes">选择性采用（首页/章扉）</td></tr>
+          <tr><td>C 猜想</td><td>WebGL 幕布 + 景深 + 余烬粒子 + 合成声场；镜头由场参数驱动。</td><td>96%</td><td class="no">不进本期（触 0 外链与低端机预算）</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>验收</h2><span>逐条可在浏览器里复核</span></div>
+      <div class="check">
+        <div><i>01</i><span>每个镜头的 actual 与 planned 偏差 ≤ 10%（HUD 里的 shot 读数）。</span></div>
+        <div><i>02</i><span>切到 REDUCED 后没有任何位移/模糊/粒子，只留 opacity ≤ 120 ms。</span></div>
+        <div><i>03</i><span>切到 OFF 后内容直接呈现终态，层级与对比不变。</span></div>
+        <div><i>04</i><span>Network 面板外部请求 0；断网刷新仍完整可读。</span></div>
+        <div><i>05</i><span>转场中页面无 CLS；版心不位移、行不重排。</span></div>
+        <div><i>06</i><span>键盘：R 重放、Esc 跳过、Tab 焦点环始终可见。</span></div>
+      </div>
+      <p class="sec-note">完整条款、令牌字典、三镜头编排表与冲突登记见 <a href="../../state/research/motion/motion-spec.md" style="color:var(--steel-hi)">state/research/motion/motion-spec.md</a>；实测数据见 <span class="mono">tools/measure.mjs</span> 生成的 <span class="mono">evidence/report.json</span>。</p>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>运行日志</h2><span>planned → actual，超差标红</span></div>
+      <ol class="log" data-log></ol>
+    </section>
+  </div>
+</main>
+
+<script src="motion.js"></script>
+<script>
+(() => {
+  const M = window.MOTION;
+  const $ = (s) => document.querySelector(s);
+
+  // 令牌梯：点一行，用该时长跑一次
+  document.querySelectorAll('.lrow').forEach((row) => {
+    row.addEventListener('click', () => {
+      const t = Number(row.dataset.token);
+      const bar = row.querySelector('.track i');
+      bar.getAnimations().forEach((a) => a.cancel());
+      if (M.mode !== 'full') { bar.style.transform = 'scaleX(1)'; return; }
+      bar.style.transform = 'scaleX(0)';
+      const dur = M.tokens[t];
+      bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+        { duration: dur, easing: 'cubic-bezier(.16,.84,.24,1)', fill: 'both' });
+    });
+  });
+
+  // 缓动曲线：按控制点采样绘制，不引第三方
+  document.querySelectorAll('.ease').forEach((box) => {
+    const cp = box.dataset.cp.split(',').map(Number);
+    const [x1, y1, x2, y2] = cp;
+    const svg = box.querySelector('svg');
+    const P = (t, a, b) => 3 * a * t * (1 - t) * (1 - t) + 3 * b * t * t * (1 - t) + t * t * t;
+    let d = '';
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40;
+      const x = P(t, x1, x2) * 108 + 6;
+      const y = 114 - P(t, y1, y2) * 108;
+      d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    svg.innerHTML =
+      '<rect x="6" y="6" width="108" height="108" fill="none" stroke="#242A34"/>' +
+      '<path d="' + d + '" fill="none" stroke="#FF3A24" stroke-width="1.6"/>' +
+      '<circle cx="6" cy="114" r="2" fill="#E0A526"/><circle cx="114" cy="6" r="2" fill="#E0A526"/>';
+  });
+
+  document.addEventListener('motion:replay', () => {
+    document.querySelectorAll('.lrow').forEach((row, i) => setTimeout(() => row.click(), i * 60));
+  });
+})();
+</script>
+</body>
+</html>

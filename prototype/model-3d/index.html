@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BA-A 2.5D 分层爆炸 · 业火红莲</title>
+<meta name="description" content="BA-A 外骨骼 2.5D 分层爆炸原型：7 个壳体图层、10 个热点、旋转与爆炸滑杆、图层开关、无 WebGL 降级，1280 / 390 双宽。">
+<meta name="theme-color" content="#06070B">
+<link rel="stylesheet" href="model.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#C8102E" d="M2 58 L30 32 L52 32 L60 24 L68 32 L90 32 L118 58 L88 44 L32 44 Z M2 66 L30 92 L52 92 L60 100 L68 92 L90 92 L118 66 L88 76 L32 76 Z"/><path fill="#FF6A13" fill-rule="evenodd" d="M60 42 L74 60 L60 78 L46 60 Z M60 51 L63.5 60 L60 69 L56.5 60 Z"/><path fill="#FF6A13" d="M37 53 L44 60 L37 67 L30 60 Z M83 53 L90 60 L83 67 L76 60 Z"/></svg>
+    <span>业火红莲<small>BA-A / 2.5D MODEL</small></span>
+  </div>
+  <span class="sep"></span>
+  <span class="title">BA-A / <b>分层爆炸与热点</b></span>
+  <span class="spacer"></span>
+  <span class="chip cyan"><i></i>CSS 3D · 0 WEBGL</span>
+  <span class="chip"><i></i>研究稿 · 未入基线</span>
+  <a class="back" href="../../state/research/visual/design-plates/index.html">← 设计图版</a>
+</header>
+
+<main class="app">
+  <aside class="rail" aria-label="图层与视图控制">
+    <div class="rail-head"><span>图层 / LAYERS</span><b>08</b></div>
+    <div class="layer-list" id="layer-list"><!-- JS --></div>
+
+    <div class="rail-label">视图 / VIEW</div>
+    <div class="seg" role="group" aria-label="视角预设">
+      <button type="button" data-view="front">正视</button>
+      <button type="button" data-view="side">侧视</button>
+      <button type="button" data-view="iso" class="on">等轴</button>
+    </div>
+
+    <div class="rail-label">爆炸 / EXPLODE</div>
+    <div class="slider">
+      <input type="range" id="explode" min="0" max="100" value="72" aria-label="爆炸程度">
+      <output id="explode-out" for="explode">72</output>
+    </div>
+
+    <div class="rail-label">开关 / TOGGLES</div>
+    <label class="switch"><input type="checkbox" id="labels">热点标注</label>
+    <label class="switch"><input type="checkbox" id="auto">自动旋转</label>
+    <label class="switch"><input type="checkbox" id="flat-toggle">降级预览（2.5D 平铺）</label>
+
+    <div class="rail-actions">
+      <button class="btn" type="button" id="reset" style="grid-column:1/-1">重置 / RESET</button>
+    </div>
+
+    <div class="rail-note">
+      壳体 <b>66.0 kg（E）</b> + 载体 <b>45.0 kg（E）</b> + 余量 <b>16.0 kg（E）</b> = <b>127.0 kg（V）</b>。<br>
+      壳体执行器 <b>0（V）</b>；5 点快拆 <b>7.0 kg（V）</b>。
+    </div>
+  </aside>
+
+  <section class="stage-wrap" aria-label="2.5D 模型舞台">
+    <div class="stage" id="stage" tabindex="0" aria-label="BA-A 分层模型，可拖动旋转。使用方向键旋转，F 切换降级预览。">
+      <div class="scene"><div class="assembly" id="assembly"><!-- JS layers --></div></div>
+      <div class="hotspots" id="hotspots"><!-- JS hotspots --></div>
+
+      <div class="flat-view" id="flat">
+        <div class="fv-head">降级预览 / 2.5D 平铺 · 无 WebGL · 信息不丢失</div>
+        <div class="flat-grid" id="flat-grid"><!-- JS --></div>
+      </div>
+
+      <div class="stage-ui">
+        <div class="tl">AXONOMETRIC / 2.5D<br><b>EXPLODE <span id="explode-out-ui">72</span>%</b></div>
+        <div class="tr">
+          <span class="chip cyan" style="font-size:8px">CSS 3D</span>
+          <span class="chip" style="font-size:8px">0 外链</span>
+          <span class="chip" id="rm-chip" hidden style="font-size:8px">REDUCED MOTION</span>
+        </div>
+        <div class="bl">
+          <svg class="axis" viewBox="0 0 54 54" aria-hidden="true">
+            <g stroke-width="1.4">
+              <line x1="8" y1="46" x2="44" y2="46" stroke="#FF3A24"/><text x="46" y="48" fill="#FF3A24" font-size="7" font-family="monospace">X</text>
+              <line x1="8" y1="46" x2="8" y2="10" stroke="#37D3E8"/><text x="5" y="8" fill="#37D3E8" font-size="7" font-family="monospace">Y</text>
+              <line x1="8" y1="46" x2="28" y2="26" stroke="#E0A526"/><text x="30" y="24" fill="#E0A526" font-size="7" font-family="monospace">Z</text>
+            </g>
+          </svg>
+        </div>
+        <div class="bc">拖动旋转 · 方向键微调 · + / − 爆炸 · F 降级</div>
+        <div class="br">
+          <button class="turn" type="button" data-turn="left" aria-label="向左旋转">←</button>
+          <button class="turn" type="button" data-turn="up" aria-label="向上俯仰">↑</button>
+          <button class="turn" type="button" data-turn="down" aria-label="向下俯仰">↓</button>
+          <button class="turn" type="button" data-turn="right" aria-label="向右旋转">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="detail" aria-label="热点详情">
+    <div class="detail-head"><span>热点 / HOTSPOT</span><b>10</b></div>
+    <div class="detail-card" id="detail-body"><!-- JS --></div>
+    <div class="rail-label">全部热点 / ALL</div>
+    <div class="hot-list" id="hot-list"><!-- JS --></div>
+    <div class="detail-foot">
+      <b>渲染栈：</b>CSS 3D + 内联 SVG，不使用 WebGL。<br>
+      <b>检测：</b><span id="gl-note">检测中…</span><br>
+      <b>数据：</b>V = 基线 / 可复算；E = 估算 / 待验证。质量、能源、接口、热能力来自 BA-A 基线；分项与载荷为 E。
+    </div>
+  </aside>
+</main>
+
+<script src="model.js"></script>
+</body>
+</html>

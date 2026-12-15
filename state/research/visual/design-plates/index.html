@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BA-A 设计图版 · 外骨骼方案册</title>
+<meta name="description" content="业火红莲 BA-A 外骨骼设计图版：三视图、爆炸、承力路径、5 点快拆、热管理、功率流、控制架构、质量分配，含图表组件与 2.5D 模型原型入口。">
+<meta name="theme-color" content="#06070B">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="charts/charts.css">
+<style>
+  :root{
+    --bg:#06070B;--bg2:#0B0D12;--panel:#101319;--panel2:#141820;
+    --line:#242A34;--line2:#3A424F;
+    --ink:#F4F5F7;--ink2:#B6BCC6;--ink3:#8B9199;
+    --red:#C8102E;--redHi:#FF3A24;--flame:#FF6A13;--gold:#E0A526;
+    --cyan:#37D3E8;--steel:#0E6E8C;--ok:#3FB27F;--violet:#B98CFF;
+    --mono:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+    --sans:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    --max:1320px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;
+    background-image:
+      radial-gradient(900px 420px at 82% -8%,rgba(200,16,46,.16),transparent 62%),
+      linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);
+    background-size:auto,64px 64px,64px 64px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono)}
+  .skip{position:absolute;left:-9999px;top:8px;z-index:99;background:#fff;color:#000;padding:6px 10px}
+  .skip:focus{left:12px}
+  :focus-visible{outline:2px solid var(--redHi);outline-offset:3px}
+
+  /* 顶栏 */
+  .top{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);
+    background:rgba(6,7,11,.82);backdrop-filter:blur(16px) saturate(1.1)}
+  .top .wrap{display:flex;align-items:center;gap:20px;height:62px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.03em}
+  .brand svg{width:28px;height:28px;flex:0 0 auto}
+  .brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--ink3);font-weight:400}
+  .top nav{display:flex;gap:18px;margin-left:auto;font-size:12px;color:var(--ink3);white-space:nowrap}
+  .top nav a{color:var(--ink3)}
+  .top nav a:hover{color:var(--redHi);text-decoration:none}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;
+    border:1px solid var(--line2);padding:4px 9px;color:var(--ink3);white-space:nowrap}
+  .chip i{width:6px;height:6px;border-radius:50%;background:var(--redHi);box-shadow:0 0 9px var(--redHi)}
+
+  /* 首屏 */
+  .hero{position:relative;padding-top:92px;padding-bottom:48px;border-bottom:1px solid var(--line);overflow:hidden}
+  .hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(var(--redHi),transparent 72%);opacity:.6}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--redHi);margin:0 0 16px}
+  h1{font-size:clamp(46px,7.4vw,104px);line-height:.98;letter-spacing:-.035em;margin:0 0 18px;font-weight:900;max-width:14em}
+  h1 em{font-style:normal;color:var(--redHi);text-shadow:0 0 42px rgba(255,58,36,.28)}
+  .lede{max-width:820px;color:var(--ink2);font-size:16px;margin:0 0 26px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--mono);font-size:10px;color:var(--ink3)}
+  .hero-meta b{color:var(--ink2);font-weight:700}
+  .metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin:40px 0 0;
+    background:var(--line);border:1px solid var(--line)}
+  .metric{background:var(--panel);padding:16px 18px 14px;min-width:0}
+  .metric .m-num{font-family:var(--mono);font-size:30px;font-weight:700;line-height:1.1;color:var(--ink);
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .metric .m-unit{font-size:10px;font-family:var(--mono);color:var(--ink3);margin-left:4px}
+  .metric .m-label{font-size:10px;color:var(--ink3);margin-top:5px}
+  .metric.hot .m-num{color:var(--redHi)}
+  .metric.torque .m-num{font-size:23px}
+  @media (max-width:640px){.kicker{font-size:9px;letter-spacing:.16em}.metric.torque .m-num{font-size:17px}.metric.torque .m-unit{font-size:8px}}
+  .metric.gold .m-num{color:var(--gold)}
+  .metric.cyan .m-num{color:var(--cyan)}
+
+  /* 区段 */
+  main{padding:0 0 72px}
+  section{padding:56px 0 8px;scroll-margin-top:78px}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;padding-bottom:12px;margin-bottom:26px;
+    border-bottom:1px solid var(--line)}
+  .sec-head .num{font-family:var(--mono);font-size:11px;color:var(--redHi);letter-spacing:.12em}
+  h2{font-size:24px;margin:0;letter-spacing:.01em;font-weight:800}
+  .sec-head p{margin:0;color:var(--ink3);font-size:11px;font-family:var(--mono)}
+  .sec-head .right{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--ink3)}
+
+  /* 图版卡 */
+  .plate{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--bg2));margin:0 0 26px;
+    position:relative}
+  .plate::before{content:"";position:absolute;left:-1px;top:-1px;width:14px;height:14px;border-left:2px solid var(--redHi);border-top:2px solid var(--redHi)}
+  .plate-head{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:start;padding:20px 22px 16px}
+  .plate-no{font-family:var(--mono);font-size:30px;line-height:1;color:var(--redHi);font-weight:700;letter-spacing:-.02em}
+  .plate h3{font-size:18px;margin:0 0 4px;letter-spacing:.01em}
+  .plate .desc{margin:0;color:var(--ink3);font-size:12px;line-height:1.65}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:300px}
+  .tag{font-family:var(--mono);font-size:9px;letter-spacing:.04em;border:1px solid var(--line2);padding:2px 7px;color:var(--ink3);white-space:nowrap}
+  .tag.v{color:var(--cyan);border-color:rgba(55,211,232,.38)}
+  .tag.e{color:var(--gold);border-color:rgba(224,165,38,.38)}
+  .tag.hot{color:var(--redHi);border-color:rgba(255,58,36,.4)}
+  .plate-frame{display:block;position:relative;background:#0B0D12;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+  .plate-frame img{display:block;width:100%;height:auto}
+  .plate-frame .open{position:absolute;right:12px;top:12px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;
+    background:rgba(6,7,11,.78);border:1px solid var(--line2);color:var(--ink2);padding:4px 8px;opacity:0;transition:opacity .2s}
+  .plate-frame:hover .open,.plate-frame:focus-visible .open{opacity:1}
+  .plate-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;padding:10px 22px;
+    font-family:var(--mono);font-size:9px;color:var(--ink3);letter-spacing:.03em}
+  .plate-foot b{color:var(--ink2);font-weight:400}
+  .scroll-hint{display:none}
+
+  /* 图表 */
+  .chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .charts-note{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-top:16px;
+    font-size:11px;color:var(--ink3)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;
+    border:1px solid var(--line2);color:var(--ink2);padding:8px 12px;background:transparent;cursor:pointer}
+  .btn:hover{border-color:var(--redHi);color:var(--redHi);text-decoration:none}
+
+  /* VI */
+  .vi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .vi-card{border:1px solid var(--line);background:var(--panel);padding:12px}
+  .vi-swatch{height:54px;border:1px solid rgba(255,255,255,.08)}
+  .vi-name{font-size:12px;font-weight:700;margin-top:8px}
+  .vi-hex{font-family:var(--mono);font-size:10px;color:var(--ink3)}
+  .vi-use{font-size:10px;color:var(--ink3);margin-top:3px;line-height:1.5}
+  .sys-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:22px}
+  .sys-col-5{grid-column:span 5;min-width:0}
+  .sys-col-7{grid-column:span 7;min-width:0}
+  .panel{border:1px solid var(--line);background:var(--panel);padding:18px 20px;min-width:0}
+  .panel h3{font-size:14px;margin:0 0 10px;letter-spacing:.02em}
+  .panel p{font-size:11px;color:var(--ink3);margin:6px 0;line-height:1.65}
+  .spec-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:11px}
+  .spec-row:last-child{border-bottom:none}
+  .spec-row b{font-family:var(--mono);font-weight:400;color:var(--ink2);text-align:right}
+  .type-hero{font-size:52px;font-weight:900;letter-spacing:-.03em;line-height:1;margin:4px 0 8px}
+  .type-num{font-family:var(--mono);font-size:44px;font-weight:700;line-height:1;color:var(--gold);margin:8px 0 2px}
+  .type-label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink3)}
+  .grid-demo{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:10px 0 6px}
+  .grid-demo i{height:34px;background:rgba(55,211,232,.10);border:1px solid rgba(55,211,232,.18)}
+  .grid-demo i:nth-child(1),.grid-demo i:nth-child(2){background:rgba(200,16,46,.18);border-color:rgba(255,58,36,.28)}
+  .legend-line{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px;font-size:10px;color:var(--ink3)}
+  .legend-line span{display:inline-flex;align-items:center;gap:6px}
+  .legend-line i{width:22px;height:2px;display:inline-block;background:var(--redHi)}
+
+  /* 数据表 */
+  .table-scroll{overflow-x:auto;border:1px solid var(--line)}
+  table.facts{width:100%;border-collapse:collapse;min-width:760px;font-size:12px;background:var(--panel);table-layout:fixed}
+  table.facts th:nth-child(1){width:28%}
+  table.facts th:nth-child(2){width:24%}
+  table.facts th:nth-child(3){width:8%}
+  table.facts th:nth-child(4){width:40%}
+  table.facts th{position:sticky;top:0;background:var(--bg2);text-align:left;font-size:10px;letter-spacing:.08em;
+    color:var(--ink3);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:1}
+  table.facts td{padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top}
+  table.facts tr:last-child td{border-bottom:none}
+  table.facts td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;color:var(--ink);white-space:nowrap}
+  table.facts td.src{font-family:var(--mono);font-size:10px;color:var(--ink3);white-space:nowrap}
+  .v{color:var(--cyan)}
+  .e{color:var(--gold)}
+
+  /* 截图 */
+  .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .shot{border:1px solid var(--line);background:var(--panel);overflow:hidden}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{padding:9px 12px;font-family:var(--mono);font-size:9px;color:var(--ink3);border-top:1px solid var(--line)}
+
+  /* 模型入口 */
+  .model-card{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+  .model-copy{padding:26px 28px}
+  .model-copy h3{font-size:22px;margin:0 0 8px}
+  .model-copy p{color:var(--ink3);font-size:12px;margin:0 0 16px;max-width:40em}
+  .model-visual{position:relative;min-height:220px;background:
+    radial-gradient(240px 180px at 52% 46%,rgba(255,58,36,.16),transparent 70%),
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:auto,32px 32px,32px 32px;border-left:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .model-visual svg{width:150px;height:230px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+
+  /* 页脚 */
+  footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--ink3);font-size:11px}
+  footer .wrap{display:grid;gap:6px}
+  footer b{color:var(--ink2);font-weight:400}
+
+  /* 灯箱 */
+  dialog#viewer{padding:0;border:1px solid var(--line2);background:var(--bg);max-width:96vw;max-height:94vh;width:1600px}
+  dialog#viewer::backdrop{background:rgba(3,4,7,.86);backdrop-filter:blur(6px)}
+  dialog#viewer img{display:block;width:100%;height:auto;max-height:88vh;object-fit:contain;background:var(--bg)}
+  dialog#viewer .dlg-bar{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:10px;color:var(--ink3)}
+  dialog#viewer .dlg-bar button{margin-left:auto}
+
+  @media (max-width:1000px){
+    .wrap{padding:0 18px}
+    .top nav{display:none}
+    .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .metric:nth-child(5){grid-column:span 2}
+    .chart-grid,.shots{grid-template-columns:1fr}
+    .sys-grid{grid-template-columns:1fr}
+    .sys-col-5,.sys-col-7{grid-column:auto}
+    .model-card{grid-template-columns:1fr}
+    .model-visual{border-left:none;border-top:1px solid var(--line);min-height:180px}
+    .plate-head{grid-template-columns:48px minmax(0,1fr);gap:12px}
+    .plate-no{font-size:24px}
+    .tags{grid-column:1 / -1;justify-content:flex-start;max-width:none}
+  }
+  @media (max-width:640px){
+    .hero{padding-top:58px;padding-bottom:32px}
+    h1{font-size:46px}
+    .lede{font-size:14px}
+    .plate-frame{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .plate-frame img{width:900px;max-width:none}
+    .scroll-hint{display:block;padding:6px 22px 0;font-family:var(--mono);font-size:9px;color:var(--ink3);letter-spacing:.06em}
+    .plate-foot{font-size:8px}
+    .type-hero{font-size:38px}
+    .type-num{font-size:34px}
+    .sec-head .right{display:none}
+    .plate-frame .open{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#C8102E" d="M2 58 L30 32 L52 32 L60 24 L68 32 L90 32 L118 58 L88 44 L32 44 Z M2 66 L30 92 L52 92 L60 100 L68 92 L90 92 L118 66 L88 76 L32 76 Z"/><path fill="#FF6A13" fill-rule="evenodd" d="M60 42 L74 60 L60 78 L46 60 Z M60 51 L63.5 60 L60 69 L56.5 60 Z"/><path fill="#FF6A13" d="M37 53 L44 60 L37 67 L30 60 Z M83 53 L90 60 L83 67 L76 60 Z"/></svg>
+      <span>业火红莲<small>BA-A / DESIGN PLATES / 08</small></span>
+    </div>
+    <nav>
+      <a href="#plates">图版</a><a href="#charts">图表</a><a href="#system">VI</a><a href="#data">数据</a><a href="#shots">截图</a><a href="#model">模型</a>
+    </nav>
+    <span class="chip"><i></i>研究稿 · 未入基线</span>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <p class="kicker">YHHL / BA-A / TECHNICAL ARCHIVE</p>
+    <h1>外骨骼<br><em>设计图版</em></h1>
+    <p class="lede">正 / 侧 / 背、分层爆炸、承力路径、5 点快拆、热管理、功率流、控制架构、质量分配。八张图版全部为内联 SVG，真实数字逐项标注 verified / estimate，可直接进入方案页。</p>
+    <div class="hero-meta">
+      <span>整机 <b>126–129 kg</b> 典型</span>
+      <span>包络 <b>125–140 kg</b></span>
+      <span>壳体执行器 <b>0</b></span>
+      <span>接口 <b>3 + 2 + 1</b></span>
+      <span>快拆 <b>5 点 / 7 kg</b></span>
+    </div>
+    <div class="metrics">
+      <div class="metric"><span class="m-num">127.0</span><span class="m-unit">kg</span><div class="m-label">基准点 · 典型 126–129</div></div>
+      <div class="metric gold"><span class="m-num">3.0</span><span class="m-unit">kWh</span><div class="m-label">能源 15.0 kg · 200 Wh/kg</div></div>
+      <div class="metric hot"><span class="m-num">2.0</span><span class="m-unit">m²</span><div class="m-label">壳体换热面 · 440 / 880 W</div></div>
+      <div class="metric cyan"><span class="m-num">5</span><span class="m-unit">点</span><div class="m-label">快拆 7.0 kg · 3 锥面 + 2 锥销 + 1 防错</div></div>
+      <div class="metric torque"><span class="m-num">330<span style="font-size:16px;color:var(--ink3)"> / </span>290<span style="font-size:16px;color:var(--ink3)"> / </span>350</span><span class="m-unit">N·m</span><div class="m-label">行走扭矩 · 髋 / 膝 / 踝</div></div>
+    </div>
+  </div>
+
+  <section id="plates">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">01</span><h2>设计图版</h2><p>8 PLATES · SVG · 1600 × 1000 · 0 EXTERNAL</p>
+        <span class="right">V = 已核 / 基线 · E = 估算 / 待验证</span>
+      </div>
+
+      <article class="plate">
+        <div class="plate-head">
+          <div class="plate-no">01</div>
+          <div><h3>三视图与总体包络</h3><p class="desc">正视 / 侧视 / 背视同尺度。壳体不设独立执行器，5 点快拆与 3 + 2 + 1 接口在背视中给出位置。尺寸为包络示意（NTS），质量与接口为基线数字。</p></div>
+          <div class="tags"><span class="tag v">127 kg 典型</span><span class="tag v">0 执行器</span><span class="tag e">尺寸 NTS</span></div>
+        </div>
+        <a class="plate-frame" href="plates/01-three-view.svg" data-plate="01 · 三视图与总体包络">
+          <img src="plates/01-three-view.svg" alt="BA-A 外骨骼正、侧、背三视图，标注 127 kg 典型质量、600 mm 肩宽、1810 mm 总高、3 锥面 2 锥销 1 防错与 5 点快拆。">
+          <span class="open">OPEN SVG ↗</span>
+        </a>
+        <div class="scroll-hint">← 左右滑动查看整张图版 →</div>
+        <div class="plate-foot"><span>总高 <b>1810 mm（E）</b> · 肩宽 <b>600 mm（E）</b> · 髋宽 <b>380 mm（E）</b> · 侧深 <b>470 mm（E）</b></span><span>DP-01 · 1:10 示意</span></div>
+      </article>
+
+      <article class="plate">
+        <div class="plate-head">
+          <div class="plate-no">02</div>
+          <div><h3>分层爆炸与模块清单</h3><p class="desc">9 个可分离模块，中央幽灵装配体给出位置。壳体 66.0 kg 的分项与整机 127.0 kg 的总账在同一张图里闭合；5 点快拆独立成组。</p></div>
+          <div class="tags"><span class="tag v">壳体 66.0 kg</span><span class="tag v">快拆 7.0 kg</span><span class="tag e">分项估算</span></div>
+        </div>
+        <a class="plate-frame" href="plates/02-exploded.svg" data-plate="02 · 分层爆炸与模块清单">
+          <img src="plates/02-exploded.svg" alt="BA-A 外骨骼九模块分层爆炸图，含头盔、胸背甲、肢甲、承力框架、能源包、热管理、算力舱、5 点快拆与任务载荷。">
+          <span class="open">OPEN SVG ↗</span>
+        </a>
+        <div class="scroll-hint">← 左右滑动查看整张图版 →</div>
+        <div class="plate-foot"><span>01 1.8 + 02 4.2 + 03 6.0 + 04 16.0 + 05 15.0 + 06 5.5 + 07 4.5 + 08 7.0 + 09 6.0 = <b>66.0 kg（E）</b></span><span>DP-02 · 爆炸示意</span></div>
+      </article>
+
+      <article class="plate">
+        <div class="plate-head">
+          <div class="plate-no">03</div>
+          <div><h3>承力路径与接口载荷</h3><p class="desc">自重 1.25 kN 经肩背 → 背架 → 髋 → 5 点快拆 → 载体骨盆；单侧设计载荷 3.1 kN、背架根部弯矩 0.47 kN·m。右侧给出 3 + 2 + 1 接口放大。</p></div>
+          <div class="tags"><span class="tag v">1.25 kN 自重</span><span class="tag e">3.1 kN 单侧</span><span class="tag e">0.47 kN·m</span></div>
+        </div>
+        <a class="plate-frame" href="plates/03-load-path.svg" data-plate="03 · 承力路径与接口载荷">
+          <img src="plates/03-load-path.svg" alt="BA-A 外骨骼承力路径图：自重 1.25 kN，经肩背、背架、髋、5 点快拆传至载体骨盆，单侧设计载荷 3.1 kN，弯矩 0.47 kN·m。">
+          <span class="open">OPEN SVG ↗</span>
+        </a>
+        <div class="scroll-hint">← 左右滑动查看整张图版 →</div>
+        <div class="plate-foot"><span>材料 <b>7075-T6 + CFRP（E）</b> · 目标重复定位 <b>±0.05 mm（E）</b></span><span>DP-03 · 示意图</span></div>
+      </article>
+
+      <article class="plate">
+        <div class="plate-head">
+          <div class="plate-no">04</div>
+          <div><h3>5 点快拆与 3 + 2 + 1 接口</h3><p class="desc">A–A 剖面给出锥面、锥销、防错与锁点的相对关系；背板内侧视图给出 5 点布局。分钟级拆装、总成 7.0 kg 为基线；重复定位与寿命为目标值。</p></div>
+          <div class="tags"><span class="tag v">3 锥面</span><span class="tag v">2 锥销</span><span class="tag v">1 防错</span><span class="tag hot">5 点 / 7 kg</span></div>
+        </div>
+        <a class="plate-frame" href="plates/04-quick-release.svg" data-plate="04 · 5 点快拆与 3 + 2 + 1 接口">
+          <img src="plates/04-quick-release.svg" alt="BA-A 外骨骼 5 点快拆剖面与背板内侧布局，含 3 个承力锥面、2 个锥销、1 个防错与 5 个锁点，总成 7 kg。">
+          <span class="open">OPEN SVG ↗</span>
+        </a>
+        <div class="scroll-hint">← 左右滑动查看整张图版 →</div>
+        <div class="plate-foot"><span>拆装 <b>分钟级（V）</b> · 盲插 <b>电 / 数据 / 热（E）</b> · 寿命目标 <b>10,000 次（E）</b></span><span>DP-04 · 剖面示意</span></div>
+      </article>
+
+      <article class="plate">
+        <div class="plate-head">
+          <div class="plate-no">05</div>
+          <div><h3>热管理与排热能力</h3><p class="desc">2.0 m² 壳体换热面：自然对流 440 W、行走强化对流 880 W、液冷 1600 W。行走热负荷 305 W 低于自然对流；奔跑与快充进入液冷区。</p></div>
+          <div class="tags"><span class="tag v">2.0 m²</span><span class="tag v">440 / 880 W</span><span class="tag hot">≥1.6 kW 液冷</span></div>
+        </div>
+        <a class="plate-frame" href="plates/05-thermal.svg" data-plate="05 · 热管理与排热能力">
+          <img src="plates/05-thermal.svg" alt="BA-A 外骨骼热管理回路与排热能力图：2.0 平方米换热面，自然对流 440 W，行走 880 W，1.6 kW 液冷阈值。">
+          <span class="open">OPEN SVG ↗</span>
+        </a>
+        <div class="scroll-hint">← 左右滑动查看整张图版 →</div>
+        <div class="plate-foot"><span>热流密度 <b>220 / 440 / 800 W/m²（V，派生）</b> · 冷板 1.2 kW + 蒙皮 0.4 kW（E）</span><span>DP-05 · 系统示意</span></div>
+      </article>
+
+      <article class="plate">
+        <div class="plate-head">
+          <div class="plate-no">06</div>
+          <div><h3>功率流与续航</h3><p class="desc">行走 900 W：电池 3 kWh → 60 V 母线 → 驱动 700 W / 算力 100 W / 热管理 80 W；机械输出 595 W、废热 305 W。壳体无执行器，驱动功率全部经快拆盲插。</p></div>
+          <div class="tags"><span class="tag v">3 kWh / 15 kg</span><span class="tag e">0.9 kW 行走</span><span class="tag hot">6 kW 峰值</span></div>
+        </div>
+        <a class="plate-frame" href="plates/06-power-flow.svg" data-plate="06 · 功率流与续航">
+          <img src="plates/06-power-flow.svg" alt="BA-A 外骨骼行走工况功率流桑基：电池 900 W 经 60 V 母线分配到驱动、算力与热管理，机械输出 595 W，废热 305 W。">
+          <span class="open">OPEN SVG ↗</span>
+        </a>
+        <div class="scroll-hint">← 左右滑动查看整张图版 →</div>
+        <div class="plate-foot"><span>续航 <b>待机 7.7 h · 工位 6.0 h · 行走 3.0 h · 奔跑 1.35 h</b> · 可用 2.7 kWh</span><span>DP-06 · 能流示意</span></div>
+      </article>
+
+      <article class="plate">
+        <div class="plate-head">
+          <div class="plate-no">07</div>
+          <div><h3>控制架构与降级</h3><p class="desc">任务 / 智能 / 运动 / 实时 / 执行五层；安全层由独立 MCU 承担，目标 &lt;10 ms。实时域与智能域隔离，壳体只回传感、热与电气状态，不进入执行器回路。</p></div>
+          <div class="tags"><span class="tag v">Orin NX 100 TOPS</span><span class="tag e">1 kHz 实时</span><span class="tag hot">&lt;10 ms 安全</span></div>
+        </div>
+        <a class="plate-frame" href="plates/07-control.svg" data-plate="07 · 控制架构与降级">
+          <img src="plates/07-control.svg" alt="BA-A 外骨骼控制架构：任务、智能、运动、实时、执行五层，独立安全层与 STO、抱闸、双通道急停，壳体无执行器回路。">
+          <span class="open">OPEN SVG ↗</span>
+        </a>
+        <div class="scroll-hint">← 左右滑动查看整张图版 →</div>
+        <div class="plate-foot"><span>WBC <b>500 Hz（E）</b> · 状态估计 <b>1 kHz（E）</b> · EtherCAT <b>1 kHz（V）</b></span><span>DP-07 · 架构示意</span></div>
+      </article>
+
+      <article class="plate">
+        <div class="plate-head">
+          <div class="plate-no">08</div>
+          <div><h3>质量分配与敏感性</h3><p class="desc">127.0 kg 基准的分项堆叠、壳体 / 载体 / 余量总账，以及载体 35–69 kg 的敏感性。140 kg 上限对应载体 ≤58 kg；当前 45 kg 的 13 kg 余量正好被可选包吃完。</p></div>
+          <div class="tags"><span class="tag v">127.0 kg</span><span class="tag e">余量 24.2%</span><span class="tag hot">载体 ≤58 kg</span></div>
+        </div>
+        <a class="plate-frame" href="plates/08-mass.svg" data-plate="08 · 质量分配与敏感性">
+          <img src="plates/08-mass.svg" alt="BA-A 外骨骼质量分配图：127 kg 分项堆叠、壳体 66 kg、载体 45 kg、余量 16 kg，以及载体质量对 140 kg 上限的敏感性。">
+          <span class="open">OPEN SVG ↗</span>
+        </a>
+        <div class="scroll-hint">← 左右滑动查看整张图版 →</div>
+        <div class="plate-foot"><span>V 分项 <b>能源 15.0 · 快拆 7.0</b> · 其余 7 项为 E · 典型 126–129</span><span>DP-08 · 质量图</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="charts">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">02</span><h2>图表组件</h2><p>TABLE / BAR / LINE / RANGE / SANKEY · 0 DEPENDENCY</p><span class="right">与图版同源 · 可直接嵌入方案页</span></div>
+      <div class="chart-grid">
+        <div class="yh-chart">
+          <div class="yh-chart__head"><div class="yh-chart__title">整机质量分项</div><div class="yh-chart__sub">kg · 127.0 = 45.0 + 66.0 + 16.0</div></div>
+          <div class="yh-chart__legend"><span class="yh-legend v"><i></i>V 已核</span><span class="yh-legend e"><i></i>E 估算</span></div>
+          <div class="yh-chart__body" id="g-mass"></div>
+          <div class="yh-chart__foot">余量 16.0 kg = 壳体 66.0 的 24.2%，落在 D-20 的 15–25%。</div>
+        </div>
+        <div class="yh-chart">
+          <div class="yh-chart__head"><div class="yh-chart__title">续航曲线</div><div class="yh-chart__sub">2.7 kWh 可用 ÷ 功率</div></div>
+          <div class="yh-chart__body" id="g-power"></div>
+          <div class="yh-chart__foot">待机 7.7 h · 工位 6.0 h · 行走 3.0 h · 奔跑 1.35 h；不含无线补能。</div>
+        </div>
+        <div class="yh-chart">
+          <div class="yh-chart__head"><div class="yh-chart__title">A 案 BOM 结构</div><div class="yh-chart__sub">% · 未询价，全部为 E</div></div>
+          <div class="yh-chart__body" id="g-cost"></div>
+          <div class="yh-chart__foot">快拆 8–20%、结构 13–18%、感知 / 算力 11–15%；载体 30–35%。</div>
+        </div>
+        <div class="yh-chart">
+          <div class="yh-chart__head"><div class="yh-chart__title">风险暴露</div><div class="yh-chart__sub">分 · 可能性 × 影响（1–5）</div></div>
+          <div class="yh-chart__body" id="g-risk"></div>
+          <div class="yh-chart__foot">平台接口封闭与载体价格口径并列最高；质量、热、快拆精度紧随。</div>
+        </div>
+      </div>
+      <div class="charts-note">
+        <span>完整演示含表格、桑基与纸面 / 暗场切换：<a href="charts/charts-demo.html">charts-demo.html</a></span>
+        <a class="btn" href="charts/charts-demo.html">打开图表演示 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="system">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">03</span><h2>视觉系统</h2><p>RED / BLACK / SILVER + GLOW · TECHNICAL ARCHIVE</p><span class="right">与 AT 页面语言一致 · 纸面正文另用浅色</span></div>
+      <div class="vi-grid">
+        <div class="vi-card"><div class="vi-swatch" style="background:#C8102E"></div><div class="vi-name">业火红</div><div class="vi-hex">#C8102E</div><div class="vi-use">标志、章节编号、关键结论；暗场仅 ≥24px</div></div>
+        <div class="vi-card"><div class="vi-swatch" style="background:#FF3A24"></div><div class="vi-name">业火红 · 发光</div><div class="vi-hex">#FF3A24</div><div class="vi-use">暗场小字、承力 / 热流、交互态</div></div>
+        <div class="vi-card"><div class="vi-swatch" style="background:#FF6A13"></div><div class="vi-name">炽焰橙</div><div class="vi-hex">#FF6A13</div><div class="vi-use">能量、热、渐变辅助</div></div>
+        <div class="vi-card"><div class="vi-swatch" style="background:#E0A526"></div><div class="vi-name">熔金</div><div class="vi-hex">#E0A526</div><div class="vi-use">数值高亮、E 估算、待确认</div></div>
+        <div class="vi-card"><div class="vi-swatch" style="background:#37D3E8"></div><div class="vi-name">冷钢青 · 发光</div><div class="vi-hex">#37D3E8</div><div class="vi-use">接口、数据、V 已核</div></div>
+        <div class="vi-card"><div class="vi-swatch" style="background:#0B0D12"></div><div class="vi-name">深空黑</div><div class="vi-hex">#0B0D12</div><div class="vi-use">暗场底、图版底</div></div>
+        <div class="vi-card"><div class="vi-swatch" style="background:#8B9199"></div><div class="vi-name">钛灰</div><div class="vi-hex">#8B9199</div><div class="vi-use">次级文字、结构线、禁用</div></div>
+        <div class="vi-card"><div class="vi-swatch" style="background:#F4F5F7"></div><div class="vi-name">冷光白</div><div class="vi-hex">#F4F5F7</div><div class="vi-use">暗场标题与正文</div></div>
+      </div>
+
+      <div class="sys-grid">
+        <div class="panel sys-col-5">
+          <h3>字体 / TYPE</h3>
+          <div class="type-hero">Aa 业火</div>
+          <div class="type-num">127.0</div>
+          <div class="type-label">LABEL / 0.16EM / MONO</div>
+          <p>中文：系统黑体（苹方 / 思源黑体 / Noto Sans CJK）；数字与编号：JetBrains Mono 或系统等宽。离线约束下不引入外网字体，XXL 的压迫感靠字重、负字距与留白。</p>
+          <div class="spec-row"><span>Hero</span><b>clamp(46px, 7.4vw, 104px) / 900</b></div>
+          <div class="spec-row"><span>H2</span><b>24px / 800</b></div>
+          <div class="spec-row"><span>Body</span><b>17px / 1.75</b></div>
+          <div class="spec-row"><span>Meta</span><b>10–13px / mono</b></div>
+        </div>
+        <div class="panel sys-col-7">
+          <h3>栅格 / GRID</h3>
+          <div class="grid-demo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="spec-row"><span>桌面</span><b>1440 / 12 栏 / gutter 24 / margin 96</b></div>
+          <div class="spec-row"><span>内容</span><b>1–8 栏 = 718 px ≈ CJK 42 字</b></div>
+          <div class="spec-row"><span>边注</span><b>9–13 栏 = 400 px（工程图式旁注）</b></div>
+          <div class="spec-row"><span>手机</span><b>390 / 4 栏 / gutter 16 / margin 20</b></div>
+          <p>图版本身用 1600 × 1000 的技术档案画布：外框、角标、图例、标题栏、第一角投影。页面栅格与图版画布分离，图版可整张缩放、可单独打印。</p>
+        </div>
+
+        <div class="panel sys-col-5">
+          <h3>状态 / STATUS</h3>
+          <div class="legend-line">
+            <span><i style="background:#37D3E8;height:8px;width:8px;border-radius:50%"></i>V 已核 / 基线，可复算</span>
+            <span><i style="background:transparent;border:1px solid #E0A526;height:8px;width:8px;transform:rotate(45deg)"></i>E 估算 / 待验证</span>
+          </div>
+          <p style="margin-top:12px">V 只代表 BA-A 基线给定或由基线直接推出，不等于第三方独立复核；E 不得当定值引用。图版与图表使用同一套标记，图例固定出现在左下角。</p>
+          <div class="spec-row"><span>承力 / 热流</span><b style="color:#FF3A24">红线</b></div>
+          <div class="spec-row"><span>数据 / 接口</span><b style="color:#37D3E8">青线</b></div>
+          <div class="spec-row"><span>能量</span><b style="color:#E0A526">金线</b></div>
+          <div class="spec-row"><span>隐藏 / 估算轮廓</span><b>虚线</b></div>
+        </div>
+        <div class="panel sys-col-7">
+          <h3>图版规范 / PLATE</h3>
+          <div class="spec-row"><span>画布</span><b>1600 × 1000 · 40 px 内边距 · 20 / 100 px 网格</b></div>
+          <div class="spec-row"><span>标题栏</span><b>右下 440 × 96 · 项目 / 图号 / 版本 / 比例 / 张次</b></div>
+          <div class="spec-row"><span>图例</span><b>左下 1064 × 96 · V / E / 线型 / 投影 / 单位</b></div>
+          <div class="spec-row"><span>页眉</span><b>图版号 + 图名 + 副题；右上“非生产用图 / 0 外链”</b></div>
+          <div class="spec-row"><span>动效</span><b>仅页面入场；图版默认静态；reduced-motion 关闭位移与自动播放</b></div>
+          <p>图版不依赖 WebGL、Canvas 或外部图片；全部为路径、文本与内联样式，打印时保持深色或按需反白。2.5D 模型同样不使用 WebGL，详见原型。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">04</span><h2>数据与边界</h2><p>FACT REGISTRY · V / E · SOURCE TRACE</p><span class="right">不改共享 YAML · 不提交 · 不 push</span></div>
+      <div class="table-scroll">
+        <table class="facts">
+          <thead><tr><th>项</th><th>数值</th><th>档</th><th>来源 / 口径</th></tr></thead>
+          <tbody>
+            <tr><td>整机典型质量</td><td class="num">126–129 kg</td><td class="v">V</td><td class="src">BA-A 基线</td></tr>
+            <tr><td>整机包络 / 硬上限</td><td class="num">125–140 kg</td><td class="v">V</td><td class="src">BA-A；140 暂定，待评审</td></tr>
+            <tr><td>壳体执行器</td><td class="num">0</td><td class="v">V</td><td class="src">BA-A；关节由载体提供</td></tr>
+            <tr><td>接口</td><td class="num">3 锥面 + 2 锥销 + 1 防错</td><td class="v">V</td><td class="src">BA-A</td></tr>
+            <tr><td>5 点快拆</td><td class="num">5 点 / 7.0 kg</td><td class="v">V</td><td class="src">BA-A；分钟级拆装</td></tr>
+            <tr><td>能源</td><td class="num">15.0 kg / 3.0 kWh</td><td class="v">V</td><td class="src">BA-A；200 Wh/kg 派生</td></tr>
+            <tr><td>行走关节扭矩</td><td class="num">330 / 290 / 350 N·m</td><td class="v">V</td><td class="src">BA-A；按髋 / 膝 / 踝映射</td></tr>
+            <tr><td>壳体换热面</td><td class="num">2.0 m²</td><td class="v">V</td><td class="src">BA-A</td></tr>
+            <tr><td>排热能力</td><td class="num">440 / 880 / 1600 W</td><td class="v">V</td><td class="src">自然 / 行走 / 液冷阈值</td></tr>
+            <tr><td>整机自重</td><td class="num">1.25 kN</td><td class="v">V</td><td class="src">127 kg × 9.81</td></tr>
+            <tr><td>单侧髋接口设计载荷</td><td class="num">3.1 kN</td><td class="e">E</td><td class="src">动载 2.5× · 单支撑包络</td></tr>
+            <tr><td>背架根部弯矩</td><td class="num">0.47 kN·m</td><td class="e">E</td><td class="src">0.15 m 偏置 × 3.1 kN</td></tr>
+            <tr><td>质量分项 / 余量</td><td class="num">66.0 / 16.0 kg</td><td class="e">E</td><td class="src">Q18-02 口径；余量 24.2%</td></tr>
+            <tr><td>A 案 BOM</td><td class="num">31.0–79.1 万元</td><td class="e">E</td><td class="src">cost-01；未询价</td></tr>
+            <tr><td>控制实时性</td><td class="num">1 kHz / 500 Hz / &lt;10 ms</td><td class="e">E</td><td class="src">control-01；待实测</td></tr>
+            <tr><td>风险暴露</td><td class="num">12–20 分</td><td class="e">E</td><td class="src">cost-01 / risks.yaml；相对分值</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sys-grid">
+        <div class="panel sys-col-5">
+          <h3>已知边界</h3>
+          <p>· 三视图尺寸为包络示意（NTS）；只有质量、能源、热能力、扭矩是基线数字。<br>
+             · 扭矩顺序按“髋 / 膝 / 踝”映射；若基线定义不同，改 facts.json 一处即可。<br>
+             · 热负荷按模式估算；440 / 880 / 1600 W 是排热能力，不是负荷。<br>
+             · 03 图只剖到 2 个锥面，第 3 个在剖切面外；04 图背板布局为示意。<br>
+             · 成本未发 RFQ；风险分为评审用相对分值，不是概率。</p>
+        </div>
+        <div class="panel sys-col-7">
+          <h3>交付边界</h3>
+          <p>本目录只写 <b>state/research/visual/</b> 与 <b>prototype/model-3d/</b>；未改 <b>src/**</b>、共享 YAML、<b>index.html</b>、<b>assets/</b>；未提交、未 push、未发布。所有图和页面均为静态文件，0 外部请求，可直接由静态服务器托管或本地打开。</p>
+          <div class="spec-row"><span>事实基线</span><b>facts.json</b></div>
+          <div class="spec-row"><span>图版</span><b>plates/01–08.svg</b></div>
+          <div class="spec-row"><span>图表</span><b>charts/charts.{css,js} + chart-data.js</b></div>
+          <div class="spec-row"><span>模型原型</span><b>../../../../prototype/model-3d/</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shots">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">05</span><h2>截图</h2><p>1280 / 390 · CHROME HEADLESS · 0 EXTERNAL</p><span class="right">生成于 2026-12-15</span></div>
+      <div class="shots">
+        <figure class="shot"><img src="shots/1280-hero.png" alt="设计图版页 1280 宽首屏截图"><figcaption>1280 × 900 · 首屏</figcaption></figure>
+        <figure class="shot"><img src="shots/390-hero.png" alt="设计图版页 390 宽首屏截图"><figcaption>390 × 844 · 首屏</figcaption></figure>
+        <figure class="shot"><img src="shots/1280-charts.png" alt="图表演示页 1280 宽截图"><figcaption>1280 × 900 · 图表演示</figcaption></figure>
+        <figure class="shot"><img src="shots/390-charts.png" alt="图表演示页 390 宽截图"><figcaption>390 × 844 · 图表演示</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="model">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">06</span><h2>2.5D 模型原型</h2><p>LAYER EXPLODE / HOTSPOT / ROTATE / NO WEBGL</p><span class="right">1280 / 390 · 0 外链</span></div>
+      <div class="model-card">
+        <div class="model-copy">
+          <h3>分层爆炸与热点</h3>
+          <p>7 个壳体图层、9 个热点、旋转与爆炸滑杆、图层开关与降级预览。渲染栈为 CSS 3D + SVG，不使用 WebGL；在限制 WebGL 的环境同样可用。reduced-motion 下关闭自动旋转与脉冲。</p>
+          <div class="spec-row"><span>图层</span><b>框架 / 防护 / 能源 / 热 / 算力 / 载荷 / 快拆</b></div>
+          <div class="spec-row"><span>热点</span><b>3 锥面 · 2 锥销 · 防错 · 快拆 · 能源 · 热 · 算力</b></div>
+          <div class="spec-row"><span>降级</span><b>3D → 2.5D 平铺 → 静态爆炸</b></div>
+          <a class="btn" href="../../../../prototype/model-3d/index.html" style="margin-top:14px">打开模型原型 ↗</a>
+        </div>
+        <div class="model-visual" aria-hidden="true">
+          <svg viewBox="0 0 200 300">
+            <g fill="none" stroke="#C8102E" stroke-width="1.2" opacity=".9">
+              <path d="M100 18 L128 40 L134 110 L120 160 L100 176 L80 160 L66 110 L72 40 Z"/>
+              <path d="M80 176 L76 250 L84 282 L100 292 L116 282 L124 250 L120 176"/>
+              <path d="M66 66 L44 92 L40 150 L52 178 M134 66 L156 92 L160 150 L148 178"/>
+              <path d="M84 74 L116 74 M84 120 L116 120 M84 160 L116 160"/>
+            </g>
+            <g fill="none" stroke="#37D3E8" stroke-width="1" opacity=".7">
+              <circle cx="100" cy="92" r="10"/><circle cx="100" cy="140" r="10"/><circle cx="100" cy="190" r="8"/>
+            </g>
+            <g fill="#FF3A24">
+              <circle cx="100" cy="92" r="3"/><circle cx="100" cy="140" r="3"/><circle cx="100" cy="190" r="3"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>业火红莲 · BA-A 外骨骼方案册 / 设计图版 v0.1 · 2026-12-15 · 视觉设计线</span>
+    <span>数据性质：V = 基线或可直接复算；E = 工程估算，待验证。图版为研究稿，非生产用图。</span>
+    <span>0 外部请求 · 未提交 · 未 push · 未发布</span>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-label="图版预览">
+  <div class="dlg-bar"><span id="viewer-title">图版</span><span>ESC 关闭</span><button class="btn" type="button" id="viewer-close">关闭</button></div>
+  <img id="viewer-img" alt="">
+</dialog>
+
+<script src="charts/chart-data.js"></script>
+<script src="charts/charts.js"></script>
+<script>
+(function () {
+  var view = new URLSearchParams(location.search).get('view');
+  if (view) {
+    var hero = document.querySelector('.hero');
+    if (hero) hero.style.display = 'none';
+    document.querySelectorAll('main section').forEach(function (sec) {
+      if (sec.id !== view) sec.remove();
+    });
+  }
+  var D = window.YH_DATA;
+  YHCharts.mount(document.getElementById('g-mass'), {
+    type: 'bar', unit: 'kg', max: 128, total: 127, items: D.mass.items
+  });
+  YHCharts.mount(document.getElementById('g-power'), {
+    type: 'line', points: D.power.points, xMax: 2.0, yMax: 10,
+    xLabel: '功率 kW', yLabel: '续航 h', xUnit: 'kW',
+    note: '2.7 kWh 可用（90% DoD）'
+  });
+  YHCharts.mount(document.getElementById('g-cost'), {
+    type: 'range', unit: '%', max: 40, items: D.cost.structure
+  });
+  YHCharts.mount(document.getElementById('g-risk'), {
+    type: 'bar', unit: '分', max: 24, labelWidth: 156,
+    items: D.risks.map(function (r) {
+      var s = r.l * r.i;
+      return { label: r.label, value: s, status: 'E', color: s >= 20 ? 'ember' : s >= 15 ? 'flame' : 'gold' };
+    }).sort(function (a, b) { return b.value - a.value; })
+  });
+
+  var dlg = document.getElementById('viewer');
+  var img = document.getElementById('viewer-img');
+  var title = document.getElementById('viewer-title');
+  document.querySelectorAll('.plate-frame').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+      ev.preventDefault();
+      img.src = a.getAttribute('href');
+      img.alt = a.querySelector('img') ? a.querySelector('img').alt : '';
+      title.textContent = a.getAttribute('data-plate') || '图版';
+      if (dlg.showModal) dlg.showModal(); else window.open(a.getAttribute('href'), '_blank');
+    });
+  });
+  document.getElementById('viewer-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (ev) {
+    var r = dlg.getBoundingClientRect();
+    if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) dlg.close();
+  });
+})();
+</script>
+</body>
+</html>

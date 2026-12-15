@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 1 章 方案总论 · 业火红莲方案册</title>
+<meta name="description" content="第 1 章 方案总论：概念定义；静态样例，含目录、关联台账与登记入口。">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/b/chapter.css">
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduce-motion');
+  }
+</script>
+</head>
+<body data-page="chapter" data-chapter="1">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40">
+    <g fill="none" stroke="currentColor" stroke-width="1.1">
+      <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+      <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+      <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+      <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+      <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+    </g>
+    <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="stage" aria-hidden="true">
+  <div class="stage-poster">
+    <div class="poster-grid"></div>
+    <svg viewBox="0 0 600 600" role="img" aria-label="业火红莲线稿">
+      <g fill="none" stroke="#ff3b30" stroke-width="0.7" opacity=".6">
+        <circle cx="300" cy="300" r="254" stroke-dasharray="1 9"/>
+        <circle cx="300" cy="300" r="212" stroke-dasharray="42 12 2 12"/>
+      </g>
+      <g fill="none" stroke="#d9dde3" stroke-width="0.65" opacity=".45">
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(45 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(90 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(135 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(180 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(225 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(270 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(315 300 300)"/>
+      </g>
+      <circle cx="300" cy="300" r="2.4" fill="#ff3b30" opacity=".8"/>
+    </svg>
+  </div>
+</div>
+
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="read-bar" id="read-bar" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html" data-nav aria-label="业火红莲 · 返回首页">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="brand-txt"><b>业火红莲</b><em>YEHOU HONGLIAN · V2.2</em></span>
+  </a>
+
+  <nav class="topnav" aria-label="主导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-01.html" data-nav aria-current="page">章页</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="cmd-btn" type="button" data-cmd aria-label="打开快速索引，快捷键 Ctrl 或 Command 加 K">索引 <span class="kbd">⌘K</span></button>
+    <div class="progress-ring" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ring">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><circle id="ring-fill" cx="19" cy="19" r="17.5"/></svg>
+      <span id="ring-pct">0%</span>
+    </div>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-haspopup="dialog" aria-label="打开目录">≡</button>
+  </div>
+</header>
+
+<div class="chapter-body">
+  <div class="shell">
+    <div class="chapter-top">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="index.html" data-nav>首页</a><span>/</span>
+        <a href="volume-01.html" data-nav>卷一 立题与需求</a><span>/</span>
+        <span aria-current="page">第 1 章</span>
+      </nav>
+
+      <div class="chapter-head">
+        <div>
+          <p class="kicker">总论 / THESIS</p>
+          <h1 id="ch-title">方案总论</h1>
+          <p class="ch-meta">
+            <span>01</span><span>6 节 · 0 小节</span><span>≈4 min</span>
+            <span>0 项登记</span><span>风险 0 条</span><span>路线 C</span>
+          </p>
+        </div>
+        <span class="ch-num" aria-hidden="true">01</span>
+      </div>
+
+      <div class="chapter-tools" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">
+        <button class="btn is-ghost" type="button" data-toc-sheet id="toc-btn">目录</button>
+        <button class="btn is-ghost" type="button" data-ctx-sheet id="ctx-btn">情境</button>
+        <button class="btn" type="button" data-review aria-pressed="false">评审模式</button>
+        <button class="btn is-ghost" type="button" data-copy="page">复制本章链接 <span>⌘</span></button>
+        <span class="annot" style="margin-left:auto;align-self:center">目录可 Ctrl / ⌘ + B 收起</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <aside class="toc-col" aria-label="本章目录">
+      <div class="annot">
+        <span>目录 / CONTENTS</span>
+        <button type="button" data-toc-toggle aria-pressed="false" aria-controls="toc">收起</button>
+      </div>
+      <p class="toc-vol">卷一 立题与需求 · 第 01 章</p>
+      <nav class="toc-list" id="toc" aria-label="章内导航">
+<a href="#s1-1"><span class="n">1.1</span><span>项目名称与定位</span></a>
+<a href="#s1-2"><span class="n">1.2</span><span>平台基本要素</span></a>
+<a href="#s1-3"><span class="n">1.3</span><span>第一版样机目标</span></a>
+<a href="#s1-4"><span class="n">1.4</span><span>方案册范围与边界</span></a>
+<a href="#s1-5"><span class="n">1.5</span><span>标准化说明</span></a>
+<a href="#s1-6"><span class="n">1.6</span><span>系统总体架构</span></a>
+      </nav>
+      <div class="side-progress">
+        <div class="row"><span>本章进度</span><span id="side-val">0%</span></div>
+        <div class="track"><i id="side-fill"></i></div>
+        <p class="annot" style="margin-top:12px;line-height:1.9">滚动高亮当前小节<br>地址栏同步 #s1-1</p>
+      </div>
+    </aside>
+
+    <article class="article" id="article" aria-labelledby="ch-title">
+      <p class="annot" style="margin-bottom:14px">原稿保留 · 待确认内容以登记项标注 · 图表为结构示意</p>
+<h2 id="s1-1"><span class="sec-num">1.1</span>项目名称与定位</h2>
+<p><strong>项目名称</strong>：业火红莲·决胜未来多功能用途可穿戴全封闭式外骨骼机甲</p>
+<p><strong>核心概念</strong>：一种面向多环境作业的全封闭式可穿戴外骨骼机甲，通过人体意图识别、动力辅助、环境适应与生命保障系统，扩展穿戴者在陆地、水面/水下、空中、宇宙及不同引力环境下的行动、作业与生存能力。</p>
+<h2 id="s1-2"><span class="sec-num">1.2</span>平台基本要素</h2>
+<div class="table-wrap"><div class="table-head"><span>表 1-1 · 要素</span><span>5 项</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div><table class="data metrics"><colgroup><col style="width:22%"><col style="width:78%"></colgroup><thead><tr><th scope="col">要素</th><th scope="col">原稿表述</th></tr></thead><tbody><tr><td>平台定位</td><td>全封闭、可穿戴、多功能用途外骨骼机甲</td></tr><tr><td>使用场景</td><td>陆地、水面/水下、空中、宇宙、不同引力环境</td></tr><tr><td>核心能力</td><td>增强力量、保护穿戴者、环境隔离、姿态控制、任务作业</td></tr><tr><td>关键系统</td><td>动力、驱动、控制、感知、生命保障、通信、防护、热管理</td></tr><tr><td>当前阶段</td><td>概念定义，后续逐项拆解需求</td></tr></tbody></table></div>
+<figure class="slot slot-figure" data-slot="figure" data-src="" data-label="设计图版 · 待接入"><div class="slot-head"><span>FIG. SLOT / 设计图版</span><span>16:9</span><span data-slot-state>占位 · 待资产</span></div><div class="slot-body"><div class="slot-skel"><b>DESIGN BOARD / 待接入</b>资产契约：data-src → webp / avif，宽度 ≥ 1600 px<small>图位已预留，替换资产不改版式与首屏预算</small></div></div><div class="slot-foot"><span>设计图版由视觉资产线交付后替换；首屏不加载大图，进入视口才请求。</span></div></figure><div class="slot slot-3d" data-slot="model" data-model="" data-label="整机 3D 演示位"><div class="slot-head"><span>MODEL / 整机</span><span>2.5D PLACEHOLDER</span><span data-slot-state>占位 · 待资产</span></div><div class="slot-body"><canvas></canvas></div><div class="slot-foot"><span>整机模型位：data-model 指向本地 glb；与设计图版共用按需加载。</span></div></div>
+<h2 id="s1-3"><span class="sec-num">1.3</span>第一版样机目标</h2>
+<div class="callout note"><span class="co-label">说明 / NOTE</span>本清单汇总两套设计流程——人形机器人（20 步）与外骨骼机甲（18 步），保留原有详细步骤。</div>
+<p>第一版样机目标：人形机器人先安全动起来并收集数据；外骨骼机甲先安全穿戴并完成基础助力。</p>
+<p>说明：原稿同时给出人形机器人与外骨骼机甲两套流程。本册主线为业火红莲机甲，人形机器人 20 步流程原文保留于附录 A。</p>
+<h2 id="s1-4"><span class="sec-num">1.4</span>方案册范围与边界</h2>
+<p>本册是业火红莲机甲的总体方案册，用于方案评审、任务分解与排期跟踪，覆盖范围如下：</p>
+<ul class="list"><li><strong>需求体系</strong>（第 2 章）：16 个需求域 RD-01…RD-16。</li><li><strong>动力与推进系统</strong>（第 3 章）：混合动力架构与跨环境动力装置路线。</li><li><strong>头盔显示、声学与多模态指令输入系统</strong>（第 4 章）。</li><li><strong>DBD/离子风技术专题</strong>（第 5 章）：辅助动力、热管理与推进改造猜想。</li><li><strong>短时飞行与吸附辅助方案</strong>（第 6 章）。</li><li><strong>平台形态与总体架构</strong>（第 7 章）：有人穿戴 / 无人机器人 / 内嵌机器人穿戴式模块化架构。</li><li><strong>研发流程与阶段里程碑</strong>（第 8 章）：机甲 18 步详细流程。</li><li><strong>待完善事项登记表</strong>（第 9 章）与<strong>风险与约束汇总</strong>（第 10 章）。</li><li><strong>附录</strong>：人形机器人 20 步流程、术语表、参考资料与链接、迭代记录。</li></ul>
+<p><strong>不覆盖范围：</strong>详细设计、计算书、工程图、选型定型结论、仿真与试验数据——这些均属于第 9 章登记的待完善项。本册不对原稿中的技术参数、公开资料数据与外部链接做独立复核，引用处保留原稿表述与来源标注。</p>
+<h2 id="s1-5"><span class="sec-num">1.5</span>标准化说明</h2>
+<p>本次标准化（v1.0）相对原稿 v0.1《设计流程待完善清单（持续迭代版）》的变更如下：</p>
+<ol class="list is-ol"><li><strong>定位与主线调整。</strong>文档由“待完善清单”改为“机甲方案册”，主线聚焦业火红莲机甲；原“人形机器人 20 步流程”移入附录 A 原文保留，原“外骨骼机甲 18 步流程”作为第 8 章研发流程主线。</li><li><strong>章节重组。</strong>原稿 2.1–2.16 整理为第 2 章 16 个需求域；原稿 2.17–2.23 整理为第 3–6 章专题；原稿 2.24 整理为第 7 章平台形态与总体架构；原稿“三、共用与待补充项”并入第 8 章与第 9 章。</li><li><strong>待完善项统一登记。</strong>原稿分散在各条目中的“待确认/待补充”字段统一抽取为第 9 章登记表（编号 TBD-组码-序号），正文不再保留待确认字段；每条登记项补充类别、所需交付物与建议优先级（待评审）。</li><li><strong>原文完整保留。</strong>原稿全部技术内容、用户原始想法（标注“原始想法”）、公开资料链接、“待验证/低可行性”判断均予保留，未做删改。</li><li><strong>本次新增内容（均标注“建议”，需评审确认）。</strong>章节框架与编号体系、需求域总览表、关键指标表、流程阶段划分与里程碑表、术语表、风险与约束汇总表、登记表元数据（类别/交付物/优先级）。</li><li><strong>原稿 2.24 第十二条要求的执行。</strong>原稿全部内容、2.17–2.23 章节、待填空位（流程步骤的待填写项）与迭代记录区均已保留。</li><li><strong>未做的事。</strong>未对原稿技术结论、参数与外部链接做独立核实；未补充任何计算、选型、仿真或试验数据。</li></ol>
+<h2 id="s1-6"><span class="sec-num">1.6</span>系统总体架构</h2>
+<p>下图依据原稿“关键系统”与需求域梳理，用于统一各章之间的系统边界，属本次标准化补充，待评审确认。</p>
+
+<figure class="figure" id="fig-architecture">
+  <div class="figure-head"><span>FIG. 01 / 系统总体架构</span><span>依据原稿 1.6 重绘 · 非工程图</span></div>
+  <svg viewBox="0 0 760 440" role="img" aria-label="系统总体架构示意：穿戴者与操控者经信息输入、AI 辅助与运动控制形成指令闭环，能源系统向动力系统供能，动力驱动执行器与骨架，环境适应、热管理与通信作为支撑。">
+    <defs>
+      <marker id="a1" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#ff3b30" opacity=".8"/></marker>
+      <marker id="a2" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8d939b" opacity=".7"/></marker>
+    </defs>
+    <g font-family="monospace">
+      <rect x="20" y="18" width="720" height="404" fill="none" stroke="#767e87" stroke-width="0.6" opacity=".3"/>
+      <rect x="300" y="34" width="160" height="44" fill="rgba(216,32,43,.08)" stroke="#d8202b" stroke-width="1"/>
+      <text x="380" y="62" fill="#ece9e3" font-size="16" text-anchor="middle">穿戴者 / 操控者</text>
+
+      <rect x="40" y="118" width="190" height="56" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="52" y="142" fill="#ece9e3" font-size="14">信息输入系统</text>
+      <text x="52" y="162" fill="#8d939b" font-size="11">光学 / 毫米波 / 力与压力</text>
+
+      <rect x="290" y="118" width="180" height="56" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="302" y="142" fill="#ece9e3" font-size="14">AI 辅助系统</text>
+      <text x="302" y="162" fill="#8d939b" font-size="11">本地大模型 + Agent</text>
+
+      <rect x="530" y="118" width="190" height="56" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="542" y="142" fill="#ece9e3" font-size="14">通信与数据安全</text>
+      <text x="542" y="162" fill="#8d939b" font-size="11">链路 / 权限 / 审计</text>
+
+      <rect x="290" y="212" width="180" height="50" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="302" y="243" fill="#ece9e3" font-size="14">运动与姿态控制</text>
+
+      <rect x="40" y="296" width="170" height="54" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="52" y="320" fill="#ece9e3" font-size="14">能源系统</text>
+      <text x="52" y="340" fill="#8d939b" font-size="11">储能 / 产能 / 无线输能</text>
+
+      <rect x="290" y="296" width="180" height="54" fill="rgba(216,32,43,.07)" stroke="#d8202b" stroke-width="1"/>
+      <text x="302" y="320" fill="#ece9e3" font-size="14">动力系统</text>
+      <text x="302" y="340" fill="#8d939b" font-size="11">电驱为主 + 液压 / 气压 / 弹性</text>
+
+      <rect x="530" y="296" width="170" height="54" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="542" y="320" fill="#ece9e3" font-size="14">热管理与散热</text>
+      <text x="542" y="340" fill="#8d939b" font-size="11">余热回收 / 峰值抑制</text>
+
+      <rect x="290" y="378" width="180" height="38" fill="rgba(255,255,255,.02)" stroke="#c9ced4" stroke-width="0.9"/>
+      <text x="380" y="402" fill="#ece9e3" font-size="14" text-anchor="middle">执行器与骨架 · 对外做功接口</text>
+
+      <rect x="530" y="378" width="170" height="38" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.8"/>
+      <text x="615" y="402" fill="#ece9e3" font-size="13" text-anchor="middle">环境适应与生命保障</text>
+    </g>
+    <g stroke="#ff3b30" stroke-width="1" fill="none" marker-end="url(#a1)" opacity=".9">
+      <path d="M380 78 V 112"/>
+      <path d="M300 56 V 100 H 300 V 118"/>
+      <path d="M230 146 H 284"/>
+      <path d="M530 146 H 476"/>
+      <path d="M380 174 V 206"/>
+      <path d="M380 262 V 290"/>
+      <path d="M210 323 H 284"/>
+      <path d="M530 323 H 476"/>
+      <path d="M380 350 V 372"/>
+    </g>
+    <g stroke="#8d939b" stroke-width="0.8" fill="none" stroke-dasharray="4 4" marker-end="url(#a2)" opacity=".7">
+      <path d="M290 398 H 20 V 56 H 294"/>
+      <path d="M700 398 H 740 V 56 H 466"/>
+    </g>
+  </svg>
+  <figcaption>图 1：系统总体架构（依据原稿 1.6 的节点与关系重绘；实线为主链路，虚线为支撑与回流，不代表接口细节）。</figcaption>
+</figure>
+
+      <div class="chapter-foot">
+        <a href="volume-01.html" data-nav><span>← 上一章</span>卷一 立题与需求</a>
+        <a href="volume-01.html" data-nav><span>下一章 →</span>第 2 章 · 待接入</a>
+      </div>
+    </article>
+
+    <aside class="context-col" aria-label="本章情境">
+      <div class="ctx-block">
+        <span class="annot">本页 / ON THIS PAGE</span>
+        <nav class="ctx-toc" aria-label="本页小节">
+<a href="#s1-1"><span>1.1 项目名称与定位</span><span>0</span></a><a href="#s1-2"><span>1.2 平台基本要素</span><span>0</span></a><a href="#s1-3"><span>1.3 第一版样机目标</span><span>0</span></a><a href="#s1-4"><span>1.4 方案册范围与边界</span><span>0</span></a><a href="#s1-5"><span>1.5 标准化说明</span><span>0</span></a><a href="#s1-6"><span>1.6 系统总体架构</span><span>0</span></a>
+        </nav>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联决策 / DECISIONS</span>
+        <div class="ctx-links">
+<a href="decisions.html#decisions-D-03" data-nav><b>D-03</b><span>第一版样机目标收敛 · 待决</span></a>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联风险 / RISKS</span>
+        <div class="ctx-links">
+<p class="annot">本章暂无关联风险</p>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">登记组 / REGISTER · 共 0 条</span>
+        <div class="ctx-links">
+<p class="annot">本章暂无登记项</p>
+        </div>
+      </div>
+
+      <div class="ctx-block review-only">
+        <span class="annot">评审视图 / REVIEW</span>
+        <div class="ctx-stat"><span>本章 P0</span><b>0 条</b></div>
+        <div class="ctx-stat"><span>责任人</span><b>待指派</b></div>
+        <div class="ctx-stat"><span>开口决策</span><b>D-03 待决</b></div>
+        <p class="annot" style="margin-top:8px;line-height:1.9">评审模式只增加台账信息，不改变排版与阅读宽度。</p>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">操作 / ACTIONS</span>
+        <div class="ctx-actions">
+          <button class="btn" type="button" data-copy="section">复制本节链接 <span>↗</span></button>
+          <button class="btn is-ghost" type="button" onclick="window.print()">打印本章</button>
+          <button class="btn is-ghost" type="button" data-review aria-pressed="false">切换评审模式</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-mark">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+    <div><b>业火红莲 · 决胜未来</b>内部评审稿 / 未发布 / 2026-12</div>
+  </div>
+  <nav class="foot-nav" aria-label="页脚导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-01.html" data-nav aria-current="page">第 1 章</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+  <p class="foot-note">本章内容取自 src/content/chapters/ch1.yaml<br>图表为结构示意 · 0 外部请求</p>
+</footer>
+
+<nav class="tabbar" aria-label="移动端导航">
+  <a href="index.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10" stroke="currentColor" fill="none"/></svg>首页</a>
+  <a href="chapter-01.html" data-nav aria-current="page"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h8v10H3z M3 6h8" stroke="currentColor" fill="none"/></svg>章页</a>
+  <a href="register.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h10M2 11h6" stroke="currentColor" fill="none"/></svg>登记</a>
+  <a href="decisions.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2v10M11 2v10M3 7h8" stroke="currentColor" fill="none"/></svg>决策</a>
+</nav>
+
+<dialog class="sheet" id="toc-sheet" aria-label="本章目录">
+  <div class="sheet-head"><span class="annot">目录 / CONTENTS</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body">
+    <nav class="toc-mini" aria-label="章内导航（移动）">
+<a href="#s1-1"><small>1.1</small><span>项目名称与定位</span></a>
+<a href="#s1-2"><small>1.2</small><span>平台基本要素</span></a>
+<a href="#s1-3"><small>1.3</small><span>第一版样机目标</span></a>
+<a href="#s1-4"><small>1.4</small><span>方案册范围与边界</span></a>
+<a href="#s1-5"><small>1.5</small><span>标准化说明</span></a>
+<a href="#s1-6"><small>1.6</small><span>系统总体架构</span></a>
+    </nav>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="ctx-sheet" aria-label="本章情境">
+  <div class="sheet-head"><span class="annot">情境 / CONTEXT</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body" id="ctx-sheet-body"></div>
+</dialog>
+
+<div class="curtain" id="wipe" aria-hidden="true">
+  <div class="curtain-mark" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><use href="#mark"/></svg>
+    <span>业火红莲 / LOADING</span>
+  </div>
+</div>
+<script src="assets/b/chapter.js"></script>
+</body>
+</html>
