@@ -23,10 +23,10 @@
    "assets": {
     "favicon.svg": 317,
     "assets/b/about.css": 6554,
-    "assets/data-core.js": 7684,
+    "assets/data-core.js": 7685,
     "assets/b/about.js": 4231
    },
-   "total": 23953,
+   "total": 23954,
    "limit": 30720,
    "over": 0
   },
@@ -116,13 +116,13 @@
   },
   {
    "page": "chapter-08.html",
-   "html": 24596,
+   "html": 24601,
    "assets": {
     "favicon.svg": 317,
     "assets/b/chapter.css": 8203,
     "assets/b/chapter.js": 5022
    },
-   "total": 38138,
+   "total": 38143,
    "limit": 40960,
    "over": 0
   },

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T18:39:33.139Z",
+  "generatedAt": "2026-12-15T18:46:00.145Z",
   "base": "http://127.0.0.1:8899/v3/",
   "site": "v3",
   "summary": {
@@ -118,10 +118,10 @@
         "assets": {
           "favicon.svg": 317,
           "assets/b/about.css": 6554,
-          "assets/data-core.js": 7684,
+          "assets/data-core.js": 7685,
           "assets/b/about.js": 4231
         },
-        "total": 23953,
+        "total": 23954,
         "limit": 30720,
         "over": 0
       },
@@ -211,13 +211,13 @@
       },
       {
         "page": "chapter-08.html",
-        "html": 24596,
+        "html": 24601,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 38138,
+        "total": 38143,
         "limit": 40960,
         "over": 0
       },
@@ -611,7 +611,7 @@
       "models": 1,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 25106
+      "height": 25134
     },
     {
       "page": "register.html",
@@ -990,8 +990,8 @@
       "page": "index.html",
       "width": 1280,
       "sample": [
-        "[.WebGL-0x316c001bac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-        "[.WebGL-0x316c001bac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+        "[.WebGL-0x37ec001bca00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x37ec001bca00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
       ]
     }
   ],

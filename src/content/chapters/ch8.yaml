@@ -480,7 +480,7 @@ sections:
     cls: muted
 - id: s8-7
   num: '8.7'
-  title: P0 抽样评审（第二批）：20 条逐条结论
+  title: 'P0 抽样评审：第二批 20 条逐条结论'
   badge:
     text: 建议稿 · 待评审
     cls: b-todo
