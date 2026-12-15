@@ -477,7 +477,7 @@
     { label: '首页 · 整机演示', path: 'index.html#assembly', kind: '整机' },
     { label: '登记 · 仅 P0', path: 'register.html?p=P0', kind: '筛选' },
     { label: '登记 · 动力 PWR 组', path: 'register.html?g=PWR', kind: '筛选' },
-    { label: '决策 · 待决 4 项', path: 'decisions.html#decisions', kind: '台账' },
+    { label: '决策 · 26 项', path: 'decisions.html#decisions', kind: '台账' },
     { label: '风险 · R-01–R-26', path: 'decisions.html#risks', kind: '台账' }
   ];
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T04:00:15.381Z",
+  "generatedAt": "2026-12-15T04:16:33.760Z",
   "base": "http://127.0.0.1:8899/prototype/site-v3/",
   "site": "prototype/site-v3",
   "summary": {
@@ -334,7 +334,7 @@
       "models": 1,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 5059
+      "height": 5077
     },
     {
       "page": "chapter-01.html",
@@ -350,7 +350,7 @@
       "models": 1,
       "charts": 4,
       "lazyFirstScreen": 0,
-      "height": 10101
+      "height": 10686
     },
     {
       "page": "chapter-01.html",
@@ -366,7 +366,7 @@
       "models": 1,
       "charts": 4,
       "lazyFirstScreen": 0,
-      "height": 11927
+      "height": 12661
     },
     {
       "page": "chapter-02.html",
@@ -382,7 +382,7 @@
       "models": 1,
       "charts": 4,
       "lazyFirstScreen": 0,
-      "height": 16226
+      "height": 16560
     },
     {
       "page": "chapter-02.html",
@@ -398,7 +398,7 @@
       "models": 1,
       "charts": 4,
       "lazyFirstScreen": 0,
-      "height": 20597
+      "height": 21054
     },
     {
       "page": "chapter-03.html",
@@ -414,7 +414,7 @@
       "models": 1,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 9069
+      "height": 9812
     },
     {
       "page": "chapter-03.html",
@@ -430,7 +430,7 @@
       "models": 1,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 11794
+      "height": 12812
     },
     {
       "page": "chapter-04.html",
@@ -638,7 +638,7 @@
       "models": 0,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 1916
+      "height": 1965
     },
     {
       "page": "decisions.html",
@@ -654,7 +654,7 @@
       "models": 0,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 2488
+      "height": 2554
     },
     {
       "page": "about.html",
@@ -670,7 +670,7 @@
       "models": 0,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 4499
+      "height": 4834
     },
     {
       "page": "about.html",
@@ -686,7 +686,7 @@
       "models": 0,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 6416
+      "height": 6916
     },
     {
       "page": "volume-01.html",
@@ -969,8 +969,8 @@
       "page": "index.html",
       "width": 1280,
       "sample": [
-        "[.WebGL-0x21fc001bca00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-        "[.WebGL-0x21fc001bca00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+        "[.WebGL-0x2064001bc400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x2064001bc400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
       ]
     }
   ],
