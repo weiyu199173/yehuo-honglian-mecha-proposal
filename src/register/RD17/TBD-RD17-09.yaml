@@ -8,6 +8,6 @@ cat: 接口与协议
 deliver: 接口控制文件（ICD）/ 协议规范
 prio: P0
 status: 进行中
-owner: ''
-due: ''
+owner: '结构载体组'
+due: 'G2 前'
 note: 分钟级快拆（D-21）：锁紧可靠性与重复定位精度要求陡增，需精密定位与锁紧验证。

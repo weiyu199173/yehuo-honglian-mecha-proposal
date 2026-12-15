@@ -343,3 +343,51 @@ questions:
   answered: 首版不跑；奔跑作为 BA-B 变型单独立项（B-1 定制下肢 145–159 kg、B-2 自研下肢 165–180 kg），不占首版质量与预算
   answered_at: '2026-12-15'
   decision_ref: D-25
+- id: Q-PWR-01
+  round: 4
+  topic: D-02 动力架构基线
+  q: 动力架构选哪条基线，18 项指标按哪套值收敛？
+  options:
+  - S-A 可行案：48 V 母线 + 3 kWh/15 kg 双包 + GaN + 工位侧近场受能 + 液冷（推荐）
+  - S-B 突破案：800 V + 半固态 + 燃料电池 + 机载大功率受能
+  - S-C 猜想案：结构电池 + 两相回路 + 辐射板
+  - 待研究
+  recommend: S-A 可行案（48 V 母线、3 kWh/15 kg 双包、GaN、工位侧近场受能、液冷）
+  why: power-02 §5.1 判定 S-A 可行（TRL 7–8，分项 129 kg，含快拆 138 kg，仍在 D-25 的 140 kg 内）；S-B 需突破且上沿 146 kg 超限；S-C 在 40 ℃ 大气环境排热 5 kW 不成立。S-A 可直接支撑 D-02 的 01/02/13/14 项。
+  feasibility: 理论可行；GaN 与 48 V 生态成熟，工位近场 1 kW 有公开商用单元；包级 200 Wh/kg 与 40 ℃ 热限须实测。
+  risk: 48 V 下峰值母线电流约 137 A，线束与连接器需按 ≥150 A 选型；40 ℃ 连续行走仅 20–25 min，工位必须接液冷；3 kWh 对 ≥2 h + 15% 余量偏紧。
+  research_ref: state/research/power/power-01.md
+  answered: S-A 可行案（48 V 母线、3 kWh/15 kg 双包、GaN、工位侧近场受能、液冷）
+  answered_at: '2026-12-15'
+  decision_ref: D-02
+- id: Q-REG-01
+  round: 4
+  topic: D-04 登记表 P0 指派
+  q: 129 条 P0 的责任人与计划完成时间按什么口径指派？
+  options:
+  - 责任组 + 阶段门（owner 记责任组、due 记 G2/G3，具体人名组内二次分解）（推荐）
+  - 逐条指名到人并给具体日期
+  - 暂不指派，维持 owner 为空
+  recommend: 责任组 + 阶段门
+  why: 当前 129 条 P0 的 owner 全为空，逐条人名与日期需组织任命与排期输入，短期内不可得；先用责任组 + 阶段门可让登记表可跟踪，且不伪造人名与承诺日期。WBS 已定义 G1–G4 门与职责。
+  feasibility: 可行；按 group → 责任组映射，机械可回填。
+  risk: 责任组不是具体人，追责粒度粗；后续 PMO 须在组内二次分解到人。
+  answered: 责任组 + 阶段门（owner 记责任组、due 记 G2/G3）
+  answered_at: '2026-12-15'
+  decision_ref: D-04
+- id: Q-VI-01
+  round: 4
+  topic: D-05 视觉识别系统定稿
+  q: VI 采用哪套视觉语言与主色？
+  options:
+  - AT 视觉语言 + 红/黑/银主色 + 发光红（暗底派生）+ 莲花徽记（推荐）
+  - 维持现七色 VI，不引入 AT 视觉语言
+  - 另立新方向
+  recommend: AT 视觉语言 + 红/黑/银 + 发光红（暗底派生）+ 莲花徽记
+  why: AT-visual.md 已定 D1–D5 口径（暗场只覆盖开场/扉页/浮层，正文纸面；发光派生仅暗底）；design-plates 已按红/黑/银 + 发光红 + 莲花徽记出 8 张图版；与现标志“棱角之眼 + 红莲之瞳 + 莲瓣”同源，不需要重做标志。
+  feasibility: 可行；发光红 #FF3A24 只需登记为显示层派生色，不新增外部素材。
+  risk: 暗场与表格阅读冲突，须坚持“叙事暗场 / 证据纸面”的分区；派生色若被当新主色会破坏一致性。
+  research_ref: state/research/creative/AT-visual.md
+  answered: AT 视觉语言 + 红/黑/银主色 + 发光红（仅暗底派生）+ 莲花徽记
+  answered_at: '2026-12-15'
+  decision_ref: D-05

@@ -39,7 +39,7 @@ baseline:
     status_todo: 400
     status_doing: 18
     p0_total: 129
-    p0_without_owner: 129
+    p0_without_owner: 0
   weight:
     index_html_bytes: 522729
     assets_css: 15385
@@ -55,12 +55,12 @@ baseline:
   decisions:
     total: 26
     decided: 23
-    pending: [D-02, D-04, D-05]
+    pending: []
   roadmap:
     total: 15
-    done: [W-01, W-02, W-03, W-04, W-05, W-06, W-09, W-10, W-11, W-12]
+    done: [W-01, W-02, W-03, W-04, W-05, W-06, W-08, W-09, W-10, W-11, W-12, W-14]
     in_progress: [W-15]
-    pending: [W-07, W-08, W-13, W-14]
+    pending: [W-07, W-13]
     w15:
       id: W-15
       title: 网页形态与技术线评审（商业级呈现站点：单页/多页、WebGL、构建管线、降级）
@@ -181,7 +181,7 @@ dependency_chains:
   - chain: W-02 → W-11 → G2
   - chain: G2 → WP-ENG-06（接口冻结）→ W-13（成本）
   - chain: W-02 → W-07 → G3 → WP-CONT-01 / WP-CONT-04
-  - chain: W-03 + W-04 → W-08 → 排期可执行（129 条 P0 当前 0 指派）
+  - chain: W-03 + W-04 → W-08(done) → 排期可执行（129 条 P0 已按责任组回填）
   - chain: G1 + IA（WP-CONT-04）+ AT（WP-WEB-02/03/04）→ W-15 → G4 → WP-WEB-04 / WP-WEB-05
   - chain: G1 + G2 + G3 + G4 → G5 → 评审
   - chain: W-10 + W-12 + W-11 → W-15（形态评审必须建立在三条预算/路径结论之上）
@@ -837,9 +837,9 @@ risks:
     mitigation: 先出可测性清单再谈数值；缺判据条目显式标注
     links: [W-06, D-03, TC-04]
   - id: R-P04
-    title: 129 条 P0 全部无责任人
+    title: 129 条 P0 责任粒度粗（责任组，非人名）
     trigger: tools/status.py 输出不变
-    mitigation: W-08 单独立项；先指派关键路径 20 条
+    mitigation: D-04 已定责任组 + 阶段门口径；PMO 在组内二次分解到人
     links: [W-08, D-04, M-ENG-04]
   - id: R-P05
     title: 技术选型被构建链锁死

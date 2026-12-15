@@ -95,8 +95,15 @@ sections:
     title: 3.1.10 关键指标体系
     cls: ''
   - t: p
-    text: 下表按原稿 3.1.10 的指标清单展开；目标值与验证方法均属待完善项（见 <a href="#reg-PWR">TBD-PWR</a>）。
+    text: 下表按原稿 3.1.10 的指标清单展开；目标值与验证方法已按 D-02（S-A 可行案）收敛。标注“待实测”的四项（模式切换、失效降级、MTTR、防护）
+      为必须实测项，其余为估算 / 公开规格对标，验证后回填。
     cls: muted
+  - t: callout
+    kind: concl
+    text: <strong>D-02 基线（2026-12-15）</strong>：S-A 可行案——48 V DC 母线、3 kWh / 15 kg 电池双包（2×1.5 kWh）、GaN 功率级、
+      工位侧近场受能（D-26，机载 1 kW 受能口 2.6 kg）、液冷（冷板 + 工位快接 3 L/min + PCM 2.8 kg）。
+      分项合计 129 kg（含快拆 138 kg），仍在 D-25 的 140 kg 内；峰值母线电流按 48 V 折算约 137 A，母线 / 连接器 / 线束按 ≥150 A 选型。
+      TBD-PWR 62 条的阻塞随之解除，按本表目标值收敛。
   - t: table
     cls: metrics
     widths:
@@ -115,93 +122,93 @@ sections:
     - - '01'
       - 峰值功率
       - kW
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - 6.6（5 s，供电能力）
+      - 台架功率分析仪，≥10 kHz 采样，峰值保持；电池 2.2C 放电
     - - '02'
       - 持续功率
       - kW
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - 1.2（电限）/ 0.66（40 ℃ 热限）
+      - 2 h 恒功率温升试验，末温不超限
     - - '03'
       - 峰值/持续转矩
       - Nm
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - 180 / 90（关节输出）
+      - 关节输出端扭矩传感器
     - - '04'
       - 转速范围
       - rpm
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - 0–6500（电机）/ 0–120（输出）
+      - 编码器 + 驱动器读数
     - - '05'
       - 动力链综合效率
       - '%'
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - 76–80
+      - 电池端到关节输出端功率比
     - - '06'
       - 再生制动回收效率
       - '%'
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - 25–35
+      - 下行工况回收能量 / 可回收势能
     - - '07'
       - 液压功率密度
       - kW/kg
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - 1.2–1.8
+      - 泵站称重 + 额定压力流量
     - - 08
       - 气压响应时延
       - ms
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - 80–150
+      - 压力阶跃 0→80% 响应时间
     - - 09
       - 弹性储能容量
       - J
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - 150–300
+      - 力-位移曲线积分
     - - '10'
       - 模式切换时延
       - ms
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - ≤200
+      - 总线时标 + 力矩阶跃，20 次取 p95（待实测）
     - - '11'
       - 失效降级时间
       - s
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - ≤0.5
+      - 故障注入（断线 / 超温 / 失压）计时（待实测）
     - - '12'
       - 功率密度与扭矩密度
       - kW/kg、Nm/kg
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - 120–180；25–40
+      - 称重 + 峰值功率 / 转矩
     - - '13'
       - 重量
       - kg
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - ≤140（分项 129；含快拆 138）
+      - 整机称重（含载体）
     - - '14'
       - 续航/作业时长
       - min 或 km
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - 138 min / 9.9 km（25 ℃）；40 ℃ 热限 20–25 min；工位 ≥240 min（需液冷）
+      - 标准循环：行走 1.2 m/s + 20% 精细操作
     - - '15'
       - MTBF
       - h
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - 500
+      - 可靠性摸底 + 加速寿命
     - - '16'
       - MTTR
       - min
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - 30
+      - 故障注入演练，现场更换（待实测）
     - - '17'
       - 环境适应温域
       - ℃
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - −20…+50（连续行走环境 ≤30 ℃）
+      - 高低温箱 + 低温启动
     - - '18'
       - 防护等级
       - IP/气密
-      - <span class="todo">待填</span>
-      - <span class="todo">待填</span>
+      - IP65（受能口非对接态独立密封盖）
+      - GB/T 4208 防尘防水 + 气密压降（待实测）
   - t: tbdnote
     group: PWR
   badge:

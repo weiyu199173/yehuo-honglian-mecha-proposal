@@ -8,6 +8,6 @@ cat: 测试与验证
 deliver: 测试大纲 + 实测数据记录
 prio: P0
 status: 待办
-owner: ''
-due: ''
+owner: '人机交互组'
+due: 'G2 前'
 note: ''

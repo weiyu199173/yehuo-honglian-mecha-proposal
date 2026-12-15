@@ -61,7 +61,7 @@ def wordmark(dark=False):
 def appendix_e():
     o = ['<section class="chapter"><h2 id="appE"><span class="hnum">附录 E</span>'
          '<span class="htitle">视觉识别系统（VI）规范</span>'
-         '<span class="badge b-core">v1.0</span></h2>']
+         '<span class="badge b-core">v1.1</span></h2>']
     o.append('<p>本附录定义业火红莲机甲项目的视觉识别基线，供方案册、对外材料、网页与后续产品界面统一使用。'
              '标志以“棱角之眼 + 红莲之瞳”为母题：眼形由上下两片斜切眼睑构成，左右两端留出切缝；'
              '瞳孔为带竖向切缝的菱形，两侧各一片莲瓣，整体可单色呈现，便于在不同介质与尺寸下复用。</p>')
@@ -101,6 +101,9 @@ def appendix_e():
         for cn, en, hexv, use in PALETTE))
     o.append('<p class="muted">网页端以“业火红 + 深空黑 + 冷光白”为主，熔金仅用于数据高亮与待确认状态；'
              '正文长阅读保持浅色底，深色仅用于封面、导航等品牌展示面。</p>')
+    o.append('<p class="muted">暗场显示层派生色（D-05 已定）：发光红 <span class="mono">#FF3A24</span> 仅用于暗底小字、'
+             '承力 / 热流与交互态，纸面仍用业火红 <span class="mono">#C8102E</span>；银色以钛灰 '
+             '<span class="mono">#8B9199</span> 承担。派生色只提明度 / 饱和，色相不变，不构成新主色。</p>')
 
     o.append('<h3><span class="hnum">E.4</span>字体</h3>')
     o.append('<div class="table-wrap"><table class="kv"><colgroup><col style="width:22%">'
@@ -134,7 +137,9 @@ def appendix_e():
              '新增图形须从“斜切 / 眼形 / 莲瓣”母题派生，不得引入新的主色。</li>'
              '<li>VI 变更须在附录 D 迭代记录中登记版本；标志图形、配色与字体的调整属于破坏性变更，'
              '需同步更新本附录与网页样式。</li>'
-             '<li>待评审项：标志最终定稿、英文副标命名、是否引入动态标志（加载与转场）。</li>'
+             '<li>已定稿（D-05，2026-12-15）：标志沿用本版“棱角之眼 + 红莲之瞳 + 莲瓣”；英文副标 '
+             'YHHL · EMBER LOTUS MECHA；动态标志只用于开场 / 换场，默认静音，prefers-reduced-motion 下退化为静态；'
+             '主色为业火红 / 深空黑 / 钛灰（银），发光红 #FF3A24 仅作暗底显示层派生色。</li>'
              '</ol>')
     o.append('</section>')
     return '\n'.join(o)
