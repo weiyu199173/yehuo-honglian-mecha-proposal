@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 4 章 头盔显示、声学与多模态指令输入系统 · 业火红莲方案册</title>
+<meta name="description" content="第 4 章 头盔显示、声学与多模态指令输入系统：待验证；静态章页，含目录、图版、图表与登记入口。">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/b/chapter.css">
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduce-motion');
+  }
+</script>
+</head>
+<body data-page="chapter" data-chapter="4">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40">
+    <g fill="none" stroke="currentColor" stroke-width="1.1">
+      <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+      <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+      <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+      <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+      <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+    </g>
+    <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="stage" aria-hidden="true">
+  <div class="stage-poster">
+    <div class="poster-grid"></div>
+    <svg viewBox="0 0 600 600" role="img" aria-label="业火红莲线稿">
+      <g fill="none" stroke="#ff3b30" stroke-width="0.7" opacity=".6">
+        <circle cx="300" cy="300" r="254" stroke-dasharray="1 9"/>
+        <circle cx="300" cy="300" r="212" stroke-dasharray="42 12 2 12"/>
+      </g>
+      <g fill="none" stroke="#d9dde3" stroke-width="0.65" opacity=".45">
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(45 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(90 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(135 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(180 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(225 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(270 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(315 300 300)"/>
+      </g>
+      <circle cx="300" cy="300" r="2.4" fill="#ff3b30" opacity=".8"/>
+    </svg>
+  </div>
+</div>
+
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="read-bar" id="read-bar" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html" data-nav aria-label="业火红莲 · 返回首页">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="brand-txt"><b>业火红莲</b><em>YEHOU HONGLIAN · V3</em></span>
+  </a>
+
+  <nav class="topnav" aria-label="主导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-04.html" data-nav aria-current="page">章页</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="cmd-btn" type="button" data-cmd aria-label="打开快速索引，快捷键 Ctrl 或 Command 加 K">索引 <span class="kbd">⌘K</span></button>
+    <div class="progress-ring" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ring">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><circle id="ring-fill" cx="19" cy="19" r="17.5"/></svg>
+      <span id="ring-pct">0%</span>
+    </div>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-haspopup="dialog" aria-label="打开目录">≡</button>
+  </div>
+</header>
+
+<div class="chapter-body">
+  <div class="shell">
+    <div class="chapter-top">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="index.html" data-nav>首页</a><span>/</span>
+        <a href="volume-02.html" data-nav>卷二 分系统</a><span>/</span>
+        <span aria-current="page">第 4 章</span>
+      </nav>
+
+      <div class="chapter-head">
+        <div>
+          <p class="kicker">头盔与输入 / HMD & INPUT</p>
+          <h1 id="ch-title">头盔显示、声学与多模态指令输入系统</h1>
+          <p class="ch-meta">
+            <span>04</span><span>10 节 · 0 小节</span><span>≈20 min</span>
+            <span>HMI 69 项登记</span><span>风险 10 条</span><span>路线 C</span>
+          </p>
+        </div>
+        <span class="ch-num" aria-hidden="true">04</span>
+      </div>
+
+      <div class="chapter-tools" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">
+        <button class="btn is-ghost" type="button" data-toc-sheet id="toc-btn">目录</button>
+        <button class="btn is-ghost" type="button" data-ctx-sheet id="ctx-btn">情境</button>
+        <button class="btn" type="button" data-review aria-pressed="false">评审模式</button>
+        <button class="btn is-ghost" type="button" data-copy="page">复制本章链接 <span>⌘</span></button>
+        <span class="annot" style="margin-left:auto;align-self:center">目录可 Ctrl / ⌘ + B 收起</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <aside class="toc-col" aria-label="本章目录">
+      <div class="annot">
+        <span>目录 / CONTENTS</span>
+        <button type="button" data-toc-toggle aria-pressed="false" aria-controls="toc">收起</button>
+      </div>
+      <p class="toc-vol">卷二 分系统 · 第 04 章</p>
+      <nav class="toc-list" id="toc" aria-label="章内导航">
+<a href="#s4-1"><span class="n">4.1</span><span>总体定位与推荐路线</span></a>
+<a href="#s4-2"><span class="n">4.2</span><span>用户原始想法</span></a>
+<a href="#s4-3"><span class="n">4.3</span><span>头盔系统集成架构</span></a>
+<a href="#s4-4"><span class="n">4.4</span><span>显示与空间感知技术清单</span></a>
+<a href="#s4-5"><span class="n">4.5</span><span>实时三维合成与实景重建路线</span></a>
+<a href="#s4-6"><span class="n">4.6</span><span>声学输出与通信方案</span></a>
+<a href="#s4-7"><span class="n">4.7</span><span>多模态输入控制方案</span></a>
+<a href="#s4-8"><span class="n">4.8</span><span>不同环境适配</span></a>
+<a href="#s4-9"><span class="n">4.9</span><span>关键风险与约束</span></a>
+<a href="#s4-10"><span class="n">4.10</span><span>验证优先级</span></a>
+      </nav>
+      <div class="side-progress">
+        <div class="row"><span>本章进度</span><span id="side-val">0%</span></div>
+        <div class="track"><i id="side-fill"></i></div>
+        <p class="annot" style="margin-top:12px;line-height:1.9">滚动高亮当前小节<br>地址栏同步 #s4-1</p>
+      </div>
+    </aside>
+
+    <article class="article" id="article" aria-labelledby="ch-title">
+      <p class="annot" style="margin-bottom:14px">原稿保留 · 待确认内容以登记项标注 · 图版与图表为结构示意</p>
+<div class="callout note"><span class="co-label">说明 / NOTE</span><strong>说明</strong>：以下章节由碎片化原始需求整理而来，定位为“待验证版”。本章的待确认 / 待补充内容已统一登记于第 9 章登记表。</div>
+<h2 id="s4-1"><span class="sec-num">4.1</span>总体定位与推荐路线</h2>
+<p><strong>总体定位</strong>：面向全封闭可穿戴外骨骼机甲的头盔级显示、声学与多模态指令输入系统，承担空间感知可视化、环境声场重建与穿戴者意图采集三大功能。推荐采用“视频透视 MR 主显示 + 可选全封闭 VR 沉浸模式 + 外部 AR 状态屏/EyeSight + 多传感器空间理解 + 本地实时 3D 合成”的路线，与动力、感知、控制、生命保障等机甲子系统通过统一总线（实时以太网/CAN FD/TSN）耦合，作为人机交互与态势感知的主通道之一。</p>
+<h2 id="s4-2"><span class="sec-num">4.2</span>用户原始想法</h2>
+<div class="callout idea"><span class="co-label">原始想法 / USER NOTE</span><strong>用户原始想法</strong>：显示系统参考苹果 Vision Pro，基本功能全要，集成到头盔模块；参考特斯拉最新虚拟现实增强/实景 3D 实时合成技术；实景 3D 实时合成类似 3D Gaussian Splatting/高斯泼溅；参考 Apple 的 LiDAR + TrueDepth 技术；需要尽可能搜寻相关技术，给出方案，保留技术简介和详细介绍链接。声音系统需考虑不同环境，输出优先骨传导，也可以给更好的方案。指令信息输入：头盔部分至少要有语音控制、非侵入式脑机接口、眼部/面部读取与操控。</div>
+<figure class="slot slot-figure" data-slot="figure" data-src="assets/plates/07-control.svg" data-alt="控制架构与降级：任务 / 智能 / 运动 / 实时 / 执行五层，独立安全层与降级路径。" data-label="设计图版 · 控制架构与降级"><div class="slot-head"><span>PLATE 07 / 控制架构与降级</span><span>1600 × 1000 · SVG</span><span data-slot-state>按需加载</span><span class="slot-hint">← 横向滑动 →</span></div><div class="slot-body"><div class="slot-skel"><b>DESIGN PLATE / 07</b>进入视口后载入本地 SVG 图版<small>任务 / 智能 / 运动 / 实时 / 执行五层，独立安全层与降级路径。</small></div></div><div class="slot-foot"><span>任务 / 智能 / 运动 / 实时 / 执行五层，独立安全层与降级路径。</span><span class="slot-actions"><a href="assets/plates/07-control.svg" target="_blank" rel="noopener">查看原图 ↗</a></span></div></figure>
+<div class="slot slot-3d" data-slot="model" data-view="iso" data-explode="0.55" data-compact="1" data-label="整机 2.5D 演示"><div class="slot-head"><span>MODEL / 整机 · 2.5D</span><span>CSS 3D · 0 WEBGL</span><span data-slot-state>按需加载</span></div><div class="slot-body"><div class="slot-skel"><b>2.5D ASSEMBLY / 整机</b>进入视口后载入 8 图层 + 10 热点<small>改编自 prototype/model-3d · 不使用 WebGL</small></div></div><div class="slot-foot"><span>图层 08 · 热点 10 · 可拖动 / 方向键旋转 · F 降级平铺；首屏不加载。</span><span class="slot-actions"><a href="assets/plates/02-exploded.svg" target="_blank" rel="noopener">对照爆炸图版 ↗</a></span></div></div>
+<h2 id="s4-3"><span class="sec-num">4.3</span>头盔系统集成架构</h2>
+<p><strong>推荐的头盔系统集成架构</strong>：以轻量化头盔壳体（碳纤维/铝合金框架）为载体，内置双高分辨率主显示（Micro-OLED 或 Mini-LED，双屏共约 2300 万像素量级）、双外部跟踪相机、四颗眼动相机、TrueDepth 相机、LiDAR 扫描仪、环境光与闪烁传感器、IMU 组；主计算单元采用 M2+R1 类双芯片或等效异构平台（主控 SoC + 低延迟协处理器专责传感器融合与显示畸变校正）；显示驱动走视频透视（Video See-Through，VST）管线，必要时可切换至全封闭 VR 沉浸模式；外部配小型 AR 状态屏（EyeSight 类）用于向旁人呈现穿戴者注视与状态提示；空间理解由 12 个摄像头 + LiDAR + TrueDepth 输入经 R1 级协处理器做低延迟（&lt;12ms）时空对齐，输出给本地实时 3D 合成与渲染引擎。</p>
+<h2 id="s4-4"><span class="sec-num">4.4</span>显示与空间感知技术清单</h2>
+<p>显示与空间感知技术清单（含技术简介与链接）：</p>
+<ul class="list"><li>Apple Vision Pro 空间计算平台：Apple 官方发布称 Vision Pro 是空间计算设备，采用 visionOS，通过眼睛、双手和语音自然输入，两个显示屏共 2300 万像素，M2+R1 双芯片，R1 处理 12 个摄像头、LiDAR、TrueDepth 等输入以降低延迟（链接：<span class="cite">www.apple.com.cn · 外链已移除</span>）。Apple 香港产品页说明空间照片/视频、Mac 虚拟显示器、EyeSight、空间音频等能力（链接：<span class="cite">www.apple.com · 外链已移除</span>）。Apple Vision Pro 技术拆解资料称当前规格包含两颗高分辨率主相机、六颗外部跟踪相机、四颗眼动相机、TrueDepth 相机、LiDAR 扫描仪、四个 IMU、闪烁传感器和环境光传感器（链接：见公开 Apple Newsroom / 技术规格页面，待补）。</li><li>LiDAR（激光雷达）深度扫描：通过飞行时间（ToF）或调频连续波（FMCW）获取高精度的点云深度，用于房间尺度三维重建、遮挡判断与 SLAM 定位；与 TrueDepth（结构光 + 红外泛光 + 点阵投影）配合可在近场（&lt;5m）实现高密人脸/手势几何捕获，支撑眼动、面部表情与手势识别（链接：见公开 Apple Newsroom / 技术规格页面，待补）。</li><li><strong>TrueDepth 相机系统</strong>：结构光 + 红外成像 + 点阵投影，用于高精度面部几何与表情捕捉、注视估计与活体检测，是眼部/面部读取与操控的空间基础（链接：见公开 Apple Newsroom / 技术规格页面，待补）。</li><li>视频透视（VST）与全封闭 VR 沉浸模式：VST 将外部摄像头画面经畸变校正、色彩匹配与深度叠加后呈现在近眼显示屏上，实现虚拟信息叠加真实世界（AR）；全封闭 VR 沉浸模式由计算机生成沉浸式三维环境，切断外部视觉以用于高保真训练或复杂场景作业（基础资料链接：<span class="cite">baike.baidu.com · 外链已移除</span> 与 <span class="cite">baike.baidu.com · 外链已移除</span>）。</li><li>外部 AR 状态屏（EyeSight 类）：向旁观者呈现穿戴者注视方向与简化状态，缓解社交隔离并辅助协同作业（链接：<span class="cite">www.apple.com · 外链已移除</span>）。</li></ul>
+<h2 id="s4-5"><span class="sec-num">4.5</span>实时三维合成与实景重建路线</h2>
+<p><strong>实时三维合成/实景重建路线</strong>：采用“传感器采集/定位 → 语义理解 → 3DGS/NeRF/网格混合表示 → 新视角合成 → 低延迟显示”的管线，并区分“可信可视化”与“生成式补全”，安全关键目标不能只靠生成式画面。技术谱系与关键资料如下：</p>
+<ul class="list"><li>3D Gaussian Splatting（3DGS）：由 Kerbl 等人在 SIGGRAPH 2023 提出，用显式三维高斯椭球集合表示场景，通过投影到二维图像并 alpha blending 实现实时高质量新视角渲染，应用包括数字孪生、影视特效、游戏、自动驾驶仿真、文化遗产保护（链接：<span class="cite">baike.baidu.com · 外链已移除</span>）。</li><li><strong>3DGS 综述</strong>：介绍 NeRF 到 3DGS 的技术谱系、原论文 arXiv:2308.04079、效率优化、几何质量、动态可动画可编辑、应用生态（链接：<span class="cite">mp.weixin.qq.com · 外链已移除</span>）。</li><li><strong>Spark 2.0</strong>：World Labs 开源 Web 端 3DGS 渲染引擎，基于 three.js 和 WebGL2，支持桌面、移动端、VR 设备上流式渲染上亿 splats，连续 LOD、虚拟内存和 .rad 格式（链接：<span class="cite">baike.baidu.com · 外链已移除</span>）。</li><li><strong>Proxy-GS</strong>：CVPR 2026 论文，用轻量代理网格生成遮挡深度图，在推理时剔除被遮挡 anchor、训练时引导 anchor 到可见表面，1000×1000 深度图低于 1ms，遮挡丰富城市场景最高约 3 倍 FPS 提升（链接：<span class="cite">mp.weixin.qq.com · 外链已移除</span> 与 <span class="cite">mp.weixin.qq.com · 外链已移除</span>）。</li><li><strong>InstantSplat</strong>：稀疏视角无 SfM 3DGS，几秒内从稀疏视图构建大规模场景，通过 MVS 点、像素对齐、联合优化相机位姿和高斯参数（链接：<span class="cite">blog.csdn.net · 外链已移除</span>）。</li><li>Tesla Reality View（实景可视化）：FSD v15 的实景可视化不是摄像头原图也不是游戏引擎，而是基于视觉特征/端到端模型实时生成车辆上方虚拟视角，马斯克称实时 AI 视频生成、不用游戏引擎、仅用 AI4 一个 TRIP 加速器一半算力（链接：<span class="cite">mp.weixin.qq.com · 外链已移除</span> 、<span class="cite">mp.weixin.qq.com · 外链已移除</span> 、<span class="cite">mp.weixin.qq.com · 外链已移除</span>）。</li></ul>
+<p><strong>管线要点</strong>：</p>
+<ol class="list is-ol"><li><span class="ctxt">采集与定位阶段融合双主相机、六外部跟踪相机、LiDAR 点云、IMU 与 TrueDepth 近场几何，跑紧耦合 VIO/SLAM 获得厘米级位姿与稠密深度</span></li><li><span class="ctxt">语义理解阶段对场景做目标检测、可通行域与障碍物分割，输出语义掩码与关键要素（门、台阶、管线、人员）</span></li><li><span class="ctxt">表示层采用 3DGS（静态背景）+ 轻量网格/神经辐射场（动态/刚体目标）混合表示，静态场景用 InstantSplat/增量 3DGS 在线建图，动态目标用可动画 3DGS 或网格跟踪</span></li><li><span class="ctxt">新视角合成阶段用高斯泼溅光栅化做实时渲染（目标 &lt;12ms 显示延迟，90–120Hz），对遮挡/缺失区域按 Proxy-GS 的遮挡剔除降低无效渲染，必要时用 Tesla Reality View 类生成式补全填充非安全关键背景</span></li><li><span class="ctxt">可信可视化与生成式补全严格分层——障碍物边界、可通行域、机械臂作业包络、生命保障告警等安全关键目标必须来自传感器几何与语义（点云/深度/网格），不得仅依赖生成式画面；生成式画面仅用于背景氛围、远场纹理、非安全参照的沉浸增强，并加置信度遮罩与人工复核通道</span></li></ol>
+<h2 id="s4-6"><span class="sec-num">4.6</span>声学输出与通信方案</h2>
+<p><strong>声学输出与通信方案</strong>：推荐“骨传导主通道 + 定向气传导辅助 + 水下本地存储/有线或声学通信 + 降噪与加密”的组合，并明确各通道适用环境与权衡。骨传导通过振子将声音转为机械振动，经颅骨/颌骨传到内耳，不塞耳道、开放双耳、适合运动和防水场景，缺点低频弱、音质一般、漏音和震感（链接：<span class="cite">baike.baidu.com · 外链已移除</span>）。骨传导水下适配：水下蓝牙信号衰减明显，专业游泳款依赖 IPX8 防水和本地内存；骨传导不依赖耳道空气，水的密度和人体软组织/骨骼更接近，振动传递损耗较小（链接：<span class="cite">mp.weixin.qq.com · 外链已移除</span>）。气传导/开放式耳机：气传导音质更自然、佩戴轻、定向传音和反向声波可改善漏音，但防水通常弱于骨传导（链接：<span class="cite">mp.weixin.qq.com · 外链已移除</span> 和 <span class="cite">mp.weixin.qq.com · 外链已移除</span>）。组合策略：陆地与开放环境以骨传导为主通道（保障双耳开放以接收环境告警、对讲与空间声场），辅以定向气传导提升语音/音乐保真与私密性；水下环境切换为骨传导主通道 + 本地存储回放或有线/水声通信（避免蓝牙衰减），并启用低通补偿以弥补骨传导低频弱；高噪声工业/战场环境叠加主动降噪（ANC）与波束成形麦克风阵列，对讲链路走加密语音（TLS/国密或专用语音加密），同时保留骨传导开放耳道告警能力以防掩蔽危险信号。</p>
+<h2 id="s4-7"><span class="sec-num">4.7</span>多模态输入控制方案</h2>
+<p><strong>多模态输入控制方案</strong>：采用分层输入架构，各层互为冗余并由 AI Agent 做多模态融合和置信度仲裁，所有安全关键动作需二次确认。</p>
+<ol class="list is-ol"><li><span class="ctxt"><strong>高可靠基础层——语音控制</strong>：覆盖唤醒、指令解析、对话确认与模式切换，配合近场麦克风阵列与波束成形、回声消除与噪声抑制，在 80 dB 以下环境词错误率目标 &lt;5%</span></li><li><span class="ctxt">快速选择与意图预判层——眼动/面部读取与操控：利用四颗眼动相机 + TrueDepth 实现注视点定位（精度 ≤0.5° 视角）、眨眼/凝视 dwell 触发与面部表情映射（微笑/皱眉/口型辅助），用于菜单点选、目标锁定与意图预判，配合防误触去抖与凝视锁定（参考 0.8 秒凝视锁定防误触）</span></li><li><span class="ctxt">低带宽状态/意图增强层——非侵入式脑机接口（BCI）：无需手术，通过头皮 EEG、fNIRS 等采集神经活动并解码为控制指令；EEG 时间分辨率高但空间分辨率低、易受肌肉伪影干扰，fNIRS 空间分辨率较好但时间分辨率低；主流范式包括 P300、SSVEP、运动想象（链接：<span class="cite">baike.baidu.com · 外链已移除</span> 、<span class="cite">baike.baidu.com · 外链已移除</span>）。非侵入式 BCI 产业资料：EEG 仍是主流，fMRI/fNIRS/功能超声等提供空间定位、深部脑区观察、多模态解码补充（链接：<span class="cite">mp.weixin.qq.com · 外链已移除</span>）。脑电+眼动多模态资料：四川 2026 代表性产品中有脑电+眼动多模态融合脑机接口神经闭环康复系统，5分钟个体神经特征建模、0.8秒凝视锁定防误触（链接：<span class="cite">mp.weixin.qq.com · 外链已移除</span>）。BCI 用于低带宽意图增强（如“确认/取消/模式切换/注意力唤醒”）与疲劳/负荷监测，不单独承担安全关键驱动；需做个体神经特征建模（约 5 分钟校准）并持续在线自适应</span></li><li><span class="ctxt">冗余层——手势/肌电（sEMG）/控制器：在语音或视觉失效时接管，肌电可提前识别运动意图并与关节力矩/压力通道耦合</span></li><li><span class="ctxt">融合仲裁——AI Agent（本地大模型 + 工具调用/多 Agent 协作）对多通道输出做置信度加权、冲突消解与上下文管理，输出统一意图指令至机甲控制器；所有安全关键动作（大功率出力、脱离锁定、武器/作业工具激活、舱门启闭、紧急停机）必须二次确认（语音复述/凝视+ dwell+BCI 确认三联或等效组合），并在低置信度或通道冲突时默认进入保守态（保持当前姿态或靠边停机）</span></li></ol>
+<h2 id="s4-8"><span class="sec-num">4.8</span>不同环境适配</h2>
+<p><strong>不同环境适配</strong>：陆地开放环境以 VST MR 主显示 + 骨传导开放耳道 + 语音/眼动主输入为主，叠加环境降噪与空间音频定位；高粉尘/烟雾/低照度环境启用红外/多光谱相机与 LiDAR 穿透，显示切换为伪彩/深度优先渲染，声学输出用定向气传导减少漏音干扰；水下环境显示转封闭 VR 沉浸或低延迟透视（依赖耐压相机与声呐辅助），声学转骨传导主通道 + 本地存储/有线或水声通信，输入优先语音（水密麦克风）与眼动/面部，BCI 在湿态电极下需防水封装；空中/宇宙低气压与稀薄空气下散热与扬声器效率下降，显示与计算走主动散热回路，声学以骨传导与有线耳内为主，通信切卫星/近场专网；强电磁环境（高压线、雷达、工业变频）下对显示驱动与麦克风/EEG 链路做屏蔽、滤波与光电隔离，并降低无线语音带宽以抗干扰；高/低引力环境重新标定注视-深度映射与空间音频距离衰减，避免深度误判引发姿态失稳。</p>
+<h2 id="s4-9"><span class="sec-num">4.9</span>关键风险与约束</h2>
+<p><strong>关键风险与约束</strong>：</p>
+<ol class="list is-ol"><li><span class="ctxt">视频透视延迟与畸变（目标 &lt;12ms，否则引发晕动与深度误判）</span></li><li><span class="ctxt">生成式画面幻觉——安全关键目标若仅依赖 3DGS/Tesla Reality View 类生成补全，可能漏报障碍物或误绘可通行域，必须叠加点云/深度真值校验</span></li><li><span class="ctxt">显示功耗与头盔热负荷——双高分辨率屏 + 协处理器 + 3D 实时渲染占整机功耗显著份额，需与电池/热管理联动降额</span></li><li><span class="ctxt">骨传导音质与隐私——低频弱、漏音与震感在密闭或高私密场景不适用，需定向气传导兜底</span></li><li><span class="ctxt">非侵入式 BCI 带宽低、易受肌电/眼电伪影与湿态干扰，单独不可控安全关键动作</span></li><li><span class="ctxt">眼动/面部读取受光照、遮挡与佩戴位移影响，需在线重标定</span></li><li><span class="ctxt">多模态融合仲裁在通道冲突或置信度不足时若处置不当会误触发大功率出力，须设保守默认态与二次确认</span></li><li><span class="ctxt">水下蓝牙衰减与密封老化、宇宙真空冷焊与材料出气对相机/传感器窗口的影响</span></li><li><span class="ctxt">数据与语音链路加密与密钥管理在断网/拒止环境下仍需可用</span></li><li><span class="ctxt">法规与隐私——面部/眼动/脑电数据采集涉及生物识别合规，需最小必要采集与本地处理优先</span></li></ol>
+<h2 id="s4-10"><span class="sec-num">4.10</span>验证优先级</h2>
+<p><strong>验证优先级</strong>：</p>
+<ol class="list is-ol"><li><span class="ctxt">近期优先（1–2 年可验证）——VST MR 主显示与双屏畸变校正 + 低延迟管线（&lt;12ms）在陆基场景跑通；骨传导主通道在开放/湿态/水下回放链路验证（IPX8 防水、频响与漏音测试）；语音控制 + 眼动/面部读取的注视点定位与防误触（≤0.5°、0.8s dwell）在陆基真人测试闭环；本地实时 3DGS 静态建图与可信可视化（障碍物/可通行域来自点云/深度，不依赖生成式画面）在室内外小场景达标</span></li><li><span class="ctxt">中期验证（2–5 年）——全封闭 VR 沉浸模式与外部 AR 状态屏（EyeSight 类）集成；非侵入式 BCI（EEG/fNIRS）个体建模与低带宽意图增强（P300/SSVEP/运动想象）在受控环境达到可用吞吐与误触发率指标；3DGS+NeRF/网格混合表示与 Proxy-GS 遮挡剔除、InstantSplat 稀疏视角快速建图在遮挡丰富城市场景跑通并达到目标 FPS；定向气传导私密与漏音抑制、水声/有线水下通信、多模态融合仲裁与二次确认在典型任务剖面验证</span></li><li><span class="ctxt">远期研究（5 年以上）——生成式补全的安全边界与幻觉率治理、脑电+眼动多模态神经闭环的高带宽控制、跨介质显示/声学单硬件共用、Tesla Reality View 类端到端实时实景合成在机甲平台的工程化落地；以预研、TRL 评估与使能条件梳理为主，不进入本代机甲工程路线</span></li></ol>
+<div class="tbd-note"><span>本节尚有 <b>69</b> 条待确认 / 待补充项，登记于 <b>HMI</b> 组（HMI）。</span><a href="register.html?g=HMI" data-nav>打开登记控制台 →</a></div>
+
+      <div class="chapter-foot">
+        <a href="chapter-03.html" data-nav><span>← 上一章</span>第 3 章</a>
+        <a href="chapter-05.html" data-nav><span>下一章 →</span>第 5 章</a>
+      </div>
+    </article>
+
+    <aside class="context-col" aria-label="本章情境">
+      <div class="ctx-block">
+        <span class="annot">本页 / ON THIS PAGE</span>
+        <nav class="ctx-toc" aria-label="本页小节">
+<a href="#s4-1"><span>4.1 总体定位与推荐路线</span><span>0</span></a><a href="#s4-2"><span>4.2 用户原始想法</span><span>0</span></a><a href="#s4-3"><span>4.3 头盔系统集成架构</span><span>0</span></a><a href="#s4-4"><span>4.4 显示与空间感知技术清单</span><span>0</span></a><a href="#s4-5"><span>4.5 实时三维合成与实景重建路线</span><span>0</span></a><a href="#s4-6"><span>4.6 声学输出与通信方案</span><span>0</span></a><a href="#s4-7"><span>4.7 多模态输入控制方案</span><span>0</span></a><a href="#s4-8"><span>4.8 不同环境适配</span><span>0</span></a><a href="#s4-9"><span>4.9 关键风险与约束</span><span>0</span></a><a href="#s4-10"><span>4.10 验证优先级</span><span>0</span></a>
+        </nav>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联决策 / DECISIONS</span>
+        <div class="ctx-links">
+<p class="annot">本章暂无关联决策</p>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联风险 / RISKS</span>
+        <div class="ctx-links">
+<a href="decisions.html#risk-r-06" data-nav><b>R-06</b><span>① 视频透视延迟与畸变（目标 &lt;12ms，否则引发晕…</span></a><a href="decisions.html#risk-r-07" data-nav><b>R-07</b><span>② 生成式画面幻觉——安全关键目标若仅依赖 3DGS…</span></a><a href="decisions.html#risk-r-08" data-nav><b>R-08</b><span>③ 显示功耗与头盔热负荷——双高分辨率屏 + 协处理…</span></a><a href="decisions.html#risk-r-09" data-nav><b>R-09</b><span>④ 骨传导音质与隐私——低频弱、漏音与震感在密闭或高…</span></a><a href="decisions.html#risk-r-10" data-nav><b>R-10</b><span>⑤ 非侵入式 BCI 带宽低、易受肌电/眼电伪影与湿…</span></a><a href="decisions.html#risk-r-11" data-nav><b>R-11</b><span>⑥ 眼动/面部读取受光照、遮挡与佩戴位移影响，需在线…</span></a><a href="decisions.html#risk-r-12" data-nav><b>R-12</b><span>⑦ 多模态融合仲裁在通道冲突或置信度不足时若处置不当…</span></a><a href="decisions.html#risk-r-13" data-nav><b>R-13</b><span>⑧ 水下蓝牙衰减与密封老化、宇宙真空冷焊与材料出气对…</span></a><a href="decisions.html#risk-r-14" data-nav><b>R-14</b><span>⑨ 数据与语音链路加密与密钥管理在断网/拒止环境下仍…</span></a><a href="decisions.html#risk-r-15" data-nav><b>R-15</b><span>⑩ 法规与隐私——面部/眼动/脑电数据采集涉及生物识…</span></a>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">登记组 / REGISTER · 共 69 条</span>
+        <div class="ctx-links">
+<a href="register.html?g=HMI" data-nav><b>HMI</b><span>69 条 · 待确认 / 待补充</span></a>
+        </div>
+      </div>
+
+      <div class="ctx-block review-only">
+        <span class="annot">评审视图 / REVIEW</span>
+        <div class="ctx-stat"><span>本章 P0</span><b>6 条</b></div>
+        <div class="ctx-stat"><span>责任人</span><b>待指派</b></div>
+        <div class="ctx-stat"><span>开口决策</span><b>无</b></div>
+        <p class="annot" style="margin-top:8px;line-height:1.9">评审模式只增加台账信息，不改变排版与阅读宽度。</p>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">操作 / ACTIONS</span>
+        <div class="ctx-actions">
+          <button class="btn" type="button" data-copy="section">复制本节链接 <span>↗</span></button>
+          <button class="btn is-ghost" type="button" onclick="window.print()">打印本章</button>
+          <button class="btn is-ghost" type="button" data-review aria-pressed="false">切换评审模式</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-mark">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+    <div><b>业火红莲 · 决胜未来</b>内部评审稿 / 未发布 / 2026-12</div>
+  </div>
+  <nav class="foot-nav" aria-label="页脚导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-04.html" data-nav aria-current="page">第 4 章</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+  <p class="foot-note">本章内容取自 src/content/chapters/ch4.yaml<br>图版 / 整机 / 图表按需加载 · 0 外部请求</p>
+</footer>
+
+<nav class="tabbar" aria-label="移动端导航">
+  <a href="index.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10" stroke="currentColor" fill="none"/></svg>首页</a>
+  <a href="chapter-04.html" data-nav aria-current="page"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h8v10H3z M3 6h8" stroke="currentColor" fill="none"/></svg>章页</a>
+  <a href="register.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h10M2 11h6" stroke="currentColor" fill="none"/></svg>登记</a>
+  <a href="decisions.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2v10M11 2v10M3 7h8" stroke="currentColor" fill="none"/></svg>决策</a>
+</nav>
+
+<dialog class="sheet" id="toc-sheet" aria-label="本章目录">
+  <div class="sheet-head"><span class="annot">目录 / CONTENTS</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body">
+    <nav class="toc-mini" aria-label="章内导航（移动）">
+<a href="#s4-1"><small>4.1</small><span>总体定位与推荐路线</span></a>
+<a href="#s4-2"><small>4.2</small><span>用户原始想法</span></a>
+<a href="#s4-3"><small>4.3</small><span>头盔系统集成架构</span></a>
+<a href="#s4-4"><small>4.4</small><span>显示与空间感知技术清单</span></a>
+<a href="#s4-5"><small>4.5</small><span>实时三维合成与实景重建路线</span></a>
+<a href="#s4-6"><small>4.6</small><span>声学输出与通信方案</span></a>
+<a href="#s4-7"><small>4.7</small><span>多模态输入控制方案</span></a>
+<a href="#s4-8"><small>4.8</small><span>不同环境适配</span></a>
+<a href="#s4-9"><small>4.9</small><span>关键风险与约束</span></a>
+<a href="#s4-10"><small>4.10</small><span>验证优先级</span></a>
+    </nav>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="ctx-sheet" aria-label="本章情境">
+  <div class="sheet-head"><span class="annot">情境 / CONTEXT</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body" id="ctx-sheet-body"></div>
+</dialog>
+
+<div class="curtain" id="wipe" aria-hidden="true">
+  <div class="curtain-mark" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><use href="#mark"/></svg>
+    <span>业火红莲 / LOADING</span>
+  </div>
+</div>
+<script src="assets/b/chapter.js"></script>
+</body>
+</html>

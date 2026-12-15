@@ -1,0 +1,102 @@
+/* 图位 / 整机 / 图表：与 viewer.js 一起按需加载。 */
+/* ---------- 图位 ---------- */
+.slot {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,.028), rgba(255,255,255,.008));
+  margin: 26px 0;
+  position: relative;
+}
+.slot-head, .slot-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.slot-head { border-bottom: 1px solid var(--line-soft); }
+.slot-foot { border-top: 1px solid var(--line-soft); text-transform: none; letter-spacing: .06em; font-size: 10px; line-height: 1.7; }
+.slot-foot a { color: var(--ink-2); border-bottom: 1px solid rgba(255,59,48,.5); }
+.slot-foot a:hover { color: var(--ink); }
+.slot-body {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 47px, rgba(255,255,255,.04) 47px 48px),
+    repeating-linear-gradient(0deg, transparent 0 47px, rgba(255,255,255,.04) 47px 48px);
+}
+.slot-body::before, .slot-body::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(201,206,212,.4);
+}
+.slot-body::before { left: 10px; top: 10px; border-right: 0; border-bottom: 0; }
+.slot-body::after { right: 10px; bottom: 10px; border-left: 0; border-top: 0; }
+.slot-body img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .5s var(--ease); background: #0b0d12; }
+.slot.is-loaded .slot-body img { opacity: 1; }
+.slot-skel { text-align: center; color: var(--faint); font-family: var(--mono); font-size: 10px; letter-spacing: .14em; line-height: 2; }
+.slot-skel b { display: block; color: var(--steel); font-weight: 400; font-size: 11px; }
+.slot-skel small { display: block; font-size: 9px; letter-spacing: .06em; color: var(--faint); }
+.slot-figure .slot-body { aspect-ratio: 16 / 10; }
+.slot-3d { max-width: 1040px; }
+.slot-3d .slot-body.is-model {
+  aspect-ratio: auto;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  background: var(--bg-2);
+}
+.slot-body.is-model::before, .slot-body.is-model::after { display: none; }
+.slot-actions { display: flex; gap: 8px; }
+.slot-actions a, .slot-actions button {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .1em;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 5px 9px;
+  cursor: pointer;
+}
+.slot-actions a:hover, .slot-actions a:focus-visible,
+.slot-actions button:hover, .slot-actions button:focus-visible { border-color: var(--red-hot); color: var(--ink); }
+.slot-hint { display: none; }
+@media (max-width: 700px) {
+  .slot-foot { flex-direction: column; align-items: flex-start; }
+  .slot-head { font-size: 8px; gap: 6px; flex-wrap: wrap; }
+  .slot-head span:nth-child(2) { display: none; }
+  .slot-figure .slot-body { position: relative; }
+  .slot-hint {
+    display: inline;
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: .12em;
+    color: var(--red-hot);
+  }
+}
+
+
+/* 图版在小屏保持整幅可读：容器内部横向滚动，而不是压缩 1600 画布 */
+@media (max-width: 620px) {
+  .slot-figure .slot-body { aspect-ratio: auto; min-height: 230px; overflow-x: auto; display: block; }
+  .slot-figure .slot-body img { position: relative; inset: auto; width: 900px; max-width: none; height: auto; opacity: 0; }
+  .slot-figure.is-loaded .slot-body img { opacity: 1; }
+  .slot-figure .slot-skel { position: absolute; inset: 0; display: grid; place-content: center; }
+  .slot-figure.is-loaded .slot-skel { display: none; }
+}
+
+/* ---------- 图表位 ---------- */
+.chart-slot { margin: 26px 0; }
+.chart-slot .yh-chart { background: rgba(10, 12, 16, .72); }
+.chart-slot .yh-chart__body { min-height: 180px; }
+.chart-slot .chart-loading { color: var(--faint); font-family: var(--mono); font-size: 10px; letter-spacing: .12em; padding: 18px; }
+.chart-slot .chart-fail { color: var(--dim); font-size: 11.5px; padding: 16px 18px; }

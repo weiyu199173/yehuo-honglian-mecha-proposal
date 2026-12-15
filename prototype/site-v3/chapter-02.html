@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 2 章 需求体系 · 业火红莲方案册</title>
+<meta name="description" content="第 2 章 需求体系：需求拆解 · 待确认；静态章页，含目录、图版、图表与登记入口。">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/b/chapter.css">
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduce-motion');
+  }
+</script>
+</head>
+<body data-page="chapter" data-chapter="2">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40">
+    <g fill="none" stroke="currentColor" stroke-width="1.1">
+      <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+      <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+      <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+      <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+      <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+    </g>
+    <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="stage" aria-hidden="true">
+  <div class="stage-poster">
+    <div class="poster-grid"></div>
+    <svg viewBox="0 0 600 600" role="img" aria-label="业火红莲线稿">
+      <g fill="none" stroke="#ff3b30" stroke-width="0.7" opacity=".6">
+        <circle cx="300" cy="300" r="254" stroke-dasharray="1 9"/>
+        <circle cx="300" cy="300" r="212" stroke-dasharray="42 12 2 12"/>
+      </g>
+      <g fill="none" stroke="#d9dde3" stroke-width="0.65" opacity=".45">
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(45 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(90 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(135 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(180 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(225 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(270 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(315 300 300)"/>
+      </g>
+      <circle cx="300" cy="300" r="2.4" fill="#ff3b30" opacity=".8"/>
+    </svg>
+  </div>
+</div>
+
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="read-bar" id="read-bar" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html" data-nav aria-label="业火红莲 · 返回首页">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="brand-txt"><b>业火红莲</b><em>YEHOU HONGLIAN · V3</em></span>
+  </a>
+
+  <nav class="topnav" aria-label="主导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-02.html" data-nav aria-current="page">章页</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="cmd-btn" type="button" data-cmd aria-label="打开快速索引，快捷键 Ctrl 或 Command 加 K">索引 <span class="kbd">⌘K</span></button>
+    <div class="progress-ring" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ring">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><circle id="ring-fill" cx="19" cy="19" r="17.5"/></svg>
+      <span id="ring-pct">0%</span>
+    </div>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-haspopup="dialog" aria-label="打开目录">≡</button>
+  </div>
+</header>
+
+<div class="chapter-body">
+  <div class="shell">
+    <div class="chapter-top">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="index.html" data-nav>首页</a><span>/</span>
+        <a href="volume-01.html" data-nav>卷一 立题与需求</a><span>/</span>
+        <span aria-current="page">第 2 章</span>
+      </nav>
+
+      <div class="chapter-head">
+        <div>
+          <p class="kicker">需求基线 / REQUIREMENTS</p>
+          <h1 id="ch-title">需求体系</h1>
+          <p class="ch-meta">
+            <span>02</span><span>19 节 · 0 小节</span><span>≈14 min</span>
+            <span>RD18 15 项登记</span><span>风险 0 条</span><span>路线 C</span>
+          </p>
+        </div>
+        <span class="ch-num" aria-hidden="true">02</span>
+      </div>
+
+      <div class="chapter-tools" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">
+        <button class="btn is-ghost" type="button" data-toc-sheet id="toc-btn">目录</button>
+        <button class="btn is-ghost" type="button" data-ctx-sheet id="ctx-btn">情境</button>
+        <button class="btn" type="button" data-review aria-pressed="false">评审模式</button>
+        <button class="btn is-ghost" type="button" data-copy="page">复制本章链接 <span>⌘</span></button>
+        <span class="annot" style="margin-left:auto;align-self:center">目录可 Ctrl / ⌘ + B 收起</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <aside class="toc-col" aria-label="本章目录">
+      <div class="annot">
+        <span>目录 / CONTENTS</span>
+        <button type="button" data-toc-toggle aria-pressed="false" aria-controls="toc">收起</button>
+      </div>
+      <p class="toc-vol">卷一 立题与需求 · 第 02 章</p>
+      <nav class="toc-list" id="toc" aria-label="章内导航">
+<a href="#s2-1"><span class="n">2.1</span><span>需求域总览</span></a>
+<a href="#s2-2"><span class="n">2.2</span><span>RD-01 人工智能辅助系统</span></a>
+<a href="#s2-3"><span class="n">2.3</span><span>RD-02 能源系统</span></a>
+<a href="#s2-4"><span class="n">2.4</span><span>RD-03 信息输入系统</span></a>
+<a href="#s2-5"><span class="n">2.5</span><span>RD-04 人体意图识别与人机交互</span></a>
+<a href="#s2-6"><span class="n">2.6</span><span>RD-05 运动与姿态控制</span></a>
+<a href="#s2-7"><span class="n">2.7</span><span>RD-06 结构与穿戴适配</span></a>
+<a href="#s2-8"><span class="n">2.8</span><span>RD-07 环境适应与生命保障</span></a>
+<a href="#s2-9"><span class="n">2.9</span><span>RD-08 通信与数据安全</span></a>
+<a href="#s2-10"><span class="n">2.10</span><span>RD-09 执行器与动力输出</span></a>
+<a href="#s2-11"><span class="n">2.11</span><span>RD-10 热管理与散热</span></a>
+<a href="#s2-12"><span class="n">2.12</span><span>RD-11 安全冗余与故障保护</span></a>
+<a href="#s2-13"><span class="n">2.13</span><span>RD-12 维护升级与模块化扩展</span></a>
+<a href="#s2-14"><span class="n">2.14</span><span>RD-13 任务载荷与外部接口</span></a>
+<a href="#s2-15"><span class="n">2.15</span><span>RD-14 电磁兼容与抗干扰</span></a>
+<a href="#s2-16"><span class="n">2.16</span><span>RD-15 人机工效与舒适性</span></a>
+<a href="#s2-17"><span class="n">2.17</span><span>RD-16 可靠性、可测试性、可维修性</span></a>
+<a href="#s2-18"><span class="n">2.18</span><span>RD-17 内嵌机器人载体</span></a>
+<a href="#s2-19"><span class="n">2.19</span><span>RD-18 整机总体指标与预算分配</span></a>
+      </nav>
+      <div class="side-progress">
+        <div class="row"><span>本章进度</span><span id="side-val">0%</span></div>
+        <div class="track"><i id="side-fill"></i></div>
+        <p class="annot" style="margin-top:12px;line-height:1.9">滚动高亮当前小节<br>地址栏同步 #s2-1</p>
+      </div>
+    </aside>
+
+    <article class="article" id="article" aria-labelledby="ch-title">
+      <p class="annot" style="margin-bottom:14px">原稿保留 · 待确认内容以登记项标注 · 图版与图表为结构示意</p>
+<div class="callout note"><span class="co-label">说明 / NOTE</span><strong>说明</strong>：以下需求由碎片化原始需求整理而来，并补充了机甲/人形机器人常见的核心需求项。本章的待确认 / 待补充内容已统一登记于第 9 章登记表。</div>
+<h2 id="s2-1"><span class="sec-num">2.1</span>需求域总览</h2>
+<p>本章将原稿 2.1–2.16 的碎片化需求整理为 16 个需求域。“核心诉求”为据原稿条目归纳的一句话摘要，正文以各需求域条目为准；各需求域的待确认/待补充内容已统一登记于第 9 章（编号 TBD-RDxx-nn）。</p>
+<div class="rd-grid" role="list"><a href="#s2-2"><b>RD-01</b><span>人工智能辅助系统</span></a><a href="#s2-3"><b>RD-02</b><span>能源系统</span></a><a href="#s2-4"><b>RD-03</b><span>信息输入系统</span></a><a href="#s2-5"><b>RD-04</b><span>人体意图识别与人机交互</span></a><a href="#s2-6"><b>RD-05</b><span>运动与姿态控制</span></a><a href="#s2-7"><b>RD-06</b><span>结构与穿戴适配</span></a><a href="#s2-8"><b>RD-07</b><span>环境适应与生命保障</span></a><a href="#s2-9"><b>RD-08</b><span>通信与数据安全</span></a><a href="#s2-10"><b>RD-09</b><span>执行器与动力输出</span></a><a href="#s2-11"><b>RD-10</b><span>热管理与散热</span></a><a href="#s2-12"><b>RD-11</b><span>安全冗余与故障保护</span></a><a href="#s2-13"><b>RD-12</b><span>维护升级与模块化扩展</span></a><a href="#s2-14"><b>RD-13</b><span>任务载荷与外部接口</span></a><a href="#s2-15"><b>RD-14</b><span>电磁兼容与抗干扰</span></a><a href="#s2-16"><b>RD-15</b><span>人机工效与舒适性</span></a><a href="#s2-17"><b>RD-16</b><span>可靠性、可测试性、可维修性</span></a><a href="#s2-18"><b>RD-17</b><span>内嵌机器人载体</span></a><a href="#s2-19"><b>RD-18</b><span>整机总体指标与预算分配</span></a></div><p class="annot" style="margin-top:8px">16 个需求域；每域末尾给出登记组入口，正文不隐藏待确认项。</p>
+<h2 id="s2-2"><span class="sec-num">2.2</span>RD-01 人工智能辅助系统</h2>
+<p><strong>系统形态</strong>：类似"钢铁侠贾维斯"的 AI 辅助系统，可升级、可迭代。</p>
+<p><strong>部署模式</strong>：本地部署 + 云端协同；优先本地大模型 + 本地 Agent，因为多数工作环境网络稳定性与联通性无法保障。</p>
+<p><strong>本地能力约束</strong>：本地受限于参数规模、算力、能源，无法总是发挥最优状态。</p>
+<p><strong>无线通信模块</strong>：必须具备无线通信模块，可与大型中心、云端服务器、近端服务器（如车载、室内、轮船、飞船等机站）进行数据互通。</p>
+<div class="tbd-note"><span>本节尚有 <b>9</b> 条待确认 / 待补充项，登记于 <b>RD01</b> 组（RD01）。</span><a href="register.html?g=RD01" data-nav>打开登记控制台 →</a></div>
+<figure class="slot slot-figure" data-slot="figure" data-src="assets/plates/08-mass.svg" data-alt="质量分配与敏感性：127.0 kg 分项堆叠、壳体 / 载体 / 余量，以及 140 kg 上限下的载体敏感性。" data-label="设计图版 · 质量分配与敏感性"><div class="slot-head"><span>PLATE 08 / 质量分配与敏感性</span><span>1600 × 1000 · SVG</span><span data-slot-state>按需加载</span><span class="slot-hint">← 横向滑动 →</span></div><div class="slot-body"><div class="slot-skel"><b>DESIGN PLATE / 08</b>进入视口后载入本地 SVG 图版<small>127.0 kg 分项堆叠、壳体 / 载体 / 余量，以及 140 kg 上限下的载体敏感性。</small></div></div><div class="slot-foot"><span>127.0 kg 分项堆叠、壳体 / 载体 / 余量，以及 140 kg 上限下的载体敏感性。</span><span class="slot-actions"><a href="assets/plates/08-mass.svg" target="_blank" rel="noopener">查看原图 ↗</a></span></div></figure>
+<div class="slot slot-3d" data-slot="model" data-view="iso" data-explode="0.55" data-compact="1" data-label="整机 2.5D 演示"><div class="slot-head"><span>MODEL / 整机 · 2.5D</span><span>CSS 3D · 0 WEBGL</span><span data-slot-state>按需加载</span></div><div class="slot-body"><div class="slot-skel"><b>2.5D ASSEMBLY / 整机</b>进入视口后载入 8 图层 + 10 热点<small>改编自 prototype/model-3d · 不使用 WebGL</small></div></div><div class="slot-foot"><span>图层 08 · 热点 10 · 可拖动 / 方向键旋转 · F 降级平铺；首屏不加载。</span><span class="slot-actions"><a href="assets/plates/02-exploded.svg" target="_blank" rel="noopener">对照爆炸图版 ↗</a></span></div></div>
+<h2 id="s2-3"><span class="sec-num">2.3</span>RD-02 能源系统</h2>
+<p>包含储能、自主产能、无线输能构建模块。</p>
+<p>尽量节约载荷，使其轻便。</p>
+<div class="tbd-note"><span>本节尚有 <b>7</b> 条待确认 / 待补充项，登记于 <b>RD02</b> 组（RD02）。</span><a href="register.html?g=RD02" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-4"><span class="sec-num">2.4</span>RD-03 信息输入系统</h2>
+<p>光学信息采集（可见光/红外/多光谱/深度相机）。</p>
+<p>毫米波采集（毫米波雷达）。</p>
+<p>压力等数据采集系统（力/压力/触觉/足底分布）。</p>
+<p>AI 可自动调用开启或关闭，也可人工开启关闭。</p>
+<div class="tbd-note"><span>本节尚有 <b>12</b> 条待确认 / 待补充项，登记于 <b>RD03</b> 组（RD03）。</span><a href="register.html?g=RD03" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-5"><span class="sec-num">2.5</span>RD-04 人体意图识别与人机交互</h2>
+<p><strong>意图识别通道</strong>：肌电（EMG）、脑电（EEG）、关节力矩/压力、语音、眼动、姿态趋势。</p>
+<p><strong>交互方式</strong>：语音、触控、手势、生理信号映射、遥操接管。</p>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span>C 路线修订（v1.4，待评审）：本域原条目按“人直接穿戴”撰写；C 路线下人在决策层、不在执行末端，原条目保留为 A 路线长期可选与研究通道，新增 C 路线条目如下。</div>
+<ul class="list"><li>操作者意图输入：语音、手势、遥操与监控确认，作为任务级指令的主通道。</li><li>机器人自主意图推断：任务层根据环境与状态自主分解动作，操作者在关键节点确认。</li><li>误触发抑制与权限：指令确认机制、误触发抑制、权限分级与授权流程。</li><li>交互时延与认知负荷：任务级指令时延上限、操作者认知负荷指标与单班时长。</li><li>人体生理信号通道（EMG / EEG / 眼动 / 关节力矩）：降级为研究通道与冗余通道，不作主控通道。</li></ul>
+<p>关联：附录 G.2、7.3 三层解耦架构、7.6 安全与控制。</p>
+<div class="tbd-note"><span>本节尚有 <b>6</b> 条待确认 / 待补充项，登记于 <b>RD04</b> 组（RD04）。</span><a href="register.html?g=RD04" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-6"><span class="sec-num">2.6</span>RD-05 运动与姿态控制</h2>
+<p>步态与全身平衡控制（平地、斜坡、台阶、软地面、扰动恢复）。</p>
+<p>姿态稳定与抗干扰（风载、冲击、单腿支撑、跌倒预判与保护性落地）。</p>
+<div class="tbd-note"><span>本节尚有 <b>3</b> 条待确认 / 待补充项，登记于 <b>RD05</b> 组（RD05）。</span><a href="register.html?g=RD05" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-7"><span class="sec-num">2.7</span>RD-06 结构与穿戴适配</h2>
+<p>人体工学骨架与接触界面（腰带、大腿绑带、足部接口、承力点如髂骨）。</p>
+<p>穿戴快速固定与紧急脱离装置。</p>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span>C 路线修订（v1.4，待评审）：本域原条目按“人直接穿戴”撰写；C 路线下人在决策层、不在执行末端，原条目保留为 A 路线长期可选与研究通道，新增 C 路线条目如下。</div>
+<ul class="list"><li>载体—壳体承力框架：载荷传递路径、刚度指标与安全系数。</li><li>接口法兰与快拆：机械 / 电气 / 数据 / 热工四类接口、锁紧可靠性与重复定位精度。</li><li>壳体与载体的匹配：尺寸包络、重心、振动与冲击传递。</li><li>拆装与维护路径：壳体模块的拆装顺序、工具与耗时。</li></ul>
+<p>关联：附录 G.2、7.4 标准化内骨架载体、TBD-ARCH-06 / ARCH-07。</p>
+<div class="tbd-note"><span>本节尚有 <b>5</b> 条待确认 / 待补充项，登记于 <b>RD06</b> 组（RD06）。</span><a href="register.html?g=RD06" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-8"><span class="sec-num">2.8</span>RD-07 环境适应与生命保障</h2>
+<p><strong>全封闭环境隔离</strong>：防水、防尘、防化、耐温（高/低温）、低气压与真空适应（宇宙/高海拔）。</p>
+<p><strong>生命保障</strong>：供氧/二氧化碳清除、温湿度调节、体液与代谢管理、辐射监测与防护。</p>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span>C 路线修订（v1.4，待评审）：本域原条目按“人直接穿戴”撰写；C 路线下人在决策层、不在执行末端，原条目保留为 A 路线长期可选与研究通道，新增 C 路线条目如下。</div>
+<ul class="list"><li>设备防护：IP 防护等级、耐温、耐蚀、盐雾、EMC 与抗辐射，按任务环境分级。</li><li>舱内设备环境：温度 / 湿度 / 凝露 / 振动限值与监测。</li><li>可插拔载人舱接口：仅保留机械 / 电气 / 生命保障接口定义，不做人体承载设计。</li><li>生命保障（供氧 / CO₂ 清除 / 代谢管理）：降级为 A 路线长期可选模块。</li></ul>
+<p>关联：附录 G.2、7.7 空间利用与封闭性优化、TBD-ARCH-12 / ARCH-13。</p>
+<div class="tbd-note"><span>本节尚有 <b>3</b> 条待确认 / 待补充项，登记于 <b>RD07</b> 组（RD07）。</span><a href="register.html?g=RD07" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-9"><span class="sec-num">2.9</span>RD-08 通信与数据安全</h2>
+<p>机内通信总线（实时以太网/CAN FD/TSN）与机外通信（5G/卫星/专网/近场）。</p>
+<p><strong>数据安全</strong>：链路加密（TLS/国密）、身份认证与访问控制、数据完整性校验、拒止环境下的抗干扰与防窃听。</p>
+<div class="tbd-note"><span>本节尚有 <b>6</b> 条待确认 / 待补充项，登记于 <b>RD08</b> 组（RD08）。</span><a href="register.html?g=RD08" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-10"><span class="sec-num">2.10</span>RD-09 执行器与动力输出</h2>
+<p><strong>执行器形式</strong>：电机（含减速器/行星/谐波）、液压、气动、无源弹性元件。</p>
+<p><strong>动力输出接口</strong>：对外做功（抓取、举升、作业工具驱动）与能量回收通道。</p>
+<div class="tbd-note"><span>本节尚有 <b>6</b> 条待确认 / 待补充项，登记于 <b>RD09</b> 组（RD09）。</span><a href="register.html?g=RD09" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-11"><span class="sec-num">2.11</span>RD-10 热管理与散热</h2>
+<p><strong>热源识别</strong>：执行器、电控/功率器件、电池、计算单元、生命保障系统。</p>
+<p><strong>散热路径</strong>：被动散热（翅片/热管/相变材料）、主动散热（风扇/液冷/回路换热）、相变储能。</p>
+<div class="tbd-note"><span>本节尚有 <b>4</b> 条待确认 / 待补充项，登记于 <b>RD10</b> 组（RD10）。</span><a href="register.html?g=RD10" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-12"><span class="sec-num">2.12</span>RD-11 安全冗余与故障保护</h2>
+<p><strong>冗余设计</strong>：双路供电、双通信链路、关键传感器备份、执行器安全抱闸/零力脱开。</p>
+<p><strong>故障保护</strong>：急停、过流/过温/过力矩保护、失电自锁、跌倒/碰撞检测与被动安全姿态。</p>
+<div class="tbd-note"><span>本节尚有 <b>3</b> 条待确认 / 待补充项，登记于 <b>RD11</b> 组（RD11）。</span><a href="register.html?g=RD11" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-13"><span class="sec-num">2.13</span>RD-12 维护升级与模块化扩展</h2>
+<p><strong>模块化设计</strong>：动力、能源、感知、计算、生命保障、任务载荷独立可拆换。</p>
+<p><strong>可升级可迭代</strong>：软件 OTA、模型热更新、硬件模组换代路径。</p>
+<div class="tbd-note"><span>本节尚有 <b>5</b> 条待确认 / 待补充项，登记于 <b>RD12</b> 组（RD12）。</span><a href="register.html?g=RD12" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-14"><span class="sec-num">2.14</span>RD-13 任务载荷与外部接口</h2>
+<p><strong>外部作业接口</strong>：工具快换、负载挂点、供电/通信输出、数据总线。</p>
+<p><strong>任务载荷</strong>：感知载荷（机械臂、采样、探测）、作业载荷（焊接/切割/抓取/破拆）、运输载荷。</p>
+<div class="tbd-note"><span>本节尚有 <b>3</b> 条待确认 / 待补充项，登记于 <b>RD13</b> 组（RD13）。</span><a href="register.html?g=RD13" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-15"><span class="sec-num">2.15</span>RD-14 电磁兼容与抗干扰</h2>
+<p><strong>EMC 设计</strong>：辐射与传导发射控制、敏感度抑制、屏蔽与接地、滤波与隔离。</p>
+<p><strong>抗干扰</strong>：强电磁环境（高压线、雷达、车载点火、工业变频）、共址多系统耦合抑制。</p>
+<div class="tbd-note"><span>本节尚有 <b>3</b> 条待确认 / 待补充项，登记于 <b>RD14</b> 组（RD14）。</span><a href="register.html?g=RD14" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-16"><span class="sec-num">2.16</span>RD-15 人机工效与舒适性</h2>
+<p><strong>工效指标</strong>：穿戴贴合度、重心匹配、操作可达域、视野遮挡、噪声与振动暴露。</p>
+<p><strong>舒适性</strong>：长时间穿戴的压强分布、热湿舒适、疲劳累积、心理接受度。</p>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span>C 路线修订（v1.4，待评审）：本域原条目按“人直接穿戴”撰写；C 路线下人在决策层、不在执行末端，原条目保留为 A 路线长期可选与研究通道，新增 C 路线条目如下。</div>
+<ul class="list"><li>操作者工效：监控界面与头显、视野与信息密度、告警分级。</li><li>值班与交接：单班时长、轮换策略、交接班与授权流程。</li><li>远程操作人因：延迟感知、态势感知、误操作防护。</li><li>穿戴工效与舒适性（原条目）：降级为 A 路线长期可选。</li></ul>
+<p>关联：附录 G.2、4.6 多模态输入控制。</p>
+<div class="tbd-note"><span>本节尚有 <b>3</b> 条待确认 / 待补充项，登记于 <b>RD15</b> 组（RD15）。</span><a href="register.html?g=RD15" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-17"><span class="sec-num">2.17</span>RD-16 可靠性、可测试性、可维修性</h2>
+<p><strong>可靠性</strong>：寿命目标（MTBF）、环境应力筛选、加速老化与耐久验证（振动/冲击/盐雾/高低温循环）。</p>
+<p><strong>可测试性</strong>：BIT（机内自测试）、在线监测点、诊断覆盖率、标定与校准接口。</p>
+<p><strong>可维修性</strong>：拆装路径简化、标准件选用、故障定位时间、现场更换流程。</p>
+<div class="tbd-note"><span>本节尚有 <b>4</b> 条待确认 / 待补充项，登记于 <b>RD16</b> 组（RD16）。</span><a href="register.html?g=RD16" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-18"><span class="sec-num">2.18</span>RD-17 内嵌机器人载体</h2>
+<div class="callout note"><span class="co-label">说明 / NOTE</span>本需求域为 v1.4 新增（附录 G 缺口 G-01）。C 路线下，内嵌机器人载体是执行末端，也是机甲壳体的设计基准；以下条目为建议稿，待评审确认。</div>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span>C 路线确认（v1.7，第 1 轮）：载体形态为<strong>人形</strong>；角色为“先做内骨架、预留能源与接口后补独立运行”；来源为外购本体 + 自研关键部件；首要任务为<strong>精细操作</strong>。影响：精细操作对自由度、力控精度与算力要求高，将直接抬高 RD-18 的质量、功率与算力预算；人形平台可采购范围窄于轮腿，需调研接口开放度与性能余量（第 2 轮 W-09）。</div>
+<p><strong>定位</strong>：载体是机甲的“内骨架”，承担运动、操作与安全闭环；壳体围绕载体标准化，不围绕人体尺寸做极致封闭。</p>
+<ul class="list"><li>形态与尺寸：载体形态（人形 / 轮腿 / 履腿）、尺寸包络、自重与重心，需与壳体承力框架和舱位匹配。</li><li>自由度与构型：关节自由度配置、主动 / 被动关节划分、末端执行器与工具接口。</li><li>负载与作业能力：额定 / 峰值负载、作业半径、重复定位精度、力控精度。</li><li>运动能力：行走 / 奔跑速度、越障、爬坡、涉水深度、跌倒恢复与保护性落地。</li><li>本体感知：本体感知（关节角 / 力矩 / IMU）与外部感知接口的划分与数据定义。</li><li>能源与接口：载体自带能源形式、与壳体的能源 / 数据 / 热管理接口、脱离壳体时的运行边界。</li><li>本体安全：失电自锁、抱闸、零力脱开、急停与安全姿态。</li><li>控制与软件：任务级指令到本体执行的接口、本地自治与断链降级。</li><li>独立运行能力：脱离壳体后能否独立完成基本任务（影响维修、应急与复用）。</li><li>耦合边界：承力路径、刚度匹配、振动与冲击传递、电磁兼容。</li></ul>
+<p>关联：7.3 三层解耦架构、7.4 标准化内骨架载体、RD-09 执行器与动力输出、RD-11 安全冗余、附录 G.6 预留要求。</p>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span>v1.9 确认（D-13…D-16，第 2 轮）：只定操作精度、不设载体负载指标；能源为双路可切换；精细操作由载体双臂 + 工具快换承担、壳体任务载荷做增强；本体安全四项全要。后果：搬运 / 救援类场景暂无指标支撑，若需要应由壳体任务载荷承担并单独定指标；力控与重复定位精度须实测（厂商不公开）。</div>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span>v2.1 确认（D-21 / D-22，第 3 轮）：耦合方式为<strong>分钟级快拆</strong>；开发节奏为台式验证 → 小比例样机 → 全尺寸。</div>
+<ul class="list"><li>分钟级快拆对锁紧可靠性与重复定位精度要求陡增，与操作精度硬指标（D-11）直接相关；接口研发进入首版关键路径。</li></ul>
+<div class="tbd-note"><span>本节尚有 <b>10</b> 条待确认 / 待补充项，登记于 <b>RD17</b> 组（RD17）。</span><a href="register.html?g=RD17" data-nav>打开登记控制台 →</a></div>
+<h2 id="s2-19"><span class="sec-num">2.19</span>RD-18 整机总体指标与预算分配</h2>
+<div class="callout note"><span class="co-label">说明 / NOTE</span>本需求域为 v1.4 新增（附录 G 缺口 G-02）。没有整机指标与预算分配，各分系统指标无法收敛，模块拆解缺少边界条件。</div>
+<p><strong>定位</strong>：整机指标是“总盘子”，预算分配表是模块拆解的边界；每级分配须留余量，余量消耗到阈值以下时触发架构评审。</p>
+<ul class="list"><li>总体指标基线：整机质量、尺寸包络、质心与转动惯量、站立 / 行走 / 奔跑速度、续航时间、任务半径、作业负载、环境适应等级。</li><li>质量预算：按模块分配并预留 15–25% 未分配质量。</li><li>功率与能源预算：母线容量、峰值 / 持续功率、储能容量，预留 20–30% 与扩展供电接口。</li><li>散热预算：各模块发热量与散热能力分配，预留 20% 以上。</li><li>空间预算：舱位划分、载荷槽位与扩展舱位。</li><li>算力预算：各模块算力与功耗分配，预留 20–30% 与扩展计算槽位。</li><li>成本预算：BOM 目标与分模块成本上限。</li><li>指标分解规则：总体 → 分系统 → 模块，每级留余量并记录依据。</li><li>验证与验收：每项指标的验证方法、试验条件与验收判据。</li><li>变更控制：预算调整与指标变更须触发影响分析与架构评审。</li></ul>
+<p>关联：1.3 第一版样机目标、3.1.10 动力关键指标、附录 G.6 模块化预留要求。</p>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span>v1.8 确认（D-11 / D-12）：最硬三项指标为<strong>操作能力（力控与重复定位精度）、整机质量、续航</strong>；整机质量上限待研究（W-10）。续航与作业半径按模式分级，无线输电由用户提出作为核心方向，可行性判定为“需突破”（见 state/research/WPT-01.md），优先级待架构评审（W-11）。</div>
+<ul class="list"><li>模式 A 固定工位（10–15 m 内，配套无线输电与移动基站）：可长时间作业，受散热、老化与磨损限制（非无限时长）。</li><li>模式 B 近距伴随（无补给）：混合能源、电能为主，续航 ≥2 h，便于后续拓展。</li><li>模式 C 远距机动：无补给续航随作业距离下降，作业半径与续航成反比。</li><li>无线输电（微波 / 激光）：作为增强补能方向，定位与优先级待架构评审；需同步预留质量、散热、算力与安全预算。</li></ul>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span>v2.0 确认（D-17…D-20，第 2 轮）：不设整机作业负载指标（操作能力以精度为准）；速度要求<strong>行走与奔跑都要</strong>；环境等级按场景分级（必须 / 期望）；预算余量接受质量 15–25%、功率 20–30%、算力 20–30%、散热 ≥20%，低于阈值触发架构评审。</div>
+<ul class="list"><li>奔跑属“需突破”：现成平台仅 5–12 km/h 行走，结构强度与功率要求陡增，与质量硬指标（D-11）冲突。</li><li>奔跑可能需要自研下肢或定制平台，与混合来源（D-09）存在张力，实现路径待评审（W-12）。</li><li>搬运类能力不设整机指标，若需要由壳体任务载荷承担并单独定指标。</li></ul>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span>v2.1 确认（D-23 / D-24，第 3 轮）：成本目标待研究（先定是否量产，样机量级参考 30–80 万元/台，估算）；<strong>不设通过性约束</strong>。</div>
+<ul class="list"><li>不设通过性约束：包络按功能与载荷设计，利于任务载荷与散热；但运载、部署与室内作业受限，壳体外形应尽量在首版前冻结。</li></ul>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span>v2.2 测算（W-10，<strong>建议稿 · 待评审</strong>）：九项质量预算见 state/research/Q18-02.md。基准构型（载体 45 kg + 壳体 66 kg + 15–25% 余量）为 121–128 kg，测算区间 87–185 kg；建议<strong>单一硬上限 ≤140 kg（暂定）</strong>，可覆盖 D-21 快拆与 D-12 工位侧受能口叠加后的 125–137 kg。壳体各项均为估算，待验证；上限值待 Q18-02 复问拍板后立为 D-25。</div>
+<div class="table-wrap"><div class="table-head"><span>表 2-1 · 分项</span><span>9 项</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div><table class="data metrics kv"><colgroup><col style="width:26%"><col style="width:16%"><col style="width:12%"><col style="width:46%"></colgroup><thead><tr><th scope="col">分项</th><th scope="col">区间 (kg)</th><th scope="col">基准</th><th scope="col">来源档位</th></tr></thead><tbody><tr><td>载体（内嵌机器人本体）</td><td>35–69</td><td>45</td><td>公开规格（Q17-03，未独立核实）</td></tr><tr><td>承力框架（背板、承力梁、肩背 / 髋部接口、法兰）</td><td>12–20</td><td>16</td><td>估算，待验证</td></tr><tr><td>防护（外覆板、密封、减震、紧固件；D-19 必需档）</td><td>8–16</td><td>12</td><td>估算，待验证</td></tr><tr><td>能源（壳体电池组 + BMS + 高压线束）</td><td>8–16</td><td>12</td><td>估算，待验证</td></tr><tr><td>热管理（冷板、风道、泵、工质）</td><td>4–9</td><td>6</td><td>估算，待验证</td></tr><tr><td>算力（计算模块、存储、交换、传感器前端线束）</td><td>3–8</td><td>5</td><td>估算，待验证</td></tr><tr><td>任务载荷（工具快换头、专用末端、槽位结构）</td><td>4–12</td><td>6</td><td>估算，待验证</td></tr><tr><td>快拆接口（对接法兰、定位销、锁紧、电气 / 数据 / 热盲插）</td><td>6–12</td><td>9</td><td>估算，待验证</td></tr><tr><td>未分配余量（D-20 15–25%）</td><td>6.8–23.3</td><td>9.9–16.5</td><td>规则（D-20），按壳体口径计</td></tr></tbody></table></div>
+<ul class="list"><li>敏感性一 奔跑（D-18）：结构 + 驱动 + 散热 + 能源合计 +15–25 kg，奔跑构型 139–159 kg，超出 140 上限 → <strong>装不下</strong>，转 W-12 处置；与已决 D-18 冲突，只能在“改路线 / 加约束 / 否决”中选，本册不擅改。</li><li>敏感性二 分钟级快拆（D-21）：快拆接口由 9 kg 上调至 12–15 kg 并抬高框架局部刚度，合计 +3–6 kg，叠加后 124–134 kg → <strong>装得下</strong>，但吃掉一半机动，且精度越高定位与锁紧件越重。</li><li>敏感性三 无线输电（D-12）：机载大功率接收 +6–12 kg（叠加后 130–146 kg）→ <strong>装不下</strong>；工位侧接收 +1–3 kg（叠加后 125–137 kg）→ 装得下，为 W-11 定位评审提供质量侧依据。</li><li>工作假设（待评审，可推翻）：H-01 余量按壳体口径记；H-02 载体基准取 45 kg；H-03 无线输电按工位侧接收；H-04 防护按必需档；H-05 首版单工具快装。</li></ul>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span>v2.3 基线收口（D-25）：整机质量单一硬上限 <strong>140 kg</strong>，口径为整机（不含驾驶员与贴身生保）；运动质量按整机 +80 kg 校核（140 kg 时 220 kg）。首版按 <strong>BA-A</strong>（行走 + 操作，壳体不设独立执行器）验收，<strong>首版不跑</strong>；奔跑转 <strong>BA-B 变型</strong>单独立项。D-11 三项硬指标与 D-18"行走与奔跑都要"的数值不变，D-18 的奔跑由 BA-B 承担。</div>
+<div class="table-wrap"><div class="table-head"><span>表 2-2 · 层级</span><span>13 项</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div><table class="data metrics kv"><colgroup><col style="width:8%"><col style="width:32%"><col style="width:10%"><col style="width:12%"><col style="width:38%"></colgroup><thead><tr><th scope="col">层级</th><th scope="col">分项</th><th scope="col">基准 kg</th><th scope="col">区间 kg</th><th scope="col">依据 / 档位</th></tr></thead><tbody><tr><td>L0</td><td>载体（外购人形本体）</td><td>45</td><td>35–69</td><td>Q18-02 第 1 项；Q17-03 公开规格（未独立核实）；H1/A2 只进 BA-B 或触发复核</td></tr><tr><td>L1</td><td>贴身承力层（背板/肩轭/腰环/髋 U 梁/3 承力点）</td><td>12</td><td>9–16</td><td>structure-02 §4.1 第 2 项；估算</td></tr><tr><td>L2</td><td>防护（IP54 必需档）</td><td>10</td><td>8–13</td><td>structure-02 §4.1 第 3 项；IP65 选配 +1.4；估算</td></tr><tr><td>L3</td><td>能源（3 kWh，2×1.5 kWh）</td><td>15</td><td>14–16</td><td>power-02 §5.1；取代旧表 12 kg（1.2 kWh）；估算</td></tr><tr><td>L4</td><td>热管理（冷板/泵/管路/工质/翅片）</td><td>7</td><td>5–9</td><td>structure-02 §4.1 第 5 项；估算</td></tr><tr><td>L5</td><td>算力（计算模块/存储交换/前端线束）</td><td>6</td><td>5–8</td><td>structure-02 §4.1 第 6 项；估算</td></tr><tr><td>L6</td><td>任务载荷（单工具快换 + 槽位）</td><td>6</td><td>4–10</td><td>structure-02 §4.1 第 7 项；双工具 +4 为选配；估算</td></tr><tr><td>L7</td><td>快拆（5 点机械 7 + 双包对接/受能组合板 2）</td><td>9</td><td>6–12</td><td>structure-02 §3.4；power-02 §3.4；估算</td></tr><tr><td>—</td><td>干重（L0–L7）</td><td>110</td><td>—</td><td>45+12+10+15+7+6+6+9</td></tr><tr><td>—</td><td>未分配余量（D-20，壳体口径 20%）</td><td>13</td><td>9.8–16.3</td><td>壳体小计 65 × 20%；全机只计一次</td></tr><tr><td>—</td><td>BA-A 整机（基准）</td><td>123</td><td>—</td><td>110 + 13</td></tr><tr><td>—</td><td>D-21 分钟级溢价</td><td>+3~6</td><td>—</td><td>Q18-02 §2.5；power-02 §8.4</td></tr><tr><td>—</td><td>BA-A 整机（典型 / 验收包络）</td><td>126–129</td><td>125–140</td><td>典型 = 123 + 3~6；包络上沿即 D-25 硬上限</td></tr></tbody></table></div>
+<p class="muted"><strong>构型约束</strong>：BA-A 壳体不设独立执行器，助力与精细操作由载体关节/双臂承担（D-15）。若加壳体执行器 13 kg 与 8 路动力电子 9 kg，干重 132 kg、整机约 149 kg（超 140 kg 上限 9 kg）；这是"壳体是否自带执行器"的真实分岔点，不是算术误差。依据 power-02 §1.4、structure-02 §4.5。</p>
+<div class="table-wrap"><div class="table-head"><span>表 2-3 · 指标</span><span>5 项</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div><table class="data metrics kv"><colgroup><col style="width:16%"><col style="width:44%"><col style="width:40%"></colgroup><thead><tr><th scope="col">指标</th><th scope="col">BA-A 采用值</th><th scope="col">依据</th></tr></thead><tbody><tr><td>功率</td><td>待机 0.35 / 工位精细 0.98 / 行走 1.17 kW（母线）；短时峰值 4.5 kW；电源能力 6.6 kW</td><td>power-02 §1.4/§5.1；含环控与热自耗</td></tr><tr><td>扭矩</td><td>髋 330 / 膝 290 / 踝 350 N·m（220 kg，1.2 m/s）；单脚峰值反力 2.4–2.6 kN；跌倒能量约 4 kJ</td><td>biomechanics §8.1；未折减</td></tr><tr><td>热</td><td>2.0 m²、ΔT 20 K：自然对流 440 W、行走强迫 880 W；1.6 kW 需液冷（冷板 + 工位液冷快接 + PCM 3–5 min）</td><td>structure-02 §0.6/§3.5；40 ℃ 行走热限 20–25 min</td></tr><tr><td>能源</td><td>3 kWh / 15 kg（2×1.5 kWh，7.5 kg/块）；行走电限 2.3 h；工位补能 1.5 kW 电 + 2.1 kW 冷</td><td>power-02 §5.1</td></tr><tr><td>成本</td><td>直接 28.2–63.5 万元/台；NRE 30–90 万元单列；载体 ≤18.8 万元</td><td>cost-02 §2.2/§2.3；Q17-03；D-23 旧口径 30–80 万元保留不改</td></tr></tbody></table></div>
+<div class="table-wrap"><div class="table-head"><span>表 2-4 · BA-B 变型</span><span>2 项</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div><table class="data metrics kv"><colgroup><col style="width:16%"><col style="width:16%"><col style="width:18%"><col style="width:22%"><col style="width:28%"></colgroup><thead><tr><th scope="col">BA-B 变型</th><th scope="col">整机质量</th><th scope="col">速度 / 功率</th><th scope="col">扭矩 髋/膝/踝</th><th scope="col">判定</th></tr></thead><tbody><tr><td>B-1 定制下肢</td><td>145–159 kg</td><td>8 km/h 短时；平均 2.4–3.4 kW、峰值 8 kW</td><td>310 / 480 / 450 N·m</td><td>需突破；与 D-09 外购本体边界张力大；+20–40 万元</td></tr><tr><td>B-2 自研下肢</td><td>165–180 kg</td><td>8–12 km/h；平均 3.4–5.5 kW、峰值 8–12 kW</td><td>425 / 645 / 625 N·m</td><td>需突破；实质自研平台，与 D-09 冲突；+30–60 万元</td></tr></tbody></table></div>
+<div class="callout note"><span class="co-label">说明 / NOTE</span><strong>图位占位</strong>：图 2-1 BA-A 质量分层与 5 点快拆（3 锥面承力 + 2 锥销 + 1 防错）示意（设计图 / 3D 渲染待补）。正文不编造图，数字以本节质量表为准。</div>
+<ul class="list"><li>待实测三项：包级比能（15 kg 能否 3 kWh）、快拆 3σ 重复定位（0.02 mm）、短时过载倍率（1.3–1.5 倍）；回填前质量与成本误差带按 ±5% 计。</li><li>来源：state/research/Q18-02.md、structure/structure-02.md、power/power-02.md、physics/biomechanics.md、cost/cost-02.md、Q18-11.md；载体价格 state/research/Q17-03.md。</li></ul>
+<div class="tbd-note"><span>本节尚有 <b>15</b> 条待确认 / 待补充项，登记于 <b>RD18</b> 组（RD18）。</span><a href="register.html?g=RD18" data-nav>打开登记控制台 →</a></div>
+<figure class="chart-slot" data-chart="mass" data-title="整机质量分项" data-sub="KG / MASS · 127.0 KG（V）" data-note="壳体 66.0 kg（E）+ 载体 45.0 kg（E）+ 未分配余量 16.0 kg（E）= 127.0 kg（V）；140 kg 为单一硬上限（暂定）。"><div class="chart-loading">图表按需加载 · YHCharts</div></figure>
+<figure class="chart-slot" data-chart="power" data-title="功率–续航" data-sub="KW → H / ENERGY" data-note="3.0 kWh 包 / 2.7 kWh 可用（90% DoD，E）；行走 0.9 kW ≈ 3.0 h，奔跑 2.0 kW ≈ 1.35 h（E）。"><div class="chart-loading">图表按需加载 · YHCharts</div></figure>
+<figure class="chart-slot" data-chart="cost" data-title="成本结构（A 案 BOM）" data-sub="万元 / DIRECT COST（E）" data-note="A 案直接成本 31.0–79.1 万元（E，未询价）；NRE 30–90 万元单列，载体 ≤18.8 万元。"><div class="chart-loading">图表按需加载 · YHCharts</div></figure>
+<figure class="chart-slot" data-chart="risk" data-title="风险暴露（L×I）" data-sub="分 / RELATIVE SCORE（E）" data-note="评审用相对分值，不是概率；R-C02 与 R-PLAT 最高 20 分，处理方式见决策 / 风险页。"><div class="chart-loading">图表按需加载 · YHCharts</div></figure>
+
+      <div class="chapter-foot">
+        <a href="chapter-01.html" data-nav><span>← 上一章</span>第 1 章</a>
+        <a href="chapter-03.html" data-nav><span>下一章 →</span>第 3 章</a>
+      </div>
+    </article>
+
+    <aside class="context-col" aria-label="本章情境">
+      <div class="ctx-block">
+        <span class="annot">本页 / ON THIS PAGE</span>
+        <nav class="ctx-toc" aria-label="本页小节">
+<a href="#s2-1"><span>2.1 需求域总览</span><span>0</span></a><a href="#s2-2"><span>2.2 RD-01 人工智能辅助系统</span><span>0</span></a><a href="#s2-3"><span>2.3 RD-02 能源系统</span><span>0</span></a><a href="#s2-4"><span>2.4 RD-03 信息输入系统</span><span>0</span></a><a href="#s2-5"><span>2.5 RD-04 人体意图识别与人机交互</span><span>0</span></a><a href="#s2-6"><span>2.6 RD-05 运动与姿态控制</span><span>0</span></a><a href="#s2-7"><span>2.7 RD-06 结构与穿戴适配</span><span>0</span></a><a href="#s2-8"><span>2.8 RD-07 环境适应与生命保障</span><span>0</span></a><a href="#s2-9"><span>2.9 RD-08 通信与数据安全</span><span>0</span></a><a href="#s2-10"><span>2.10 RD-09 执行器与动力输出</span><span>0</span></a><a href="#s2-11"><span>2.11 RD-10 热管理与散热</span><span>0</span></a><a href="#s2-12"><span>2.12 RD-11 安全冗余与故障保护</span><span>0</span></a><a href="#s2-13"><span>2.13 RD-12 维护升级与模块化扩展</span><span>0</span></a><a href="#s2-14"><span>2.14 RD-13 任务载荷与外部接口</span><span>0</span></a><a href="#s2-15"><span>2.15 RD-14 电磁兼容与抗干扰</span><span>0</span></a><a href="#s2-16"><span>2.16 RD-15 人机工效与舒适性</span><span>0</span></a><a href="#s2-17"><span>2.17 RD-16 可靠性、可测试性、可维修性</span><span>0</span></a><a href="#s2-18"><span>2.18 RD-17 内嵌机器人载体</span><span>0</span></a><a href="#s2-19"><span>2.19 RD-18 整机总体指标与预算分配</span><span>0</span></a>
+        </nav>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联决策 / DECISIONS</span>
+        <div class="ctx-links">
+<a href="decisions.html#decisions-D-07" data-nav><b>D-07</b><span>内嵌机器人载体形态 · 已决</span></a><a href="decisions.html#decisions-D-08" data-nav><b>D-08</b><span>载体角色（内骨架 / 可独立运行） · 已决</span></a><a href="decisions.html#decisions-D-09" data-nav><b>D-09</b><span>载体来源（外购 / 自研 / 混合） · 已决</span></a><a href="decisions.html#decisions-D-10" data-nav><b>D-10</b><span>首要作业任务 · 已决</span></a><a href="decisions.html#decisions-D-11" data-nav><b>D-11</b><span>整机最硬三项指标 · 已决</span></a><a href="decisions.html#decisions-D-12" data-nav><b>D-12</b><span>续航与作业半径按模式分级 · 已决</span></a><a href="decisions.html#decisions-D-13" data-nav><b>D-13</b><span>载体负载与作业能力指标 · 已决</span></a><a href="decisions.html#decisions-D-14" data-nav><b>D-14</b><span>载体能源形式 · 已决</span></a><a href="decisions.html#decisions-D-15" data-nav><b>D-15</b><span>精细操作承担方式 · 已决</span></a><a href="decisions.html#decisions-D-16" data-nav><b>D-16</b><span>本体安全底线 · 已决</span></a><a href="decisions.html#decisions-D-17" data-nav><b>D-17</b><span>整机作业负载指标 · 已决</span></a><a href="decisions.html#decisions-D-18" data-nav><b>D-18</b><span>速度目标（行走与奔跑） · 已决</span></a><a href="decisions.html#decisions-D-19" data-nav><b>D-19</b><span>环境适应等级 · 已决</span></a><a href="decisions.html#decisions-D-20" data-nav><b>D-20</b><span>预算余量策略 · 已决</span></a><a href="decisions.html#decisions-D-21" data-nav><b>D-21</b><span>载体与壳体耦合方式 · 已决</span></a><a href="decisions.html#decisions-D-22" data-nav><b>D-22</b><span>载体开发节奏 · 已决</span></a><a href="decisions.html#decisions-D-23" data-nav><b>D-23</b><span>成本目标与量产口径 · 已决</span></a><a href="decisions.html#decisions-D-24" data-nav><b>D-24</b><span>尺寸包络与通过性 · 已决</span></a><a href="decisions.html#decisions-D-25" data-nav><b>D-25</b><span>整机质量硬上限与首版奔跑口径（BA-A / BA-B） · 已决</span></a>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联风险 / RISKS</span>
+        <div class="ctx-links">
+<p class="annot">本章暂无关联风险</p>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">登记组 / REGISTER · 共 107 条</span>
+        <div class="ctx-links">
+<a href="register.html?g=RD18" data-nav><b>RD18</b><span>15 条 · 待确认 / 待补充</span></a><a href="register.html?g=RD03" data-nav><b>RD03</b><span>12 条 · 待确认 / 待补充</span></a><a href="register.html?g=RD17" data-nav><b>RD17</b><span>10 条 · 待确认 / 待补充</span></a><a href="register.html?g=RD01" data-nav><b>RD01</b><span>9 条 · 待确认 / 待补充</span></a><a href="register.html?g=RD02" data-nav><b>RD02</b><span>7 条 · 待确认 / 待补充</span></a><a href="register.html?g=RD04" data-nav><b>RD04</b><span>6 条 · 待确认 / 待补充</span></a>
+        </div>
+      </div>
+
+      <div class="ctx-block review-only">
+        <span class="annot">评审视图 / REVIEW</span>
+        <div class="ctx-stat"><span>本章 P0</span><b>50 条</b></div>
+        <div class="ctx-stat"><span>责任人</span><b>待指派</b></div>
+        <div class="ctx-stat"><span>开口决策</span><b>无</b></div>
+        <p class="annot" style="margin-top:8px;line-height:1.9">评审模式只增加台账信息，不改变排版与阅读宽度。</p>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">操作 / ACTIONS</span>
+        <div class="ctx-actions">
+          <button class="btn" type="button" data-copy="section">复制本节链接 <span>↗</span></button>
+          <button class="btn is-ghost" type="button" onclick="window.print()">打印本章</button>
+          <button class="btn is-ghost" type="button" data-review aria-pressed="false">切换评审模式</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-mark">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+    <div><b>业火红莲 · 决胜未来</b>内部评审稿 / 未发布 / 2026-12</div>
+  </div>
+  <nav class="foot-nav" aria-label="页脚导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-02.html" data-nav aria-current="page">第 2 章</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+  <p class="foot-note">本章内容取自 src/content/chapters/ch2.yaml<br>图版 / 整机 / 图表按需加载 · 0 外部请求</p>
+</footer>
+
+<nav class="tabbar" aria-label="移动端导航">
+  <a href="index.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10" stroke="currentColor" fill="none"/></svg>首页</a>
+  <a href="chapter-02.html" data-nav aria-current="page"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h8v10H3z M3 6h8" stroke="currentColor" fill="none"/></svg>章页</a>
+  <a href="register.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h10M2 11h6" stroke="currentColor" fill="none"/></svg>登记</a>
+  <a href="decisions.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2v10M11 2v10M3 7h8" stroke="currentColor" fill="none"/></svg>决策</a>
+</nav>
+
+<dialog class="sheet" id="toc-sheet" aria-label="本章目录">
+  <div class="sheet-head"><span class="annot">目录 / CONTENTS</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body">
+    <nav class="toc-mini" aria-label="章内导航（移动）">
+<a href="#s2-1"><small>2.1</small><span>需求域总览</span></a>
+<a href="#s2-2"><small>2.2</small><span>RD-01 人工智能辅助系统</span></a>
+<a href="#s2-3"><small>2.3</small><span>RD-02 能源系统</span></a>
+<a href="#s2-4"><small>2.4</small><span>RD-03 信息输入系统</span></a>
+<a href="#s2-5"><small>2.5</small><span>RD-04 人体意图识别与人机交互</span></a>
+<a href="#s2-6"><small>2.6</small><span>RD-05 运动与姿态控制</span></a>
+<a href="#s2-7"><small>2.7</small><span>RD-06 结构与穿戴适配</span></a>
+<a href="#s2-8"><small>2.8</small><span>RD-07 环境适应与生命保障</span></a>
+<a href="#s2-9"><small>2.9</small><span>RD-08 通信与数据安全</span></a>
+<a href="#s2-10"><small>2.10</small><span>RD-09 执行器与动力输出</span></a>
+<a href="#s2-11"><small>2.11</small><span>RD-10 热管理与散热</span></a>
+<a href="#s2-12"><small>2.12</small><span>RD-11 安全冗余与故障保护</span></a>
+<a href="#s2-13"><small>2.13</small><span>RD-12 维护升级与模块化扩展</span></a>
+<a href="#s2-14"><small>2.14</small><span>RD-13 任务载荷与外部接口</span></a>
+<a href="#s2-15"><small>2.15</small><span>RD-14 电磁兼容与抗干扰</span></a>
+<a href="#s2-16"><small>2.16</small><span>RD-15 人机工效与舒适性</span></a>
+<a href="#s2-17"><small>2.17</small><span>RD-16 可靠性、可测试性、可维修性</span></a>
+<a href="#s2-18"><small>2.18</small><span>RD-17 内嵌机器人载体</span></a>
+<a href="#s2-19"><small>2.19</small><span>RD-18 整机总体指标与预算分配</span></a>
+    </nav>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="ctx-sheet" aria-label="本章情境">
+  <div class="sheet-head"><span class="annot">情境 / CONTEXT</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body" id="ctx-sheet-body"></div>
+</dialog>
+
+<div class="curtain" id="wipe" aria-hidden="true">
+  <div class="curtain-mark" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><use href="#mark"/></svg>
+    <span>业火红莲 / LOADING</span>
+  </div>
+</div>
+<script src="assets/b/chapter.js"></script>
+</body>
+</html>

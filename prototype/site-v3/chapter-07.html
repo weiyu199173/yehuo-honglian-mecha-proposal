@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 7 章 平台形态与总体架构 · 业火红莲方案册</title>
+<meta name="description" content="第 7 章 平台形态与总体架构：待验证 · 架构决策；静态章页，含目录、图版、图表与登记入口。">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/b/chapter.css">
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduce-motion');
+  }
+</script>
+</head>
+<body data-page="chapter" data-chapter="7">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40">
+    <g fill="none" stroke="currentColor" stroke-width="1.1">
+      <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+      <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+      <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+      <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+      <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+    </g>
+    <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="stage" aria-hidden="true">
+  <div class="stage-poster">
+    <div class="poster-grid"></div>
+    <svg viewBox="0 0 600 600" role="img" aria-label="业火红莲线稿">
+      <g fill="none" stroke="#ff3b30" stroke-width="0.7" opacity=".6">
+        <circle cx="300" cy="300" r="254" stroke-dasharray="1 9"/>
+        <circle cx="300" cy="300" r="212" stroke-dasharray="42 12 2 12"/>
+      </g>
+      <g fill="none" stroke="#d9dde3" stroke-width="0.65" opacity=".45">
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(45 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(90 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(135 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(180 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(225 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(270 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(315 300 300)"/>
+      </g>
+      <circle cx="300" cy="300" r="2.4" fill="#ff3b30" opacity=".8"/>
+    </svg>
+  </div>
+</div>
+
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="read-bar" id="read-bar" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html" data-nav aria-label="业火红莲 · 返回首页">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="brand-txt"><b>业火红莲</b><em>YEHOU HONGLIAN · V3</em></span>
+  </a>
+
+  <nav class="topnav" aria-label="主导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-07.html" data-nav aria-current="page">章页</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="cmd-btn" type="button" data-cmd aria-label="打开快速索引，快捷键 Ctrl 或 Command 加 K">索引 <span class="kbd">⌘K</span></button>
+    <div class="progress-ring" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ring">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><circle id="ring-fill" cx="19" cy="19" r="17.5"/></svg>
+      <span id="ring-pct">0%</span>
+    </div>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-haspopup="dialog" aria-label="打开目录">≡</button>
+  </div>
+</header>
+
+<div class="chapter-body">
+  <div class="shell">
+    <div class="chapter-top">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="index.html" data-nav>首页</a><span>/</span>
+        <a href="volume-03.html" data-nav>卷三 总体与流程</a><span>/</span>
+        <span aria-current="page">第 7 章</span>
+      </nav>
+
+      <div class="chapter-head">
+        <div>
+          <p class="kicker">总体架构 / ARCHITECTURE</p>
+          <h1 id="ch-title">平台形态与总体架构</h1>
+          <p class="ch-meta">
+            <span>07</span><span>11 节 · 0 小节</span><span>≈4 min</span>
+            <span>ARCH 21 项登记</span><span>风险 0 条</span><span>路线 C</span>
+          </p>
+        </div>
+        <span class="ch-num" aria-hidden="true">07</span>
+      </div>
+
+      <div class="chapter-tools" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">
+        <button class="btn is-ghost" type="button" data-toc-sheet id="toc-btn">目录</button>
+        <button class="btn is-ghost" type="button" data-ctx-sheet id="ctx-btn">情境</button>
+        <button class="btn" type="button" data-review aria-pressed="false">评审模式</button>
+        <button class="btn is-ghost" type="button" data-copy="page">复制本章链接 <span>⌘</span></button>
+        <span class="annot" style="margin-left:auto;align-self:center">目录可 Ctrl / ⌘ + B 收起</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <aside class="toc-col" aria-label="本章目录">
+      <div class="annot">
+        <span>目录 / CONTENTS</span>
+        <button type="button" data-toc-toggle aria-pressed="false" aria-controls="toc">收起</button>
+      </div>
+      <p class="toc-vol">卷三 总体与流程 · 第 07 章</p>
+      <nav class="toc-list" id="toc" aria-label="章内导航">
+<a href="#s7-1"><span class="n">7.1</span><span>对用户想法的总体判断</span></a>
+<a href="#s7-2"><span class="n">7.2</span><span>为什么不是直接操控机甲</span></a>
+<a href="#s7-3"><span class="n">7.3</span><span>三层解耦架构</span></a>
+<a href="#s7-4"><span class="n">7.4</span><span>关键结论：标准化内骨架载体 + 外挂任务壳体</span></a>
+<a href="#s7-5"><span class="n">7.5</span><span>模块化设计原则</span></a>
+<a href="#s7-6"><span class="n">7.6</span><span>安全与控制</span></a>
+<a href="#s7-7"><span class="n">7.7</span><span>空间利用与封闭性优化</span></a>
+<a href="#s7-8"><span class="n">7.8</span><span>三形态方案比较</span></a>
+<a href="#s7-9"><span class="n">7.9</span><span>推荐路线</span></a>
+<a href="#s7-10"><span class="n">7.10</span><span>对“直接操控机甲”的直白回答</span></a>
+<a href="#s7-11"><span class="n">7.11</span><span>新增待验证问题</span></a>
+      </nav>
+      <div class="side-progress">
+        <div class="row"><span>本章进度</span><span id="side-val">0%</span></div>
+        <div class="track"><i id="side-fill"></i></div>
+        <p class="annot" style="margin-top:12px;line-height:1.9">滚动高亮当前小节<br>地址栏同步 #s7-1</p>
+      </div>
+    </aside>
+
+    <article class="article" id="article" aria-labelledby="ch-title">
+      <p class="annot" style="margin-bottom:14px">原稿保留 · 待确认内容以登记项标注 · 图版与图表为结构示意</p>
+<div class="callout note"><span class="co-label">说明 / NOTE</span><strong>说明</strong>：本节由项目调整计划整理而来，定位为待验证版。在保留用户原始猜想（可穿戴机甲是否一定需要有人、穿戴它的是否可以完全不是人而是机器人、后台控制机器人运动再让机器人穿戴机甲）的前提下，补充了总体判断、架构建议、方案比较与验证清单。本章的待确认 / 待补充内容已统一登记于第 9 章登记表。</div>
+<h2 id="s7-1"><span class="sec-num">7.1</span>对用户想法的总体判断</h2>
+<p>这不是多此一举，而是把“载人装备”重构为“可遥操作机器人平台 + 可替换机体外壳/动力模块”，本质是把人从安全关键闭环里移出来，把机甲从人体工学束缚里解放出来。建议项目主线从“单一有人穿戴机甲”调整为“多形态同架构平台”，至少保留三条形态：A有人穿戴形态，B无人自主/遥操作机器人形态，C内嵌机器人穿戴机甲形态。</p>
+<h2 id="s7-2"><span class="sec-num">7.2</span>为什么不是直接操控机甲</h2>
+<p>直接操控一体化机甲在理论上可行，但工程上把人放在执行末端会带来安全、空间、重量、散热、密封、生命维持、人体承载、姿态惯性、法规和责任问题；而“人-机器人-机甲AI”分层可以把高风险动作交给本地控制器，把人放在任务决策层，降低延迟和失效后果；代价是增加一层系统复杂度和通信依赖，所以必须通过冗余通信、本地自治、安全降级来补偿。</p>
+<figure class="slot slot-figure" data-slot="figure" data-src="assets/plates/03-load-path.svg" data-alt="承力路径与接口载荷：肩背 → 背架 → 髋 → 快拆 → 骨盆；1.25 kN 自重与 3.1 kN 单侧载荷（E）。" data-label="设计图版 · 承力路径与接口载荷"><div class="slot-head"><span>PLATE 03 / 承力路径与接口载荷</span><span>1600 × 1000 · SVG</span><span data-slot-state>按需加载</span><span class="slot-hint">← 横向滑动 →</span></div><div class="slot-body"><div class="slot-skel"><b>DESIGN PLATE / 03</b>进入视口后载入本地 SVG 图版<small>肩背 → 背架 → 髋 → 快拆 → 骨盆；1.25 kN 自重与 3.1 kN 单侧载荷（E）。</small></div></div><div class="slot-foot"><span>肩背 → 背架 → 髋 → 快拆 → 骨盆；1.25 kN 自重与 3.1 kN 单侧载荷（E）。</span><span class="slot-actions"><a href="assets/plates/03-load-path.svg" target="_blank" rel="noopener">查看原图 ↗</a></span></div></figure>
+<div class="slot slot-3d" data-slot="model" data-view="iso" data-explode="0.55" data-compact="1" data-label="整机 2.5D 演示"><div class="slot-head"><span>MODEL / 整机 · 2.5D</span><span>CSS 3D · 0 WEBGL</span><span data-slot-state>按需加载</span></div><div class="slot-body"><div class="slot-skel"><b>2.5D ASSEMBLY / 整机</b>进入视口后载入 8 图层 + 10 热点<small>改编自 prototype/model-3d · 不使用 WebGL</small></div></div><div class="slot-foot"><span>图层 08 · 热点 10 · 可拖动 / 方向键旋转 · F 降级平铺；首屏不加载。</span><span class="slot-actions"><a href="assets/plates/02-exploded.svg" target="_blank" rel="noopener">对照爆炸图版 ↗</a></span></div></div>
+<h2 id="s7-3"><span class="sec-num">7.3</span>三层解耦架构</h2>
+<p><strong>采用“三层解耦”</strong>： 1）操控者层：外部操作仓，支持动捕、语音、眼动/面部、非侵入式BCI、手柄/座椅/力反馈； 2）内嵌机器人层：小型通用人形/四足/多足运动核心，负责关节驱动、平衡、局部感知、执行安全约束； 3）机甲外壳/模块层：标准化机械接口、能源接口、数据总线、热管理接口、快拆装甲、通用动力模块、工具/武器/作业模块。</p>
+<h2 id="s7-4"><span class="sec-num">7.4</span>关键结论：标准化内骨架载体 + 外挂任务壳体</h2>
+<p>不要把“机器人穿机甲”理解成给机器人套一层衣服，而要定义成“标准化内骨架载体 + 外挂任务壳体”；机甲模块与内嵌机器人之间用统一承力框架和快拆接口，不再围绕人体尺寸做极致封闭，只围绕机器人载体做结构、散热、供电、通信标准化。</p>
+<h2 id="s7-5"><span class="sec-num">7.5</span>模块化设计原则</h2>
+<p>模块化优先于一体化；接口标准优先于外形炫酷；本地自治优先于纯遥操作；可替换动力舱优先于内置不可拆能源；开放任务挂点优先于专用固定结构；故障降级优先于全功能运行。</p>
+<h2 id="s7-6"><span class="sec-num">7.6</span>安全与控制</h2>
+<p>必须设置本地AI最高安全权限，操控者给意图不直接给每个电机指令；设置三级权限：任务级指令、动作级指令、底层执行；通信链路需多通道冗余（光纤/5G/本地短线/自组网），断链后机器人进入安全姿态、定点停机或低风险撤退；高危动作必须本地校验，不允许网络延迟直接决定关节动作；动捕/BCI/语音只作为意图输入，不作为唯一控制源。</p>
+<h2 id="s7-7"><span class="sec-num">7.7</span>空间利用与封闭性优化</h2>
+<p>取消人舱后，原人体空间可改为电池舱、计算舱、冷却舱、线束通道、任务载荷舱；封闭性要求从“适合人类生命维持的气密/压密/温控”降级为“设备防护等级IP/防尘防水/抗盐雾/抗振”，大幅降低设计难度；但如果未来仍要载人，保留可插拔生命维持模块和载人舱接口。</p>
+<h2 id="s7-8"><span class="sec-num">7.8</span>三形态方案比较</h2>
+<div class="table-wrap"><div class="table-head"><span>表 7-1 · 维度</span><span>8 项</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div><table class="data metrics compare"><colgroup><col style="width:12%"><col style="width:29%"><col style="width:29%"><col style="width:30%"></colgroup><thead><tr><th scope="col">维度</th><th scope="col">A有人穿戴形态</th><th scope="col">B无人自主/遥操作形态</th><th scope="col">C内嵌机器人穿戴机甲形态</th></tr></thead><tbody><tr><td>安全性</td><td>低—人处于安全关键闭环，受生命维持、人体承载与极端封闭风险影响</td><td>中—无人身直接风险，但依赖通信与自主决策可靠性</td><td>高—人不在执行末端，高风险动作由本地机器人控制器校验，人只在决策层</td></tr><tr><td>空间利用</td><td>低—必须为人体预留生命维持与活动空间，封闭要求高</td><td>高—全部空间用于能源/计算/载荷</td><td>高—原人体空间释放为电池/计算/冷却/载荷舱，封闭降级为设备防护</td></tr><tr><td>模块化</td><td>低—围绕人体工学与尺寸做极致封闭，迭代受人体约束</td><td>高—无生命维持包袱，模块可自由替换</td><td>高—标准化内骨架载体+外挂任务壳体，模块围绕机器人载体标准化</td></tr><tr><td>控制延迟</td><td>低—人直接闭环，无中间层，但人体反应与惯性拖累动态</td><td>中—依赖遥操作链路或自主规划，通信延迟可能主导</td><td>中—多一层系统，但高风险动作本地执行，任务层延迟可容忍</td></tr><tr><td>续航</td><td>低—生命维持与人体热负荷挤占能源</td><td>高—无生命维持消耗</td><td>高—无生命维持消耗，空间可塞更大电池/动力舱</td></tr><tr><td>复杂度</td><td>低—系统链路最短</td><td>中—需完整自主/遥操作栈与感知</td><td>高—需三层解耦、冗余通信、本地自治与安全降级</td></tr><tr><td>可迭代性</td><td>低—人体工学与封闭设计改动成本高</td><td>高—无人体约束，结构与控制可快速换代</td><td>高—外壳与动力模块独立于机器人载体迭代</td></tr><tr><td>适用场景</td><td>近距离精细作业、人机共判、极端情感/伦理必须人在环</td><td>核生化/高危探查、重复巡检、纯自主作业</td><td>多环境作业、模块化升级、长航时/长距离、需快速换任务载荷且仍保留人在回路的决策</td></tr></tbody></table></div>
+<h2 id="s7-9"><span class="sec-num">7.9</span>推荐路线</h2>
+<p>近期主线改为C内嵌机器人穿戴式模块化验证平台，同时保留A作为长期可选扩展；B作为算法与自主能力验证基础形态；先用小比例/台式样机验证接口、控制、通信冗余和快拆模块，再上大型平台。</p>
+<h2 id="s7-10"><span class="sec-num">7.10</span>对“直接操控机甲”的直白回答</h2>
+<p>如果目标是“像钢铁侠一样人直接在里面”，那当然可以，但它会把项目拖进生命维持、人体承载和极端封闭设计的坑；如果目标是“快速迭代、多环境作业、模块化升级”，那现在这个“人操控机器人，机器人穿机甲”的路线更聪明。</p>
+<h2 id="s7-11"><span class="sec-num">7.11</span>新增待验证问题</h2>
+<ul class="list"><li>内嵌机器人形态尺寸与自由度</li><li>机器人载体与机甲外壳的承力接口</li><li>动捕/BCI/语音的意图映射</li><li>断链降级策略</li><li>能源模块快换</li><li>散热与防护等级</li><li>载人舱是否保留</li><li>责任与安全边界</li><li>模块化接口标准</li></ul>
+
+<figure class="figure" id="fig-three-layer">
+  <div class="figure-head"><span>FIG. 07 / 三层解耦架构</span><span>依据原稿 7.3 重绘 · 非工程图</span></div>
+  <svg viewBox="0 0 760 330" role="img" aria-label="三层解耦架构示意：任务层负责目标与载荷，智能层负责感知与决策，执行层由标准化载体与外挂壳体承担；层间以标准接口解耦。">
+    <g font-family="monospace">
+      <rect x="20" y="20" width="720" height="290" fill="none" stroke="#767e87" stroke-width=".6" opacity=".28"/>
+      <rect x="60" y="42" width="480" height="64" fill="rgba(216,32,43,.06)" stroke="#d8202b" stroke-width="1"/>
+      <text x="74" y="64" fill="#ff8b84" font-size="9" letter-spacing="1.4">L1 / 任务层</text>
+      <text x="74" y="88" fill="#ece9e3" font-size="16">任务目标 · 作业载荷 · 环境等级</text>
+      <text x="566" y="78" fill="#8d939b" font-size="10" text-anchor="end">不绑定具体机体</text>
+
+      <rect x="60" y="128" width="480" height="64" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width=".9"/>
+      <text x="74" y="150" fill="#ff8b84" font-size="9" letter-spacing="1.4">L2 / 智能层</text>
+      <text x="74" y="174" fill="#ece9e3" font-size="16">感知 · 意图识别 · 规划与降级</text>
+      <text x="566" y="164" fill="#8d939b" font-size="10" text-anchor="end">可按算力替换</text>
+
+      <rect x="60" y="214" width="480" height="70" fill="rgba(255,255,255,.02)" stroke="#c9ced4" stroke-width="1"/>
+      <text x="74" y="236" fill="#ff8b84" font-size="9" letter-spacing="1.4">L3 / 执行层</text>
+      <text x="74" y="260" fill="#ece9e3" font-size="16">标准化内骨架载体 + 外挂任务壳体</text>
+      <text x="74" y="276" fill="#8d939b" font-size="10">壳体 0 执行器 · 3 + 2 + 1 接口 · 5 点快拆</text>
+
+      <rect x="592" y="42" width="128" height="242" fill="rgba(55,211,232,.04)" stroke="#37d3e8" stroke-width=".9" stroke-dasharray="5 4"/>
+      <text x="656" y="72" fill="#37d3e8" font-size="10" text-anchor="middle">标准接口</text>
+      <text x="656" y="92" fill="#8d939b" font-size="9" text-anchor="middle">机械 / 电气 / 数据 / 热</text>
+      <text x="656" y="140" fill="#8d939b" font-size="9" text-anchor="middle">层间解耦</text>
+      <text x="656" y="158" fill="#8d939b" font-size="9" text-anchor="middle">单体可替换</text>
+      <text x="656" y="206" fill="#8d939b" font-size="9" text-anchor="middle">不直接操控</text>
+      <text x="656" y="224" fill="#8d939b" font-size="9" text-anchor="middle">人体关节</text>
+    </g>
+    <g stroke="#ff3b30" stroke-width="1" fill="none">
+      <path d="M300 106 V 124"/><path d="M300 192 V 210"/>
+      <path d="M292 118 l8 8 8 -8"/><path d="M292 204 l8 8 8 -8"/>
+    </g>
+  </svg>
+  <figcaption>图 7：三层解耦架构（依据原稿 7.3–7.5 重绘；层间接口为概念划分，不代表已冻结协议）。</figcaption>
+</figure>
+<div class="tbd-note"><span>本节尚有 <b>21</b> 条待确认 / 待补充项，登记于 <b>ARCH</b> 组（平台形态与总体架构）。</span><a href="register.html?g=ARCH" data-nav>打开登记控制台 →</a></div>
+
+      <div class="chapter-foot">
+        <a href="chapter-06.html" data-nav><span>← 上一章</span>第 6 章</a>
+        <a href="chapter-08.html" data-nav><span>下一章 →</span>第 8 章</a>
+      </div>
+    </article>
+
+    <aside class="context-col" aria-label="本章情境">
+      <div class="ctx-block">
+        <span class="annot">本页 / ON THIS PAGE</span>
+        <nav class="ctx-toc" aria-label="本页小节">
+<a href="#s7-1"><span>7.1 对用户想法的总体判断</span><span>0</span></a><a href="#s7-2"><span>7.2 为什么不是直接操控机甲</span><span>0</span></a><a href="#s7-3"><span>7.3 三层解耦架构</span><span>0</span></a><a href="#s7-4"><span>7.4 关键结论：标准化内骨架载体 + 外挂任务壳体</span><span>0</span></a><a href="#s7-5"><span>7.5 模块化设计原则</span><span>0</span></a><a href="#s7-6"><span>7.6 安全与控制</span><span>0</span></a><a href="#s7-7"><span>7.7 空间利用与封闭性优化</span><span>0</span></a><a href="#s7-8"><span>7.8 三形态方案比较</span><span>0</span></a><a href="#s7-9"><span>7.9 推荐路线</span><span>0</span></a><a href="#s7-10"><span>7.10 对“直接操控机甲”的直白回答</span><span>0</span></a><a href="#s7-11"><span>7.11 新增待验证问题</span><span>0</span></a>
+        </nav>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联决策 / DECISIONS</span>
+        <div class="ctx-links">
+<a href="decisions.html#decisions-D-01" data-nav><b>D-01</b><span>平台形态路线（决定总体方案成立） · 已决</span></a>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联风险 / RISKS</span>
+        <div class="ctx-links">
+<p class="annot">本章暂无关联风险</p>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">登记组 / REGISTER · 共 21 条</span>
+        <div class="ctx-links">
+<a href="register.html?g=ARCH" data-nav><b>ARCH</b><span>21 条 · 待确认 / 待补充</span></a>
+        </div>
+      </div>
+
+      <div class="ctx-block review-only">
+        <span class="annot">评审视图 / REVIEW</span>
+        <div class="ctx-stat"><span>本章 P0</span><b>21 条</b></div>
+        <div class="ctx-stat"><span>责任人</span><b>待指派</b></div>
+        <div class="ctx-stat"><span>开口决策</span><b>无</b></div>
+        <p class="annot" style="margin-top:8px;line-height:1.9">评审模式只增加台账信息，不改变排版与阅读宽度。</p>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">操作 / ACTIONS</span>
+        <div class="ctx-actions">
+          <button class="btn" type="button" data-copy="section">复制本节链接 <span>↗</span></button>
+          <button class="btn is-ghost" type="button" onclick="window.print()">打印本章</button>
+          <button class="btn is-ghost" type="button" data-review aria-pressed="false">切换评审模式</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-mark">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+    <div><b>业火红莲 · 决胜未来</b>内部评审稿 / 未发布 / 2026-12</div>
+  </div>
+  <nav class="foot-nav" aria-label="页脚导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-07.html" data-nav aria-current="page">第 7 章</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+  <p class="foot-note">本章内容取自 src/content/chapters/ch7.yaml<br>图版 / 整机 / 图表按需加载 · 0 外部请求</p>
+</footer>
+
+<nav class="tabbar" aria-label="移动端导航">
+  <a href="index.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10" stroke="currentColor" fill="none"/></svg>首页</a>
+  <a href="chapter-07.html" data-nav aria-current="page"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h8v10H3z M3 6h8" stroke="currentColor" fill="none"/></svg>章页</a>
+  <a href="register.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h10M2 11h6" stroke="currentColor" fill="none"/></svg>登记</a>
+  <a href="decisions.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2v10M11 2v10M3 7h8" stroke="currentColor" fill="none"/></svg>决策</a>
+</nav>
+
+<dialog class="sheet" id="toc-sheet" aria-label="本章目录">
+  <div class="sheet-head"><span class="annot">目录 / CONTENTS</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body">
+    <nav class="toc-mini" aria-label="章内导航（移动）">
+<a href="#s7-1"><small>7.1</small><span>对用户想法的总体判断</span></a>
+<a href="#s7-2"><small>7.2</small><span>为什么不是直接操控机甲</span></a>
+<a href="#s7-3"><small>7.3</small><span>三层解耦架构</span></a>
+<a href="#s7-4"><small>7.4</small><span>关键结论：标准化内骨架载体 + 外挂任务壳体</span></a>
+<a href="#s7-5"><small>7.5</small><span>模块化设计原则</span></a>
+<a href="#s7-6"><small>7.6</small><span>安全与控制</span></a>
+<a href="#s7-7"><small>7.7</small><span>空间利用与封闭性优化</span></a>
+<a href="#s7-8"><small>7.8</small><span>三形态方案比较</span></a>
+<a href="#s7-9"><small>7.9</small><span>推荐路线</span></a>
+<a href="#s7-10"><small>7.10</small><span>对“直接操控机甲”的直白回答</span></a>
+<a href="#s7-11"><small>7.11</small><span>新增待验证问题</span></a>
+    </nav>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="ctx-sheet" aria-label="本章情境">
+  <div class="sheet-head"><span class="annot">情境 / CONTEXT</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body" id="ctx-sheet-body"></div>
+</dialog>
+
+<div class="curtain" id="wipe" aria-hidden="true">
+  <div class="curtain-mark" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><use href="#mark"/></svg>
+    <span>业火红莲 / LOADING</span>
+  </div>
+</div>
+<script src="assets/b/chapter.js"></script>
+</body>
+</html>
