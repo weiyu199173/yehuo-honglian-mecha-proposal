@@ -1,4 +1,18 @@
 (function () {
+  var toc = document.querySelector('.toc details');
+  if (toc && window.matchMedia) {
+    var mq = window.matchMedia('(max-width:1000px)');
+    var syncToc = function () { toc.open = !mq.matches; };
+    syncToc();
+    if (mq.addEventListener) { mq.addEventListener('change', syncToc); }
+  }
+  function syncStick() {
+    var bar = document.querySelector('.reg-filter');
+    document.documentElement.style.setProperty('--stick', (bar ? bar.offsetHeight : 0) + 'px');
+  }
+  syncStick();
+  window.addEventListener('resize', syncStick);
+  window.addEventListener('load', syncStick);
   var search = document.getElementById('reg-search');
   if (!search) { return; }
   var sel = {
