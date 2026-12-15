@@ -18,9 +18,9 @@ meta:
   companion: state/program/PROGRAM.md
   rule: 每轮 1 个主题、一次提问 ≤ 4 问；先总后分再细；已决决策不得擅改
   sprint:
-    S1: D1–D5（对齐与收敛，交会 G1）
-    S2: D6–D10（闭合与验收，交会 G2 / G4）
-    note: 工作日为相对编号，绝对日期见工作假设 H-06
+    S1: 2026-12-15 – 2026-12-26（10 个工作日；对齐与收敛，交会 G1）
+    S2: 2026-12-29 – 2027-01-09（10 个工作日；闭合与验收，交会 G2 / G4）
+    note: 起止日期由用户 2026-12-15 确认（H-06）
 
 # ---------------------------------------------------------------- 实测基线
 baseline:
@@ -54,9 +54,18 @@ baseline:
     decided: 20
     pending: [D-02, D-03, D-04, D-05]
   roadmap:
-    total: 13
+    total: 14
     done: [W-01, W-02, W-03, W-04, W-05, W-09]
-    pending: [W-06, W-07, W-08, W-10, W-11, W-12, W-13]
+    pending: [W-06, W-07, W-08, W-10, W-11, W-12, W-13, W-15]
+    w15:
+      id: W-15
+      title: 网页形态与技术线评审（商业级呈现站点：单页/多页、WebGL、构建管线、降级）
+      priority: P0
+      round: 4
+      status: pending
+      depends_on: [W-10, W-12, W-11]
+      decided_by: 用户 2026-12-15
+      note: 已写入 state/roadmap.yaml；W-14 保留给 W-10 的 D-02 动力架构入队，不得占用
   drift:
     - item: 登记项数量与分组口径不一致
       workflow_md: 413 条 / 31 组 + REQ 组
@@ -136,13 +145,17 @@ gates:
   - id: G4
     name: 网页形态门
     owner: WEB
-    depends_on: [G1]
+    depends_on: [G1, W-15]
+    inputs:
+      - IA 技术线（WP-CONT-04，信息架构与导航）
+      - AT 技术线（WP-WEB-02 三案、WP-WEB-03 渲染选型、WP-WEB-04 原型）
     criteria:
-      - W-14 三案择一（单页/多页 + WebGL 预算 + 降级）
+      - W-15 三案择一（单页 / 多页 / 混合 + WebGL 预算 + 降级），不预设形态
+      - 判定顺序为 可达性 → 性能 → 观感；前关不过即出局
       - 性能预算与降级阶梯签字（四级，L3 内容零损失）
       - 构建管线不改 CI 依赖（工作假设 H-03）
     unlocks: [WP-WEB-04, WP-WEB-05]
-    roadmap_ref: W-14
+    roadmap_ref: W-15
   - id: G5
     name: 交付门
     owner: QA
@@ -164,8 +177,9 @@ dependency_chains:
   - chain: G2 → WP-ENG-06（接口冻结）→ W-13（成本）
   - chain: W-02 → W-07 → G3 → WP-CONT-01 / WP-CONT-04
   - chain: W-03 + W-04 → W-08 → 排期可执行（129 条 P0 当前 0 指派）
-  - chain: G1 + 内容骨架 → W-14 → G4 → WP-WEB-04 / WP-WEB-05
+  - chain: G1 + IA（WP-CONT-04）+ AT（WP-WEB-02/03/04）→ W-15 → G4 → WP-WEB-04 / WP-WEB-05
   - chain: G1 + G2 + G3 + G4 → G5 → 评审
+  - chain: W-10 + W-12 + W-11 → W-15（形态评审必须建立在三条预算/路径结论之上）
 
 # ---------------------------------------------------------------- 三案矩阵
 three_case_template:
@@ -249,18 +263,20 @@ three_case:
       - 不引入尚未定值的指标（D-02 未决项不得前置）
       - 与 8.4 验证分层（D-22）一致
   - id: TC-05
-    topic: 网页形态（多页 / 单页 / 沉浸）
+    topic: 网页形态（单页 / 多页 / 混合，不预设）
     stream: WEB
-    roadmap_ref: W-14
+    roadmap_ref: W-15
+    preset: 无（用户 2026-12-15 定：站点为商业级呈现站点，形态不预设，由 G4 依 IA 与 AT 结论评审）
     A: 单页长篇 + 轻量 WebGL hero 与章节转场（渐进增强）
     B: 单页沉浸（全屏 WebGL 场景 + 章节转场）
     C: 多页 + 每页独立 WebGL
+    judge_order: 可达性 → 性能 → 观感（前关不过即出局）
     judge:
-      - 页内锚点是否失效（418 条登记项与正文互链，127 目录条目）
+      - L3 内容零损失；1280 / 390 双宽无横向滚动
       - 首屏 gzip ≤ 400 KB 与 LCP ≤ 2.5 s
-      - CI 只装 pyyaml，无 Node（H-03）
-      - 0 外部请求（现状实测已满足）
-      - 低端设备、投屏评审、打印场景可用
+      - 页内锚点处理方案（418 条登记项与正文互链，127 目录条目；选 C 案须交付锚点迁移与重定向）
+      - CI 只装 pyyaml，无 Node（H-03）；0 外部请求
+      - AT 技术线 demo 观感对比；IA 导航与目录 1:1
   - id: TC-06
     topic: 渲染技术选型
     stream: WEB
@@ -416,15 +432,15 @@ work_packages:
     done_when: 基线表（体积、请求数、渲染路径）+ 瓶颈清单
   - id: WP-WEB-02
     stream: WEB
-    title: 复刻边界与网页形态三案
+    title: 复刻边界与网页形态三案（AT 技术线主件）
     priority: P0
     sprint: S1
     status: planned
     depends_on: [WP-WEB-01]
     gate: G4
-    roadmap_ref: W-14
+    roadmap_ref: W-15
     outputs: [state/research/WEB/WP-WEB-02/FINDINGS.md]
-    done_when: 三案 + 判据 + 推荐；明确不借的资产与体量
+    done_when: 三案 + 判据 + 各案代价与实现量级；明确不借的资产与体量；不给单一预设结论
   - id: WP-WEB-03
     stream: WEB
     title: 渲染技术选型（WebGL2 / Canvas2D / 库）
@@ -508,14 +524,14 @@ work_packages:
     done_when: 无来源数值清单为 0，或全部已标 待核实
   - id: WP-CONT-04
     stream: CONT
-    title: 叙事结构与信息架构对齐（127 目录条目 vs 网页导航）
+    title: IA 技术线：信息架构与叙事结构对齐（127 目录条目 vs 网页导航）
     priority: P1
-    sprint: S2
+    sprint: [S1, S2]
     status: planned
     depends_on: [WP-CONT-01]
     gate: G4
     outputs: [state/research/CONTENT/WP-CONT-04/FINDINGS.md]
-    done_when: 导航与目录 1:1；章节转场有叙事脚本
+    done_when: S1 出导航骨架草案；S2 收敛到导航与目录 1:1，章节转场有叙事脚本
   - id: WP-CONT-05
     stream: CONT
     title: v2.2 迭代记录与附录 D 更新提案
@@ -600,15 +616,15 @@ work_packages:
     done_when: 每次门的通过 / 不通过留痕，假设被推翻时同步修订
   - id: WP-PMO-03
     stream: PMO
-    title: roadmap 同步提案（W-14 新增、W-10/W-12 联合评审）
+    title: roadmap 同步（W-15 入队、W-10/W-12 联合评审）
     priority: P0
     sprint: S1
-    status: planned
+    status: done
     depends_on: [WP-PMO-01]
     gate: G0
-    outputs: [state/program/PROGRAM.md]
-    done_when: 提案成文待用户确认；未擅自改 roadmap.yaml
-    note: 对应用户指定工作项 W-14；当前 roadmap.yaml 只到 W-13，本提案不落盘到 roadmap
+    outputs: [state/roadmap.yaml, state/program/PROGRAM.md]
+    done_when: W-15 已写入 roadmap（P0，依赖 W-10/W-12/W-11）；W-01…W-13 未被改动
+    note: 用户 2026-12-15 确认；W-14 保留给 W-10 的 D-02 动力架构入队，不得占用。本工作包只加 W-15 与 meta.last_updated
 
 # ---------------------------------------------------------------- 网页技术架构（Active Theory 复刻）
 web_architecture:
@@ -638,17 +654,34 @@ web_architecture:
     - 品牌文案
     - 72 MB 级资产策略
     - 需要服务端或 Node 的构建链
+  position:
+    site: 商业级呈现站点（用户 2026-12-15 定，非内部评审册）
+    consequence: 复刻目标包含对外可看的完成度；0 外部请求、性能预算、降级阶梯仍是硬约束
   form_decision:
-    chosen: A
-    name: 单页长篇 + 轻量 WebGL hero 与章节转场（渐进增强）
-    reasons:
-      - 现有产物即单页（8 章 + 附录 + 第 9 章），127 目录条目
-      - build.py 生成 #reg-* / #tbd-* 页内锚点，拆页会使 418 条登记项互链失效
-      - 评审场景需要 Ctrl+F、打印、单文件分享
-      - 多页仅在“对外公开官网”成为明确需求时成立，须走 G.5 门禁
-    rejected:
-      B: 低端设备与投屏评审风险高，保留为首页 hero 增强项
-      C: 保留为公开版官网可选项，触发条件是工作假设 H-07 被推翻
+    status: pending_g4
+    decided_by: W-15（roadmap 已入队）
+    preset: 无（单页 / 多页 / 混合三案并列，不预设）
+    inputs:
+      - IA 技术线（WP-CONT-04）：信息架构与导航
+      - AT 技术线（WP-WEB-02 三案、WP-WEB-03 渲染选型、WP-WEB-04 原型）
+    judge_order: 可达性 → 性能 → 观感
+    candidates:
+      A:
+        name: 单页长篇 + 轻量 WebGL hero 与章节转场
+        pro: 页内锚点、Ctrl+F、打印、单文件分发全部保留；实现成本最低
+        con: 长页首屏与滚动性能压力；章节换场空间小，观感上限受限
+      B:
+        name: 单页沉浸（全屏 WebGL 场景 + 章节转场）
+        pro: 最接近 AT 的观感与节奏
+        con: 低端设备与投屏风险高；L3 内容零损失需额外保障
+      C:
+        name: 多页 + 每页独立 WebGL
+        pro: 每章独立叙事与首屏预算，最像作品集式呈现
+        con: 必须重写锚点方案（418 条登记项与正文靠 #reg-* / #tbd-* 页内互链）；静态生成需产出多文件与共享导航
+    evidence_for_review:
+      - 当前产物为单页 495 KB、127 目录条目、418 条登记项（实测）
+      - build.py 的交叉引用为页内锚点；选 C 案须同期交付锚点迁移与重定向方案
+      - 0 外部请求、CI 只装 pyyaml、产物不可手改——三案同等成立，不构成区分项
   render_stack:
     chosen: B
     name: 原生 WebGL2 + 手写 shader
@@ -833,6 +866,11 @@ risks:
     trigger: 同一文件被多线修改
     mitigation: 目录隔离 + 本台账 + 总师裁决
     links: [ownership]
+  - id: R-P11
+    title: 商业级呈现后内容密级与公开度失控
+    trigger: 公开链接外传；含未公开技术判断的页面可直接访问
+    mitigation: 发布前按章分级（可公开 / 需授权 / 不可公开），对外只展示已授权层级；封面“密级”字段先定口径
+    links: [G5, H-07]
 
 # ---------------------------------------------------------------- 文件所有权
 ownership:
@@ -886,13 +924,14 @@ interfaces:
 # ---------------------------------------------------------------- 工作假设
 hypotheses:
   - id: H-01
-    assumption: W-14 为网页交付形态与复刻边界评审（新增 W 项），作为 G4 决策门
-    default: 采纳
+    assumption: W-15 为网页形态与技术线评审（新增 W 项），作为 G4 决策门
+    default: 已决（用户 2026-12-15）；已写入 state/roadmap.yaml
     impact: 网页全流程
     overturn_cost: 低
+    note: 编号 W-15；W-14 保留给 W-10 的 D-02 动力架构入队，不得占用
   - id: H-02
     assumption: W-10 与 W-12 联合评审
-    default: 采纳
+    default: 已决（用户同意 2026-12-15）
     impact: G2
     overturn_cost: 低
   - id: H-03
@@ -911,14 +950,14 @@ hypotheses:
     impact: 网页验收
     overturn_cost: 低
   - id: H-06
-    assumption: 冲刺为 S1（D1–D5）+ S2（D6–D10），绝对日期由用户定
-    default: 采纳
+    assumption: 冲刺为 S1 2026-12-15 – 2026-12-26 + S2 2026-12-29 – 2027-01-09（各 10 个工作日）
+    default: 已定（用户 2026-12-15）
     impact: 排期
     overturn_cost: 低
   - id: H-07
-    assumption: 网页定位为内部评审用方案册，不是商业官网
-    default: 采纳；若改官网须走 G.5
-    impact: 单页 / 多页选择
+    assumption: 站点定位为商业级呈现站点（非内部评审册）；单页 / 多页不预设，由 IA 与 AT 技术线结论在 G4 评审
+    default: 已定（用户 2026-12-15）
+    impact: 形态选择、可达性、内容密级
     overturn_cost: 高
   - id: H-08
     assumption: 三案命名与附录 G.4 分级一一对应
@@ -932,13 +971,13 @@ delivery:
   files:
     - state/program/PROGRAM.md
     - state/program/WBS.yaml
+    - state/roadmap.yaml（按用户指示新增 W-15 与 meta.last_updated）
   untouched:
     - src/**
-    - state/roadmap.yaml
     - state/questions.yaml
     - index.html
     - assets/
     - _shared/
   committed: false
   pushed: false
-  note: 本文件不改变 roadmap 的推进顺序；W-14 仅为提案，未写入 roadmap.yaml
+  note: W-15 已入队（P0，依赖 W-10/W-12/W-11）；W-01…W-13 未改动；W-14 保留给 W-10 的 D-02 动力架构入队

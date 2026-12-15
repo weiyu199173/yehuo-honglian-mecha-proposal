@@ -3,7 +3,7 @@ meta:
   current_version: v2.1
   route: C（内嵌机器人载体 + 模块化外挂机甲壳体，D-01 已决）
   protocol: WORKFLOW.md
-  last_updated: 2026-12-13
+  last_updated: 2026-12-15
 pace:
   rule: 每轮 1 个主题，一次提问 ≤ 4 问；先总（路线/目标）后分（指标/预算）再细（条目/参数/责任人）
   current_round: 1
@@ -205,6 +205,24 @@ queue:
   - state/research/Q18-08.md
   - src/register/RD18
   done_when: 给出分模块成本预算与样机 / 量产两套量级，写入 state/research/Q18-08.md
+- id: W-15
+  title: 网页形态与技术线评审（商业级呈现站点：单页/多页、WebGL、构建管线、降级）
+  type: decision
+  priority: P0
+  round: 4
+  status: pending
+  depends_on:
+  - W-10
+  - W-12
+  - W-11
+  question_refs: []
+  refs:
+  - state/program/PROGRAM.md
+  - state/program/WBS.yaml
+  done_when: 以 IA（信息架构）与 AT（Active Theory 技术线）结论为依据，在单页 / 多页 / 混合三案中定其一；
+    明确 WebGL 渲染栈、构建管线、性能预算与降级阶梯，并签字进入 G4
+  note: 站点定位已由用户定为商业级呈现站点（非内部评审册），单页/多页不做预设；编号 W-15，W-14 保留给 W-10
+    的 D-02 动力架构入队，不得占用。
 research:
 - id: Q17-03
   file: state/research/Q17-03.md
