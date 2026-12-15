@@ -3,11 +3,11 @@ meta:
   current_version: v2.1
   route: C（内嵌机器人载体 + 模块化外挂机甲壳体，D-01 已决）
   protocol: WORKFLOW.md
-  last_updated: 2026-12-13
+  last_updated: 2026-12-15
 pace:
   rule: 每轮 1 个主题，一次提问 ≤ 4 问；先总（路线/目标）后分（指标/预算）再细（条目/参数/责任人）
-  current_round: 1
-  note: 第 1 轮只定"总"层问题；分与细层问题在后续轮次推进
+  current_round: 4
+  note: 第 1–3 轮（总 / 分 / 细）已收口；第 4 轮起处理已决决策带来的张力与剩余缺口（D-02 动力指标、W-12 奔跑、W-07 缺口评审）
 queue:
 - id: W-01
   title: RD-17 载体形态、角色与来源确认（总）
@@ -106,11 +106,14 @@ queue:
   status: pending
   depends_on:
   - W-04
+  - W-10
+  - W-12
   question_refs:
   - Q18-10
   refs:
   - src/content/chapters/ch1.yaml
   done_when: 1.3 第一版样机目标改为可测量指标
+  note: 速度项的验收阈值依赖 W-12 的奔跑结论，故加依赖 W-12（工作假设 H-06）；否则验收表会留空项。
 - id: W-07
   title: 剩余需求缺口评审（G-03…G-14）
   type: review
@@ -156,7 +159,7 @@ queue:
   type: research
   priority: P0
   round: 2
-  status: pending
+  status: done
   depends_on:
   - W-02
   question_refs:
@@ -165,6 +168,7 @@ queue:
   - state/research/Q18-02.md
   - src/register/RD18
   done_when: 给出分项质量预算与整机质量上限建议值，写入 state/research/Q18-02.md
+  result: 已出九项质量预算（载体 35–69 + 壳体八项 45–93）；基准构型 121–128 kg，测算区间 87–185 kg；建议单一硬上限 ≤140 kg（暂定，待评审）。三条敏感性：奔跑装不下（139–159）、分钟级快拆装得下但吃掉一半机动（124–134）、无线输电只有工位侧接收装得下（机载大功率接收 130–146）。上限值待 Q18-02 复问拍板后立为 D-25。
 - id: W-11
   title: 无线输电模块定位与优先级架构评审
   type: decision
@@ -186,10 +190,13 @@ queue:
   status: pending
   depends_on:
   - W-04
-  question_refs: []
+  - W-10
+  question_refs:
+  - Q18-11
   refs:
   - src/register/RD18/TBD-RD18-15.yaml
   - state/research/Q17-03.md
+  - state/research/Q18-02.md
   done_when: 奔跑实现路径与预算影响已确认，RD-18 速度指标与质量预算口径一致
 - id: W-13
   title: 成本预算与量产口径测算（样机 vs 量产）
@@ -205,6 +212,22 @@ queue:
   - state/research/Q18-08.md
   - src/register/RD18
   done_when: 给出分模块成本预算与样机 / 量产两套量级，写入 state/research/Q18-08.md
+- id: W-14
+  title: D-02 动力架构 18 项关键指标目标值（峰值功率、能量密度、扭矩密度、切换时延等）
+  type: decision
+  priority: P0
+  round: 4
+  status: pending
+  depends_on:
+  - W-02
+  - W-10
+  question_refs: []
+  refs:
+  - src/content/decisions.yaml
+  - src/register/PWR
+  - src/content/chapters/ch3.yaml
+  done_when: 18 项动力指标的目标值与验证方法已确认，TBD-PWR 条目可按目标值收敛
+  note: 队列漏项补登（WORKFLOW 第 2 节）：D-02 自 v1.2 起为待决决策，但从未进队；阻塞 TBD-PWR 62 条（其中 P0 9 条）与 RD02 / RD09 / RD10。问题库缺建议，需先补题再问。
 research:
 - id: Q17-03
   file: state/research/Q17-03.md
@@ -214,3 +237,7 @@ research:
   file: state/research/WPT-01.md
   date: '2026-12-13'
   summary: 无线输电可行性审查：公开先例为百米级 DC-DC 效率 20.8%、30 m 移动目标接收 143 W；本项目需数百瓦至千瓦级，判定“需突破”，建议作为固定工位增强补能而非续航基线唯一依赖。
+- id: Q18-02
+  file: state/research/Q18-02.md
+  date: '2026-12-15'
+  summary: 整机质量上限测算：载体 35–69 kg（Q17-03 公开规格）+ 壳体八项 45–93 kg（估算，待验证）；基准构型 121–128 kg，测算区间 87–185 kg；建议单一硬上限 ≤140 kg。奔跑装不下（139–159）、分钟级快拆装得下但吃掉一半机动（124–134）、无线输电只有工位侧接收装得下（机载接收 130–146）。
