@@ -7,7 +7,7 @@ kind: 补充
 cat: 指标与目标值
 deliver: 指标目标值表 + 依据说明
 prio: P0
-status: 待办
+status: 进行中
 owner: '结构工程'
 due: 'G2 前'
-note: ''
+note: '8.7 评审结论 A（建议稿）：3 锥面承力 + 2 锥销定位、承力与定位分离；判据 3 g 挠度 ≤2 mm、一阶 ≥25 Hz、单点 ≥4 kN、剪切销 8–10 kN；疲劳 Miner ≤0.5。'

@@ -7,7 +7,7 @@ kind: 补充
 cat: 安全与风险
 deliver: 风险登记册条目 + 缓解措施与验证记录
 prio: P0
-status: 待办
+status: 进行中
 owner: '控制感知'
 due: 'G2 前'
-note: ''
+note: '8.7 评审结论 A（建议稿）：断链 ≤100 ms 进 L3、遥测缓存 ≥10 min 并补传、控制指令不重放、重连对齐 ≤1 s。'

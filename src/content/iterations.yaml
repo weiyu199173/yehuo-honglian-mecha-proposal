@@ -82,3 +82,7 @@
   date: '2026-12-16'
   note: 三项收口：① D-27 新增——BA-A 首版质量余量 11.8%（干重 110 + 余量 13 = 123，加快拆 3–6 得 126–129）低于 D-20 的 15–25%，接受为首版偏差，G2 前用 3.2 kWh / 15.5 kg 能源包或减 2 kg 任务载荷补齐，补不齐或复测仍低于 15% 触发 W-10 重评；1.7 / 2.19 补注记，风险登记新增 R-27（第 10 章说明同步），TBD-RD18-02 回填 note。② v3 预算口径：v3/tools/budget.py 为 chapter-08（20 行评审表单页，首屏 31,839 B）设 32 KiB 例外，README 与关于页改为“章页 ≤30 KiB，chapter-08 记 31.8 KB 例外”，重跑 budget 与 1280 / 390 巡检。③ 根跳转补 #ch9 → v3/register.html、#ch10 → v3/decisions.html、#appA–#appG → classic.html 对应锚点。D-01…D-26 正文未改。
   sign: 待签署
+- version: v2.8
+  date: '2026-12-16'
+  note: P0 第二批抽样评审：从剩余 109 条抽 20 条（结构 / 动力 / 控制 / 安全 / 总体各 4），沿用 8.6 的六列格式写入 8.7；20 条登记项回填 note 结论、status 置“进行中”（结论为建议稿，评审后转“已确认”）。v3 数据与 chapter-08 由 build-data.py / render-chapter.py 重建；chapter-08 首屏 38,138 B，预算例外由 32 KiB 调至 40 KiB；1280 / 390 巡检 36 项 0 失败、39 张截图。D-27 与 D-01…D-26 正文未改。
+  sign: 待签署

@@ -7,7 +7,7 @@ kind: 补充
 cat: 安全与风险
 deliver: 风险登记册条目 + 缓解措施与验证记录
 prio: P0
-status: 待办
+status: 进行中
 owner: '控制感知'
 due: 'G2 前'
-note: ''
+note: '8.7 评审结论 A（建议稿）：ROM 信任根 + 逐级验签 + 失败回滚，每机唯一密钥存 TPM / SE，调试口量产锁闭；判据 未签名 0 启动、验签 ≤2 s。'

@@ -7,7 +7,7 @@ kind: 确认
 cat: 接口与协议
 deliver: 接口控制文件（ICD）/ 协议规范
 prio: P0
-status: 待办
+status: 进行中
 owner: '结构工程'
 due: 'G2 前'
-note: ''
+note: '8.7 评审结论 A（建议稿）：以 C（BA-A）为主基线，A / B 预留同套 5 点接口与 48 V / 总线 / 热接口；判据 共用接口覆盖率 ≥80%、换形态 ≤30 min；B、C 不采纳。'

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T18:17:18.350Z",
+  "generatedAt": "2026-12-15T18:39:33.139Z",
   "base": "http://127.0.0.1:8899/v3/",
   "site": "v3",
   "summary": {
@@ -96,9 +96,9 @@
   "budget": {
     "limit": 30720,
     "exceptions": {
-      "chapter-08.html": 32768
+      "chapter-08.html": 40960
     },
-    "method": "gzip -9；只计首屏静态引用与登记首片；lazy 的 viewer/搜索分片/其余登记分片不计；chapter-08 例外 32 KiB（20 行评审表单页）",
+    "method": "gzip -9；只计首屏静态引用与登记首片；lazy 的 viewer/搜索分片/其余登记分片不计；chapter-08 例外 40 KiB（两批 20 行评审表单页）",
     "pages": [
       {
         "page": "404.html",
@@ -118,10 +118,10 @@
         "assets": {
           "favicon.svg": 317,
           "assets/b/about.css": 6554,
-          "assets/data-core.js": 7487,
+          "assets/data-core.js": 7684,
           "assets/b/about.js": 4231
         },
-        "total": 23756,
+        "total": 23953,
         "limit": 30720,
         "over": 0
       },
@@ -211,14 +211,14 @@
       },
       {
         "page": "chapter-08.html",
-        "html": 18297,
+        "html": 24596,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 31839,
-        "limit": 32768,
+        "total": 38138,
+        "limit": 40960,
         "over": 0
       },
       {
@@ -255,9 +255,9 @@
           "assets/b/register.css": 7660,
           "assets/data-register.js": 1357,
           "assets/b/register.js": 7936,
-          "assets/data/reg-1.json": 2407
+          "assets/data/reg-1.json": 2427
         },
-        "total": 22984,
+        "total": 23004,
         "limit": 30720,
         "over": 0
       },
@@ -595,7 +595,7 @@
       "models": 1,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 12697
+      "height": 18107
     },
     {
       "page": "chapter-08.html",
@@ -611,7 +611,7 @@
       "models": 1,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 16867
+      "height": 25106
     },
     {
       "page": "register.html",
@@ -691,7 +691,7 @@
       "models": 0,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 5190
+      "height": 5317
     },
     {
       "page": "about.html",
@@ -707,7 +707,7 @@
       "models": 0,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 7417
+      "height": 7626
     },
     {
       "page": "volume-01.html",
@@ -990,8 +990,8 @@
       "page": "index.html",
       "width": 1280,
       "sample": [
-        "[.WebGL-0x14d4001bbe00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-        "[.WebGL-0x14d4001bbe00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+        "[.WebGL-0x316c001bac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x316c001bac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
       ]
     }
   ],
