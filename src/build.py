@@ -79,13 +79,14 @@ def raw_table(headers, rows, cls='', widths=None):
 
 def h2(num, title, badge=None, bcls='b-verify', cid=''):
     b = '<span class="badge %s">%s</span>' % (bcls, esc(badge)) if badge else ''
-    return ('<h2 id="%s"><span class="hnum">%s</span><span class="htitle">%s</span>%s</h2>'
-            % (cid, esc(num), esc(title), b))
+    return ('<h2%s><span class="hnum">%s</span><span class="htitle">%s</span>%s</h2>'
+            % (' id="%s"' % cid if cid else '', esc(num), esc(title), b))
 
 
 def h3(num, title, badge=None, bcls='b-verify', sid=''):
     b = '<span class="badge %s">%s</span>' % (bcls, esc(badge)) if badge else ''
-    return ('<h3 id="%s"><span class="hnum">%s</span>%s%s</h3>' % (sid, esc(num), esc(title), b))
+    return ('<h3%s><span class="hnum">%s</span>%s%s</h3>'
+            % (' id="%s"' % sid if sid else '', esc(num), esc(title), b))
 
 
 def h4(num, title, cls='', hid=''):
@@ -164,8 +165,13 @@ def render_blocks(blocks):
         elif t == 'steps':
             lis = []
             for it in b['items']:
-                link = ('<a class="todolink" href="#%s">%s</a>' % (it['tbd'].lower(), esc(it['tbd']))
-                        if it.get('tbd') else '')
+                link = ''
+                tbd = it.get('tbd') or ''
+                m = re.search(r'(TBD-[A-Z0-9]+-\d+)', tbd)
+                if m:
+                    link = '<a class="todolink" href="#%s">%s</a>' % (m.group(1).lower(), esc(tbd))
+                elif tbd:
+                    link = '<span class="todolink">%s</span>' % esc(tbd)
                 lis.append('<li><span class="stepno">%s</span><span class="stxt">%s</span>%s</li>'
                            % (esc(it['no']), it['text'], link))
             out.append('<ol class="steps">%s</ol>' % ''.join(lis))
@@ -276,7 +282,7 @@ def ch9():
         for e in items:
             owner = esc(e.get('owner') or '') + (' / ' + esc(e['due']) if e.get('due') else '')
             rows.append([
-                '<span class="mono" id="%s">%s</span>' % (e['id'].lower(), e['id']),
+                '<span class="mono">%s</span>' % e['id'],
                 esc(e['text']) + ('<div class="srcnote">%s</div>' % esc(e['note']) if e.get('note') else ''),
                 esc(e['cat']), esc(e['deliver']), prio_badge(e['prio']),
                 '<span class="st st-%s">%s</span>' % (e.get('status', '待办'), esc(e.get('status', '待办'))),
@@ -286,10 +292,11 @@ def ch9():
                         widths=['10%', '27%', '11%', '15%', '6%', '7%', '11%', '13%'])
         tbl = tbl.replace('<tbody>', '<tbody data-group="%s">' % g['code'], 1)
         for e in items:
-            tbl = tbl.replace('<tr><td><span class="mono" id="%s">' % e['id'].lower(),
-                              '<tr data-prio="%s" data-cat="%s" data-status="%s">'
-                              '<td><span class="mono" id="%s"' % (e['prio'], esc(e['cat']),
-                                                                 esc(e.get('status', '待办')), e['id'].lower()), 1)
+            tbl = tbl.replace('<tr><td><span class="mono">%s</span>' % e['id'],
+                              '<tr id="%s" data-prio="%s" data-cat="%s" data-status="%s">'
+                              '<td><span class="mono">%s</span>' % (e['id'].lower(), e['prio'],
+                                                                    esc(e['cat']), esc(e.get('status', '待办')),
+                                                                    e['id']), 1)
         o.append(tbl)
 
     o.append(h3('9.4', '填写与闭环要求', sid='s9-4'))
@@ -527,6 +534,20 @@ def charts_js():
 
 
 REGISTER_JS = '''(function () {
+  var toc = document.querySelector('.toc details');
+  if (toc && window.matchMedia) {
+    var mq = window.matchMedia('(max-width:1000px)');
+    var syncToc = function () { toc.open = !mq.matches; };
+    syncToc();
+    if (mq.addEventListener) { mq.addEventListener('change', syncToc); }
+  }
+  function syncStick() {
+    var bar = document.querySelector('.reg-filter');
+    document.documentElement.style.setProperty('--stick', (bar ? bar.offsetHeight : 0) + 'px');
+  }
+  syncStick();
+  window.addEventListener('resize', syncStick);
+  window.addEventListener('load', syncStick);
   var search = document.getElementById('reg-search');
   if (!search) { return; }
   var sel = {

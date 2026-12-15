@@ -23,14 +23,19 @@ IRIS = 'M60 42 L74 60 L60 78 L46 60 Z M60 51 L63.5 60 L60 69 L56.5 60 Z'
 PETALS = 'M37 53 L44 60 L37 67 L30 60 Z M83 53 L90 60 L83 67 L76 60 Z'
 
 
+_MARK_SEQ = [0]
+
+
 def mark(color='grad', cls='mark', size=None):
     """标志图形标。color: grad | red | white | black | cyan。"""
     style = ' style="width:%s;height:%s"' % (size, size) if size else ''
     if color == 'grad':
-        defs = ('<defs><linearGradient id="yhhlg" x1="0" y1="0" x2="1" y2="1">'
+        _MARK_SEQ[0] += 1
+        gid = 'yhhlg-%d' % _MARK_SEQ[0]
+        defs = ('<defs><linearGradient id="%s" x1="0" y1="0" x2="1" y2="1">'
                 '<stop offset="0" stop-color="#C8102E"/><stop offset="1" stop-color="#FF6A13"/>'
-                '</linearGradient></defs>')
-        fill = 'url(#yhhlg)'
+                '</linearGradient></defs>' % gid)
+        fill = 'url(#%s)' % gid
     else:
         defs = ''
         fill = {'red': '#C8102E', 'white': '#F4F5F7', 'black': '#0B0D12', 'cyan': '#0E6E8C'}[color]

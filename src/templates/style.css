@@ -11,6 +11,8 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{font-size:16px;scroll-behavior:smooth}
+/* 锚点落点避开吸顶筛选栏：--stick 由 register.js 按筛选栏实际高度写入 */
+[id]{scroll-margin-top:calc(var(--stick,0px) + 14px)}
 body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.75;
   -webkit-font-smoothing:antialiased}
 a{color:var(--accent2)}
