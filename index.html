@@ -16,15 +16,29 @@
   }
   a { color: #e2413c; }
 </style>
-</head>
-<body>
-<p>正在进入新版方案册 <a id="here" href="v3/">v3/</a>…</p>
 <script>
   (function () {
-    var target = new URL('v3/', location.href).href + location.search + location.hash;
-    document.getElementById('here').href = target;
-    location.replace(target);
+    function map(hash) {
+      var h = String(hash || '').replace(/^#/, '');
+      var m;
+      if (!h) return 'v3/';
+      m = h.match(/^ch([1-8])$/i);
+      if (m) return 'v3/chapter-0' + m[1] + '.html';
+      m = h.match(/^reg-(.+)$/i);
+      if (m) return 'v3/register.html?g=' + encodeURIComponent(m[1].toUpperCase());
+      if (/^tbd-/i.test(h)) return 'v3/register.html#' + h;
+      if (/^decisions-/i.test(h)) return 'v3/decisions.html#' + h;
+      m = h.match(/^risk-(.+)$/i);
+      if (m) return 'v3/decisions.html#risk-' + m[1].toLowerCase();
+      return 'v3/#' + h;
+    }
+    var to = map(location.hash);
+    if (to.indexOf('?') < 0) to += location.search;
+    location.replace(new URL(to, location.href).href);
   })();
 </script>
+</head>
+<body>
+<p>正在进入新版方案册 <a href="v3/">v3/</a>…</p>
 </body>
 </html>
