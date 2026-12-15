@@ -1,6 +1,4 @@
-/* 业火红莲 · 方案册 v2 原型交互
-   加载器、镜头、转场、目录、登记控制台、决策台与关于页。
-   原生 JS，无第三方依赖、无外部请求；所有内容来自本地生成数据。 */
+
 (() => {
   'use strict';
 
@@ -25,12 +23,12 @@
       } catch (e) { return fallback; }
     },
     set(key, value) {
-      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* 私密模式忽略 */ }
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {  }
     },
     clear() {
       try {
         ['yhhl.read', 'yhhl.review', 'yhhl.seen', 'yhhl.wipe'].forEach((k) => localStorage.removeItem(k));
-      } catch (e) { /* ignore */ }
+      } catch (e) {  }
     }
   };
 
@@ -38,7 +36,7 @@
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-  /* ---------------- toast / copy ---------------- */
+  
 
   let toastEl = null;
   let toastTimer = 0;
@@ -74,7 +72,7 @@
     }
   }
 
-  /* ---------------- 加载器 ---------------- */
+  
 
   function initLoader() {
     const loader = $('#loader');
@@ -162,7 +160,7 @@
       const scene = await Promise.race([AT.ready || Promise.resolve(false), new Promise((r) => setTimeout(() => r(false), 2800))]);
       target = scene ? 46 : 34;
       setStage(scene ? '编译场景着色器' : '场景不可用 · 启用静态海报');
-      try { await (doc.fonts ? doc.fonts.ready : Promise.resolve()); } catch (e) { /* ignore */ }
+      try { await (doc.fonts ? doc.fonts.ready : Promise.resolve()); } catch (e) {  }
       target = 62;
       setStage('装载方案索引');
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -189,7 +187,7 @@
     });
   }
 
-  /* ---------------- 进场 / 光标 / 滚动 ---------------- */
+  
 
   let revealObserver = null;
   let overlayActive = false;
@@ -256,6 +254,33 @@
     requestAnimationFrame(loop);
   }
 
+  let slotsLoading = false;
+  function initSlotLoader() {
+    const slots = $$('[data-slot]');
+    if (!slots.length || window.YHHLSlots) return;
+    const load = () => {
+      if (slotsLoading) return;
+      slotsLoading = true;
+      if (!doc.querySelector('link[data-viewer]')) {
+        const css = doc.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'assets/viewer.css';
+        css.dataset.viewer = '1';
+        doc.head.appendChild(css);
+      }
+      const script = doc.createElement('script');
+      script.src = 'assets/viewer.js';
+      script.defer = true;
+      script.onload = () => window.YHHLSlots && window.YHHLSlots.init();
+      body.appendChild(script);
+    };
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) { load(); io.disconnect(); }
+    }, { rootMargin: '160px 0px' });
+    slots.forEach((slot) => io.observe(slot));
+  }
+
   function initScrollUI() {
     const bar = $('#read-bar');
     const ring = $('#ring-fill');
@@ -306,7 +331,7 @@
     sections.forEach((s) => io.observe(s));
   }
 
-  /* ---------------- 转场 ---------------- */
+  
 
   function initTransitions() {
     const curtain = $('#wipe');
@@ -333,11 +358,16 @@
     });
   }
 
-  /* ---------------- 移动菜单 + 命令面板 ---------------- */
+  
 
   const PAGES = [
     { label: '首页', path: 'index.html', kind: 'page' },
-    { label: '样例章页 · 第 3 章 动力与推进', path: 'chapter.html', kind: 'page' },
+    { label: '第 1 章 方案总论（样张）', path: 'chapter-01.html', kind: 'page' },
+    { label: '第 3 章 动力与推进（样张）', path: 'chapter-03.html', kind: 'page' },
+    { label: '第 6 章 短时飞行（样张）', path: 'chapter-06.html', kind: 'page' },
+    { label: '全文搜索（按卷分片）', path: 'search.html', kind: '检索' },
+    { label: '卷 01 立题与需求', path: 'volume-01.html', kind: 'page' },
+    { label: '卷 02 分系统', path: 'volume-02.html', kind: 'page' },
     { label: '登记控制台', path: 'register.html', kind: 'page' },
     { label: '决策与风险', path: 'decisions.html', kind: 'page' },
     { label: '关于与可访问性', path: 'about.html', kind: 'page' },
@@ -370,7 +400,7 @@
       <div class="sheet-body">
         <nav class="menu-list" aria-label="全站导航">
           ${link('index.html', '首页 · 封面与索引', '01', true)}
-          ${link('chapter.html', '第 3 章 · 动力与推进', '02', true)}
+          ${link('chapter-03.html', '第 3 章 · 动力与推进', '02', true)}
           ${link('register.html', '登记控制台 · 418', '03', true)}
           ${link('decisions.html', '决策与风险', '04', true)}
           ${link('about.html', '关于与可访问性', '05', true)}
@@ -490,11 +520,12 @@
   function initRegister(){}
   function initDecisions(){}
   function initAbout(){}
-/* ---------------- 启动 ---------------- */
+
 
   function boot() {
     initLoader();
     initReveal();
+    initSlotLoader();
     initCursor();
     initScrollUI();
     initShotObserver();

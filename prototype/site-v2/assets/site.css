@@ -2436,3 +2436,7 @@ body[data-page="about"] .stage { transition: opacity 0.5s var(--ease); }
   .search-hit { grid-template-columns: 64px minmax(0, 1fr); }
   .search-hit .m { grid-column: 2; text-align: left; }
 }
+
+@media (max-width: 700px) {
+  .chapter-head .ch-num { display: none; }
+}

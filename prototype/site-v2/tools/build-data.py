@@ -319,10 +319,41 @@ def main():
     }
     ledger = {"decisions": decisions, "risks": risks}
 
+    # 登记索引按页分片（每片 50 条），首屏只取第 1 片；详情按组懒加载。
+    index = []
+    details = {}
+    for row in register:
+        num = str(row.get("chapter", "")).strip().split(".")[0].split(" ")[0]
+        index.append({
+            "i": row["id"], "g": row["g"], "t": row["text"], "p": row["prio"],
+            "s": row["status"], "c": row["cat"], "k": row["kind"], "d": num,
+        })
+        details.setdefault(row["g"], {})[row["id"]] = {
+            "ch": row["ch"], "deliver": row["deliver"], "src": row["src"],
+            "note": row["note"], "owner": row["owner"],
+        }
+    shard_dir = os.path.join(OUT, "data")
+    os.makedirs(shard_dir, exist_ok=True)
+    size = 50
+    shards = 0
+    for start in range(0, len(index), size):
+        shards += 1
+        with open(os.path.join(shard_dir, f"reg-{shards}.json"), "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(index[start:start + size], ensure_ascii=False, separators=(",", ":")))
+    reg_dir = os.path.join(OUT, "data", "reg")
+    os.makedirs(reg_dir, exist_ok=True)
+    for code, rows in details.items():
+        with open(os.path.join(reg_dir, f"{code}.json"), "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
+
     outputs = [
         dump_js("data-core.js", core),
         dump_js("data-ledger.js", ledger),
-        dump_js("data-register.js", {"register": register}),
+        dump_js("data-register.js", {
+            "regMeta": {"total": len(index), "size": size, "shards": shards},
+            "groups": [{"code": g["code"], "name": g["name"], "count": g["count"]} for g in groups],
+            "chapters": [{"num": c["num"], "title": c["title"]} for c in chapters],
+        }),
     ]
     for name, size in outputs:
         print(f"{os.path.basename(name):<18}{size:>8} B")

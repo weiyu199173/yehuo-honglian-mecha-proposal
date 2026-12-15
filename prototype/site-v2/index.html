@@ -17,6 +17,13 @@
 </script>
 </head>
 <body data-page="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 40 40">
+<g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+<path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+<path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+<path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+<path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/></g>
+<circle cx="20" cy="20" r="2.2" fill="currentColor"/></symbol></svg>
 
 <a class="skip" href="#main">跳到正文</a>
 
@@ -95,16 +102,7 @@
 
 <header class="topbar">
   <a class="brand" href="index.html" data-nav aria-label="业火红莲 · 返回首页">
-    <svg viewBox="0 0 40 40" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="1.1">
-        <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
-        <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
-        <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
-        <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
-        <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
-      </g>
-      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
-    </svg>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
     <span class="brand-txt"><b>业火红莲</b><em>YEHOU HONGLIAN · V2.2</em></span>
   </a>
 
@@ -295,6 +293,26 @@
     </div>
   </section>
 
+  <section class="section" id="assembly" data-shot="2" aria-labelledby="assembly-title">
+    <div class="section-head">
+      <span class="num">04 / ASSEMBLY</span>
+      <div>
+        <p class="kicker">整机演示 / ASSEMBLY</p>
+        <h2 class="display reveal" id="assembly-title">先占住<span class="thin">整机的位置。</span></h2>
+        <p class="section-lead reveal">首屏不加载模型。滚到这里才初始化 2.5D 线框；可拖动或按左右方向键旋转。正式 glb 到位后只替换 data-model，不改版式与加载策略。</p>
+      </div>
+    </div>
+
+    <div class="slot slot-3d" data-slot="model" data-model="" data-label="整机 2.5D 演示位">
+      <div class="slot-head"><span>3D / MODEL · 整机演示位</span><span>2.5D PLACEHOLDER</span><span data-slot-state>占位 · 待资产</span></div>
+      <div class="slot-body"><canvas></canvas></div>
+      <div class="slot-foot">
+        <span>图位契约：data-model 指向本地 glb / 压缩网格；进入视口 360px 才加载 viewer.js，首屏 0 模型请求。</span>
+        <span class="slot-actions"><button type="button" data-load-model>载入模型</button></span>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="ledger" aria-labelledby="ledger-title">
     <div class="section-head">
       <span class="num">03 / LEDGER</span>
@@ -323,16 +341,7 @@
 
 <footer class="foot">
   <div class="foot-mark">
-    <svg viewBox="0 0 40 40" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="1.1">
-        <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
-        <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
-        <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
-        <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
-        <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
-      </g>
-      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
-    </svg>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
     <div><b>业火红莲 · 决胜未来</b>内部评审稿 / 未发布 / 2026-12</div>
   </div>
   <nav class="foot-nav" aria-label="页脚导航">
@@ -361,18 +370,10 @@
 
 <div class="curtain" id="wipe" aria-hidden="true">
   <div class="curtain-mark" aria-hidden="true">
-    <svg viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="0.9">
-      <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".5"/>
-      <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
-      <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
-      <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
-      <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
-    </g></svg>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
     <span>业火红莲 / LOADING</span>
   </div>
 </div>
-
-<script src="assets/data-core.js"></script>
 <script src="assets/scene.js"></script>
 <script src="assets/b/home.js"></script>
 </body>

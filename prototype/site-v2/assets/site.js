@@ -256,6 +256,33 @@
     requestAnimationFrame(loop);
   }
 
+  let slotsLoading = false;
+  function initSlotLoader() {
+    const slots = $$('[data-slot]');
+    if (!slots.length || window.YHHLSlots) return;
+    const load = () => {
+      if (slotsLoading) return;
+      slotsLoading = true;
+      if (!doc.querySelector('link[data-viewer]')) {
+        const css = doc.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'assets/viewer.css';
+        css.dataset.viewer = '1';
+        doc.head.appendChild(css);
+      }
+      const script = doc.createElement('script');
+      script.src = 'assets/viewer.js';
+      script.defer = true;
+      script.onload = () => window.YHHLSlots && window.YHHLSlots.init();
+      body.appendChild(script);
+    };
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) { load(); io.disconnect(); }
+    }, { rootMargin: '160px 0px' });
+    slots.forEach((slot) => io.observe(slot));
+  }
+
   function initScrollUI() {
     const bar = $('#read-bar');
     const ring = $('#ring-fill');
@@ -435,7 +462,12 @@
 
   const PAGES = [
     { label: '首页', path: 'index.html', kind: 'page' },
-    { label: '样例章页 · 第 3 章 动力与推进', path: 'chapter.html', kind: 'page' },
+    { label: '第 1 章 方案总论（样张）', path: 'chapter-01.html', kind: 'page' },
+    { label: '第 3 章 动力与推进（样张）', path: 'chapter-03.html', kind: 'page' },
+    { label: '第 6 章 短时飞行（样张）', path: 'chapter-06.html', kind: 'page' },
+    { label: '全文搜索（按卷分片）', path: 'search.html', kind: '检索' },
+    { label: '卷 01 立题与需求', path: 'volume-01.html', kind: 'page' },
+    { label: '卷 02 分系统', path: 'volume-02.html', kind: 'page' },
     { label: '登记控制台', path: 'register.html', kind: 'page' },
     { label: '决策与风险', path: 'decisions.html', kind: 'page' },
     { label: '关于与可访问性', path: 'about.html', kind: 'page' },
@@ -468,7 +500,7 @@
       <div class="sheet-body">
         <nav class="menu-list" aria-label="全站导航">
           ${link('index.html', '首页 · 封面与索引', '01', true)}
-          ${link('chapter.html', '第 3 章 · 动力与推进', '02', true)}
+          ${link('chapter-03.html', '第 3 章 · 动力与推进', '02', true)}
           ${link('register.html', '登记控制台 · 418', '03', true)}
           ${link('decisions.html', '决策与风险', '04', true)}
           ${link('about.html', '关于与可访问性', '05', true)}
@@ -715,7 +747,45 @@
 
   function initRegister() {
     if (page !== 'register') return;
-    const items = DATA.register || [];
+    const META = DATA.regMeta || { total: 0, size: 50, shards: 0 };
+    const items = [];
+    const shardCache = new Map();
+    let loadedAll = false;
+    const mapRow = (r) => ({ id: r.i, g: r.g, text: r.t, prio: r.p, status: r.s, cat: r.c, kind: r.k, chap: r.d });
+    const loadShard = async (n) => {
+      if (shardCache.has(n)) return shardCache.get(n);
+      const res = await fetch(`assets/data/reg-${n}.json`);
+      if (!res.ok) throw new Error('shard ' + n);
+      const rows = (await res.json()).map(mapRow);
+      shardCache.set(n, rows);
+      rows.forEach((row) => { if (!items.some((x) => x.id === row.id)) items.push(row); });
+      return rows;
+    };
+    const ensureAll = async () => {
+      if (loadedAll) return;
+      const pending = [];
+      for (let n = 1; n <= META.shards; n++) pending.push(loadShard(n));
+      await Promise.all(pending);
+      loadedAll = true;
+    };
+    const chapterLabel = (num) => {
+      const ch = (DATA.chapters || []).find((x) => x.num === num);
+      return ch ? `${ch.num} ${ch.title}` : (num ? `${num} 章` : '');
+    };
+    const detailCache = {};
+    const loadDetail = async (item) => {
+      if (item._detail) return;
+      try {
+        if (!detailCache[item.g]) {
+          const res = await fetch(`assets/data/reg/${item.g}.json`);
+          detailCache[item.g] = res.ok ? await res.json() : {};
+        }
+        const d = detailCache[item.g][item.id] || {};
+        item.ch = d.ch || ''; item.deliver = d.deliver || ''; item.src = d.src || '';
+        item.note = d.note || ''; item.owner = d.owner || '';
+      } catch (e) { item._detail = 'error'; return; }
+      item._detail = true;
+    };
     const tbody = $('#reg-list');
     const head = $('#reg-head');
     const empty = $('#reg-empty');
@@ -772,7 +842,7 @@
       if (state.only && it.prio !== 'P0') return false;
       if (state.q) {
         const q = state.q.toLowerCase();
-        const hay = (it.id + ' ' + it.text + ' ' + it.chapter + ' ' + it.deliver + ' ' + it.cat).toLowerCase();
+        const hay = (it.id + ' ' + it.text + ' ' + chapterLabel(it.chap) + ' ' + (it.deliver || '') + ' ' + it.cat).toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -793,7 +863,8 @@
       });
       groupBox.innerHTML = rows.join('');
       $$('.group-btn', groupBox).forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
+          await ensureAll();
           state.g = btn.dataset.g;
           state.page = 1;
           render();
@@ -801,9 +872,9 @@
       });
     };
 
-    const openDrawer = (item, trigger) => {
+    const paintDrawer = (item) => {
       if (!drawer || !drawerBody) return;
-      activeId = item.id;
+      const pending = item._detail === undefined ? '载入中…' : '—';
       drawerBody.innerHTML = `
         <span class="d-id">${esc(item.id)} · ${esc(item.g)}</span>
         <h2 id="drawer-title">${esc(item.text)}</h2>
@@ -811,29 +882,38 @@
           <div><dt>优先级</dt><dd>${item.prio === 'P0' ? '<span class="todo">P0</span>' : esc(item.prio)}</dd></div>
           <div><dt>状态</dt><dd>${esc(item.status)}${item.owner ? ' · ' + esc(item.owner) : ''}</dd></div>
           <div><dt>类别</dt><dd>${esc(item.cat)} · ${esc(item.kind)}</dd></div>
-          <div><dt>所属章节</dt><dd>${esc(item.chapter || '—')}</dd></div>
-          <div><dt>交付物</dt><dd>${esc(item.deliver || '—')}</dd></div>
-          <div><dt>来源</dt><dd>${esc(item.src || '—')}</dd></div>
+          <div><dt>所属章节</dt><dd>${esc(item.ch || chapterLabel(item.chap) || pending)}</dd></div>
+          <div><dt>交付物</dt><dd>${esc(item.deliver || pending)}</dd></div>
+          <div><dt>来源</dt><dd>${esc(item.src || pending)}</dd></div>
           <div><dt>责任人</dt><dd>${item.owner ? esc(item.owner) : '<span class="todo">待指派</span>'}</dd></div>
-          <div><dt>备注</dt><dd>${esc(item.note || '—')}</dd></div>
+          <div><dt>备注</dt><dd>${esc(item.note || pending)}</dd></div>
         </dl>
         <div class="drawer-foot">
           <button type="button" class="btn" data-copy-item="${esc(item.id)}">复制条目链接 <span>⌘</span></button>
         </div>`;
-      $$('.reg-row').forEach((r) => r.classList.toggle('is-active', r.dataset.id === item.id));
-      drawer.showModal();
       $('[data-copy-item]', drawerBody).addEventListener('click', async () => {
         const url = location.origin + location.pathname + '#' + item.id.toLowerCase();
         const ok = await copyText(url);
         toast(ok ? '条目链接已复制' : '复制失败');
       });
+    };
+
+    const openDrawer = (item, trigger) => {
+      if (!drawer || !drawerBody) return;
+      activeId = item.id;
+      $$('.reg-row').forEach((r) => r.classList.toggle('is-active', r.dataset.id === item.id));
+      paintDrawer(item);
+      drawer.showModal();
       drawer.dataset.trigger = trigger ? '1' : '';
       if (trigger) drawer._returnTo = trigger;
+      loadDetail(item).then(() => { if (drawer.open) paintDrawer(item); });
     };
 
     const render = () => {
+      const all = loadedAll || !!(state.q || state.g || state.p || state.s || state.c || state.only);
       const list = filtered();
-      const pages = Math.max(1, Math.ceil(list.length / state.size));
+      const total = all ? list.length : META.total;
+      const pages = Math.max(1, Math.ceil(total / state.size));
       if (state.page > pages) state.page = pages;
       const start = (state.page - 1) * state.size;
       const slice = list.slice(start, start + state.size);
@@ -864,9 +944,9 @@
 
       if (empty) empty.hidden = list.length > 0;
       if (result) result.innerHTML = list.length
-        ? `显示 <b>${start + 1}–${Math.min(start + state.size, list.length)}</b> / 共 <b>${list.length}</b> 条`
-        : '共 <b>0</b> 条';
-      if (live) live.textContent = `筛选结果 ${list.length} 条${state.g ? '，分组 ' + state.g : ''}${state.p ? '，优先级 ' + state.p : ''}`;
+        ? `显示 <b>${start + 1}–${Math.min(start + state.size, list.length)}</b> / 共 <b>${total}</b> 条${all ? '' : ` · 已载入 ${items.length}`}`
+        : (all ? '共 <b>0</b> 条' : '数据载入中…');
+      if (live) live.textContent = `筛选结果 ${list.length} 条${state.g ? '，分组 ' + state.g : ''}${state.p ? '，优先级 ' + state.p : ''}${all ? '' : '，首片已载入'}`;
 
       if (pager) {
         pager.innerHTML = '';
@@ -876,7 +956,7 @@
           prev.textContent = '←';
           prev.disabled = state.page === 1;
           prev.setAttribute('aria-label', '上一页');
-          prev.addEventListener('click', () => { state.page--; render(); scrollToTable(); });
+          prev.addEventListener('click', async () => { await ensureAll(); state.page--; render(); scrollToTable(); });
           pager.appendChild(prev);
           const nums = [];
           for (let p = 1; p <= pages; p++) {
@@ -895,7 +975,7 @@
             btn.type = 'button';
             btn.textContent = String(n);
             if (n === state.page) btn.setAttribute('aria-current', 'page');
-            btn.addEventListener('click', () => { state.page = n; render(); scrollToTable(); });
+            btn.addEventListener('click', async () => { await ensureAll(); state.page = n; render(); scrollToTable(); });
             pager.appendChild(btn);
           });
           const next = doc.createElement('button');
@@ -903,7 +983,7 @@
           next.textContent = '→';
           next.disabled = state.page === pages;
           next.setAttribute('aria-label', '下一页');
-          next.addEventListener('click', () => { state.page++; render(); scrollToTable(); });
+          next.addEventListener('click', async () => { await ensureAll(); state.page++; render(); scrollToTable(); });
           pager.appendChild(next);
           const info = doc.createElement('span');
           info.className = 'pager-info';
@@ -934,20 +1014,21 @@
     let qTimer = 0;
     search && search.addEventListener('input', () => {
       clearTimeout(qTimer);
-      qTimer = setTimeout(() => {
+      qTimer = setTimeout(async () => {
         state.q = search.value.trim();
         state.page = 1;
+        if (state.q) { await ensureAll(); }
         render();
-      }, 120);
+      }, 160);
     });
-    pSel && pSel.addEventListener('change', () => { state.p = pSel.value; state.page = 1; render(); });
-    sSel && sSel.addEventListener('change', () => { state.s = sSel.value; state.page = 1; render(); });
-    cSel && cSel.addEventListener('change', () => { state.c = cSel.value; state.page = 1; render(); });
+    pSel && pSel.addEventListener('change', async () => { await ensureAll(); state.p = pSel.value; state.page = 1; render(); });
+    sSel && sSel.addEventListener('change', async () => { await ensureAll(); state.s = sSel.value; state.page = 1; render(); });
+    cSel && cSel.addEventListener('change', async () => { await ensureAll(); state.c = cSel.value; state.page = 1; render(); });
     only && only.addEventListener('click', () => {
       state.only = !state.only;
       only.setAttribute('aria-pressed', String(state.only));
       state.page = 1;
-      render();
+      ensureAll().then(render);
     });
     reset && reset.addEventListener('click', () => {
       state.q = ''; state.g = ''; state.p = ''; state.s = ''; state.c = ''; state.only = false;
@@ -963,9 +1044,10 @@
     $$('[data-clear]').forEach((btn) => btn.addEventListener('click', () => reset && reset.click()));
     $$('[data-only-p0]').forEach((btn) => btn.addEventListener('click', () => {
       if (!state.only) only && only.click();
-      else { state.page = 1; render(); }
+      else { state.page = 1; ensureAll().then(render); }
     }));
-    $$('[data-group-jump]').forEach((btn) => btn.addEventListener('click', () => {
+    $$('[data-group-jump]').forEach((btn) => btn.addEventListener('click', async () => {
+      await ensureAll();
       state.g = btn.dataset.groupJump;
       state.page = 1;
       render();
@@ -983,9 +1065,10 @@
       });
     }
 
-    const deepLink = () => {
+    const deepLink = async () => {
       const id = location.hash.replace('#', '').toUpperCase();
       if (!id) return;
+      await ensureAll();
       const item = items.find((x) => x.id === id);
       if (!item) return;
       state.q = ''; state.p = ''; state.s = ''; state.c = ''; state.only = false; state.g = '';
@@ -1004,8 +1087,14 @@
       }
     };
 
-    render();
-    deepLink();
+    (async () => {
+      try { await loadShard(1); } catch (e) { /* 首片失败时留空态 */ }
+      if (state.q || state.g || state.p || state.s || state.c || state.only || location.hash) {
+        try { await ensureAll(); } catch (e) { /* 分片失败时保留首片 */ }
+      }
+      render();
+      deepLink();
+    })();
     window.addEventListener('hashchange', deepLink);
   }
 
@@ -1240,6 +1329,7 @@
   function boot() {
     initLoader();
     initReveal();
+    initSlotLoader();
     initCursor();
     initScrollUI();
     initShotObserver();

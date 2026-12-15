@@ -32,12 +32,22 @@ def attr(value):
     return html.escape(str(value or ""), quote=True)
 
 
+EXT = re.compile(r'<a\b[^>]*href="(https?://[^"]+)"[^>]*>(.*?)</a>', re.S | re.I)
+
+
+def strip_external(text):
+    def repl(m):
+        host = re.sub(r"^https?://", "", m.group(1)).split("/")[0]
+        return f'<span class="cite">{html.escape(host)} · 外链已移除</span>'
+    return EXT.sub(repl, text)
+
+
 def render_callout(block):
     kind = block.get("kind", "note")
     label = "原始想法 / USER NOTE" if kind == "idea" else "说明 / NOTE"
     return (
         f'<div class="callout {kind}"><span class="co-label">{label}</span>'
-        f'{block.get("text", "")}</div>'
+        f'{strip_external(block.get("text", ""))}</div>'
     )
 
 
@@ -51,7 +61,7 @@ def render_table(block):
         colgroup = f"<colgroup>{cols}</colgroup>"
     head = "".join(f"<th scope=\"col\">{h}</th>" for h in headers)
     body = "".join(
-        "<tr>" + "".join(f"<td>{cell}</td>" for cell in row) + "</tr>" for row in rows
+        "<tr>" + "".join(f"<td>{strip_external(cell)}</td>" for cell in row) + "</tr>" for row in rows
     )
     return (
         '<div class="table-wrap">'
@@ -255,7 +265,7 @@ def render_table(block, num, idx):
         colgroup = f"<colgroup>{cols}</colgroup>"
     head = "".join(f"<th scope=\"col\">{h}</th>" for h in headers)
     body = "".join(
-        "<tr>" + "".join(f"<td>{cell}</td>" for cell in row) + "</tr>" for row in rows
+        "<tr>" + "".join(f"<td>{strip_external(cell)}</td>" for cell in row) + "</tr>" for row in rows
     )
     return (
         '<div class="table-wrap">'
@@ -292,6 +302,8 @@ def main():
 
         toc, article, section_meta, mini_parts = [], [], [], []
         table_idx = 0
+        slot_pending = True
+        section_count = 0
         preamble = []
         for section in chap.get("sections", []):
             sid = section.get("id")
@@ -326,13 +338,13 @@ def main():
                     )
                 elif kind == "p":
                     text = re.sub(r'href="#reg-([A-Za-z0-9]+)"', r'href="register.html?g=\1" data-nav', block.get("text", ""))
-                    article.append(f"<p>{text}</p>")
+                    article.append(f"<p>{strip_external(text)}</p>")
                 elif kind == "callout":
                     article.append(render_callout(block))
                 elif kind == "ul":
-                    article.append('<ul class="list">' + "".join(f"<li>{i}</li>" for i in block.get("items", [])) + "</ul>")
+                    article.append('<ul class="list">' + "".join(f"<li>{strip_external(i)}</li>" for i in block.get("items", [])) + "</ul>")
                 elif kind == "ol":
-                    article.append('<ol class="list is-ol">' + "".join(f"<li>{i}</li>" for i in block.get("items", [])) + "</ol>")
+                    article.append('<ol class="list is-ol">' + "".join(f"<li>{strip_external(i)}</li>" for i in block.get("items", [])) + "</ol>")
                 elif kind == "table":
                     table_idx += 1
                     article.append(render_table(block, num, table_idx))
@@ -342,6 +354,10 @@ def main():
                     article.append(render_tbd(block.get("group", ""), counts))
                 else:
                     article.append(f"<p>（未渲染内容块：{html.escape(str(kind))}）</p>")
+            section_count += 1
+            if slot_pending and section_count >= 2:
+                article.append("<!--SLOT-FIGURE-->")
+                slot_pending = False
 
         related_decisions = [d for d in decisions if chapter_matches(d.get("chapter"), num)]
         related_risks = [r for r in risks if chapter_matches(r.get("chapter"), num)]
@@ -415,7 +431,27 @@ def main():
             "ANCHOR": meta["anchor"],
             "TOC": "\n".join(toc),
             "MINITOC": "\n".join(mini_parts),
-            "ARTICLE": "\n".join(preamble + article),
+            "ARTICLE": "\n".join(preamble + article).replace("<!--SLOT-FIGURE-->", (
+                '<figure class="slot slot-figure" data-slot="figure" data-src="" data-label="设计图版 · 待接入">'
+                '<div class="slot-head"><span>FIG. SLOT / 设计图版</span><span>16:9</span><span data-slot-state>占位 · 待资产</span></div>'
+                '<div class="slot-body"><div class="slot-skel"><b>DESIGN BOARD / 待接入</b>'
+                '资产契约：data-src → webp / avif，宽度 ≥ 1600 px<small>图位已预留，替换资产不改版式与首屏预算</small></div></div>'
+                '<div class="slot-foot"><span>设计图版由视觉资产线交付后替换；首屏不加载大图，进入视口才请求。</span></div>'
+                '</figure>'
+                '<div class="slot slot-3d" data-slot="model" data-model="" data-label="整机 3D 演示位">'
+                '<div class="slot-head"><span>MODEL / 整机</span><span>2.5D PLACEHOLDER</span><span data-slot-state>占位 · 待资产</span></div>'
+                '<div class="slot-body"><canvas></canvas></div>'
+                '<div class="slot-foot"><span>整机模型位：data-model 指向本地 glb；与设计图版共用按需加载。</span></div>'
+                '</div>'
+            )),
+            "SLOT_FIGURE": (
+                '<figure class="slot slot-figure" data-slot="figure" data-src="" data-label="设计图版 · 待接入">'
+                '<div class="slot-head"><span>FIG. SLOT / 设计图版</span><span>16:9</span><span data-slot-state>占位 · 待资产</span></div>'
+                '<div class="slot-body"><div class="slot-skel"><b>DESIGN BOARD / 待接入</b>'
+                '资产契约：data-src → webp / avif，宽度 ≥ 1600 px<small>图位已预留，替换资产不改版式与首屏预算</small></div></div>'
+                '<div class="slot-foot"><span>设计图版由视觉资产线交付后替换；首屏不加载大图，进入视口才请求。</span></div>'
+                '</figure>'
+            ),
             "CTX_TOC": ctx_toc,
             "CTX_DECISIONS": dec_links,
             "CTX_RISKS": risk_links,

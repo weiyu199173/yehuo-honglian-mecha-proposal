@@ -21,7 +21,6 @@
 <a class="skip" href="#main">跳到正文</a>
 
 <div class="stage" aria-hidden="true">
-  <canvas id="gl"></canvas>
   <div class="stage-poster">
     <div class="poster-grid"></div>
     <svg viewBox="0 0 600 600" role="img" aria-label="业火红莲线稿">
@@ -115,7 +114,7 @@
           <div><dt>密级</dt><dd>待定（原稿未定级，不擅自填写）</dd></div>
           <div><dt>签署</dt><dd>待签</dd></div>
           <div><dt>使用方式</dt><dd>评审 / 任务分解 / 迭代；不作为对外宣传材料</dd></div>
-          <div><dt>维护方式</dt><dd>改 <b>src/**</b> 与 <b>state/*.yaml</b>，由构建脚本生成页面；本原型不改构建产物</dd></div>
+          <div><dt>维护方式</dt><dd>改 <b>src/**</b> 后运行 <b>tools/build-data.py</b>、<b>build-assets.py</b>、<b>render-chapter.py</b>、<b>build-pages.py</b>；assets/b 为构建产物，不手改</dd></div>
         </dl>
       </section>
 
@@ -180,9 +179,9 @@
         <dl class="kv">
           <div><dt>只写目录</dt><dd><b>prototype/site-v2/</b>；不改 <b>index.html</b>、<b>assets/</b> 与共享 YAML，不提交、不 push</dd></div>
           <div><dt>已实现</dt><dd>首页三镜头、章页三栏、418 条登记控制台、决策 / 风险台账、关于页；1280 / 390 双宽</dd></div>
-          <div><dt>未实现</dt><dd>卷页 ×4、8 章全量正文、搜索索引分片、打印版 /full/、404 兜底（按 IA 的 P1 / P2 计划）</dd></div>
-          <div><dt>性能口径</dt><dd>无外链、无字体请求；场景 6 个 draw call；软件渲染下的帧率只作下限，真机待复测</dd></div>
-          <div><dt>数据边界</dt><dd>418 / 129 / 24 / 26 均来自源文件；章节只接入第 3 章，其余标注「待接入」，不伪造正文</dd></div>
+          <div><dt>待完成</dt><dd>8 章全量正文（已接第 1 / 3 / 6 章）、打印版 /full/、真实 3D 模型与设计图版资产（图位与懒加载已就位）</dd></div>
+          <div><dt>性能口径</dt><dd>无外链、无字体请求；场景仅首页加载，6 个 draw call；单页首屏 gzip ≤ 30 KB，详见 README 预算表</dd></div>
+          <div><dt>数据边界</dt><dd>418 / 129 / 24 / 26 均来自源文件；章节接入第 1 / 3 / 6 章，其余标注「待接入」，不伪造正文</dd></div>
         </dl>
         <p class="about-foot-note">本页是原型说明，不是正式发布页。若并入正式方案册，需由基座维护者决定路由、构建与资源迁移；本线不直接改构建产物。</p>
       </section>
@@ -235,7 +234,6 @@
 </div>
 
 <script src="assets/data-core.js"></script>
-<script src="assets/scene.js"></script>
 <script src="assets/b/about.js"></script>
 </body>
 </html>

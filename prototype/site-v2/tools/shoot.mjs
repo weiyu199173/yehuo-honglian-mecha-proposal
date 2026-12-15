@@ -191,10 +191,14 @@ async function main() {
     await evaluate(`window.scrollTo(0, document.querySelector('#index').offsetTop - 20); 1`);
     await sleep(1200);
     await shot('1280-home-index');
+    await evaluate(`window.scrollTo(0, document.querySelector('#assembly').offsetTop - 20); 1`);
+    await sleep(1500);
+    const slotCheck = await evaluate(`({ canvas: !!document.querySelector('#assembly canvas'), viewer: !!window.YHHLSlots, first: Math.round(document.querySelector('#assembly').getBoundingClientRect().top) })`);
+    await shot('1280-home-assembly');
     await evaluate(`window.scrollTo(0, document.querySelector('#ledger').offsetTop - 20); 1`);
     await sleep(900);
     await shot('1280-home-ledger');
-    runs.push({ name: '1280-home', audit: homeAudit, perf: homePerf, state: await evaluate('AT.state()') });
+    runs.push({ name: '1280-home', audit: homeAudit, perf: homePerf, slot: slotCheck, state: await evaluate('AT.state()') });
 
     /* ---------- 镜头播放（遮幅） ---------- */
     await evaluate(`window.scrollTo(0,0); document.querySelector('[data-play-shot="1"]').click(); 1`);
@@ -204,8 +208,16 @@ async function main() {
     await sleep(300);
 
     /* ---------- 1280 章页 ---------- */
-    await navigate(BASE + 'chapter.html?skip=1', 1800);
+    await navigate(BASE + 'chapter-03.html?skip=1', 1800);
     const chapterAudit = await audit();
+    const chapterSlot = await evaluate(`(() => {
+      const slot = document.querySelector('.slot-figure');
+      slot.scrollIntoView({ block: 'center' });
+      return { slots: document.querySelectorAll('[data-slot]').length, viewer: !!window.YHHLSlots };
+    })()`);
+    await sleep(1300);
+    await shot('1280-chapter-slot');
+    await evaluate(`window.scrollTo(0,0); 1`);
     await shot('1280-chapter');
     await evaluate(`(() => { const el=document.querySelector('#s3-1-2'); window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 88); return 1; })()`);
     await sleep(900);
@@ -222,22 +234,30 @@ async function main() {
       document.querySelector('[data-review]').click();
       return { toc, links: links.length, review: document.body.classList.contains('review-on'), tables: document.querySelectorAll('table.data').length, rows: document.querySelectorAll('table.data tbody tr').length };
     })()`);
-    runs.push({ name: '1280-chapter', audit: chapterAudit, check: chapterCheck });
+    runs.push({ name: '1280-chapter', audit: chapterAudit, check: chapterCheck, slot: chapterSlot });
 
     /* ---------- 1280 登记控制台 ---------- */
-    await navigate(BASE + 'register.html?skip=1', 1800);
+    await navigate(BASE + 'register.html?skip=1', 1200);
+    await evaluate(`new Promise((resolve) => { const t = setInterval(() => { if (document.querySelectorAll('.reg-row').length) { clearInterval(t); resolve(1); } }, 80); setTimeout(() => { clearInterval(t); resolve(0); }, 2500); })`);
     const regAudit = await audit();
-    const regCheck = await evaluate(`(() => {
+    const regCheck = await evaluate(`(async () => {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       const rows = document.querySelectorAll('.reg-row').length;
-      const total = document.querySelector('.head-stats b').textContent;
+      const loaded = document.querySelector('#reg-count').textContent;
       document.querySelector('#f-only').click();
+      await wait(900);
       const p0rows = document.querySelectorAll('.reg-row').length;
       document.querySelector('[data-g="PWR"]').click();
+      await wait(900);
       const pwr = document.querySelectorAll('.reg-row').length;
+      const url = location.search;
       document.querySelector('#f-reset').click();
+      await wait(700);
       const after = document.querySelectorAll('.reg-row').length;
-      return { rows, total, p0rows, pwr, after, url: location.search };
+      return { rows, loaded, p0rows, pwr, after, url, all: document.querySelector('#reg-count').textContent };
     })()`);
+    await evaluate(`document.querySelector('#f-reset').click(); 1`);
+    await sleep(500);
     await sleep(400);
     await shot('1280-register');
     await evaluate(`document.querySelector('.reg-row').click(); 1`);
@@ -271,6 +291,37 @@ async function main() {
     await shot('1280-about');
     runs.push({ name: '1280-about', audit: aboutAudit });
 
+    /* ---------- 1280 第 1 / 6 章、卷页、搜索、404 ---------- */
+    await navigate(BASE + 'chapter-01.html?skip=1', 1600);
+    const ch1Audit = await audit();
+    const ch1Check = await evaluate(`({ toc: document.querySelectorAll('.toc-list a').length, slots: document.querySelectorAll('[data-slot]').length, figure: !!document.querySelector('#fig-architecture'), table: document.querySelectorAll('table.data').length, viewer: !!window.YHHLSlots })`);
+    await shot('1280-chapter-01');
+    runs.push({ name: '1280-chapter-01', audit: ch1Audit, check: ch1Check });
+
+    await navigate(BASE + 'chapter-06.html?skip=1', 1600);
+    const ch6Audit = await audit();
+    const ch6Check = await evaluate(`({ toc: document.querySelectorAll('.toc-list a').length, slots: document.querySelectorAll('[data-slot]').length, tbd: document.querySelectorAll('.tbd-note').length })`);
+    await shot('1280-chapter-06');
+    runs.push({ name: '1280-chapter-06', audit: ch6Audit, check: ch6Check });
+
+    await navigate(BASE + 'volume-02.html?skip=1', 1500);
+    const volAudit = await audit();
+    await shot('1280-volume-02');
+    runs.push({ name: '1280-volume-02', audit: volAudit, check: { items: await evaluate(`document.querySelectorAll('.vol-item').length`) } });
+
+    await navigate(BASE + 'search.html?skip=1', 1200);
+    const searchAudit = await audit();
+    await evaluate(`(() => { const q=document.querySelector('#q'); q.value='热管理'; q.dispatchEvent(new Event('input',{bubbles:true})); return 1; })()`);
+    await sleep(1400);
+    const searchCheck = await evaluate(`({ hits: document.querySelectorAll('.search-hit').length, state: document.querySelector('#search-state').textContent })`);
+    await shot('1280-search');
+    runs.push({ name: '1280-search', audit: searchAudit, check: searchCheck });
+
+    await navigate(BASE + '404.html?skip=1', 1000);
+    const errAudit = await audit();
+    await shot('1280-404');
+    runs.push({ name: '1280-404', audit: errAudit });
+
     /* ---------- 390 移动 ---------- */
     await setViewport(390, 844, true, 2);
     lastVp = { w: 390, h: 844, mobile: true, dpr: 2 };
@@ -281,7 +332,7 @@ async function main() {
     await evaluate(`window.scrollTo(0, document.querySelector('#shots').offsetTop - 10); 1`);
     await sleep(800);
     await shot('390-home-shots');
-    await navigate(BASE + 'chapter.html?skip=1', 1600);
+    await navigate(BASE + 'chapter-03.html?skip=1', 1600);
     const mChapter = await audit();
     await shot('390-chapter');
     await evaluate(`(() => { const el=document.querySelector('table.data'); window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 90); return 1; })()`);
@@ -302,7 +353,13 @@ async function main() {
     await navigate(BASE + 'decisions.html?skip=1', 1500);
     const mDec = await audit();
     await shot('390-decisions');
-    runs.push({ name: '390-mobile', audit: { home: mHome, chapter: mChapter, register: mReg, decisions: mDec }, check: { mHomeFirst, mRegFirst } });
+    await navigate(BASE + 'volume-02.html?skip=1', 1400);
+    const mVol = await audit();
+    await shot('390-volume-02');
+    await navigate(BASE + 'search.html?skip=1', 1200);
+    const mSearch = await audit();
+    await shot('390-search');
+    runs.push({ name: '390-mobile', audit: { home: mHome, chapter: mChapter, register: mReg, decisions: mDec, volume: mVol, search: mSearch }, check: { mHomeFirst, mRegFirst } });
 
     /* ---------- reduced motion ---------- */
     await setViewport(1280, 800, false, 1);
@@ -369,7 +426,7 @@ async function main() {
     await key('keyDown', 'Escape', 'Escape');
     await sleep(200);
 
-    await navigate(BASE + 'chapter.html?skip=1', 1500);
+    await navigate(BASE + 'chapter-03.html?skip=1', 1500);
     await evaluate('document.querySelector("[data-toc-toggle]").focus(); 1');
     await key('keyDown', 'b', 'KeyB', 2);
     await key('keyUp', 'b', 'KeyB', 2);

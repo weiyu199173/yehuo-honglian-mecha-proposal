@@ -149,10 +149,11 @@
 <p>Roadster 的浮空/短时腾空原理——两套机制并行：</p>
 <p>一是冷气推进器/冷气喷射：高压气瓶储存压缩空气或惰性气体，通过约10个矢量喷口高速喷出，按牛顿第三定律产生反作用力，向下喷提供短时升力，向后喷提供加速，侧向喷提供姿态稳定与转向，技术思路源自 SpaceX 火箭 RCS 姿态控制；</p>
 <p>二是主动负压吸附：车底风扇抽走车底空气，配合密封裙边形成低压区，外界大气压把车压向路面或坡道，近似 F≈Δp×A，用于贴地、倒挂、增强轮胎抓地，不是主要起飞手段。</p>
+<figure class="slot slot-figure" data-slot="figure" data-src="" data-label="设计图版 · 待接入"><div class="slot-head"><span>FIG. SLOT / 设计图版</span><span>16:9</span><span data-slot-state>占位 · 待资产</span></div><div class="slot-body"><div class="slot-skel"><b>DESIGN BOARD / 待接入</b>资产契约：data-src → webp / avif，宽度 ≥ 1600 px<small>图位已预留，替换资产不改版式与首屏预算</small></div></div><div class="slot-foot"><span>设计图版由视觉资产线交付后替换；首屏不加载大图，进入视口才请求。</span></div></figure><div class="slot slot-3d" data-slot="model" data-model="" data-label="整机 3D 演示位"><div class="slot-head"><span>MODEL / 整机</span><span>2.5D PLACEHOLDER</span><span data-slot-state>占位 · 待资产</span></div><div class="slot-body"><canvas></canvas></div><div class="slot-foot"><span>整机模型位：data-model 指向本地 glb；与设计图版共用按需加载。</span></div></div>
 <h2 id="s6-3"><span class="sec-num">6.3</span>资料事实</h2>
 <p><strong>资料事实</strong>：公开报道称演示完成贴坡道倒挂、短时腾空、空中翻转和落地；配置说法包括约600升高压气瓶、约10个喷嘴、冷气推进、可重新充气；有报道称尾部推力约80kN、气量约250kg压缩空气，但这些参数未经独立验证，不能当作定型参数；有分析认为靠推进器持续托住整车悬停大约只有3~10秒量级，乐观估计约13秒，跳跃轨迹可包含弹道飞行加喷气修正，不能证明持续巡航。</p>
 <h2 id="s6-4"><span class="sec-num">6.4</span>Alef Model A 对照</h2>
-<p>Alef Model A 对照：纯电 eVTOL，8个螺旋桨，平时隐藏在车身内，飞行时展开，整车约385kg，地面约40km/h、续航约322km，空中约177km/h、航程约177km（链接：<a href="https://baike.baidu.com/item/Model%20A%28%E7%BE%8E%E5%9B%BDAlef%20Aeronautics%E5%85%AC%E5%8F%B8%E7%A0%94%E5%8F%91%E7%9A%84%E7%BA%AF%E7%94%B5%E5%8A%A8%E9%A3%9E%E8%A1%8C%E6%B1%BD%E8%BD%A6%29" target="_blank" rel="noopener">https://baike.baidu.com/item/Model A(美国Alef Aeronautics公司研发的纯电动飞行汽车)</a>、<a href="https://baike.baidu.com/item/%E9%A3%9E%E8%A1%8C%E6%B1%BD%E8%BD%A6%28%E9%99%86%E7%A9%BA%E4%B8%A4%E7%94%A8%E8%BD%A6%29" target="_blank" rel="noopener">https://baike.baidu.com/item/飞行汽车(陆空两用车)</a>）。</p>
+<p>Alef Model A 对照：纯电 eVTOL，8个螺旋桨，平时隐藏在车身内，飞行时展开，整车约385kg，地面约40km/h、续航约322km，空中约177km/h、航程约177km（链接：<span class="cite">baike.baidu.com · 外链已移除</span>、<span class="cite">baike.baidu.com · 外链已移除</span>）。</p>
 <h2 id="s6-5"><span class="sec-num">6.5</span>能否改到机甲方案里——总体判断</h2>
 <p>能否改到机甲方案里——总体判断：可以借鉴，但不能照搬。最适合移植到机甲的是三块：1）冷气矢量喷口用于短时跃升、姿态修正、跌落缓冲、姿态稳定和爆发加速；2）主动负压吸附/附壁吸附用于墙面、船体、舱壁、斜坡作业，配合密封裙边、足底或膝肘部吸附垫；3）多源控制融合，把冷气喷射、电驱关节、轮/履带、DBD流控、电涵道统一交给AI做毫秒级姿态控制。</p>
 <h2 id="s6-6"><span class="sec-num">6.6</span>不适合照搬的部分</h2>
@@ -274,8 +275,6 @@
     <span>业火红莲 / LOADING</span>
   </div>
 </div>
-
-<script src="assets/data-core.js"></script>
 <script src="assets/b/chapter.js"></script>
 </body>
 </html>

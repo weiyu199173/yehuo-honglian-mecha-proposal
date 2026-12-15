@@ -60,7 +60,8 @@ SCOPE = [
     (r'data-page="decisions"', "decisions"),
     (r'data-page="about"', "about"),
     (r"\.palette|\.pal-", "palette"),
-    (r"dialog|\.sheet|\.drawer|\.scrim", "overlay"),
+    (r"\.drawer", "drawer"),
+    (r"dialog|\.sheet|\.scrim", "overlay"),
     (r"\.reg|\.console|\.toolbar|\.field|\.pager|\.group-|\.result-", "register"),
     (r"\.dec|\.risk|\.ledger-view|\.chips|\.detail-|\.kpi|\.view-tabs", "decisions"),
     (r"\.about-|\.kv|\.timeline|\.doc-|\.switch|\.source-", "about"),
@@ -80,7 +81,7 @@ def classify(selector):
 def build_css():
     css = open(SRC_CSS, encoding="utf-8").read()
     blocks = split_blocks(css)
-    buckets = {name: [] for name in ["base"] + PAGES + ["overlay", "palette", "chapter", "home", "register", "decisions", "about", "search"]}
+    buckets = {name: [] for name in ["base"] + PAGES + ["overlay", "drawer", "palette", "chapter", "home", "register", "decisions", "about", "search"]}
     raw = []
     for media, selector, body in blocks:
         if media == "@raw":
@@ -106,15 +107,19 @@ def build_css():
             out.append(f"{media}{{{''.join(medias[media])}}}")
         for selector, body in raw:
             out.append(f"{selector}{{{body}}}")
-        return "\n".join(out) + "\n"
+        text = "\n".join(out)
+        text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+        text = re.sub(r"\s+", " ", text)
+        text = re.sub(r"\s*([{}:;>])\s*", r"\1", text)
+        return text.strip() + "\n"
 
     page_keys = {
         "home": ["base", "home"],
         "chapter": ["base", "chapter", "overlay"],
-        "register": ["base", "register", "overlay"],
-        "decisions": ["base", "decisions", "overlay"],
+        "register": ["base", "register", "overlay", "drawer"],
+        "decisions": ["base", "decisions", "overlay", "drawer"],
         "about": ["base", "about"],
-        "volume": ["base", "home"],
+        "volume": ["base", "home", "chapter"],
         "search": ["base", "search"],
         "error": ["base"],
     }
@@ -188,6 +193,7 @@ def build_js():
     for page, keys in bundles.items():
         body = prologue + "".join(core) + STUBS + "".join("".join(extra[k]) for k in keys) + boot
         path = os.path.join(OUT, f"{page}.js")
+        body = re.sub(r"/\*.*?\*/", "", body, flags=re.S)
         open(path, "w", encoding="utf-8").write(body)
         print(f"{page + '.js':<14}{len(body.encode()):>7} B  gz {len(gzip.compress(body.encode(), 9)):>6}")
 
