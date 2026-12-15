@@ -385,7 +385,7 @@
       if (state.c) next.set('c', state.c);
       if (state.only) next.set('only', '1');
       const qs = next.toString();
-      history.replaceState(null, '', qs ? '?' + qs : location.pathname);
+      history.replaceState(null, '', (qs ? '?' + qs : location.pathname) + location.hash);
     };
 
     const filtered = () => items.filter((it) => {
@@ -457,6 +457,7 @@
       activeId = item.id;
       $$('.reg-row').forEach((r) => r.classList.toggle('is-active', r.dataset.id === item.id));
       paintDrawer(item);
+      drawer.classList.add('is-open');
       drawer.showModal();
       drawer.dataset.trigger = trigger ? '1' : '';
       if (trigger) drawer._returnTo = trigger;
@@ -613,6 +614,7 @@
         if (e.target === drawer || e.target.closest('[data-close]')) drawer.close();
       });
       drawer.addEventListener('close', () => {
+        drawer.classList.remove('is-open');
         const back = drawer._returnTo;
         $$('.reg-row').forEach((r) => r.classList.remove('is-active'));
         if (back && back.isConnected) back.focus();
@@ -620,8 +622,11 @@
     }
 
     const deepLink = async () => {
-      const id = location.hash.replace('#', '').toUpperCase();
-      if (!id) return;
+      const raw = location.hash.replace(/^#/, '');
+      if (!raw) return;
+      let id = raw;
+      try { id = decodeURIComponent(raw); } catch (e) {  }
+      id = id.toUpperCase();
       await ensureAll();
       const item = items.find((x) => x.id === id);
       if (!item) return;

@@ -27,90 +27,90 @@
   },
   {
    "page": "chapter-01.html",
-   "html": 11880,
+   "html": 11889,
    "assets": {
     "favicon.svg": 317,
     "assets/b/chapter.css": 8203,
     "assets/b/chapter.js": 5022
    },
-   "total": 25422,
+   "total": 25431,
    "over": 0
   },
   {
    "page": "chapter-02.html",
-   "html": 16384,
+   "html": 16392,
    "assets": {
     "favicon.svg": 317,
     "assets/b/chapter.css": 8203,
     "assets/b/chapter.js": 5022
    },
-   "total": 29926,
+   "total": 29934,
    "over": 0
   },
   {
    "page": "chapter-03.html",
-   "html": 13471,
+   "html": 13478,
    "assets": {
     "favicon.svg": 317,
     "assets/b/chapter.css": 8203,
     "assets/b/chapter.js": 5022
    },
-   "total": 27013,
+   "total": 27020,
    "over": 0
   },
   {
    "page": "chapter-04.html",
-   "html": 12293,
+   "html": 12301,
    "assets": {
     "favicon.svg": 317,
     "assets/b/chapter.css": 8203,
     "assets/b/chapter.js": 5022
    },
-   "total": 25835,
+   "total": 25843,
    "over": 0
   },
   {
    "page": "chapter-05.html",
-   "html": 15467,
+   "html": 15475,
    "assets": {
     "favicon.svg": 317,
     "assets/b/chapter.css": 8203,
     "assets/b/chapter.js": 5022
    },
-   "total": 29009,
+   "total": 29017,
    "over": 0
   },
   {
    "page": "chapter-06.html",
-   "html": 7189,
+   "html": 7195,
    "assets": {
     "favicon.svg": 317,
     "assets/b/chapter.css": 8203,
     "assets/b/chapter.js": 5022
    },
-   "total": 20731,
+   "total": 20737,
    "over": 0
   },
   {
    "page": "chapter-07.html",
-   "html": 8850,
+   "html": 8862,
    "assets": {
     "favicon.svg": 317,
     "assets/b/chapter.css": 8203,
     "assets/b/chapter.js": 5022
    },
-   "total": 22392,
+   "total": 22404,
    "over": 0
   },
   {
    "page": "chapter-08.html",
-   "html": 9739,
+   "html": 9747,
    "assets": {
     "favicon.svg": 317,
     "assets/b/chapter.css": 8203,
     "assets/b/chapter.js": 5022
    },
-   "total": 23281,
+   "total": 23289,
    "over": 0
   },
   {
@@ -118,11 +118,11 @@
    "html": 2842,
    "assets": {
     "favicon.svg": 317,
-    "assets/b/decisions.css": 6978,
+    "assets/b/decisions.css": 7102,
     "assets/data-ledger.js": 8461,
     "assets/b/decisions.js": 6315
    },
-   "total": 24913,
+   "total": 25037,
    "over": 0
   },
   {
@@ -142,12 +142,12 @@
    "html": 3307,
    "assets": {
     "favicon.svg": 317,
-    "assets/b/register.css": 7539,
+    "assets/b/register.css": 7660,
     "assets/data-register.js": 1357,
-    "assets/b/register.js": 7873,
+    "assets/b/register.js": 7936,
     "assets/data/reg-1.json": 2407
    },
-   "total": 22800,
+   "total": 22984,
    "over": 0
   },
   {

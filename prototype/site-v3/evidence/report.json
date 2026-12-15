@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T03:33:32.512Z",
+  "generatedAt": "2026-12-15T04:00:15.381Z",
   "base": "http://127.0.0.1:8899/prototype/site-v3/",
   "site": "prototype/site-v3",
   "summary": {
@@ -13,7 +13,8 @@
     "consoleFailures": 0,
     "externalFailures": 0,
     "budgetFailures": 0,
-    "screenshots": 35,
+    "repairFailures": [],
+    "screenshots": 39,
     "keyboard": {
       "ctxBefore": false,
       "ctxAfter": true,
@@ -23,7 +24,7 @@
       "plateLinkTabIndex": 0,
       "chartRole": "img",
       "chartLabel": "整机质量分项。壳体 66.0 kg（E）+ 载体 45.0 kg（E）+ 未分配",
-      "skipTarget": "#main"
+      "skipTarget": "#article"
     },
     "firstFocus": {
       "tag": "A",
@@ -49,6 +50,47 @@
       "canvasHidden": true,
       "poster": true,
       "loaderGone": true
+    },
+    "repairs": {
+      "drawerDesktop": {
+        "open": true,
+        "visible": true,
+        "transform": "none",
+        "inViewport": true,
+        "width": 430
+      },
+      "drawerClosed": {
+        "open": false,
+        "isOpen": false,
+        "visible": false
+      },
+      "deepDesktop": {
+        "hash": "#tbd-pwr-01",
+        "open": true,
+        "isOpen": true,
+        "visible": true,
+        "active": "TBD-PWR-01"
+      },
+      "deepMobile": {
+        "hash": "#tbd-aero-03",
+        "open": true,
+        "isOpen": true,
+        "visible": true,
+        "active": "TBD-AERO-03",
+        "inViewport": true
+      },
+      "chapterSkip": {
+        "hash": "#article",
+        "target": true,
+        "focusId": "article",
+        "skipHref": "#article"
+      },
+      "reducedDrawer": {
+        "hash": "#tbd-pwr-01",
+        "open": true,
+        "visible": true,
+        "isOpen": true
+      }
     }
   },
   "budget": {
@@ -80,90 +122,90 @@
       },
       {
         "page": "chapter-01.html",
-        "html": 11880,
+        "html": 11889,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 25422,
+        "total": 25431,
         "over": 0
       },
       {
         "page": "chapter-02.html",
-        "html": 16384,
+        "html": 16392,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 29926,
+        "total": 29934,
         "over": 0
       },
       {
         "page": "chapter-03.html",
-        "html": 13471,
+        "html": 13478,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 27013,
+        "total": 27020,
         "over": 0
       },
       {
         "page": "chapter-04.html",
-        "html": 12293,
+        "html": 12301,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 25835,
+        "total": 25843,
         "over": 0
       },
       {
         "page": "chapter-05.html",
-        "html": 15467,
+        "html": 15475,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 29009,
+        "total": 29017,
         "over": 0
       },
       {
         "page": "chapter-06.html",
-        "html": 7189,
+        "html": 7195,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 20731,
+        "total": 20737,
         "over": 0
       },
       {
         "page": "chapter-07.html",
-        "html": 8850,
+        "html": 8862,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 22392,
+        "total": 22404,
         "over": 0
       },
       {
         "page": "chapter-08.html",
-        "html": 9739,
+        "html": 9747,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 23281,
+        "total": 23289,
         "over": 0
       },
       {
@@ -171,11 +213,11 @@
         "html": 2842,
         "assets": {
           "favicon.svg": 317,
-          "assets/b/decisions.css": 6978,
+          "assets/b/decisions.css": 7102,
           "assets/data-ledger.js": 8461,
           "assets/b/decisions.js": 6315
         },
-        "total": 24913,
+        "total": 25037,
         "over": 0
       },
       {
@@ -195,12 +237,12 @@
         "html": 3307,
         "assets": {
           "favicon.svg": 317,
-          "assets/b/register.css": 7539,
+          "assets/b/register.css": 7660,
           "assets/data-register.js": 1357,
-          "assets/b/register.js": 7873,
+          "assets/b/register.js": 7936,
           "assets/data/reg-1.json": 2407
         },
-        "total": 22800,
+        "total": 22984,
         "over": 0
       },
       {
@@ -848,7 +890,7 @@
     "plateLinkTabIndex": 0,
     "chartRole": "img",
     "chartLabel": "整机质量分项。壳体 66.0 kg（E）+ 载体 45.0 kg（E）+ 未分配",
-    "skipTarget": "#main"
+    "skipTarget": "#article"
   },
   "firstFocus": {
     "tag": "A",
@@ -875,6 +917,47 @@
     "poster": true,
     "loaderGone": true
   },
+  "repairs": {
+    "drawerDesktop": {
+      "open": true,
+      "visible": true,
+      "transform": "none",
+      "inViewport": true,
+      "width": 430
+    },
+    "drawerClosed": {
+      "open": false,
+      "isOpen": false,
+      "visible": false
+    },
+    "deepDesktop": {
+      "hash": "#tbd-pwr-01",
+      "open": true,
+      "isOpen": true,
+      "visible": true,
+      "active": "TBD-PWR-01"
+    },
+    "deepMobile": {
+      "hash": "#tbd-aero-03",
+      "open": true,
+      "isOpen": true,
+      "visible": true,
+      "active": "TBD-AERO-03",
+      "inViewport": true
+    },
+    "chapterSkip": {
+      "hash": "#article",
+      "target": true,
+      "focusId": "article",
+      "skipHref": "#article"
+    },
+    "reducedDrawer": {
+      "hash": "#tbd-pwr-01",
+      "open": true,
+      "visible": true,
+      "isOpen": true
+    }
+  },
   "consoleErrors": {
     "desktop": [],
     "reduced": [],
@@ -886,8 +969,8 @@
       "page": "index.html",
       "width": 1280,
       "sample": [
-        "[.WebGL-0x29c001bb800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-        "[.WebGL-0x29c001bb800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+        "[.WebGL-0x21fc001bca00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x21fc001bca00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
       ]
     }
   ],
@@ -906,12 +989,15 @@
     "12-ch08-steps.png",
     "13-register.png",
     "14-palette.png",
+    "36-register-deeplink.png",
+    "37-register-drawer.png",
     "15-decisions.png",
     "16-decisions-risk.png",
     "17-volume-02.png",
     "18-volume-03.png",
     "19-search.png",
     "20-404.png",
+    "39-chapter-skip.png",
     "21-reduced-motion.png",
     "22-no-gl.png",
     "23-m-home.png",
@@ -923,6 +1009,7 @@
     "29-m-ch05-figure.png",
     "30-m-ch08-steps.png",
     "31-m-register.png",
+    "38-m-register-deeplink.png",
     "32-m-decisions.png",
     "33-m-volume-02.png",
     "34-m-search.png",
