@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "name": "AT-visual-tokens",
+    "version": "0.2",
+    "date": "2026-12-15",
+    "decisions_date": "2026-12-15",
+    "decisions": [
+      "D1 主案分工：B 八境场用于首页与章节扉页；A 熄灯剧场为正文版式与降级基线；C 仅研究不实现",
+      "D2 暗场范围：仅开场 / 章节扉页 / 图表浮层；正文与表格始终纸面",
+      "D3 发光派生色进 VI 扩展，仅限暗底；纸面仍用 ember/steel 原始值；待补录附录 E",
+      "D4 声音默认关（muted），用户点击开启",
+      "D5 八境命名作为章节副标签，不进主导航、不改目录与锚点"
+    ],
+    "owner_line": "视觉设计线",
+    "scope": "业火红莲方案册 · Active Theory 风格视觉/动效系统",
+    "status": "建议稿 / 待评审",
+    "readonly_for": ["state/research/creative/AT-teardown.md", "prototype/at/"],
+    "note": "唯一令牌数值来源。技术侧可实现性、帧率实测以 AT-teardown.md 为准；本文件只负责视觉取值与语义。",
+    "derived_from": ["src/vi.py PALETTE", "src/templates/style.css :root", "附录 E VI 规范"],
+    "no_new_brand_color": true,
+    "external_requests": 0
+  },
+
+  "color": {
+    "dark": {
+      "void":      { "v": "#06070B", "role": "全幅开场底、熄灯遮罩", "onBg": 1.02, "status": "基线" },
+      "bg":        { "v": "#0B0D12", "role": "暗场页面底（= VI 深空黑）", "onBg": 1.0, "status": "基线" },
+      "raise1":    { "v": "#101319", "role": "暗场卡片/行 hover 底", "onBg": 1.06, "status": "基线" },
+      "raise2":    { "v": "#14171F", "role": "暗场次级面（= VI bg2）", "onBg": 1.12, "status": "基线" },
+      "raise3":    { "v": "#1B1F28", "role": "暗场最上层（浮层/模态）", "onBg": 1.22, "status": "基线" },
+      "line":      { "v": "#242A34", "role": "1px 结构线", "onBg": 1.42, "status": "基线" },
+      "lineSoft":  { "v": "#191E26", "role": "分隔弱线", "onBg": 1.2, "status": "基线" },
+      "text":      { "v": "#F4F5F7", "role": "暗场主文字（= VI 冷光白）", "contrast": 17.82, "status": "基线" },
+      "text2":     { "v": "#B6BCC6", "role": "暗场次级文字", "contrast": 9.4, "status": "基线" },
+      "text3":     { "v": "#8B9199", "role": "暗场三级文字（= VI 钛灰）", "contrast": 6.12, "status": "基线" },
+      "ember":     { "v": "#C8102E", "role": "业火红：仅 ≥24px 大字/图形/线，禁小字", "contrast": 3.3, "status": "基线" },
+      "emberHi":   { "v": "#FF3A24", "role": "业火红·发光态：可小字、可交互态（仅暗底）", "contrast": 5.46, "status": "已定 · 仅暗底" },
+      "flame":     { "v": "#FF6A13", "role": "炽焰橙：暗场小字/链接/强调（= VI）", "contrast": 6.78, "status": "基线" },
+      "gold":      { "v": "#E0A526", "role": "熔金：数值高亮（= VI）", "contrast": 8.87, "status": "基线" },
+      "steel":     { "v": "#0E6E8C", "role": "冷钢青：仅 ≥24px/图形（= VI）", "contrast": 3.36, "status": "基线" },
+      "steelHi":   { "v": "#37D3E8", "role": "冷钢青·发光态：接口/流程小字（仅暗底）", "contrast": 10.78, "status": "已定 · 仅暗底" },
+      "ok":        { "v": "#3FB27F", "role": "已确认/通过", "contrast": 7.4, "status": "待评审" },
+      "warn":      { "v": "#E0A526", "role": "待办/待核实", "contrast": 8.87, "status": "基线" },
+      "risk":      { "v": "#FF3A24", "role": "阻塞/风险/冲突", "contrast": 5.46, "status": "待评审" }
+    },
+    "paper": {
+      "paper":     { "v": "#FBFAF8", "role": "正文纸面底", "status": "基线" },
+      "paper2":    { "v": "#F3F1EC", "role": "纸面表头/块底", "status": "基线" },
+      "line":      { "v": "#E2E0DB", "role": "纸面分隔线", "status": "基线" },
+      "ink":       { "v": "#16181D", "role": "纸面正文（对比 15.6:1）", "contrast": 15.6, "status": "基线" },
+      "ink2":      { "v": "#5F6672", "role": "纸面次级文字", "contrast": 5.9, "status": "基线" },
+      "accent":    { "v": "#C8102E", "role": "纸面强调（5.88:1，可小字）", "contrast": 5.88, "status": "基线" },
+      "accentAlt": { "v": "#0E6E8C", "role": "纸面链接（5.79:1）", "contrast": 5.79, "status": "基线" }
+    },
+    "rules": [
+      "红不做小字：暗场上 #C8102E 仅用于 ≥24px 或非文本；小字一律 #FF6A13 或 #FF3A24。",
+      "青同理：#0E6E8C 仅大字/图形，小字用 #37D3E8。",
+      "熔金 #E0A526 在纸面只有 2.19:1，纸面禁用为文字色，仅可作块底或 ≥24px 数字。",
+      "发光派生色相不变，只提明度与饱和，属显示层派生，不构成新主色；已定进 VI 扩展（仅暗底），待补录附录 E 后正式生效。"
+    ]
+  },
+
+  "type": {
+    "family": {
+      "cjk": "\"PingFang SC\",\"Hiragino Sans GB\",\"Noto Sans CJK SC\",\"Source Han Sans SC\",\"Microsoft YaHei\",system-ui,sans-serif",
+      "latin": "system-ui,-apple-system,\"Segoe UI\",Inter,sans-serif",
+      "mono": "ui-monospace,\"JetBrains Mono\",\"SFMono-Regular\",Menlo,Consolas,\"Noto Sans Mono CJK SC\",monospace"
+    },
+    "scale": {
+      "hero":    { "size": "clamp(48px,8.6vw,132px)", "lh": 0.92, "ls": "-0.03em", "w": 900, "use": "首屏唯一 XXL 标题" },
+      "display1":{ "size": "88px",  "lh": 0.94, "ls": "-0.02em", "w": 900, "use": "章节扉页序号/境名（1280）" },
+      "display2":{ "size": "clamp(40px,5.2vw,56px)", "lh": 1.0, "ls": "-0.015em", "w": 800, "use": "扉页副题" },
+      "h1":      { "size": "34px", "lh": 1.15, "ls": "-0.01em", "w": 800, "use": "章标题" },
+      "h2":      { "size": "26px", "lh": 1.3,  "w": 700, "use": "节标题" },
+      "h3":      { "size": "21px", "lh": 1.4,  "w": 700, "use": "小节" },
+      "body":    { "size": "17px", "lh": 1.76, "w": 400, "use": "纸面正文（CJK 42 字/行）" },
+      "bodyS":   { "size": "15px", "lh": 1.7,  "w": 400, "use": "表内/边注" },
+      "meta":    { "size": "13px", "lh": 1.5,  "w": 400, "use": "元信息（mono）" },
+      "label":   { "size": "12px", "lh": 1.4,  "ls": "0.16em", "w": 500, "use": "全大写标签（mono）" },
+      "numXL":   { "size": "96px", "lh": 0.9,  "w": 700, "use": "关键数据（mono tabular）" },
+      "numL":    { "size": "56px", "lh": 0.95, "w": 700, "use": "数据条（mono）" },
+      "numM":    { "size": "28px", "lh": 1.1,  "w": 700, "use": "表内数值（mono）" }
+    },
+    "measure": { "body_ch": 42, "note_ch": 28, "lead": "17px/30px" },
+    "rule": "离线约束下 CJK 只能用系统字体：XXL 的压迫感靠字重、负字距、裁切与留白营造，不依赖定制可变字体；拉丁与数字用仓库内 JetBrains Mono 承载控制台气质。"
+  },
+
+  "grid": {
+    "desktop": { "width": 1440, "cols": 12, "gutter": 24, "margin": 96, "col": 82 },
+    "content": { "cols": "1/8", "width": 718, "note": "正文 7 栏 = 718px ≈ CJK 42 字" },
+    "rail":    { "cols": "9/13", "width": 400, "note": "边注/元信息/登记项，工程图式旁注" },
+    "breakpoints": { "desk": 1280, "small": 1024, "tablet": 720, "phone": 390 },
+    "phone":   { "width": 390, "cols": 4, "gutter": 16, "margin": 20, "content": "1/5", "note": "全幅媒体、边注折叠为文中注" },
+    "baseline": 8,
+    "rule": "12 栏严格网格；暗场分栏可见，纸面分栏不可见但保持同一列宽，保证换灯时版心不跳。"
+  },
+
+  "space": { "s1": 4, "s2": 8, "s3": 12, "s4": 16, "s5": 24, "s6": 32, "s7": 48, "s8": 64, "s9": 96, "s10": 128, "section": 128, "block": 24 },
+
+  "radius": { "0": 0, "xs": 2, "s": 4, "m": 8, "pill": 999, "rule": "默认 0–2px，锐利；圆角只出现在状态徽章与按钮上" },
+
+  "elevation": {
+    "none": "无投影",
+    "hairline": "0 0 0 1px var(--line)",
+    "glow": "0 0 0 1px rgba(255,58,36,.28), 0 0 32px -12px rgba(255,58,36,.55)",
+    "rule": "用光不用影：AT 的层次来自发光与线，不用柔和投影"
+  },
+
+  "motion": {
+    "dur": { "1": 120, "2": 240, "3": 420, "4": 680, "5": 1200, "6": 2400 },
+    "ease": {
+      "out": "cubic-bezier(.16,.84,.24,1)",
+      "inout": "cubic-bezier(.62,.02,.2,1)",
+      "blade": "cubic-bezier(.7,0,.2,1)"
+    },
+    "stagger": { "step": 60, "max": 8 },
+    "budget": "每屏同时运行的入场动效 ≤ 1 组；单次转场 ≤ 1；间隔 ≥ 400ms",
+    "reduced": "prefers-reduced-motion: reduce → 仅保留 opacity ≤120ms，禁用 transform 位移、粒子、视差"
+  },
+
+  "camera": {
+    "pushIn":    { "from": 1.06, "to": 1.0, "dur": 1200, "ease": "out", "use": "首屏开场" },
+    "dolly":     { "parallax": 0.4, "max": 24, "dur": 680, "use": "扉页层间视差" },
+    "rackFocus": { "blur": 1.2, "shift": 2, "dur": 240, "use": "卡片/邻项失焦（源自 AT 观察：邻项下沉 2px）" },
+    "tilt":      { "max": 3.5, "dur": 420, "use": "指针倾斜，触屏禁用" },
+    "tracking":  { "speed": 0.15, "use": "数据条横向跟随" },
+    "pullBack":  { "from": 1.0, "to": 0.96, "dur": 1200, "use": "章末收束" }
+  },
+
+  "transition": {
+    "blackout": { "dur": 420, "ease": "inout", "use": "换灯：暗场→纸面，遮罩 #06070B 不透明度 1→0", "freq": "每次进入正文 1 次" },
+    "blade":    { "dur": 680, "ease": "blade", "use": "斜切擦除：12° 斜边，取自 VI 斜切母题", "freq": "章→章" },
+    "ember":    { "dur": 1200, "ease": "out", "use": "余烬溶解：径向遮罩 + ≤24 粒子上浮", "freq": "仅大跳转，≤1 次/交互" },
+    "hardCut":  { "dur": 0, "use": "硬切 + 2 帧 8% 白闪：仅模态打开", "freq": "禁止用于阅读区" }
+  },
+
+  "sound": {
+    "default": "muted",
+    "engine": "WebAudio 合成，0 音频文件",
+    "master": { "rms": -18, "peak": -6 },
+    "drone": { "freq": [55, 110], "detune_cents": -4, "filter": "lowpass 400Hz", "gain_db": -38, "fade_in": 6000, "scope": "仅暗场段落，进入纸面 ducking -12dB" },
+    "tick":  { "dur": 8, "band": 2400, "gain_db": -24 },
+    "hover": { "dur": 21, "band": 1800, "gain_db": -30 },
+    "whoosh":{ "dur": 380, "sweep": [180, 1600], "gain_db": -20 },
+    "thump": { "dur": 120, "freq": 80, "gain_db": -18 },
+    "scale": "D 小调五声 D3 F3 G3 A3 C4",
+    "rule": "默认静音、需点击开启、记忆偏好；不做循环 BGM、不做语音；reduced-motion 下声音默认仍关"
+  },
+
+  "perf": {
+    "css_gzip_kb": { "A": 26, "B": 30 },
+    "js_gzip_kb": { "A": 9, "B": 26 },
+    "lcp_s_4g": 1.4,
+    "particles_max": 1400,
+    "dpr_max": 2,
+    "fps": { "target": 60, "floor": 30, "degrade": "连续 2s < 40fps → 粒子减半 → 仍低则停 rAF 用静态帧" },
+    "rAF": "IntersectionObserver 不可见即暂停；document.hidden 暂停",
+    "print": "暗场关、动效关、纸面版式"
+  },
+
+  "contract": {
+    "css_prefix": "--at-",
+    "class_prefix": "at-",
+    "data_attr": "data-at-motion=\"full|reduced|off\"",
+    "events": [
+      { "name": "at:scene", "detail": "{ id, index, name, realm }", "when": "章节场景切换" },
+      { "name": "at:sound", "detail": "{ on }", "when": "声音开关" },
+      { "name": "at:motion", "detail": "{ mode, reason }", "when": "动效等级变化/降级" }
+    ],
+    "files": {
+      "this": ["state/research/creative/AT-visual.md", "state/research/creative/at-tokens.json", "state/research/creative/frames/*.html"],
+      "teardown": ["state/research/creative/AT-teardown.md", "prototype/at/**"],
+      "rule": "互不覆盖。本文件不修改 teardown 与 prototype；若数值需变更，在本文件登记并同步 tokens。"
+    }
+  }
+}

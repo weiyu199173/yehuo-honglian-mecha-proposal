@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 03 章 · 动力与推进系统 — 业火红莲</title>
+<meta name="description" content="业火红莲方案册内页样例：第 03 章 动力与推进系统。混合动力拓扑、跨环境动力路线与失效降级。">
+<meta name="theme-color" content="#06070a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="at.css">
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduce-motion');
+  }
+</script>
+</head>
+<body data-at-page="inner" data-at-mood="cool" data-at-chapter="03">
+
+<a class="skip" href="#doc-main">跳到正文</a>
+
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="正在载入章节">
+  <div class="loader-curtain t" aria-hidden="true"></div>
+  <div class="loader-curtain b" aria-hidden="true"></div>
+  <div class="loader-inner">
+    <div class="loader-side">
+      <p class="loader-stage" id="load-stage">载入章节</p>
+      <p class="loader-note">CHAPTER 03 / POWER &amp; PROPULSION</p>
+      <div class="loader-glyphs" id="load-glyphs" aria-hidden="true"></div>
+    </div>
+    <div class="loader-readout" aria-hidden="true">
+      <span class="loader-num" id="load-num">000</span>
+      <span class="loader-pct">%</span>
+    </div>
+    <button class="loader-enter" id="load-enter" type="button">进入章节 <span>↵</span></button>
+    <div class="loader-bar" aria-hidden="true"><i id="load-bar"></i></div>
+  </div>
+  <svg class="loader-sigil" viewBox="0 0 200 200" aria-hidden="true">
+    <defs>
+      <g id="petal">
+        <path d="M100 100 C 78 74, 78 40, 100 18 C 122 40, 122 74, 100 100" fill="none" stroke="currentColor" stroke-width="0.8"/>
+      </g>
+    </defs>
+    <g class="spin" opacity=".5">
+      <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="1 7"/>
+      <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="0.4" stroke-dasharray="24 10 2 10"/>
+    </g>
+    <g class="spin-rev" opacity=".7">
+      <use href="#petal" transform="rotate(0 100 100)"/>
+      <use href="#petal" transform="rotate(45 100 100)"/>
+      <use href="#petal" transform="rotate(90 100 100)"/>
+      <use href="#petal" transform="rotate(135 100 100)"/>
+      <use href="#petal" transform="rotate(180 100 100)"/>
+      <use href="#petal" transform="rotate(225 100 100)"/>
+      <use href="#petal" transform="rotate(270 100 100)"/>
+      <use href="#petal" transform="rotate(315 100 100)"/>
+    </g>
+    <g class="pulse">
+      <circle cx="100" cy="100" r="9" fill="none" stroke="currentColor" stroke-width="0.8"/>
+      <circle cx="100" cy="100" r="2" fill="currentColor"/>
+    </g>
+  </svg>
+</div>
+
+<div class="stage" id="stage" aria-hidden="true">
+  <canvas id="gl"></canvas>
+  <div class="stage-poster">
+    <svg viewBox="0 0 600 600" role="img" aria-label="业火红莲线稿：八瓣莲花与同心环">
+      <g fill="none" stroke="#ff6a13" stroke-width="0.7" opacity=".8">
+        <circle cx="300" cy="300" r="250" stroke-dasharray="1 9"/>
+        <circle cx="300" cy="300" r="206" stroke-dasharray="40 12 2 12"/>
+        <circle cx="300" cy="300" r="120" opacity=".5"/>
+      </g>
+      <g fill="none" stroke="#f2ede4" stroke-width="0.65" opacity=".55">
+        <path d="M300 300 C 250 240, 250 160, 300 108 C 350 160, 350 240, 300 300" transform="rotate(0 300 300)"/>
+        <path d="M300 300 C 250 240, 250 160, 300 108 C 350 160, 350 240, 300 300" transform="rotate(45 300 300)"/>
+        <path d="M300 300 C 250 240, 250 160, 300 108 C 350 160, 350 240, 300 300" transform="rotate(90 300 300)"/>
+        <path d="M300 300 C 250 240, 250 160, 300 108 C 350 160, 350 240, 300 300" transform="rotate(135 300 300)"/>
+        <path d="M300 300 C 250 240, 250 160, 300 108 C 350 160, 350 240, 300 300" transform="rotate(180 300 300)"/>
+        <path d="M300 300 C 250 240, 250 160, 300 108 C 350 160, 350 240, 300 300" transform="rotate(225 300 300)"/>
+        <path d="M300 300 C 250 240, 250 160, 300 108 C 350 160, 350 240, 300 300" transform="rotate(270 300 300)"/>
+        <path d="M300 300 C 250 240, 250 160, 300 108 C 350 160, 350 240, 300 300" transform="rotate(315 300 300)"/>
+        <circle cx="300" cy="300" r="16"/>
+      </g>
+      <circle cx="300" cy="300" r="2.5" fill="#e0a526"/>
+    </svg>
+  </div>
+</div>
+
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html" data-at-link aria-label="业火红莲 · 返回封面">
+    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.1">
+        <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+        <path d="M20 20 C 14 15, 14 8, 20 3 C 26 8, 26 15, 20 20"/>
+        <path d="M20 20 C 25 15, 32 15, 37 20 C 32 25, 25 25, 20 20"/>
+        <path d="M20 20 C 25 25, 25 32, 20 37 C 15 32, 15 25, 20 20"/>
+        <path d="M20 20 C 15 25, 8 25, 3 20 C 8 15, 15 15, 20 20"/>
+      </g>
+      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+    </svg>
+    <span class="brand-txt"><b>业火红莲</b><em>YEHOU HONGLIAN · V2.1</em></span>
+  </a>
+
+  <nav class="topnav" aria-label="主导航">
+    <a href="index.html" data-at-link>封面</a>
+    <a href="index.html#overview" data-at-link>方案</a>
+    <a href="index.html#domains" data-at-link>技术域</a>
+    <a href="index.html#chapters" data-at-link>章节</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="sound-btn" id="sound" type="button" aria-pressed="false">
+      <span class="snd-dot" aria-hidden="true"></span>
+      <span class="snd-label">声音 关</span>
+    </button>
+    <button class="menu-btn" id="menu-open" type="button" aria-haspopup="dialog" aria-controls="menu">目录</button>
+  </div>
+</header>
+
+<dialog class="menu-dialog" id="menu" aria-labelledby="menu-title">
+  <div class="menu-head">
+    <span id="menu-title">章节目录 / CHAPTER 03</span>
+    <button class="menu-close" id="menu-close" type="button">关闭 ESC</button>
+  </div>
+  <nav class="menu-list" aria-label="移动端导航">
+    <a href="#s31" data-menu-link><span>3.1 混合动力拓扑</span><small>03.1</small></a>
+    <a href="#s32" data-menu-link><span>3.2 跨环境动力</span><small>03.2</small></a>
+    <a href="#s33" data-menu-link><span>3.3 失效与降级</span><small>03.3</small></a>
+    <a href="index.html" data-at-link><span>返回封面</span><small>HOME</small></a>
+  </nav>
+  <p class="menu-note">内页样例 · 同一套场景 / 光标 / 音频运行时<br>内容来自方案册第 3 章，参数以登记项为准</p>
+</dialog>
+
+<nav class="rail" aria-label="章节进度">
+  <div class="rail-line" aria-hidden="true"><i id="rail-fill"></i></div>
+  <a href="#s31" data-rail="0"><span>拓扑</span>3.1</a>
+  <a href="#s32" data-rail="1"><span>环境</span>3.2</a>
+  <a href="#s33" data-rail="2"><span>降级</span>3.3</a>
+</nav>
+
+<main class="doc-wrap" id="doc-main">
+  <article class="doc">
+    <header class="doc-hero page-fade">
+      <div class="doc-chapter" aria-hidden="true">03</div>
+      <div class="doc-breadcrumb">
+        <a href="index.html" data-at-link>方案册</a>
+        <span class="sep">/</span>
+        <span>第 03 章</span>
+        <span class="sep">/</span>
+        <span>动力与推进系统</span>
+      </div>
+      <p class="eyebrow" style="margin-top:26px"><span class="dot"></span>POWER &amp; PROPULSION / 内页样例</p>
+      <h1 class="doc-title">动力与推进系统</h1>
+      <p class="doc-lead">以电驱为主、液压 / 气压 / 弹性势能辅助的混合动力架构，面向陆地、水面与水下的跨环境做功需求。先定拓扑与失效边界，再逐步填入功率、效率与质量指标。</p>
+      <div class="doc-meta">
+        <div><span>关联决议</span><b>D-11 / D-12</b></div>
+        <div><span>登记项</span><b>TBD-PWR</b></div>
+        <div><span>章节状态</span><b>待评审</b></div>
+        <div><span>上游</span><b>第 2 章 需求体系</b></div>
+        <div><span>更新时间</span><b>2026-12-13</b></div>
+      </div>
+    </header>
+
+    <section class="doc-section" id="s31" data-rail-index="0">
+      <h2><span class="n">3.1</span><span>混合动力拓扑</span></h2>
+      <p>动力系统是整机的能量转换与做功枢纽。四条能量通路并行，通过统一能源管理按工况分配功率：<strong>电驱主通道</strong>承担稳态行进与精细力控；<strong>液压通道</strong>承担短时大负载举升与冲击吸收；<strong>气压通道</strong>承担快速启停与姿态微调；<strong>弹性势能通道</strong>承担能量回收、缓冲减振与无源助力。</p>
+      <div class="flow" role="img" aria-label="混合动力拓扑：能源系统经统一能源管理分配到电驱、液压、气压、弹性势能四条通道，再汇入关节执行器与热管理">
+        <div class="flow-main"><b>ENERGY / EMS</b><span>能源系统<br>储能 · 产能 · 补能</span><em>统一能源管理 · 功率分配</em></div>
+        <div><b>E-DRIVE</b><span>电驱主通道</span><em>稳态行进 / 精细力控</em></div>
+        <div><b>HYDRAULIC</b><span>液压通道</span><em>短时大负载 / 冲击吸收</em></div>
+        <div><b>PNEUMATIC</b><span>气压 + 弹性势能</span><em>快响应 / 回收 / 减振</em></div>
+      </div>
+      <blockquote class="quote">不是把四种动力叠在一起，而是让每一种动力只做它最擅长的那一段工况。</blockquote>
+      <div class="spec-grid">
+        <div><b>电驱</b><span>永磁同步 / 无刷直流、减速器、FOC 驱动、力矩环与再生制动。核心矛盾是功率密度与热。</span></div>
+        <div><b>液压</b><span>泵、阀、缸、蓄能器。核心矛盾是 kW/kg 与泄漏、密封寿命、维护。</span></div>
+        <div><b>气压</b><span>空压机、储气罐、阀岛、气缸。核心矛盾是响应快与能效、低温结露。</span></div>
+        <div><b>弹性势能</b><span>弹簧、扭杆、配重、变刚度机构。核心矛盾是回收效率与谐振规避。</span></div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="s32" data-rail-index="1">
+      <h2><span class="n">3.2</span><span>跨环境动力路线</span></h2>
+      <p>同一套动力架构不可能在五种环境里都保持最优。方案册的处理方式是把环境差异显式写进约束，而不是用一个平均值掩盖：</p>
+      <table class="data-table">
+        <thead><tr><th>环境</th><th>主要矛盾</th><th>当前处理</th></tr></thead>
+        <tbody>
+          <tr><td>陆地</td><td>稳态效率、冲击与粉尘</td><td>电驱为主，弹性势能回收；密封与过滤单列</td></tr>
+          <tr><td>天空</td><td>低气压散热、轻质动力链</td><td>短时飞行独立评估，不并入续航基线</td></tr>
+          <tr><td>水面 / 水下</td><td>密封、防腐、水压补偿</td><td>防水润滑与压力补偿进入接口定义</td></tr>
+          <tr><td>宇宙</td><td>真空散热、冷焊、出气</td><td>材料与热控单独评估，沿用现有登记项</td></tr>
+          <tr><td>不同重力</td><td>力矩与功率重新标定</td><td>控制参数分组，不修改机械拓扑</td></tr>
+        </tbody>
+      </table>
+      <p class="dim">说明：表中“当前处理”为方案册层面的约束表述，不代表已完成设计或验证；目标值与验证方法见 TBD-PWR 登记组。</p>
+    </section>
+
+    <section class="doc-section" id="s33" data-rail-index="2">
+      <h2><span class="n">3.3</span><span>失效与降级</span></h2>
+      <p>动力冗余不是备用电池的同义词。这里的降级路径按“单通道失效”设计：受控泄压、两级急停、物理隔离、失电自锁，以及降功率、单关节隔离、靠边停机与纯被动弹性维持姿态。</p>
+      <div class="spec-grid">
+        <div><b>冗余</b><span>双电驱通道、液压备份回路、气路与弹簧互为兜底。</span></div>
+        <div><b>隔离</b><span>单通道阀、接触器与离合器可物理隔离，避免故障扩散。</span></div>
+        <div><b>锁止</b><span>失电自锁、机械抱闸、气动 / 液压保持阀。</span></div>
+        <div><b>降级</b><span>降功率、单关节隔离、靠边停机、被动弹性维持姿态。</span></div>
+      </div>
+      <p>这一节的关键不是列出所有保护，而是回答一个评审问题：<strong>任意一条通道失效后，穿戴者还能不能安全地停下来。</strong>在该问题被验证前，动力拓扑只能算“待评审”。</p>
+    </section>
+
+    <section class="doc-section" id="s34">
+      <h2><span class="n">3.4</span><span>待填指标</span></h2>
+      <p class="dim">以下指标沿用方案册登记表，目标值与验证方法尚未填写。原型不生成虚构数值。</p>
+      <table class="data-table">
+        <thead><tr><th>序号</th><th>指标</th><th>单位</th><th>目标值</th><th>验证方法</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><td>峰值功率</td><td>kW</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr>
+          <tr><td>02</td><td>持续功率</td><td>kW</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr>
+          <tr><td>03</td><td>动力链综合效率</td><td>%</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr>
+          <tr><td>04</td><td>液压功率密度</td><td>kW/kg</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr>
+          <tr><td>05</td><td>失效后安全停机时间</td><td>s</td><td><span class="todo">待填</span></td><td><span class="todo">待填</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <nav class="doc-next" aria-label="章节导航">
+      <div>
+        <span class="nx-label">PREV / 第 02 章</span>
+        <span class="nx-title">需求体系 · 待接入</span>
+      </div>
+      <a href="index.html#chapters" data-at-link>返回章节 <span>↗</span></a>
+      <div>
+        <span class="nx-label">NEXT / 第 04 章</span>
+        <span class="nx-title">头盔显示与多模态 · 待接入</span>
+      </div>
+    </nav>
+  </article>
+</main>
+
+<footer class="foot">
+  <div>
+    <b>业火红莲 · 决胜未来</b>
+    第 03 章 / 动力与推进系统 / 内页样例
+  </div>
+  <p class="foot-note">体验语言原型：原创代码与图形，无第三方素材、无外部请求。<br>正文为方案册摘要，参数与结论以登记项和评审记录为准。</p>
+</footer>
+
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<aside class="hud" id="hud" aria-hidden="true"></aside>
+
+<script src="at.js" defer></script>
+</body>
+</html>

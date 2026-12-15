@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>风格帧 04 · 八境场｜业火红莲 AT 视觉系统</title>
+<style>
+:root{
+  --void:#06070B; --bg:#0B0D12; --line:#242A34; --line-soft:#191E26;
+  --text:#F4F5F7; --text2:#B6BCC6; --text3:#8B9199;
+  --ember:#C8102E; --ember-hi:#FF3A24; --flame:#FF6A13; --gold:#E0A526; --steel-hi:#37D3E8;
+  --f-cjk:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-mono:ui-monospace,"JetBrains Mono","SFMono-Regular",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+  --e-out:cubic-bezier(.16,.84,.24,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-cjk);overflow:hidden;
+  -webkit-font-smoothing:antialiased}
+#field{position:fixed;inset:0;width:100%;height:100%;display:block}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.26;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E")}
+.scrim{position:fixed;inset:0;pointer-events:none;z-index:5;
+  background:linear-gradient(100deg,rgba(6,7,11,.92) 0%,rgba(6,7,11,.66) 32%,rgba(6,7,11,.08) 58%,transparent 76%),
+             radial-gradient(120% 80% at 50% 120%,rgba(6,7,11,.8),transparent 60%)}
+/* 顶栏 */
+.hud{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:14px;
+  padding:14px 28px;font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--text3);border-bottom:1px solid rgba(255,255,255,.045)}
+.hud .mark{width:20px;height:20px}
+.hud .wm{color:var(--text);letter-spacing:.2em}
+.hud .nav{margin-left:auto;display:flex;gap:2px}
+.hud .nav a{padding:4px 7px;border:1px solid transparent;color:var(--text3);text-decoration:none;
+  transition:color .12s,border-color .12s}
+.hud .nav a:hover{color:var(--text);border-color:var(--line)}
+.hud .nav a[aria-current]{color:var(--void);background:var(--ember-hi);border-color:var(--ember-hi)}
+/* 文案 */
+.copy{position:fixed;left:28px;top:50%;transform:translateY(-52%);z-index:30;max-width:min(46vw,560px);
+  pointer-events:none}
+.copy .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--flame);margin:0 0 20px;display:flex;align-items:center;gap:10px}
+.copy .k::before{content:"";width:34px;height:1px;background:var(--ember-hi)}
+.copy h1{margin:0;font-size:clamp(34px,5.4vw,72px);line-height:1.02;letter-spacing:-.02em;font-weight:900}
+.copy h1 em{display:block;font-style:normal;font-family:var(--f-mono);font-size:clamp(11px,1.2vw,15px);
+  letter-spacing:.34em;color:var(--text3);margin-top:16px;font-weight:400}
+.copy p{margin:22px 0 0;color:var(--text2);font-size:15px;line-height:1.72;max-width:32em}
+.copy p b{color:var(--text)}
+.copy .realm{display:flex;align-items:baseline;gap:12px;margin-top:34px;font-family:var(--f-mono)}
+.copy .realm .n{font-size:40px;color:var(--ember-hi);letter-spacing:-.02em;line-height:1}
+.copy .realm .t{font-size:12px;letter-spacing:.18em;color:var(--text3)}
+/* 场景选择 */
+.scenes{position:fixed;right:28px;bottom:96px;z-index:40;display:flex;flex-direction:column;gap:0;
+  align-items:flex-end}
+.scenes button{display:flex;align-items:center;gap:10px;background:none;border:0;border-right:1px solid var(--line);
+  color:#5D646E;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;padding:7px 12px 7px 0;
+  cursor:pointer;transition:color .18s var(--e-out),border-color .18s;text-transform:uppercase}
+.scenes button:hover{color:var(--text2)}
+.scenes button[aria-pressed="true"]{color:var(--ember-hi);border-right-color:var(--ember-hi)}
+.scenes button b{font-weight:400;opacity:.6;font-size:10px}
+/* 底部 HUD */
+.meter{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:22px;
+  padding:14px 28px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;color:var(--text3);
+  border-top:1px solid rgba(255,255,255,.05);background:linear-gradient(to top,rgba(6,7,11,.9),transparent);
+  text-transform:uppercase;flex-wrap:wrap}
+.meter b{color:var(--gold);font-weight:400}
+.meter .sep{width:1px;height:10px;background:var(--line)}
+.meter .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.meter button{background:none;border:1px solid var(--line);color:var(--text3);font:inherit;
+  letter-spacing:.12em;padding:4px 8px;cursor:pointer;transition:.12s}
+.meter button:hover{color:var(--text);border-color:var(--ember-hi)}
+.meter button[aria-pressed="true"]{color:var(--void);background:var(--ember-hi);border-color:var(--ember-hi)}
+.legend{position:fixed;right:28px;top:76px;z-index:40;font-family:var(--f-mono);font-size:10px;
+  line-height:2;letter-spacing:.14em;color:#5D646E;text-align:right;text-transform:uppercase}
+.legend b{color:var(--text2);font-weight:400}
+@media (max-width:900px){
+  .scenes{right:12px;bottom:78px}
+  .scenes button span{display:none}
+  .legend{display:none}
+  .copy{left:18px;top:auto;bottom:130px;transform:none;max-width:86vw}
+  .copy h1{font-size:34px}
+  .hud{padding:12px 14px;font-size:10px}.hud .nav{display:none}
+  .meter{padding:10px 14px;font-size:9.5px;gap:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .copy{animation:none}
+}
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hud">
+  <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+    <path fill="#FF3A24" d="M2 58 L30 32 L52 32 L60 24 L68 32 L90 32 L118 58 L88 44 L32 44 Z M2 66 L30 92 L52 92 L60 100 L68 92 L90 92 L118 66 L88 76 L32 76 Z"/>
+    <path fill="#F4F5F7" fill-rule="evenodd" d="M60 42 L74 60 L60 78 L46 60 Z M60 51 L63.5 60 L60 69 L56.5 60 Z"/>
+    <path fill="#FF6A13" d="M37 53 L44 60 L37 67 L30 60 Z M83 53 L90 60 L83 67 L76 60 Z"/>
+  </svg>
+  <span class="wm">YHHL</span>
+  <span>案 B · 八境场 / EIGHT REALMS FIELD</span>
+  <nav class="nav" aria-label="风格帧导航">
+    <a href="frame-01-opener.html">01 开场</a>
+    <a href="frame-02-realm.html">02 章节</a>
+    <a href="frame-03-motion.html">03 动效</a>
+    <a href="frame-04-field.html" aria-current="page">04 场</a>
+    <a href="frame-05-oracle.html">05 猜想</a>
+  </nav>
+</header>
+
+<div class="copy">
+  <p class="k">Case B / Canvas 2D / 无 WebGL</p>
+  <h1>一章一境<em>ONE CHAPTER · ONE FIELD</em></h1>
+  <p>八章对应八种"场"。滚动即推进，换章即换场——不用三维相机，只用<b>参数插值</b>。右侧可手动换境。</p>
+  <p style="font-size:13px;color:var(--text3);margin-top:14px">文字层始终是 DOM，场只是背景：不可见时暂停 rAF，reduced-motion 下只画一帧。</p>
+  <div class="realm"><span class="n" id="rn">01</span><span class="t" id="rt">SPARK · 起源</span></div>
+</div>
+
+<div class="legend" aria-hidden="true">
+  <div><b>fps</b> <span id="fpsl">—</span></div>
+  <div><b>nodes</b> <span id="ncl">—</span></div>
+  <div><b>dpr</b> <span id="dprl">—</span></div>
+</div>
+
+<div class="scenes" role="group" aria-label="切换八境">
+  <button data-s="0" aria-pressed="true">01 <span>起源 SPARK</span></button>
+  <button data-s="1" aria-pressed="false">02 <span>蓝图 LATTICE</span></button>
+  <button data-s="2" aria-pressed="false">03 <span>熔炉 FURNACE</span></button>
+  <button data-s="3" aria-pressed="false">04 <span>信号 SIGNAL</span></button>
+  <button data-s="4" aria-pressed="false">05 <span>电离 ION</span></button>
+  <button data-s="5" aria-pressed="false">06 <span>悬浮 LEVITATE</span></button>
+  <button data-s="6" aria-pressed="false">07 <span>骨架 CHASSIS</span></button>
+  <button data-s="7" aria-pressed="false">08 <span>时间轴 TIMELINE</span></button>
+</div>
+
+<div class="meter">
+  <span>STYLE FRAME 04 · 案 B 突破 · 可运行</span>
+  <span class="sep"></span>
+  <span>canvas 2d · <b id="mcount">0</b> particles</span>
+  <span class="sep"></span>
+  <span>预算 <b>≤26KB gzip</b></span>
+  <div class="right">
+    <button id="freeze" aria-pressed="false">FREEZE</button>
+    <button id="low" aria-pressed="false">LOW-END</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var cvs=document.getElementById('field'), ctx=cvs.getContext('2d',{alpha:false});
+  var W=0,H=0,DPR=1,parts=[],mode=0,t=0,last=0,raf=null,frozen=false,lowEnd=false;
+  var fps=60, fpsEl=document.getElementById('fpsl'), nEl=document.getElementById('ncl'),
+      dEl=document.getElementById('dprl'), mc=document.getElementById('mcount'),
+      rnEl=document.getElementById('rn'), rtEl=document.getElementById('rt');
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var SCENES=[
+    {id:'spark',   name:'SPARK · 起源',    rn:'01', c:['#FF3A24','#FF6A13','#E0A526']},
+    {id:'lattice', name:'LATTICE · 蓝图',  rn:'02', c:['#37D3E8','#0E6E8C','#F4F5F7']},
+    {id:'furnace', name:'FURNACE · 熔炉',  rn:'03', c:['#C8102E','#FF3A24','#E0A526']},
+    {id:'signal',  name:'SIGNAL · 信号',   rn:'04', c:['#37D3E8','#F4F5F7','#FF6A13']},
+    {id:'ion',     name:'ION · 电离风',    rn:'05', c:['#37D3E8','#8B9199','#FF6A13']},
+    {id:'orbit',   name:'LEVITATE · 悬浮', rn:'06', c:['#FF6A13','#E0A526','#F4F5F7']},
+    {id:'chassis', name:'CHASSIS · 骨架',  rn:'07', c:['#F4F5F7','#37D3E8','#FF3A24']},
+    {id:'time',    name:'TIMELINE · 时间轴',rn:'08', c:['#E0A526','#FF3A24','#F4F5F7']}
+  ];
+
+  function resize(){
+    DPR=Math.min(2,window.devicePixelRatio||1);
+    W=cvs.clientWidth; H=cvs.clientHeight;
+    cvs.width=Math.round(W*DPR); cvs.height=Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.fillStyle='#0B0D12'; ctx.fillRect(0,0,W,H);
+    dEl.textContent=DPR.toFixed(1);
+    build();
+  }
+
+  function build(){
+    var n=Math.round(Math.min(900,Math.max(220,(W*H)/2200)));
+    if(lowEnd) n=Math.round(n*0.45);
+    parts=[];
+    for(var i=0;i<n;i++){
+      parts.push({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,
+        s:Math.random()*1.7+.8,c:(Math.random()*3)|0,
+        ph:Math.random()*Math.PI*2,r:Math.random(),tx:0,ty:0});
+    }
+    mc.textContent=parts.length; nEl.textContent=parts.length;
+    // lattice 节点目标
+    snapTargets();
+  }
+
+  function snapTargets(){
+    var spanX=W*0.58, spanY=H*0.66;
+    var cols=Math.max(8,Math.round(Math.sqrt(parts.length*spanX/spanY)));
+    var rows=Math.ceil(parts.length/cols);
+    for(var i=0;i<parts.length;i++){
+      var c=i%cols, r=Math.floor(i/cols);
+      var jx=(Math.random()-.5)*8, jy=(Math.random()-.5)*8;
+      parts[i].tx=W*0.62-spanX/2+(cols>1?c*spanX/(cols-1):0)+jx;
+      parts[i].ty=H*0.50-spanY/2+(rows>1?r*spanY/(rows-1):0)+jy;
+    }
+  }
+
+  var mouse={x:-999,y:-999};
+  addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY;},{passive:true});
+  addEventListener('pointerleave',function(){mouse.x=-999;mouse.y=-999;});
+
+  function step(){
+    var sc=SCENES[mode], pal=sc.c, i,p,d,dx,dy,dist;
+    // 拖影
+    ctx.fillStyle='rgba(11,13,18,'+(lowEnd?0.34:0.22)+')';
+    ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+
+    var cx=W*0.68, cy=H*0.5;
+
+    if(sc.id==='lattice'||sc.id==='chassis'){
+      // 蓝图栅格
+      ctx.globalAlpha=1;
+      ctx.strokeStyle='rgba(55,211,232,.055)'; ctx.lineWidth=.5;
+      for(var gx=0;gx<W;gx+=64){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke();}
+      for(var gy=0;gy<H;gy+=64){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
+      // 连线
+      ctx.strokeStyle=sc.id==='chassis'?'rgba(55,211,232,.16)':'rgba(55,211,232,.10)';
+      ctx.lineWidth=.6;
+      for(i=0;i<parts.length;i+=2){
+        p=parts[i];
+        for(var j=i+1;j<Math.min(i+4,parts.length);j++){
+          d=parts[j]; dx=d.x-p.x; dy=d.y-p.y; dist=Math.sqrt(dx*dx+dy*dy);
+          if(dist<72){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(d.x,d.y);ctx.stroke();}
+        }
+      }
+    }
+    if(sc.id==='time'){
+      ctx.globalAlpha=1; ctx.strokeStyle='rgba(224,165,38,.22)'; ctx.lineWidth=.6;
+      for(var tx2=W*.08;tx2<W*.92;tx2+=Math.max(28,W*.045)){
+        ctx.beginPath();ctx.moveTo(tx2,H*.5);ctx.lineTo(tx2,H*.66);ctx.stroke();
+      }
+      ctx.beginPath();ctx.moveTo(W*.06,H*.58);ctx.lineTo(W*.94,H*.58);ctx.stroke();
+    }
+
+    for(i=0;i<parts.length;i++){
+      p=parts[i];
+      switch(sc.id){
+        case 'spark':
+          p.vy-=.045; p.vx+=Math.sin(t*.7+p.ph)*.03;
+          if(p.y<-8){p.y=H+8;p.x=cx+(Math.random()-.5)*W*.34;p.vy=-.35-Math.random()*.75;}
+          break;
+        case 'furnace':
+          var a=Math.sin(p.x*.004+t*.4)*Math.cos(p.y*.005-t*.5)*Math.PI;
+          p.vx+=Math.cos(a)*.06; p.vy+=Math.sin(a)*.06-.02;
+          p.vx*=.985; p.vy*=.985;
+          break;
+        case 'ion':
+          var a2=Math.sin(p.y*.006+t*.3)*.5;
+          p.vx+=.10+Math.cos(a2)*.04; p.vy+=Math.sin(a2)*.06;
+          p.vx*=.99; p.vy*=.99;
+          if(p.x>W+8){p.x=-8;p.y=Math.random()*H;}
+          break;
+        case 'lattice': case 'chassis':
+          var wob=sc.id==='chassis'?3.2:2.2;
+          p.x=p.tx+Math.sin(t*1.1+p.ph)*wob;
+          p.y=p.ty+Math.cos(t*.9+p.ph*1.3)*wob;
+          p.vx=Math.cos(t*1.1+p.ph)*wob*.9;
+          p.vy=-Math.sin(t*.9+p.ph*1.3)*wob*.9;
+          break;
+        case 'signal':
+          var band=Math.sin(p.y*.02+t*2.2);
+          p.vx+=.16; p.vy=band*.35;
+          p.vx*=.97;
+          if(p.x>W+8){p.x=-8;p.y=Math.random()*H;}
+          break;
+        case 'orbit':
+          p.ph+=.0075*(1.1/(0.55+p.r));
+          var rr=Math.min(W,H)*(.16+p.r*.42)+Math.sin(t*.9+p.ph)*8;
+          p.x=cx+Math.cos(p.ph)*rr;
+          p.y=cy+Math.sin(p.ph)*rr*.6;
+          p.vx=Math.cos(p.ph+1.57)*.5; p.vy=Math.sin(p.ph+1.57)*.3;
+          break;
+        case 'time':
+          p.x=W*.08+(p.ph/(Math.PI*2))*W*.84;
+          p.y=H*.58+Math.sin(p.ph*3+t*.8)*10+(p.r-.5)*46;
+          p.vx=.4; p.vy=Math.cos(p.ph*3+t*.8)*.3;
+          break;
+      }
+      // 指针斥力
+      if(mouse.x>0){
+        dx=p.x-mouse.x; dy=p.y-mouse.y; dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<130&&dist>0){p.vx+=dx/dist*.55; p.vy+=dy/dist*.55;}
+      }
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<-20)p.x=W+20; if(p.x>W+20)p.x=-20;
+      if(p.y<-20)p.y=H+20; if(p.y>H+20)p.y=-20;
+
+      ctx.fillStyle=pal[p.c]; ctx.strokeStyle=pal[p.c];
+      var s=p.s*(lowEnd?1.25:1);
+      var al=.42+Math.sin(t*2+p.ph)*.26;
+      var spd=Math.sqrt(p.vx*p.vx+p.vy*p.vy);
+      if(spd>.25){
+        var L=Math.min(15,spd*9), k=L/spd;
+        ctx.globalAlpha=al*.34; ctx.lineWidth=s*1.5;
+        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*k,p.y-p.vy*k);ctx.stroke();
+      }
+      ctx.globalAlpha=al*.11;
+      ctx.beginPath();ctx.arc(p.x,p.y,s*2.6,0,6.2832);ctx.fill();
+      ctx.globalAlpha=al;
+      ctx.beginPath();ctx.arc(p.x,p.y,s*.85,0,6.2832);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+
+    // 中心辉光
+    var g=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.42);
+    g.addColorStop(0,'rgba(255,58,36,.10)');
+    g.addColorStop(1,'rgba(255,58,36,0)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='source-over';
+    t+=.016;
+  }
+
+  function loop(now){
+    raf=requestAnimationFrame(loop);
+    if(frozen) return;
+    if(now-last<15.5 && !reduced) return;
+    var dt=now-last; last=now;
+    if(dt>0){fps=fps*.9+(1000/dt)*.1; fpsEl.textContent=Math.round(fps);}
+    step();
+    if(fps<40 && !lowEnd && t>4){setLow(true);}
+  }
+
+  function setLow(on){
+    lowEnd=on; document.getElementById('low').setAttribute('aria-pressed',String(on));
+    build();
+  }
+
+  function setScene(i,quiet){
+    mode=i;
+    document.querySelectorAll('.scenes button').forEach(function(b){
+      b.setAttribute('aria-pressed',String(+b.dataset.s===i));
+    });
+    rnEl.textContent=SCENES[i].rn; rtEl.textContent=SCENES[i].name;
+    if(SCENES[i].id==='lattice'||SCENES[i].id==='chassis'){
+      snapTargets();
+      parts.forEach(function(p){p.x=p.tx+(Math.random()-.5)*190;p.y=p.ty+(Math.random()-.5)*190;p.vx=0;p.vy=0;});
+    }
+    if(reduced){ctx.fillStyle='#0B0D12';ctx.fillRect(0,0,W,H);step();}
+    if(!quiet) document.dispatchEvent(new CustomEvent('at:scene',{detail:{index:i,id:SCENES[i].id}}));
+  }
+
+  document.querySelectorAll('.scenes button').forEach(function(b){
+    b.addEventListener('click',function(){setScene(+b.dataset.s);});
+  });
+  document.getElementById('freeze').addEventListener('click',function(){
+    frozen=!frozen; this.setAttribute('aria-pressed',String(frozen));
+  });
+  document.getElementById('low').addEventListener('click',function(){
+    setLow(!lowEnd); this.setAttribute('aria-pressed',String(lowEnd));
+  });
+
+  addEventListener('resize',function(){
+    clearTimeout(window.__rz);
+    window.__rz=setTimeout(function(){resize();},180);
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){cancelAnimationFrame(raf);raf=null;}
+    else if(!raf){last=performance.now();raf=requestAnimationFrame(loop);}
+  });
+
+  resize();
+  var hs=parseInt((location.hash||'').replace('#',''),10);
+  var start=(hs>=1&&hs<=8)?hs-1:0;
+  setScene(start,true);
+  if(reduced){
+    for(var k=0;k<60;k++){step();}
+    fpsEl.textContent='static'; frozen=true;
+    document.getElementById('freeze').setAttribute('aria-pressed','true');
+  }else{
+    last=performance.now(); raf=requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

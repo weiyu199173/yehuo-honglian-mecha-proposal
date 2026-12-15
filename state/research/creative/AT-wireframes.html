@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AT 线框板 · 业火红莲方案册多页站点</title>
+<style>
+  :root{
+    --ink:#1b1b19; --muted:#6d6d67; --line:#c9c9c3; --line2:#deded9;
+    --fill:#ececea; --fill2:#f5f5f3; --paper:#fff; --board:#e6e6e1;
+    --dark:#262624; --darkline:#464643;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--board);color:var(--ink);
+    font:13px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px 20px 80px}
+
+  /* 板头 */
+  .board-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:8px}
+  .kicker{font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:var(--muted)}
+  .board-head h1{font-size:26px;margin:8px 0 6px;letter-spacing:.01em}
+  .board-head p{margin:0;color:var(--muted);max-width:860px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:22px;height:10px;border:1px solid var(--line);background:var(--paper)}
+  .sw.dash{border-style:dashed;background:var(--fill2)}
+  .sw.fill{background:var(--fill)}
+  .sw.dark{background:var(--dark);border-color:var(--dark)}
+
+  .board-nav{position:sticky;top:0;z-index:20;background:rgba(230,230,225,.94);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 0 8px}
+  .board-nav .wrap{padding:10px 20px;display:flex;gap:18px;flex-wrap:wrap;font-size:12px}
+  .board-nav a{text-decoration:none;border-bottom:1px solid transparent;padding:2px 0}
+  .board-nav a:hover{border-color:var(--ink)}
+
+  /* 组 */
+  .group{padding:28px 0 4px;border-top:1px solid var(--line);margin-top:24px}
+  .group:first-of-type{border-top:none}
+  .group-head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+  .group-head h2{font-size:19px;margin:0}
+  .group-head .en{font:11px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--muted)}
+  .group-desc{color:var(--muted);margin:2px 0 18px;max-width:860px}
+
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .grid .wide{grid-column:1 / -1}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+  .card{background:transparent;min-width:0}
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .card-head h3{font-size:14px;margin:0}
+  .card-head .vp{font:10px ui-monospace,Menlo,monospace;color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:1px 7px;white-space:nowrap}
+
+  /* 画框 */
+  .frame{background:var(--paper);border:1px solid #b9b9b3;border-radius:5px;overflow:hidden;
+    box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .chrome{height:24px;background:var(--fill2);border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:6px;padding:0 9px}
+  .dots{display:flex;gap:3px}
+  .dots i{width:5px;height:5px;border-radius:50%;background:#bdbdb7;display:block}
+  .url{font:9px ui-monospace,Menlo,monospace;color:var(--muted);background:var(--paper);
+    border:1px solid var(--line2);border-radius:999px;padding:1px 10px;margin-left:4px}
+
+  /* 应用顶栏 */
+  .bar{display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;border-bottom:1px solid var(--line2)}
+  .bar.tall{height:58px}
+  .mark{width:18px;height:18px;background:var(--ink);flex:0 0 auto;
+    clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+  .brand{font-weight:700;font-size:12px;white-space:nowrap}
+  .brand small{display:block;font-weight:400;font-size:8px;color:var(--muted);letter-spacing:.04em}
+  .nav{display:flex;gap:13px;font-size:10.5px;color:var(--muted);white-space:nowrap}
+  .nav .on{color:var(--ink);font-weight:700;border-bottom:1.5px solid var(--ink);padding-bottom:1px}
+  .grow{flex:1 1 auto;min-width:6px}
+  .searchbox{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;
+    padding:3px 9px;white-space:nowrap;background:var(--fill2)}
+  .ring{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);
+    display:grid;place-items:center;font:8px ui-monospace,Menlo,monospace;color:var(--muted);flex:0 0 auto}
+  .crumb{display:flex;gap:7px;align-items:center;font-size:9px;color:var(--muted);padding:7px 16px;border-bottom:1px solid var(--line2)}
+  .crumb b{color:var(--ink);font-weight:600}
+  .pbar{height:2px;background:var(--line2);position:relative}
+  .pbar i{display:block;height:100%;background:var(--ink)}
+
+  /* 骨架元素 */
+  .pad{padding:16px}
+  .pad-s{padding:12px}
+  .ln{height:5px;background:#e3e3df;border-radius:2px;margin:6px 0}
+  .ln.t{height:7px;background:#d6d6d1}
+  .ln.w90{width:90%}.ln.w80{width:80%}.ln.w70{width:70%}.ln.w60{width:60%}
+  .ln.w50{width:50%}.ln.w40{width:40%}.ln.w30{width:30%}.ln.w20{width:20%}
+  .sk{background:var(--fill);border:1px dashed var(--line);border-radius:3px}
+  .sk.h40{height:40px}.sk.h56{height:56px}.sk.h72{height:72px}.sk.h96{height:96px}.sk.h120{height:120px}
+  .txt{font-size:10.5px;line-height:1.55}
+  .muted{color:var(--muted)}
+  .mono{font-family:ui-monospace,Menlo,monospace}
+  .tag,.prio,.chip{display:inline-block;font-size:8.5px;line-height:1.4;border:1px solid var(--line);
+    border-radius:999px;padding:0 6px;color:var(--muted);white-space:nowrap;background:var(--paper)}
+  .prio{font-family:ui-monospace,Menlo,monospace;font-weight:700;border-radius:3px}
+  .prio.p0{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .prio.p1{border-color:#9a9a94;color:var(--ink)}
+  .btn{display:inline-block;font-size:10px;border:1px solid var(--line);border-radius:4px;
+    padding:4px 10px;background:var(--paper);white-space:nowrap}
+  .btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn.ghost{border-style:dashed}
+  .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  .h1{font-size:30px;line-height:1.12;font-weight:800;letter-spacing:.02em;margin:2px 0 6px}
+  .h1.sm{font-size:22px}
+  .h2{font-size:16px;font-weight:700;margin:0 0 4px}
+  .num-huge{font:700 42px/1 ui-monospace,Menlo,monospace;letter-spacing:-.04em}
+  .num-mid{font:700 22px/1 ui-monospace,Menlo,monospace}
+  .statline{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin-top:12px}
+  .stat b{display:block;font:700 18px/1.1 ui-monospace,Menlo,monospace}
+  .stat span{font-size:8.5px;color:var(--muted)}
+
+  /* 列表 / 卡片 */
+  .list{border-top:1px solid var(--line2)}
+  .lrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2)}
+  .lrow .idx{font:11px ui-monospace,Menlo,monospace;color:var(--muted);width:20px;flex:0 0 auto}
+  .lrow .ttl{font-size:11.5px;font-weight:700}
+  .lrow .sub{font-size:9px;color:var(--muted)}
+  .lrow .meta{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:9px;color:var(--muted);white-space:nowrap}
+  .prog{width:64px;height:3px;background:var(--line2);border-radius:2px;overflow:hidden}
+  .prog i{display:block;height:100%;background:var(--ink)}
+
+  .vrow{padding:12px 0;border-bottom:1px solid var(--line2)}
+  .vrow:hover .sub{color:var(--ink)}
+  .vrow .top{display:flex;align-items:baseline;gap:12px}
+  .vrow .chapters{display:flex;gap:10px;flex-wrap:wrap;font-size:9px;color:var(--muted);margin-top:5px}
+
+  .cardb{border:1px solid var(--line);border-radius:4px;padding:12px;margin-bottom:10px;background:var(--paper)}
+  .cardb .top{display:flex;align-items:baseline;gap:10px}
+  .cardb .no{font:11px ui-monospace,Menlo,monospace;color:var(--muted)}
+  .cardb .name{font-size:12px;font-weight:700}
+  .cardb .concl{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:9px;color:var(--muted)}
+  .cardb .concl span{border-left:1px solid var(--line);padding-left:8px}
+
+  /* 三栏 */
+  .cols{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;min-height:430px}
+  .cols .side{border-right:1px solid var(--line2);padding:12px 10px;font-size:9px;color:var(--muted);background:var(--fill2)}
+  .cols .rail{border-left:1px solid var(--line2);padding:12px 10px;font-size:9px;color:var(--muted);background:var(--fill2)}
+  .cols .center{padding:16px}
+  .side .item{padding:4px 0;border-bottom:1px solid var(--line2)}
+  .side .item.on{color:var(--ink);font-weight:700;border-left:2px solid var(--ink);padding-left:6px;margin-left:-6px}
+  .rail .blk{margin-bottom:14px}
+  .rail .blk b{display:block;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .rail .lnk{padding:3px 0;border-bottom:1px dotted var(--line);display:flex;justify-content:space-between;gap:6px}
+
+  /* 表 */
+  .tbl{width:100%;border-collapse:collapse;font-size:9px}
+  .tbl th{text-align:left;font-weight:700;background:var(--fill2);border-bottom:1px solid var(--line);
+    padding:5px 6px;color:var(--muted);white-space:nowrap}
+  .tbl td{padding:6px;border-bottom:1px solid var(--line2);vertical-align:top}
+  .tbl td.num{font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+  .tbl tr.sel td{background:#f0f0ed}
+
+  .filter{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);
+    border-radius:4px;background:var(--fill2);margin-bottom:10px}
+  .filter .input{flex:1 1 160px;min-width:120px;font-size:9px;color:var(--muted);background:var(--paper);
+    border:1px solid var(--line);border-radius:3px;padding:4px 7px}
+  .filter .sel{font-size:9px;border:1px solid var(--line);border-radius:3px;padding:4px 7px;background:var(--paper);color:var(--muted)}
+
+  /* 抽屉 / 浮层 */
+  .overlay{position:relative;background:rgba(27,27,25,.08)}
+  .drawer{position:absolute;right:0;top:0;bottom:0;width:47%;background:var(--paper);
+    border-left:1px solid var(--ink);padding:14px;box-shadow:-6px 0 18px rgba(0,0,0,.06);font-size:10px}
+  .drawer h4{margin:0 0 2px;font-size:12px}
+  .drawer .kv{display:grid;grid-template-columns:52px 1fr;gap:4px 8px;margin-top:8px;font-size:9px}
+  .drawer .kv dt{color:var(--muted)}
+  .drawer .kv dd{margin:0}
+  .modal{position:absolute;inset:0;background:rgba(27,27,25,.28);display:flex;align-items:flex-start;justify-content:center;padding-top:26px}
+  .modal .panel{width:76%;background:var(--paper);border:1px solid var(--ink);border-radius:5px;overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,.14)}
+  .modal .q{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .modal .q .inp{flex:1;font-size:11px;border:none;outline:none;background:transparent}
+  .modal .scopes{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line2);font-size:9px}
+  .res{padding:4px 12px 10px}
+  .res .grp{font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:8px 0 4px}
+  .res .r{display:flex;gap:8px;align-items:center;padding:5px 6px;border-radius:3px;font-size:10px}
+  .res .r.sel{background:var(--fill)}
+  .res .r .path{margin-left:auto;font-size:8px;color:var(--muted)}
+  .hintbar{display:flex;gap:14px;padding:7px 12px;border-top:1px solid var(--line2);font-size:8px;color:var(--muted)}
+
+  /* 手机 */
+  .phones{display:flex;gap:22px;flex-wrap:wrap}
+  .phone{width:390px;height:788px;border:9px solid #2b2b29;border-radius:30px;background:var(--paper);
+    overflow:hidden;position:relative;flex:0 0 auto;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+  .phone .mhead{height:54px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px;padding:0 16px}
+  .phone .mhead .back{font-size:16px;line-height:1}
+  .phone .mhead .t{font-size:12px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .phone .mbody{padding:16px 20px 76px;height:calc(100% - 54px);overflow:hidden}
+  .phone .mfoot{position:absolute;left:0;right:0;bottom:0;height:58px;border-top:1px solid var(--line);
+    display:flex;background:var(--paper)}
+  .phone .mfoot div{flex:1;display:grid;place-items:center;font-size:9px;color:var(--muted)}
+  .phone .mfoot div.on{color:var(--ink);font-weight:700}
+  .phone .mfoot div span{display:block;font-size:14px;line-height:1;margin-bottom:2px}
+  .phone .sheet{position:absolute;left:0;right:0;bottom:0;height:64%;background:var(--paper);
+    border-top:1px solid var(--ink);border-radius:12px 12px 0 0;padding:10px 16px;box-shadow:0 -8px 20px rgba(0,0,0,.12)}
+  .phone .sheet .handle{width:34px;height:3px;background:var(--line);border-radius:2px;margin:0 auto 10px}
+  .phone .dim{position:absolute;inset:0;background:rgba(27,27,25,.25)}
+  .phone .mtabs{display:flex;gap:6px;margin-bottom:10px;font-size:9px}
+  .phone .mtabs .on{font-weight:700;border-bottom:1px solid var(--ink)}
+  .phone .mrow{padding:6px 0;border-bottom:1px solid var(--line2);font-size:9px;display:flex;justify-content:space-between;gap:8px}
+  .phone .mcard{border:1px solid var(--line);border-radius:4px;padding:8px;margin-bottom:8px;font-size:9px}
+
+  /* 装配台 */
+  .stage{background:var(--dark);color:#f2f2ee;padding:22px 20px;position:relative;min-height:360px}
+  .stage .eyebrow{font:9px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#a9a9a2}
+  .stage .big{font-size:40px;font-weight:800;line-height:1.05;letter-spacing:.02em;margin:8px 0}
+  .stage .sub{font-size:11px;color:#b9b9b2;max-width:430px}
+  .stage .cta{display:inline-block;border:1px solid #d8d8d2;border-radius:3px;padding:5px 12px;font-size:10px;margin-top:12px}
+  .stage .navline{display:flex;gap:14px;font-size:9px;color:#a9a9a2;border-bottom:1px solid var(--darkline);padding-bottom:10px;margin-bottom:18px}
+  .stage .meta{position:absolute;right:20px;bottom:18px;display:flex;gap:16px;font-size:8px;color:#a9a9a2;text-align:right}
+  .stage .meta b{display:block;font-size:13px;color:#f2f2ee;font-family:ui-monospace,Menlo,monospace}
+  .mech{position:relative;height:200px;margin:10px 0 4px}
+  .mech .layer{position:absolute;left:50%;transform:translateX(-50%);border:1px solid #6a6a64;
+    background:rgba(255,255,255,.04);border-radius:3px}
+  .mech .l1{width:250px;height:34px;top:0}
+  .mech .l2{width:210px;height:34px;top:42px}
+  .mech .l3{width:170px;height:34px;top:84px}
+  .mech .l4{width:130px;height:34px;top:126px}
+  .mech .l5{width:90px;height:34px;top:168px}
+  .mech .lab{position:absolute;right:calc(50% + 136px);font-size:8px;color:#a9a9a2;white-space:nowrap}
+  .mech .l1+.lab{top:10px}.mech .l2+.lab{top:52px}.mech .l3+.lab{top:94px}
+  .mech .l4+.lab{top:136px}.mech .l5+.lab{top:178px}
+
+  /* 注释 */
+  .notes{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:10.5px}
+  .notes li{margin:3px 0}
+  .notes b{color:var(--ink);font-weight:600}
+  .n{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;
+    background:var(--ink);color:var(--paper);font:8px/1 ui-monospace,Menlo,monospace;vertical-align:1px;margin-left:2px}
+
+  footer{margin-top:36px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:10.5px}
+
+  @media (max-width:560px){
+    .wrap{padding:18px 14px 60px}
+    .phone{zoom:.82}
+    .cols{grid-template-columns:1fr}
+    .cols .side,.cols .rail{display:none}
+    .modal .panel{width:94%}
+    .drawer{width:58%}
+  }
+
+  @media print{
+    body{background:#fff}
+    .board-nav{display:none}
+    .grid{grid-template-columns:1fr}
+    .phone{page-break-inside:avoid}
+    .frame{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="board-head">
+  <div class="wrap">
+    <div class="kicker">AT-IA / WIREFRAMES v0.1 · 2026-12-15 · 灰度 · 非视觉稿</div>
+    <h1>业火红莲方案册 · 多页站点线框</h1>
+    <p>与 <span class="mono">AT-ia.md</span> 配套。只表达结构、层级与交互状态，不代表配色、字体与质感；桌面按 1280 画，手机按 390 画。灰块为内容占位，虚线框为可交互区。</p>
+    <div class="legend">
+      <span><i class="sw fill"></i>内容占位</span>
+      <span><i class="sw dash"></i>可交互 / 待定</span>
+      <span><i class="sw dark"></i>黑场（AT 方向）</span>
+      <span><i class="sw"></i>页面结构线</span>
+      <span><span class="n">1</span> 对应下方注释</span>
+    </div>
+  </div>
+</header>
+
+<nav class="board-nav">
+  <div class="wrap">
+    <a href="#shared">共用组件</a>
+    <a href="#plan-a">A 可行性</a>
+    <a href="#plan-b">B 突破（推荐）</a>
+    <a href="#plan-c">C 猜想</a>
+    <a href="#flow">流程与状态</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= 共用 ================= -->
+<section class="group" id="shared">
+  <div class="group-head"><h2>共用组件</h2><span class="en">SHARED</span></div>
+  <p class="group-desc">三套方案共用的顶栏、搜索与移动端壳。差异在密度与转场，不在结构。</p>
+
+  <div class="grid">
+
+    <article class="card wide">
+      <div class="card-head"><h3>S1 桌面顶栏 + 进度 + 深链</h3><span class="vp">1280</span></div>
+      <div class="frame">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">/vol/2/ch3/#s3-1-2</div></div>
+        <div class="bar tall">
+          <div class="mark"></div>
+          <div class="brand">业火红莲<small>方案册 v2.1 · 2026-12-13</small></div>
+          <nav class="nav"><span class="on">卷</span><span>决策</span><span>风险</span><span>登记项</span><span>关于</span></nav>
+          <div class="grow"></div>
+          <div class="searchbox">搜索  ⌘K</div>
+          <div class="ring">62%</div>
+          <div class="searchbox">目录</div>
+        </div>
+        <div class="pbar"><i style="width:62%"></i></div>
+        <div class="crumb"><span>首页</span><span>/</span><span>卷二 分系统</span><span>/</span><b>第 3 章 动力与推进系统</b><span>/</span><span>3.1 混合动力架构</span></div>
+        <div class="pad-s txt muted">滚动时顶栏保持 58 px；进度条 2 px；当前节写入地址栏（replaceState），不新增历史。深链命中时目标闪一次 1.2 s 描边，焦点落到标题。</div>
+      </div>
+      <ol class="notes">
+        <li><b>左起</b>标志与版本、五个一级入口；当前区用下划线，不用色块。<span class="n">1</span></li>
+        <li><b>右侧</b>搜索、全册进度环、目录开关；进度环同时是「继续阅读」入口。<span class="n">2</span></li>
+        <li><b>面包屑</b>三级；移动端只保留「← 第 3 章」。<span class="n">3</span></li>
+      </ol>
+    </article>
+
+    <article class="card wide">
+      <div class="card-head"><h3>S2 搜索命令面板（⌘K）</h3><span class="vp">1280</span></div>
+      <div class="frame overlay" style="min-height:470px">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">/search/?q=热管理</div></div>
+        <div class="bar"><div class="mark"></div><div class="brand">业火红莲</div><nav class="nav"><span>卷</span><span>决策</span><span>风险</span><span>登记项</span><span>关于</span></nav><div class="grow"></div><div class="searchbox">搜索  ⌘K</div><div class="ring">62%</div></div>
+        <div class="sk h120" style="border:none;border-radius:0;height:86px;background:var(--fill2)"></div>
+        <div class="modal" style="padding-top:10px">
+          <div class="panel">
+            <div class="q"><span class="mono" style="font-size:11px">⌕</span><div class="inp">热管理</div><span class="tag">Esc</span></div>
+            <div class="scopes"><span class="chip on">全部</span><span class="chip">章</span><span class="chip">决策</span><span class="chip">风险</span><span class="chip">登记项</span><span class="chip">术语</span></div>
+            <div class="res">
+              <div class="grp">章 · 2</div>
+              <div class="r"><span class="tag">章</span><span>3 动力与推进系统 · 3.1.6 环境适应</span><span class="path">/vol/2/ch3/#s3-1-6</span></div>
+              <div class="r sel"><span class="tag">节</span><span>4.9 关键风险与约束 · 显示功耗与头盔热负荷</span><span class="path">/vol/2/ch4/#s4-9</span></div>
+              <div class="grp">风险 · 2</div>
+              <div class="r"><span class="tag">风险</span><span>R-07 生成式画面幻觉需真值校验</span><span class="path">/risks/#R-07</span></div>
+              <div class="r"><span class="tag">风险</span><span>R-10 热管理与散热约束</span><span class="path">/risks/#R-10</span></div>
+              <div class="grp">登记项 · 5</div>
+              <div class="r"><span class="tag">登记</span><span>TBD-RD10-02 热管理指标与验证方法</span><span class="path">/register/#tbd-rd10-02</span></div>
+              <div class="r"><span class="tag">登记</span><span>TBD-PWR-08 散热与峰值功率降额</span><span class="path">/register/#tbd-pwr-08</span></div>
+            </div>
+            <div class="hintbar"><span>↑↓ 选择</span><span>Enter 打开</span><span>⌘Enter 新标签</span><span>Esc 关闭</span><span style="margin-left:auto">显示 12 / 12</span></div>
+          </div>
+        </div>
+      </div>
+      <ol class="notes">
+        <li><b>范围 chip</b>默认「全部」；切到「登记项」才加载 418 条的索引分片。<span class="n">1</span></li>
+        <li><b>结果</b>按类型分组，编号与路径右对齐；选中行整行反白，不只用左侧色条。<span class="n">2</span></li>
+        <li><b>0 结果</b>显示「清除筛选 / 按组浏览 / 相近词」三个出口，不出现空白面板。</li>
+      </ol>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>S3 移动底栏 + 目录 sheet</h3><span class="vp">390</span></div>
+      <div class="phone">
+        <div class="mhead"><span class="back">←</span><span class="t">3 动力与推进系统</span><span class="ring">62%</span><span style="font-size:14px">☰</span></div>
+        <div class="mbody">
+          <div class="ln t w70"></div>
+          <div class="ln w90"></div>
+          <div class="ln w80"></div>
+          <div class="ln w90"></div>
+          <div class="ln w40"></div>
+          <div class="sk h72" style="margin-top:12px"></div>
+          <div class="ln w80" style="margin-top:12px"></div>
+          <div class="ln w90"></div>
+          <div class="ln w60"></div>
+        </div>
+        <div class="dim"></div>
+        <div class="sheet">
+          <div class="handle"></div>
+          <div class="mtabs"><span class="on">本卷</span><span>全部</span><span>台账</span><span style="margin-left:auto">关闭</span></div>
+          <div class="mrow"><span>3 动力与推进系统</span><span>62%</span></div>
+          <div class="mrow" style="padding-left:10px;color:var(--muted)"><span>3.1 混合动力架构</span><span>在读</span></div>
+          <div class="mrow" style="padding-left:10px;color:var(--muted)"><span>3.2 跨环境动力装置</span><span>未读</span></div>
+          <div class="mrow"><span>4 头盔显示与多模态输入</span><span>0%</span></div>
+          <div class="mrow"><span>5 DBD / 离子风专题</span><span>0%</span></div>
+          <div class="mrow"><span>6 短时飞行与吸附辅助</span><span>0%</span></div>
+          <div class="mrow" style="border:none"><span>决策 · 风险 · 登记项</span><span>→</span></div>
+        </div>
+        <div class="mfoot"><div class="on"><span>▤</span>卷</div><div><span>⌕</span>搜索</div><div><span>▦</span>台账</div><div><span>⋯</span>更多</div></div>
+      </div>
+      <ol class="notes">
+        <li>目录默认收起；sheet 最高 72vh，背景锁定滚动，Esc / 下滑关闭。</li>
+        <li>底栏四项；「更多」放主题、字号、关于、清空进度。</li>
+        <li>顶部进度环可点，直接回「继续阅读」位置。</li>
+      </ol>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>S4 状态矩阵（组件级）</h3><span class="vp">规范</span></div>
+      <div class="frame pad">
+        <table class="tbl">
+          <thead><tr><th>组件</th><th>默认</th><th>聚焦 / 当前</th><th>空</th><th>降级</th></tr></thead>
+          <tbody>
+            <tr><td>章卡</td><td>编号 + 标题 + 时长</td><td>展开 3 条结论</td><td>「本章暂无登记项」</td><td>无动效，仅展开</td></tr>
+            <tr><td>决策行</td><td>状态徽标 + 日期</td><td>右抽屉展开</td><td>「无待决项」</td><td>链接降为纯文本</td></tr>
+            <tr><td>登记行</td><td>编号 + 内容 + P</td><td>整行选中</td><td>「清除筛选」三出口</td><td>卡片化</td></tr>
+            <tr><td>搜索</td><td>最近 5 条</td><td>选中行反白</td><td>相近词建议</td><td>页面版结果</td></tr>
+            <tr><td>进度</td><td>2 px 条 + 环</td><td>悬停显示百分比</td><td>未开始 0%</td><td>文字百分比</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= A ================= -->
+<section class="group" id="plan-a">
+  <div class="group-head"><h2>方案 A · 可行性「分册」</h2><span class="en">FEASIBLE</span></div>
+  <p class="group-desc">最少交互、可打印、构建改动最小。适合作为保底与投屏版本。</p>
+
+  <div class="grid">
+    <article class="card">
+      <div class="card-head"><h3>A1 首页</h3><span class="vp">1280</span></div>
+      <div class="frame">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">/</div></div>
+        <div class="bar"><div class="mark"></div><div class="brand">业火红莲<small>方案册 v2.1</small></div><nav class="nav"><span class="on">卷</span><span>决策</span><span>风险</span><span>登记项</span><span>关于</span></nav><div class="grow"></div><div class="searchbox">搜索</div><div class="ring">62%</div></div>
+        <div class="pbar"><i style="width:20%"></i></div>
+        <div class="pad">
+          <div class="txt muted mono">方案册 v2.1 · 2026-12-13</div>
+          <div class="h1 sm">业火红莲 · 决胜未来</div>
+          <div class="txt muted" style="max-width:430px">多功能用途可穿戴全封闭式外骨骼机甲 方案册</div>
+          <div style="display:flex;gap:8px;margin:12px 0"><span class="btn primary">进入卷一</span><span class="btn">查看未决 4</span><span class="btn">登记项 418</span></div>
+          <div class="list">
+            <div class="lrow"><span class="idx">01</span><div><div class="ttl">卷一 立题与需求</div><div class="sub">1–2 章 · 21 min</div></div><div class="meta">60% <div class="prog"><i style="width:60%"></i></div></div></div>
+            <div class="lrow"><span class="idx">02</span><div><div class="ttl">卷二 分系统</div><div class="sub">3–6 章 · 57 min</div></div><div class="meta">12% <div class="prog"><i style="width:12%"></i></div></div></div>
+            <div class="lrow"><span class="idx">03</span><div><div class="ttl">卷三 总体与流程</div><div class="sub">7–8 章 · 14 min</div></div><div class="meta">0% <div class="prog"></div></div></div>
+            <div class="lrow"><span class="idx">04</span><div><div class="ttl">卷四 附录与规范</div><div class="sub">A–G · 查阅</div></div><div class="meta">—</div></div>
+          </div>
+          <div class="sk h40" style="margin-top:12px"></div>
+        </div>
+      </div>
+      <ol class="notes"><li>顶栏 6 项；首页只做索引，不做空间化开场。</li><li>卷行同时给阅读时长与进度，读者知道代价。</li><li>台账摘要用一条横条，不抢主视觉。</li></ol>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>A2 章页</h3><span class="vp">1280</span></div>
+      <div class="frame">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">/vol/2/ch3/</div></div>
+        <div class="bar"><div class="mark"></div><div class="brand">业火红莲</div><nav class="nav"><span class="on">卷</span><span>决策</span><span>风险</span><span>登记项</span><span>关于</span></nav><div class="grow"></div><div class="searchbox">搜索</div><div class="ring">62%</div></div>
+        <div class="pbar"><i style="width:62%"></i></div>
+        <div class="crumb"><span>首页</span><span>/</span><span>卷二</span><span>/</span><b>第 3 章 动力与推进系统</b></div>
+        <div style="display:grid;grid-template-columns:190px 1fr;min-height:340px">
+          <div class="side" style="border-right:1px solid var(--line2);padding:12px">
+            <div class="txt" style="font-weight:700;color:var(--ink)">卷二 分系统</div>
+            <div class="side item on" style="margin-top:8px">3 动力与推进系统</div>
+            <div class="side item">4 头盔显示与多模态输入</div>
+            <div class="side item">5 DBD / 离子风专题</div>
+            <div class="side item">6 短时飞行与吸附辅助</div>
+            <div class="ln w60" style="margin-top:14px"></div>
+          </div>
+          <div class="pad">
+            <div class="num-mid">03</div>
+            <div class="h2">动力与推进系统</div>
+            <div class="txt muted">核心系统 · 2 节 · 14 min</div>
+            <div class="ln t w60" style="margin-top:14px"></div>
+            <div class="ln w90"></div><div class="ln w80"></div><div class="ln w90"></div><div class="ln w40"></div>
+            <div class="sk h56" style="margin-top:12px"></div>
+            <div class="ln t w40" style="margin-top:12px"></div>
+            <div class="ln w90"></div><div class="ln w70"></div>
+          </div>
+        </div>
+        <div class="pad-s" style="border-top:1px solid var(--line2);display:flex;justify-content:space-between;font-size:9px;color:var(--muted)"><span>← 第 2 章 需求体系</span><span>第 4 章 头盔显示 →</span></div>
+      </div>
+      <ol class="notes"><li>单栏正文，右栏取消；关联台账放章末横条。</li><li>左目录常驻，当前章高亮，不再嵌套三级。</li><li>图与表可向右出血，但正文行宽不变。</li></ol>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>A3 登记表</h3><span class="vp">1280</span></div>
+      <div class="frame">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">/register/?g=PWR</div></div>
+        <div class="bar"><div class="mark"></div><div class="brand">业火红莲</div><nav class="nav"><span>卷</span><span>决策</span><span>风险</span><span class="on">登记项</span><span>关于</span></nav><div class="grow"></div><div class="searchbox">搜索</div><div class="ring">62%</div></div>
+        <div class="pad">
+          <div class="h2">登记项 <span class="txt muted" style="font-weight:400">418 项 · P0 129 · 34 组</span></div>
+          <div class="filter"><div class="input">搜索编号或内容</div><div class="sel">分组：PWR</div><div class="sel">优先级</div><div class="sel">状态</div><div class="sel">类别</div><span class="btn">重置</span></div>
+          <table class="tbl">
+            <thead><tr><th>编号</th><th>待完善内容</th><th>类别</th><th>优先级</th><th>状态</th><th>责任人</th></tr></thead>
+            <tbody>
+              <tr><td class="num">TBD-PWR-01</td><td>混合动力拓扑与主要子系统边界</td><td>计算与仿真</td><td><span class="prio p0">P0</span></td><td>待办</td><td>待定</td></tr>
+              <tr><td class="num">TBD-PWR-02</td><td>峰值功率与持续功率目标值</td><td>指标与目标值</td><td><span class="prio p1">P1</span></td><td>待办</td><td>待定</td></tr>
+              <tr><td class="num">TBD-PWR-03</td><td>多模式切换时延与冲击抑制</td><td>测试与验证</td><td><span class="prio p0">P0</span></td><td>待办</td><td>待定</td></tr>
+              <tr><td class="num">TBD-PWR-04</td><td>能源管理与失效保护策略</td><td>安全与风险</td><td><span class="prio p1">P1</span></td><td>待办</td><td>待定</td></tr>
+              <tr><td class="num">TBD-PWR-05</td><td>液压 / 气压辅助的接口定义</td><td>接口与协议</td><td><span class="prio p2">P2</span></td><td>待办</td><td>待定</td></tr>
+            </tbody>
+          </table>
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:9px;color:var(--muted)"><span>显示 1–50 / 418</span><span>1 2 3 … 9 →</span></div>
+        </div>
+      </div>
+      <ol class="notes"><li>筛选条固定在列表上方，不吸顶到页面顶部，避免与顶栏叠。</li><li>分组下拉生效并写 URL；重置恢复全部。</li><li>责任人未指派时显示「待定」，不伪造姓名。</li></ol>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>A4 移动端章页</h3><span class="vp">390</span></div>
+      <div class="phone">
+        <div class="mhead"><span class="back">←</span><span class="t">3 动力与推进系统</span><span class="ring">62%</span><span style="font-size:14px">☰</span></div>
+        <div class="mbody">
+          <div class="txt muted" style="font-size:9px">卷二 分系统</div>
+          <div class="h1 sm" style="font-size:20px;margin-top:2px">03 动力与推进系统</div>
+          <div class="txt muted" style="font-size:9px">核心系统 · 2 节 · 14 min</div>
+          <div style="display:flex;gap:6px;margin:10px 0"><span class="btn primary">3.1</span><span class="btn">3.2</span></div>
+          <div class="ln t w60"></div>
+          <div class="ln w90"></div><div class="ln w90"></div><div class="ln w70"></div>
+          <div class="sk h56" style="margin:10px 0"></div>
+          <div class="txt muted" style="font-size:8px">← 表格可横向滑动，首列吸附 →</div>
+          <div class="mcard" style="margin-top:8px"><b>TBD-PWR-01</b> 混合动力拓扑… <span class="prio p0">P0</span></div>
+          <div class="mcard"><b>TBD-PWR-03</b> 多模式切换… <span class="prio p0">P0</span></div>
+        </div>
+        <div class="mfoot" style="grid-template-columns:1fr 1fr;display:grid"><div class="on"><span>▤</span>卷</div><div><span>⌕</span>搜索</div></div>
+      </div>
+      <ol class="notes"><li>无展开目录；标题直接出现，首屏看到正文。</li><li>表格横向滑动 + 首列吸附；登记项在章末转卡片。</li><li>底栏只保留两项，减少遮挡。</li></ol>
+    </article>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="group" id="plan-b">
+  <div class="group-head"><h2>方案 B · 突破「卷轴 · 控制台」</h2><span class="en">BREAKTHROUGH · 推荐</span></div>
+  <p class="group-desc">首页与章首借 AT 的索引与转场，正文与台账保持工具性。阅读模式与评审模式可切换。</p>
+
+  <div class="grid">
+    <article class="card wide">
+      <div class="card-head"><h3>B1 首页</h3><span class="vp">1280</span></div>
+      <div class="frame">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">/</div></div>
+        <div class="bar tall"><div class="mark"></div><div class="brand">业火红莲<small>方案册 v2.1 · 2026-12-13</small></div><nav class="nav"><span class="on">卷</span><span>决策</span><span>风险</span><span>登记项</span><span>关于</span></nav><div class="grow"></div><div class="searchbox">搜索  ⌘K</div><div class="ring">62%</div><div class="searchbox">目录</div></div>
+        <div class="pbar"><i style="width:62%"></i></div>
+        <div style="padding:26px 26px 18px">
+          <div style="display:flex;align-items:flex-start;gap:16px">
+            <div style="flex:1">
+              <div class="txt muted mono" style="font-size:9px">方案册 v2.1 · 包络与耦合确认版</div>
+              <div class="h1" style="font-size:38px;margin-top:8px">业火红莲<br>决胜未来</div>
+              <div class="txt muted" style="margin-top:6px">多功能用途可穿戴全封闭式外骨骼机甲 方案册</div>
+              <div class="statline">
+                <div class="stat"><b>04</b><span>卷</span></div>
+                <div class="stat"><b>08</b><span>章</span></div>
+                <div class="stat"><b>24</b><span>决策</span></div>
+                <div class="stat"><b>418</b><span>登记项</span></div>
+                <div class="stat"><b>129</b><span>P0</span></div>
+              </div>
+            </div>
+            <div style="width:215px;flex:0 0 auto">
+              <div class="cardb" style="margin:0">
+                <div class="txt" style="font-weight:700">继续阅读</div>
+                <div class="txt muted" style="font-size:9px">第 3 章 动力与推进系统 · 3.1</div>
+                <div class="prog" style="width:100%;margin:8px 0 6px"><i style="width:62%"></i></div>
+                <div style="display:flex;justify-content:space-between;align-items:center"><span class="txt muted" style="font-size:8px">读到这里 · 62%</span><span class="btn primary">继续</span></div>
+              </div>
+              <div class="txt muted" style="font-size:8px;margin-top:6px">进度只存本机，不上报。</div>
+            </div>
+          </div>
+          <div class="list" style="margin-top:16px">
+            <div class="vrow">
+              <div class="top"><span class="idx mono muted" style="width:24px">01</span><div style="flex:1"><div class="ttl" style="font-size:13px;font-weight:700">卷一 立题与需求</div><div class="sub">2 章 · 21 min · 第 1 章 方案总论 / 第 2 章 需求体系</div></div><div class="meta">60% <div class="prog"><i style="width:60%"></i></div></div></div>
+              <div class="chapters">1.1 项目名称与定位 · 1.2 平台基本要素 · 1.3 第一版样机目标</div>
+            </div>
+            <div class="vrow">
+              <div class="top"><span class="idx mono muted" style="width:24px">02</span><div style="flex:1"><div class="ttl" style="font-size:13px;font-weight:700">卷二 分系统</div><div class="sub">4 章 · 57 min · 动力 / 头盔 / DBD / 短时飞行</div></div><div class="meta">12% <div class="prog"><i style="width:12%"></i></div></div></div>
+            </div>
+            <div class="vrow">
+              <div class="top"><span class="idx mono muted" style="width:24px">03</span><div style="flex:1"><div class="ttl" style="font-size:13px;font-weight:700">卷三 总体与流程</div><div class="sub">2 章 · 14 min · 平台形态 / 研发流程</div></div><div class="meta">0% <div class="prog"></div></div></div>
+            </div>
+            <div class="vrow" style="border-bottom:none">
+              <div class="top"><span class="idx mono muted" style="width:24px">04</span><div style="flex:1"><div class="ttl" style="font-size:13px;font-weight:700">卷四 附录与规范</div><div class="sub">A–G · 查阅 · 术语 / 资料 / VI / 迭代</div></div><div class="meta">—</div></div>
+            </div>
+          </div>
+          <div class="sk h40" style="margin-top:10px;background:var(--fill2);border-style:solid;display:flex;align-items:center;justify-content:space-between;padding:0 12px">
+            <span class="txt">待决 4 ｜ P0 129 ｜ 责任人待指派</span><span class="btn">打开登记控制台 →</span>
+          </div>
+          <div class="txt muted" style="font-size:8.5px;margin-top:8px">最近决议：D-21 耦合方式 · D-22 开发节奏 · D-23 成本口径 · D-24 尺寸包络</div>
+        </div>
+      </div>
+      <ol class="notes">
+        <li><b>首屏即索引</b>：四个数字之后立刻是卷列表，不先放文档控制表。<span class="n">1</span></li>
+        <li><b>悬停 / 聚焦卷行</b>：展开该卷章名与三条节标题；邻行降到 60% 对比，不位移。<span class="n">2</span></li>
+        <li><b>继续阅读</b>：无记录时改为「从卷一 1.1 开始」，不显示空卡。<span class="n">3</span></li>
+        <li><b>台账摘要条</b>：首页通向 418 条的唯一入口，点击进入「仅 P0」。</li>
+      </ol>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>B2 卷页</h3><span class="vp">1280</span></div>
+      <div class="frame">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">/vol/2/</div></div>
+        <div class="bar"><div class="mark"></div><div class="brand">业火红莲</div><nav class="nav"><span class="on">卷</span><span>决策</span><span>风险</span><span>登记项</span><span>关于</span></nav><div class="grow"></div><div class="searchbox">搜索  ⌘K</div><div class="ring">62%</div></div>
+        <div class="pbar"><i style="width:62%"></i></div>
+        <div class="pad">
+          <div class="crumb" style="padding:0 0 8px;border:none"><span>首页</span><span>/</span><b>卷二 分系统</b></div>
+          <div style="display:flex;align-items:flex-end;gap:14px">
+            <div class="num-huge">02</div>
+            <div><div class="h2" style="font-size:18px">分系统</div><div class="txt muted">动力 / 头盔 / DBD / 短时飞行 · 4 章 · 57 min</div></div>
+            <div style="margin-left:auto;text-align:right"><div class="txt muted" style="font-size:8px">本卷进度</div><div class="mono" style="font-size:16px">12%</div></div>
+          </div>
+          <div class="cardb" style="margin-top:14px">
+            <div class="top"><span class="no">03</span><span class="name">动力与推进系统</span><span class="tag">核心系统</span><span style="margin-left:auto" class="txt muted">2 节 · 14 min · 在读 12%</span></div>
+            <div class="ln w90" style="margin-top:6px"></div>
+            <div class="concl"><span>① 电驱为主，液压/气压/弹性势能辅助</span><span>② 跨环境共用路线待验证</span><span>③ 三阶段验证优先</span></div>
+            <div style="display:flex;gap:6px;margin-top:8px"><span class="btn">继续阅读</span><span class="tag">D-02 待决</span><span class="tag">91 项登记</span></div>
+          </div>
+          <div class="cardb">
+            <div class="top"><span class="no">04</span><span class="name">头盔显示、声学与多模态输入系统</span><span class="tag">待验证</span><span style="margin-left:auto" class="txt muted">10 节 · 16 min</span></div>
+            <div class="ln w80" style="margin-top:6px"></div>
+          </div>
+          <div class="cardb" style="margin-bottom:0">
+            <div class="top"><span class="no">05</span><span class="name">DBD / 离子风技术专题</span><span class="tag">研究专题</span><span style="margin-left:auto" class="txt muted">3 节 · 22 min</span></div>
+            <div class="ln w70" style="margin-top:6px"></div>
+          </div>
+        </div>
+      </div>
+      <ol class="notes"><li>卷号大字是唯一的「装饰」，其余保持信息密度。</li><li>章卡固定给「结论三条」，来自本章摘录，不新写观点。</li><li>卡内直接显示关联决策与登记数，减少跳转。</li></ol>
+    </article>
+
+    <article class="card wide">
+      <div class="card-head"><h3>B3 章页（三栏）</h3><span class="vp">1280</span></div>
+      <div class="frame">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">/vol/2/ch3/#s3-1-2</div></div>
+        <div class="bar"><div class="mark"></div><div class="brand">业火红莲</div><nav class="nav"><span class="on">卷</span><span>决策</span><span>风险</span><span>登记项</span><span>关于</span></nav><div class="grow"></div><div class="searchbox">搜索  ⌘K</div><div class="ring">62%</div><div class="searchbox">评审模式</div></div>
+        <div class="pbar"><i style="width:62%"></i></div>
+        <div class="crumb"><span>首页</span><span>/</span><span>卷二 分系统</span><span>/</span><b>第 3 章 动力与推进系统</b><span>/</span><span>3.1.2 主要子系统</span></div>
+        <div class="cols">
+          <div class="side">
+            <div class="txt" style="color:var(--ink);font-weight:700">卷二 02</div>
+            <div class="item on">3 动力与推进系统</div>
+            <div style="padding-left:8px;margin-top:2px">
+              <div class="item">3.1 混合动力架构</div>
+              <div class="item">3.1.2 主要子系统</div>
+              <div class="item">3.2 跨环境动力装置</div>
+            </div>
+            <div class="item">4 头盔显示与多模态输入</div>
+            <div class="item">5 DBD / 离子风专题</div>
+            <div class="item">6 短时飞行与吸附辅助</div>
+            <div style="margin-top:14px">
+              <div class="txt muted" style="font-size:8px">本卷进度</div>
+              <div class="mono" style="color:var(--ink)">62%</div>
+            </div>
+          </div>
+          <div class="center">
+            <div style="display:flex;align-items:flex-end;gap:10px">
+              <div class="num-mid">03</div>
+              <div><div class="h2">动力与推进系统</div><div class="txt muted">核心系统 · 2 节 · 14 min · 待完善 91 项</div></div>
+            </div>
+            <div class="sk h56" style="margin-top:10px;background:var(--fill2);border-style:solid;padding:8px">
+              <div class="txt" style="font-weight:700;font-size:9px">本章结论（摘录）</div>
+              <div class="txt muted" style="font-size:9px">① 电驱为主，液压 / 气压 / 弹性势能辅助；② 跨环境共用方案列为待验证；③ 验证优先级按陆地→天空→海洋。</div>
+            </div>
+            <div class="ln t w40" style="margin-top:14px"></div>
+            <div class="ln w90"></div><div class="ln w90"></div><div class="ln w80"></div><div class="ln w60"></div>
+            <div class="sk h56" style="margin-top:12px"></div>
+            <div class="ln t w50" style="margin-top:14px"></div>
+            <div class="ln w90"></div><div class="ln w80"></div><div class="ln w90"></div>
+          </div>
+          <div class="rail">
+            <div class="blk"><b>本页</b><div class="lnk"><span>3.1 混合动力</span><span>5</span></div><div class="lnk"><span>3.2 跨环境</span><span>6</span></div></div>
+            <div class="blk"><b>关联</b><div class="lnk"><span>D-02 指标</span><span>待决</span></div><div class="lnk"><span>R-01 地形</span><span>风险</span></div><div class="lnk"><span>91 项登记</span><span>→</span></div></div>
+            <div class="blk"><b>操作</b><div class="lnk"><span>复制本节链接</span><span>⧉</span></div><div class="lnk"><span>字号</span><span>A− A+</span></div><div class="lnk"><span>主题</span><span>跟随系统</span></div></div>
+            <div class="blk"><b>进度</b><div class="lnk"><span>第 7 / 18 节</span><span>62%</span></div><div class="prog" style="width:100%"><i style="width:62%"></i></div></div>
+          </div>
+        </div>
+        <div class="pad-s" style="border-top:1px solid var(--line2);display:flex;justify-content:space-between;font-size:9px;color:var(--muted)"><span>← 第 2 章 需求体系</span><span>第 4 章 头盔显示 →</span></div>
+      </div>
+      <ol class="notes">
+        <li><b>左栏</b>只到「章 + 节」，不再把 110 个 h4 全塞进目录；当前节高亮。<span class="n">1</span></li>
+        <li><b>正文</b>700 px、约 40 字/行；表格可出血到 960 px，不压字号。<span class="n">2</span></li>
+        <li><b>右栏</b>本页目录 / 关联台账 / 复制链接 / 字号；<1200 px 折叠成正文上方一条。<span class="n">3</span></li>
+        <li><b>评审模式</b>开关：打开后右栏增加 P0 数、责任人、状态；关闭即纯阅读。</li>
+      </ol>
+    </article>
+
+    <article class="card wide">
+      <div class="card-head"><h3>B4 决策台（含深链抽屉）</h3><span class="vp">1280</span></div>
+      <div class="frame">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">/decisions/#D-07</div></div>
+        <div class="bar"><div class="mark"></div><div class="brand">业火红莲</div><nav class="nav"><span>卷</span><span class="on">决策</span><span>风险</span><span>登记项</span><span>关于</span></nav><div class="grow"></div><div class="searchbox">搜索  ⌘K</div><div class="ring">62%</div></div>
+        <div class="pbar"><i style="width:30%"></i></div>
+        <div style="position:relative;min-height:360px">
+          <div class="pad">
+            <div style="display:flex;align-items:baseline;gap:10px">
+              <div class="h2" style="font-size:16px">决策</div>
+              <div class="txt muted">24 项 · 已决 20 · 待决 4</div>
+              <div style="margin-left:auto;display:flex;gap:6px"><span class="chip on">全部</span><span class="chip">已决</span><span class="chip">待决</span><span class="chip">按章</span></div>
+            </div>
+            <table class="tbl" style="margin-top:10px">
+              <thead><tr><th>编号</th><th>决策点</th><th>状态</th><th>日期</th><th>阻塞</th></tr></thead>
+              <tbody>
+                <tr><td class="num">D-01</td><td>平台形态路线（C 路线）</td><td>已决</td><td>2026-12-13</td><td>5 组</td></tr>
+                <tr><td class="num">D-02</td><td>动力架构关键指标目标值</td><td><span class="tag">待决</span></td><td>—</td><td>3 组</td></tr>
+                <tr class="sel"><td class="num">D-07</td><td>内嵌机器人载体形态</td><td>已决</td><td>2026-12-13</td><td>3 项</td></tr>
+                <tr><td class="num">D-11</td><td>整机最硬三项指标</td><td>已决</td><td>2026-12-13</td><td>3 项</td></tr>
+                <tr><td class="num">D-13</td><td>载体负载与作业能力指标</td><td>已决</td><td>2026-12-13</td><td>2 项</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="drawer">
+            <div style="display:flex;justify-content:space-between;align-items:center"><div class="mono" style="font-size:10px">D-07</div><span class="tag">已决</span><span class="muted" style="font-size:12px">×</span></div>
+            <h4 style="margin-top:4px">内嵌机器人载体形态</h4>
+            <div class="txt muted" style="font-size:8.5px">2.18 RD-17 · 2026-12-13</div>
+            <dl class="kv">
+              <dt>问题</dt><dd>人形 / 轮腿 / 履腿 / 混合？</dd>
+              <dt>决议</dt><dd>人形。依据：操作能力与环境适配最好，与精细操作优先一致。</dd>
+              <dt>影响</dt><dd>自由度、能耗、平衡控制、壳体接口；整机质量与功率预算上调。</dd>
+              <dt>阻塞</dt><dd><span class="tag">TBD-RD17-01</span> <span class="tag">-02</span> <span class="tag">-04</span></dd>
+              <dt>关联</dt><dd><span class="tag">2.18 RD-17</span> <span class="tag">3 项登记</span></dd>
+            </dl>
+            <div style="display:flex;gap:6px;margin-top:14px"><span class="btn primary">查看登记项</span><span class="btn">复制链接</span></div>
+            <div class="txt muted" style="font-size:8px;margin-top:10px">已决决策只读；变更须走评审流程，不在网页内编辑。</div>
+          </div>
+        </div>
+      </div>
+      <ol class="notes">
+        <li>状态筛选与「按章」并列；已决与待决同一张表，不拆两个页面。<span class="n">1</span></li>
+        <li>点行 / 深链打开右抽屉；`Esc` 关闭回到列表原位置。<span class="n">2</span></li>
+        <li>「阻塞」只链接可解析的条目；不可解析的原样显示，不编造关系图。<span class="n">3</span></li>
+      </ol>
+    </article>
+
+    <article class="card wide">
+      <div class="card-head"><h3>B5 登记控制台</h3><span class="vp">1280</span></div>
+      <div class="frame">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">/register/?g=PWR&amp;p=P0</div></div>
+        <div class="bar"><div class="mark"></div><div class="brand">业火红莲</div><nav class="nav"><span>卷</span><span>决策</span><span>风险</span><span class="on">登记项</span><span>关于</span></nav><div class="grow"></div><div class="searchbox">搜索  ⌘K</div><div class="ring">62%</div></div>
+        <div class="pbar"><i style="width:20%"></i></div>
+        <div style="display:grid;grid-template-columns:170px 1fr;min-height:390px">
+          <div class="side" style="border-right:1px solid var(--line2);padding:12px 10px">
+            <div class="txt" style="color:var(--ink);font-weight:700">34 组</div>
+            <div class="item">RD01 人工智能 <span style="float:right">9</span></div>
+            <div class="item">RD02 能源 <span style="float:right">7</span></div>
+            <div class="item">PWR 混合动力 <span style="float:right">62</span></div>
+            <div class="item on" style="font-weight:700;color:var(--ink);border-left:2px solid var(--ink);padding-left:6px;margin-left:-6px">PWR · 当前 <span style="float:right">62</span></div>
+            <div class="item">ENV-L 陆地 <span style="float:right">6</span></div>
+            <div class="item">HMI 头盔 <span style="float:right">69</span></div>
+            <div class="item">DBD2 <span style="float:right">22</span></div>
+            <div class="item">ARCH 架构 <span style="float:right">21</span></div>
+            <div class="ln w70" style="margin-top:10px"></div>
+          </div>
+          <div class="pad">
+            <div style="display:flex;align-items:baseline;gap:10px">
+              <div class="h2">登记项</div><div class="txt muted">418 项 · P0 129</div>
+              <div style="margin-left:auto;display:flex;gap:6px"><span class="chip">仅 P0</span><span class="chip on">分组 PWR</span></div>
+            </div>
+            <div class="filter" style="margin-top:8px"><div class="input">搜索编号或内容</div><div class="sel">分组 PWR</div><div class="sel">优先级 P0</div><div class="sel">状态</div><div class="sel">类别</div><span class="btn">重置</span></div>
+            <table class="tbl">
+              <thead><tr><th>编号</th><th>待完善内容</th><th>类别</th><th>优先级</th><th>状态</th><th>责任人 / 计划</th><th>来源</th></tr></thead>
+              <tbody>
+                <tr><td class="num">TBD-PWR-01</td><td>混合动力拓扑与子系统边界</td><td>计算与仿真</td><td><span class="prio p0">P0</span></td><td>待办</td><td>待定</td><td>2.18</td></tr>
+                <tr><td class="num">TBD-PWR-03</td><td>多模式切换时延与冲击抑制</td><td>测试与验证</td><td><span class="prio p0">P0</span></td><td>待办</td><td>待定</td><td>2.18</td></tr>
+                <tr><td class="num">TBD-PWR-06</td><td>能源管理与失效保护策略</td><td>安全与风险</td><td><span class="prio p0">P0</span></td><td>待办</td><td>待定</td><td>2.18</td></tr>
+                <tr><td class="num">TBD-PWR-10</td><td>轻量化与载荷约束的量化目标</td><td>指标与目标值</td><td><span class="prio p0">P0</span></td><td>待办</td><td>待定</td><td>2.18</td></tr>
+                <tr><td class="num">TBD-PWR-14</td><td>关键指标体系与验证方法</td><td>指标与目标值</td><td><span class="prio p0">P0</span></td><td>待办</td><td>待定</td><td>2.18</td></tr>
+              </tbody>
+            </table>
+            <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:9px;color:var(--muted)"><span>显示 1–9 / 9</span><span>← 1 →</span></div>
+          </div>
+        </div>
+      </div>
+      <ol class="notes">
+        <li>左侧分组带计数，选中项与 URL `?g=PWR` 同步；移动端变为全屏筛选 sheet。<span class="n">1</span></li>
+        <li>首屏只渲染 50 行；表头粘在列表容器内，不粘页面。<span class="n">2</span></li>
+        <li>整行可点开详情；编号本身也是深链，复制即分享。<span class="n">3</span></li>
+        <li>空态：清除筛选 / 看全部 P0 / 按组浏览。</li>
+      </ol>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>B6 移动端章页（阅读态）</h3><span class="vp">390</span></div>
+      <div class="phone">
+        <div class="mhead"><span class="back">←</span><span class="t">3 动力与推进系统</span><span class="ring">62%</span><span style="font-size:14px">☰</span></div>
+        <div class="mbody">
+          <div class="txt muted" style="font-size:8px">卷二 分系统</div>
+          <div style="display:flex;align-items:flex-end;gap:8px"><span class="num-mid">03</span><span class="h2" style="font-size:15px;margin:0">动力与推进系统</span></div>
+          <div class="txt muted" style="font-size:9px;margin:2px 0 10px">核心系统 · 2 节 · 14 min</div>
+          <div class="sk h56" style="background:var(--fill2);border-style:solid;padding:8px;margin-bottom:12px">
+            <div class="txt" style="font-size:9px;font-weight:700">本章结论</div>
+            <div class="txt muted" style="font-size:8.5px">① 电驱为主 ② 跨环境待验证 ③ 三阶段验证</div>
+          </div>
+          <div class="ln t w40"></div>
+          <div class="ln w90"></div><div class="ln w90"></div><div class="ln w80"></div><div class="ln w90"></div><div class="ln w60"></div>
+          <div style="display:flex;gap:6px;margin:12px 0"><span class="tag">关联 D-02</span><span class="tag">91 项登记</span><span class="tag">复制本节</span></div>
+          <div class="sk h56"></div>
+          <div class="ln t w50" style="margin-top:12px"></div>
+          <div class="ln w90"></div><div class="ln w70"></div>
+        </div>
+        <div class="mfoot"><div class="on"><span>▤</span>卷</div><div><span>⌕</span>搜索</div><div><span>▦</span>台账</div><div><span>⋯</span>更多</div></div>
+      </div>
+      <ol class="notes"><li>首屏给标题、时长、3 条结论，正文在 400 px 内出现。</li><li>关联台账做成 chip，不占一整栏。</li><li>右上「☰」打开目录 sheet；不默认展开。</li></ol>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>B7 风险页</h3><span class="vp">1280</span></div>
+      <div class="frame">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">/risks/#R-07</div></div>
+        <div class="bar"><div class="mark"></div><div class="brand">业火红莲</div><nav class="nav"><span>卷</span><span>决策</span><span class="on">风险</span><span>登记项</span><span>关于</span></nav><div class="grow"></div><div class="searchbox">搜索  ⌘K</div><div class="ring">62%</div></div>
+        <div class="pad">
+          <div style="display:flex;align-items:baseline;gap:10px"><div class="h2">风险与约束 <span class="txt muted" style="font-weight:400">26 条 · 原稿表述</span></div><div style="margin-left:auto;display:flex;gap:6px"><span class="chip on">按章</span><span class="chip">关联组</span></div></div>
+          <div class="txt muted" style="font-size:9px;margin:4px 0 10px">未新增原稿之外的风险判断；每条给出来源章节与关联登记组。</div>
+          <div class="sk h40" style="background:var(--fill2);border-style:solid;display:flex;align-items:center;gap:10px;padding:0 10px;margin-bottom:10px">
+            <span class="txt" style="font-size:9px">按章分布</span><span class="ln w20" style="margin:0"></span><span class="ln w30" style="margin:0"></span><span class="ln w40" style="margin:0"></span><span class="ln w20" style="margin:0"></span>
+          </div>
+          <div class="cardb" style="padding:9px">
+            <div class="top"><span class="no">R-06</span><span class="name" style="font-size:10px">视频透视延迟与畸变（目标 &lt;12 ms）</span><span class="tag">4.9</span><span class="tag">HMI</span><span style="margin-left:auto" class="txt muted">查看 6 项登记</span></div>
+          </div>
+          <div class="cardb" style="padding:9px;border-color:var(--ink)">
+            <div class="top"><span class="no">R-07</span><span class="name" style="font-size:10px">生成式画面幻觉：安全关键目标需真值校验</span><span class="tag">4.9</span><span class="tag">HMI</span><span style="margin-left:auto" class="txt muted">查看 6 项登记</span></div>
+            <div class="txt muted" style="font-size:8.5px;margin-top:4px">深链命中：整卡描边 1.2 s，焦点落标题。</div>
+          </div>
+          <div class="cardb" style="padding:9px">
+            <div class="top"><span class="no">R-08</span><span class="name" style="font-size:10px">显示功耗与头盔热负荷</span><span class="tag">4.9</span><span class="tag">HMI</span><span style="margin-left:auto" class="txt muted">查看 6 项登记</span></div>
+          </div>
+        </div>
+      </div>
+      <ol class="notes"><li>不编「概率 × 影响」评分，原稿没有该数据。</li><li>每条风险给「查看登记项」直达对应组。</li><li>深链命中整卡高亮，不仅滚动到位。</li></ol>
+    </article>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="group" id="plan-c">
+  <div class="group-head"><h2>方案 C · 猜想「装配台」</h2><span class="en">SPECULATIVE · 仅样张</span></div>
+  <p class="group-desc">把站点当成一台机甲：首页分层装配，舱段对应卷/章，接线对应决策，诊断对应登记项。只建议做首页与章首两张样张，其余沿用 B。</p>
+
+  <div class="grid">
+    <article class="card wide">
+      <div class="card-head"><h3>C1 装配台首页</h3><span class="vp">1280</span></div>
+      <div class="frame">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">/</div></div>
+        <div class="stage">
+          <div class="navline"><span class="mark" style="background:#f2f2ee"></span><span style="color:#f2f2ee">业火红莲</span><span style="margin-left:auto">索引</span><span>声音：关</span><span>减少动效</span></div>
+          <div style="display:flex;gap:20px">
+            <div style="flex:1">
+              <div class="eyebrow">SCROLL TO ASSEMBLE · 05 LAYERS</div>
+              <div class="big">业火红莲<br>决胜未来</div>
+              <div class="sub">一台能穿在人身上的机器，先是一份能被审查的方案。滚动装配，或直接进入目录。</div>
+              <div class="cta">直接进入目录 →</div>
+              <div class="meta" style="position:static;justify-content:flex-start;margin-top:18px;gap:22px">
+                <div><b>04</b>舱段</div><div><b>08</b>章</div><div><b>24</b>决策</div><div><b>418</b>登记</div>
+              </div>
+            </div>
+            <div style="width:420px;flex:0 0 auto">
+              <div class="mech">
+                <div class="layer l1"></div><div class="lab">05 任务载荷</div>
+                <div class="layer l2"></div><div class="lab">04 感知 / 头盔</div>
+                <div class="layer l3"></div><div class="lab">03 能源 / 热管理</div>
+                <div class="layer l4"></div><div class="lab">02 内骨架载体</div>
+                <div class="layer l5"></div><div class="lab">01 外挂壳体</div>
+              </div>
+              <div style="text-align:center;font-size:8px;color:#a9a9a2">点击层 → 进入对应卷/章；滚动 → 层间分离 8–24 px</div>
+            </div>
+          </div>
+        </div>
+        <div class="pad-s" style="display:flex;gap:8px;align-items:center;font-size:9px;color:var(--muted)"><span class="tag">静态降级</span><span class="tag">reduced-motion：不分层</span><span class="tag">0 外链</span><span style="margin-left:auto">样张预算 ≤120 KB</span></div>
+      </div>
+      <ol class="notes">
+        <li>分层只用 SVG/CSS 2.5D，不上 WebGL；声音默认关。<span class="n">1</span></li>
+        <li>「直接进入目录」始终可见，评审者不必玩。<span class="n">2</span></li>
+        <li>数字与 B 一致；图形只做辅助，不做唯一信息通道。<span class="n">3</span></li>
+      </ol>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>C2 舱段页（章首）</h3><span class="vp">1280</span></div>
+      <div class="frame">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">/bay/2/#ch3</div></div>
+        <div class="bar"><div class="mark"></div><div class="brand">业火红莲</div><nav class="nav"><span class="on">舱段</span><span>接线</span><span>热区</span><span>诊断</span></nav><div class="grow"></div><div class="searchbox">索引</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1.1fr;min-height:320px">
+          <div class="stage" style="min-height:320px;padding:18px">
+            <div class="eyebrow">BAY 03 · PROPULSION</div>
+            <div class="mech" style="height:170px;margin-top:12px">
+              <div class="layer l1" style="width:200px"></div>
+              <div class="layer l2" style="width:170px;top:40px"></div>
+              <div class="layer l3" style="width:140px;top:80px"></div>
+              <div class="layer l4" style="width:110px;top:120px"></div>
+            </div>
+            <div style="font-size:8px;color:#a9a9a2;margin-top:8px">层 → 章；点层进入正文</div>
+          </div>
+          <div class="pad">
+            <div class="num-mid">03</div>
+            <div class="h2">动力与推进系统</div>
+            <div class="txt muted" style="font-size:9px">核心系统 · 2 节 · 14 min</div>
+            <div class="ln t w60" style="margin-top:12px"></div>
+            <div class="ln w90"></div><div class="ln w80"></div><div class="ln w90"></div>
+            <div style="display:flex;gap:6px;margin-top:10px"><span class="btn primary">进入正文</span><span class="btn ghost">跳过动效</span></div>
+            <div class="sk h40" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </div>
+      <ol class="notes"><li>章首只做 1 屏空间化，进入正文后回到 B 的三栏。</li><li>「跳过动效」与「进入正文」等价，不强制观看。</li><li>移动端退化为纵向层列表。</li></ol>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>C3 移动端装配台</h3><span class="vp">390</span></div>
+      <div class="phone">
+        <div class="mhead" style="background:#262624;color:#f2f2ee;border-color:#464643"><span class="back">☰</span><span class="t">业火红莲 · 装配台</span><span style="font-size:10px">跳过</span></div>
+        <div style="background:#262624;color:#f2f2ee;padding:16px 20px;height:calc(100% - 54px);overflow:hidden">
+          <div style="font:8px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#a9a9a2">05 LAYERS · SCROLL</div>
+          <div style="font-size:24px;font-weight:800;line-height:1.1;margin:6px 0 2px">业火红莲<br>决胜未来</div>
+          <div style="font-size:9px;color:#b9b9b2;margin-bottom:12px">滚动装配 · 或直接进入目录</div>
+          <div style="border:1px solid #6a6a64;padding:8px;margin-bottom:6px;font-size:9px;display:flex;justify-content:space-between"><span>05 任务载荷</span><span>→</span></div>
+          <div style="border:1px solid #6a6a64;padding:8px;margin-bottom:6px;font-size:9px;display:flex;justify-content:space-between"><span>04 感知 / 头盔</span><span>→</span></div>
+          <div style="border:1px solid #6a6a64;padding:8px;margin-bottom:6px;font-size:9px;display:flex;justify-content:space-between"><span>03 能源 / 热管理</span><span>→</span></div>
+          <div style="border:1px solid #6a6a64;padding:8px;margin-bottom:6px;font-size:9px;display:flex;justify-content:space-between"><span>02 内骨架载体</span><span>→</span></div>
+          <div style="border:1px solid #6a6a64;padding:8px;margin-bottom:12px;font-size:9px;display:flex;justify-content:space-between"><span>01 外挂壳体</span><span>→</span></div>
+          <div style="border:1px solid #d8d8d2;padding:8px;text-align:center;font-size:9px">进入目录</div>
+        </div>
+        <div class="mfoot"><div class="on"><span>◈</span>装配</div><div><span>▤</span>卷</div><div><span>⌕</span>搜索</div><div><span>▦</span>台账</div></div>
+      </div>
+      <ol class="notes"><li>空间图退化为纵向层列表，每层仍可点。</li><li>「跳过」在首屏右上，随时退出动效。</li><li>底栏保留卷与台账，空间入口不是唯一路径。</li></ol>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 流程 ================= -->
+<section class="group" id="flow">
+  <div class="group-head"><h2>关键流程与深链</h2><span class="en">FLOWS</span></div>
+  <p class="group-desc">三条主流程与 URL 规则，验收时按这三条走。</p>
+  <div class="grid">
+    <article class="card">
+      <div class="card-head"><h3>F1 评审会 10 分钟</h3><span class="vp">流程</span></div>
+      <div class="frame pad">
+        <div class="txt" style="font-size:10px;line-height:2">
+          首页 <span class="muted">→</span> 「未决 4」<br>
+          <span class="muted">→</span> 决策台 · 待决筛选<br>
+          <span class="muted">→</span> D-02 详情<br>
+          <span class="muted">→</span> 关联登记组<br>
+          <span class="muted">→</span> 登记控制台 · 仅 P0
+        </div>
+        <div class="sk h40" style="margin-top:10px;background:var(--fill2);border-style:solid;display:flex;align-items:center;padding:0 10px;font-size:9px;gap:8px">
+          <span>/decisions/#D-02</span><span class="muted">→</span><span>/register/?g=PWR&amp;p=P0</span>
+        </div>
+      </div>
+      <ol class="notes"><li>全程 ≤5 次操作，全部可在投屏上完成。</li><li>每个中间态都有 URL，可提前把链接放进会议纪要。</li></ol>
+    </article>
+    <article class="card">
+      <div class="card-head"><h3>F2 组员闭环</h3><span class="vp">流程</span></div>
+      <div class="frame pad">
+        <div class="txt" style="font-size:10px;line-height:2">
+          <span class="mono">/register/#tbd-pwr-06</span><br>
+          <span class="muted">→</span> 条目抽屉 · 复制链接<br>
+          <span class="muted">→</span> 关联章 3.1.10<br>
+          <span class="muted">→</span> 章页对应节<br>
+          <span class="muted">→</span> 「复制本节链接」发回群里
+        </div>
+        <div class="sk h40" style="margin-top:10px;background:var(--fill2);border-style:solid;display:flex;align-items:center;padding:0 10px;font-size:9px;gap:8px">
+          <span>/vol/2/ch3/#s3-1-10</span><span class="muted">← 返回保留筛选</span>
+        </div>
+      </div>
+      <ol class="notes"><li>从台账到正文再回来，筛选与滚动位置都不丢。</li><li>编号即深链，不需要「复制链接」按钮也能分享。</li></ol>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <p>配套文档：<span class="mono">state/research/creative/AT-ia.md</span> ｜ 本页只写结构与状态，不写配色、字体、材质与动效实现。</p>
+  <p>视口：桌面 1280×900；手机 390×844。所有内容为线框占位，数字取自当前构建（418 条登记项 + 129 条 P0）。</p>
+</footer>
+
+</div>
+</body>
+</html>
