@@ -438,6 +438,9 @@ sections:
   - t: callout
     kind: concl
     text: v2.5 措辞收口（D-18）：<strong>首版不跑</strong>；奔跑能力转 BA-B 变型，提供<strong>短时 8–12 km/h（选配）</strong>——B-1 定制下肢 8 km/h、B-2 自研下肢 8–12 km/h，不占首版质量与预算。D-25 的 BA-A / BA-B 口径与 D-11 三项硬指标数值不变。
+  - t: callout
+    kind: concl
+    text: v2.7 收口（D-27）：BA-A <strong>干重 110 + 余量 13 = 123</strong>，加 D-21 快拆溢价 3–6 得 <strong>126–129</strong>；余量 13 kg 按壳体小计 65 kg 的 20% 记（H-01），对干重折算 <strong>11.8%</strong>，低于 D-20 的 15–25%。<strong>接受 11.8% 作为首版偏差</strong>（D-20 目标口径不变），G2 前用 3.2 kWh / 15.5 kg 能源包或减 2 kg 任务载荷（6 → 4 kg）补齐；两条路径复算为 11.8% / 12.0%，仍低于 15%，故<strong>补不齐或 G2 复测低于 15% 触发 W-10 重评</strong>。详见 1.7。
   - t: table
     cls: kv
     widths:

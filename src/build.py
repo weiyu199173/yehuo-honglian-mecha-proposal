@@ -320,7 +320,8 @@ def ch10():
     o = ['<section class="chapter">', h2('10', '风险与约束汇总', '汇总 · 原稿表述', 'b-risk', 'ch10')]
     TOC.append((1, 'ch10', '10 风险与约束汇总'))
     o.append('<p>本章汇总原稿各章节中明确写出的“主要限制 / 关键风险与约束 / 不适合照搬”等表述，'
-             '未新增原稿之外的风险判断；每条给出所属章节与关联登记组，便于与第 9 章登记项对照闭环。</p>')
+             '除 <span class="mono">R-27</span>（本册评审新增：D-27 质量余量偏差）外，未新增原稿之外的风险判断；'
+             '每条给出所属章节与关联登记组，便于与第 9 章登记项对照闭环。</p>')
     rows = [['<span class="mono">%s</span>' % r['id'], esc(r['desc']), esc(r['chapter']), esc(r['source']),
              '<a href="#reg-%s">%s</a>' % (r['group'], r['group']) if group_items(r['group'])
              else esc(r['group'])] for r in RISKS]
@@ -602,6 +603,9 @@ def entry_redirect():
 
     legacy hash 规则（与 classic.html 的锚点一致）：
       #ch1…#ch8            → v3/chapter-0N.html
+      #ch9                 → v3/register.html           （v3 的登记表就是第 9 章）
+      #ch10                → v3/decisions.html          （v3 的风险与约束汇总在第 10 章）
+      #appA…#appG          → classic.html#appA…（classic.html 保留附录 A–G 锚点）
       #reg-<组码>          → v3/register.html?g=<组码>   （v3 的登记组筛选走查询串，不是 hash）
       #tbd-<组码>-<序号>   → v3/register.html#tbd-…      （v3 条目 id 为 TBD-…，前端自行大写匹配）
       #decisions-<D-xx>    → v3/decisions.html#decisions-D-xx
@@ -634,6 +638,10 @@ def entry_redirect():
       if (!h) return 'v3/';
       m = h.match(/^ch([1-8])$/i);
       if (m) return 'v3/chapter-0' + m[1] + '.html';
+      m = h.match(/^ch(9|10)$/i);
+      if (m) return m[1] === '9' ? 'v3/register.html' : 'v3/decisions.html';
+      m = h.match(/^app([a-g])$/i);
+      if (m) return 'classic.html#app' + m[1].toUpperCase();
       m = h.match(/^reg-(.+)$/i);
       if (m) return 'v3/register.html?g=' + encodeURIComponent(m[1].toUpperCase());
       if (/^tbd-/i.test(h)) return 'v3/register.html#' + h;

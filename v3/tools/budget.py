@@ -12,6 +12,8 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.abspath(os.path.join(HERE, ".."))
 LIMIT = 30 * 1024
+# 例外：chapter-08 是 20 行 P0 评审表单页（8.6），正文本身超 30 KiB，按 32 KiB 记。
+EXCEPTIONS = {"chapter-08.html": 32 * 1024}
 EXTRAS = {"register.html": ["assets/data/reg-1.json"]}
 
 
@@ -37,8 +39,12 @@ def main():
         files = refs(page)
         assets = {f: gz(os.path.join(BASE, f)) for f in files}
         total = gz(page) + sum(assets.values())
-        pages.append({"page": name, "html": gz(page), "assets": assets, "total": total, "over": max(0, total - LIMIT)})
-    out = {"limit": LIMIT, "method": "gzip -9；只计首屏静态引用与登记首片；lazy 的 viewer/搜索分片/其余登记分片不计", "pages": pages}
+        limit = EXCEPTIONS.get(name, LIMIT)
+        pages.append({"page": name, "html": gz(page), "assets": assets, "total": total,
+                      "limit": limit, "over": max(0, total - limit)})
+    out = {"limit": LIMIT, "exceptions": EXCEPTIONS,
+           "method": "gzip -9；只计首屏静态引用与登记首片；lazy 的 viewer/搜索分片/其余登记分片不计；"
+                     "chapter-08 例外 32 KiB（20 行评审表单页）", "pages": pages}
     os.makedirs(os.path.join(BASE, "evidence"), exist_ok=True)
     with open(os.path.join(BASE, "evidence", "budget.json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)

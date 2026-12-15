@@ -98,8 +98,8 @@
           <p class="kicker">总论 / THESIS</p>
           <h1 id="ch-title">方案总论</h1>
           <p class="ch-meta">
-            <span>01</span><span>7 节 · 0 小节</span><span>≈8 min</span>
-            <span>0 项登记</span><span>风险 0 条</span><span>路线 C</span>
+            <span>01</span><span>7 节 · 0 小节</span><span>≈9 min</span>
+            <span>0 项登记</span><span>风险 1 条</span><span>路线 C</span>
           </p>
         </div>
         <span class="ch-num" aria-hidden="true">01</span>
@@ -219,6 +219,7 @@
 <div class="callout note"><span class="co-label">说明 / NOTE</span><strong>图位占位</strong>：图 1-2 BA-A 整机质量分解与 5 点快拆接口示意（设计图 / 3D 渲染待补）。本册不代画示意图，数字以本节质量表为准。</div>
 <div class="table-wrap"><div class="table-head"><span>表 1-3 · 层级</span><span>14 项</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div><table class="data metrics kv"><colgroup><col style="width:10%"><col style="width:34%"><col style="width:10%"><col style="width:14%"><col style="width:32%"></colgroup><thead><tr><th scope="col">层级</th><th scope="col">分项</th><th scope="col">基准 kg</th><th scope="col">区间 kg</th><th scope="col">依据 / 档位</th></tr></thead><tbody><tr><td>L0</td><td>载体（外购人形本体）</td><td>45</td><td>35–69</td><td>state/research/Q18-02.md 第 1 项；Q17-03 公开规格（未独立核实）</td></tr><tr><td>L1</td><td>贴身承力层（背板/肩轭/腰环/髋 U 梁/3 承力点）</td><td>12</td><td>9–16</td><td>structure-02 §4.1 第 2 项子分配；估算</td></tr><tr><td>L2</td><td>防护（IP54 必需档）</td><td>10</td><td>8–13</td><td>structure-02 §4.1 第 3 项；IP65 选配 +1.4；估算</td></tr><tr><td>L3</td><td>能源（3 kWh，2×1.5 kWh）</td><td>15</td><td>14–16</td><td>power-02 §5.1；取代 Q18-02 的 12 kg（1.2 kWh）；估算</td></tr><tr><td>L4</td><td>热管理（冷板/泵/管路/工质/翅片）</td><td>7</td><td>5–9</td><td>structure-02 §4.1 第 5 项；工位液冷快接 +1；估算</td></tr><tr><td>L5</td><td>算力（计算模块/存储交换/前端线束）</td><td>6</td><td>5–8</td><td>structure-02 §4.1 第 6 项；估算</td></tr><tr><td>L6</td><td>任务载荷（单工具快换 + 槽位）</td><td>6</td><td>4–10</td><td>structure-02 §4.1 第 7 项；双工具 +4 为选配；估算</td></tr><tr><td>L7</td><td>快拆（5 点机械 7 + 双包对接/受能组合板 2）</td><td>9</td><td>6–12</td><td>structure-02 §3.4；power-02 §3.4；估算</td></tr><tr><td>—</td><td>干重（L0–L7）</td><td>110</td><td>—</td><td>45+12+10+15+7+6+6+9</td></tr><tr><td>—</td><td>未分配余量（D-20，壳体口径 20%）</td><td>13</td><td>9.8–16.3</td><td>壳体小计 65 × 20%；全机只计一次</td></tr><tr><td>—</td><td>BA-A 整机（基准）</td><td>123</td><td>—</td><td>110 + 13</td></tr><tr><td>—</td><td>D-21 分钟级溢价（二次锁/预对位/液压或气动辅助）</td><td>+3~6</td><td>—</td><td>Q18-02 §2.5；power-02 §8.4</td></tr><tr><td>—</td><td>BA-A 整机（典型）</td><td>126–129</td><td>—</td><td>123 + 3~6（取 128）</td></tr><tr><td>—</td><td>BA-A 验收包络</td><td>125–140</td><td>—</td><td>下沿 125 = 123 + 2 kg 测重裕度；上沿 140 = D-25 硬上限</td></tr></tbody></table></div>
 <p class="muted"><strong>读法</strong>：126–129 kg 是"典型值"，不是验收区间；验收看 125–140 kg 包络。选配（双工具 +4、防护期望档 +3.6、机载受能口 +2.6）合计 +10.2 kg，典型值叠满后 136.2–139.2 kg，140 kg 只剩 0.8–3.8 kg 机动，故三项选配按"任选两项"管理。全谱区间 86–169 kg（structure-02 §4.1）与 87–185 kg（Q18-02）只说明上下沿都是极端组合，不作验收。</p>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span>v2.7 收口（D-27）：上表余量 13 kg 是按壳体小计 65 kg 的 20% 记（H-01，全机只计一次），对干重 110 kg 折算仅 <strong>13 / 110 = 11.8%</strong>，低于 D-20 的 15–25% 下沿。<strong>接受为首版已知偏差</strong>；G2 前按 ① 能源包 3.2 kWh / 15.5 kg 或 ② 任务载荷 6 → 4 kg 补齐，按本表分项复算两条路径分别为 11.8% 与 12.0%，仍未回到 15%，故补不齐或 G2 复测低于 15% 即触发 W-10 重评（整机质量上限与九项分项预算重算）。D-20 目标口径不变。</div>
 <div class="table-wrap"><div class="table-head"><span>表 1-4 · 指标</span><span>6 项</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div><table class="data metrics kv"><colgroup><col style="width:18%"><col style="width:40%"><col style="width:42%"></colgroup><thead><tr><th scope="col">指标</th><th scope="col">BA-A 采用值</th><th scope="col">依据</th></tr></thead><tbody><tr><td>母线功率</td><td>待机 0.35 / 工位精细 0.98 / 行走 1.17 kW；短时峰值 4.5 kW；电源能力 6.6 kW</td><td>power-02 §1.4/§5.1；含环控 0.22、热自耗 0.15、辅助 0.08</td></tr><tr><td>行走扭矩</td><td>髋 330 / 膝 290 / 踝 350 N·m（220 kg 运动质量，1.2 m/s）</td><td>biomechanics §8.1；未折减，折减系数须台架回填</td></tr><tr><td>热</td><td>壳面 2.0 m²、ΔT 20 K：自然对流 440 W、行走强迫 880 W；1.6 kW 需液冷（冷板 + 工位液冷快接 + PCM 3–5 min）</td><td>structure-02 §0.6/§3.5/§7.3；40 ℃ 无外部冷源行走热限 20–25 min</td></tr><tr><td>能源</td><td>3 kWh / 15 kg（2×1.5 kWh，7.5 kg/块）；行走电限 2.3 h</td><td>power-02 §5.1；单包 ≤10 kg 才能分钟级换电</td></tr><tr><td>快拆</td><td>≤5 min（目标；5 点方案全流程 5.8 min，待压到 5 min）；0.02（目标 3σ）/0.05（验收）/0.2 mm（下限）</td><td>structure-02 §3.4；power-02 §1.4</td></tr><tr><td>成本</td><td>直接 28.2–63.5 万元/台；NRE 30–90 万元单列；载体 ≤18.8 万元</td><td>cost-02 §2.2/§2.3；Q17-03；D-23 的 30–80 万元旧口径保留不改</td></tr></tbody></table></div>
 <div class="table-wrap"><div class="table-head"><span>表 1-5 · BA-B 变型</span><span>2 项</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div><table class="data metrics kv"><colgroup><col style="width:16%"><col style="width:18%"><col style="width:20%"><col style="width:24%"><col style="width:22%"></colgroup><thead><tr><th scope="col">BA-B 变型</th><th scope="col">整机质量</th><th scope="col">速度</th><th scope="col">扭矩 髋/膝/踝</th><th scope="col">增量成本</th></tr></thead><tbody><tr><td>B-1 定制下肢</td><td>145–159 kg</td><td>8 km/h 短时（≤30 s/次）</td><td>310 / 480 / 450 N·m</td><td>+20–40 万元</td></tr><tr><td>B-2 自研下肢</td><td>165–180 kg</td><td>8–12 km/h（真奔跑）</td><td>425 / 645 / 625 N·m</td><td>+30–60 万元</td></tr></tbody></table></div>
 <p class="muted">BA-B 一律不进首版基线、不占首版质量与预算，也不参与 D-25 的 140 kg 否决判定；若奔跑进首版，须同时改上限与成本口径，按 WORKFLOW §4 的"改路线"分支单独立项。依据 state/research/physics/biomechanics.md §8.2、state/research/Q18-11.md。</p>
@@ -245,14 +246,14 @@
       <div class="ctx-block">
         <span class="annot">关联决策 / DECISIONS</span>
         <div class="ctx-links">
-<a href="decisions.html#decisions-D-03" data-nav><b>D-03</b><span>第一版样机目标收敛 · 已决</span></a>
+<a href="decisions.html#decisions-D-03" data-nav><b>D-03</b><span>第一版样机目标收敛 · 已决</span></a><a href="decisions.html#decisions-D-27" data-nav><b>D-27</b><span>BA-A 首版质量余量偏差接受（11.8%，低于 D-20 下沿） · 已决</span></a>
         </div>
       </div>
 
       <div class="ctx-block">
         <span class="annot">关联风险 / RISKS</span>
         <div class="ctx-links">
-<p class="annot">本章暂无关联风险</p>
+<a href="decisions.html#risk-r-27" data-nav><b>R-27</b><span>质量余量 11.8% 低于 D-20 下沿（15–2…</span></a>
         </div>
       </div>
 

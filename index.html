@@ -24,6 +24,10 @@
       if (!h) return 'v3/';
       m = h.match(/^ch([1-8])$/i);
       if (m) return 'v3/chapter-0' + m[1] + '.html';
+      m = h.match(/^ch(9|10)$/i);
+      if (m) return m[1] === '9' ? 'v3/register.html' : 'v3/decisions.html';
+      m = h.match(/^app([a-g])$/i);
+      if (m) return 'classic.html#app' + m[1].toUpperCase();
       m = h.match(/^reg-(.+)$/i);
       if (m) return 'v3/register.html?g=' + encodeURIComponent(m[1].toUpperCase());
       if (/^tbd-/i.test(h)) return 'v3/register.html#' + h;

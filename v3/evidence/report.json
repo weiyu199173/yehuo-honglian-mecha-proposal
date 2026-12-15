@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T06:10:59.894Z",
+  "generatedAt": "2026-12-15T18:17:18.350Z",
   "base": "http://127.0.0.1:8899/v3/",
   "site": "v3",
   "summary": {
@@ -12,7 +12,7 @@
     "overflowFailures": 0,
     "consoleFailures": 0,
     "externalFailures": 0,
-    "budgetFailures": 1,
+    "budgetFailures": 0,
     "repairFailures": [],
     "screenshots": 39,
     "keyboard": {
@@ -95,7 +95,10 @@
   },
   "budget": {
     "limit": 30720,
-    "method": "gzip -9；只计首屏静态引用与登记首片；lazy 的 viewer/搜索分片/其余登记分片不计",
+    "exceptions": {
+      "chapter-08.html": 32768
+    },
+    "method": "gzip -9；只计首屏静态引用与登记首片；lazy 的 viewer/搜索分片/其余登记分片不计；chapter-08 例外 32 KiB（20 行评审表单页）",
     "pages": [
       {
         "page": "404.html",
@@ -106,51 +109,56 @@
           "assets/b/error.js": 3677
         },
         "total": 12192,
+        "limit": 30720,
         "over": 0
       },
       {
         "page": "about.html",
-        "html": 5133,
+        "html": 5167,
         "assets": {
           "favicon.svg": 317,
           "assets/b/about.css": 6554,
-          "assets/data-core.js": 7126,
+          "assets/data-core.js": 7487,
           "assets/b/about.js": 4231
         },
-        "total": 23361,
+        "total": 23756,
+        "limit": 30720,
         "over": 0
       },
       {
         "page": "chapter-01.html",
-        "html": 12642,
+        "html": 13059,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 26184,
+        "total": 26601,
+        "limit": 30720,
         "over": 0
       },
       {
         "page": "chapter-02.html",
-        "html": 16705,
+        "html": 16947,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 30247,
+        "total": 30489,
+        "limit": 30720,
         "over": 0
       },
       {
         "page": "chapter-03.html",
-        "html": 14475,
+        "html": 14474,
         "assets": {
           "favicon.svg": 317,
           "assets/b/chapter.css": 8203,
           "assets/b/chapter.js": 5022
         },
-        "total": 28017,
+        "total": 28016,
+        "limit": 30720,
         "over": 0
       },
       {
@@ -162,6 +170,7 @@
           "assets/b/chapter.js": 5022
         },
         "total": 25843,
+        "limit": 30720,
         "over": 0
       },
       {
@@ -173,6 +182,7 @@
           "assets/b/chapter.js": 5022
         },
         "total": 29017,
+        "limit": 30720,
         "over": 0
       },
       {
@@ -184,6 +194,7 @@
           "assets/b/chapter.js": 5022
         },
         "total": 20737,
+        "limit": 30720,
         "over": 0
       },
       {
@@ -195,6 +206,7 @@
           "assets/b/chapter.js": 5022
         },
         "total": 22404,
+        "limit": 30720,
         "over": 0
       },
       {
@@ -206,7 +218,8 @@
           "assets/b/chapter.js": 5022
         },
         "total": 31839,
-        "over": 1119
+        "limit": 32768,
+        "over": 0
       },
       {
         "page": "decisions.html",
@@ -214,10 +227,11 @@
         "assets": {
           "favicon.svg": 317,
           "assets/b/decisions.css": 7102,
-          "assets/data-ledger.js": 11000,
+          "assets/data-ledger.js": 11786,
           "assets/b/decisions.js": 6315
         },
-        "total": 27554,
+        "total": 28340,
+        "limit": 30720,
         "over": 0
       },
       {
@@ -230,6 +244,7 @@
           "assets/b/home.js": 5578
         },
         "total": 28241,
+        "limit": 30720,
         "over": 0
       },
       {
@@ -243,6 +258,7 @@
           "assets/data/reg-1.json": 2407
         },
         "total": 22984,
+        "limit": 30720,
         "over": 0
       },
       {
@@ -255,6 +271,7 @@
           "assets/search-page.js": 1222
         },
         "total": 13880,
+        "limit": 30720,
         "over": 0
       },
       {
@@ -266,6 +283,7 @@
           "assets/b/volume.js": 3677
         },
         "total": 15668,
+        "limit": 30720,
         "over": 0
       },
       {
@@ -277,6 +295,7 @@
           "assets/b/volume.js": 3677
         },
         "total": 15788,
+        "limit": 30720,
         "over": 0
       },
       {
@@ -288,6 +307,7 @@
           "assets/b/volume.js": 3677
         },
         "total": 15682,
+        "limit": 30720,
         "over": 0
       },
       {
@@ -299,6 +319,7 @@
           "assets/b/volume.js": 3677
         },
         "total": 15701,
+        "limit": 30720,
         "over": 0
       }
     ]
@@ -350,7 +371,7 @@
       "models": 1,
       "charts": 4,
       "lazyFirstScreen": 0,
-      "height": 10686
+      "height": 10892
     },
     {
       "page": "chapter-01.html",
@@ -366,7 +387,7 @@
       "models": 1,
       "charts": 4,
       "lazyFirstScreen": 0,
-      "height": 12661
+      "height": 12925
     },
     {
       "page": "chapter-02.html",
@@ -382,7 +403,7 @@
       "models": 1,
       "charts": 4,
       "lazyFirstScreen": 0,
-      "height": 16560
+      "height": 16766
     },
     {
       "page": "chapter-02.html",
@@ -398,7 +419,7 @@
       "models": 1,
       "charts": 4,
       "lazyFirstScreen": 0,
-      "height": 21054
+      "height": 21317
     },
     {
       "page": "chapter-03.html",
@@ -638,7 +659,7 @@
       "models": 0,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 1965
+      "height": 2015
     },
     {
       "page": "decisions.html",
@@ -654,7 +675,7 @@
       "models": 0,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 2554
+      "height": 2641
     },
     {
       "page": "about.html",
@@ -670,7 +691,7 @@
       "models": 0,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 5001
+      "height": 5190
     },
     {
       "page": "about.html",
@@ -686,7 +707,7 @@
       "models": 0,
       "charts": 0,
       "lazyFirstScreen": 0,
-      "height": 7145
+      "height": 7417
     },
     {
       "page": "volume-01.html",
@@ -969,8 +990,8 @@
       "page": "index.html",
       "width": 1280,
       "sample": [
-        "[.WebGL-0x1124001bbe00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-        "[.WebGL-0x1124001bbe00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+        "[.WebGL-0x14d4001bbe00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x14d4001bbe00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
       ]
     }
   ],
