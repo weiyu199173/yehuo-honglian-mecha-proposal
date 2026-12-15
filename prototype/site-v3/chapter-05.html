@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 5 章 DBD / 离子风技术专题 · 业火红莲方案册</title>
+<meta name="description" content="第 5 章 DBD / 离子风技术专题：待验证 · 研究专题；静态章页，含目录、图版、图表与登记入口。">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/b/chapter.css">
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduce-motion');
+  }
+</script>
+</head>
+<body data-page="chapter" data-chapter="5">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40">
+    <g fill="none" stroke="currentColor" stroke-width="1.1">
+      <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+      <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+      <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+      <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+      <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+    </g>
+    <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="stage" aria-hidden="true">
+  <div class="stage-poster">
+    <div class="poster-grid"></div>
+    <svg viewBox="0 0 600 600" role="img" aria-label="业火红莲线稿">
+      <g fill="none" stroke="#ff3b30" stroke-width="0.7" opacity=".6">
+        <circle cx="300" cy="300" r="254" stroke-dasharray="1 9"/>
+        <circle cx="300" cy="300" r="212" stroke-dasharray="42 12 2 12"/>
+      </g>
+      <g fill="none" stroke="#d9dde3" stroke-width="0.65" opacity=".45">
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(45 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(90 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(135 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(180 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(225 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(270 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(315 300 300)"/>
+      </g>
+      <circle cx="300" cy="300" r="2.4" fill="#ff3b30" opacity=".8"/>
+    </svg>
+  </div>
+</div>
+
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="read-bar" id="read-bar" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html" data-nav aria-label="业火红莲 · 返回首页">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="brand-txt"><b>业火红莲</b><em>YEHOU HONGLIAN · V3</em></span>
+  </a>
+
+  <nav class="topnav" aria-label="主导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-05.html" data-nav aria-current="page">章页</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="cmd-btn" type="button" data-cmd aria-label="打开快速索引，快捷键 Ctrl 或 Command 加 K">索引 <span class="kbd">⌘K</span></button>
+    <div class="progress-ring" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ring">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><circle id="ring-fill" cx="19" cy="19" r="17.5"/></svg>
+      <span id="ring-pct">0%</span>
+    </div>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-haspopup="dialog" aria-label="打开目录">≡</button>
+  </div>
+</header>
+
+<div class="chapter-body">
+  <div class="shell">
+    <div class="chapter-top">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="index.html" data-nav>首页</a><span>/</span>
+        <a href="volume-02.html" data-nav>卷二 分系统</a><span>/</span>
+        <span aria-current="page">第 5 章</span>
+      </nav>
+
+      <div class="chapter-head">
+        <div>
+          <p class="kicker">专题研究 / DBD & ION WIND</p>
+          <h1 id="ch-title">DBD / 离子风技术专题</h1>
+          <p class="ch-meta">
+            <span>05</span><span>3 节 · 26 小节</span><span>≈23 min</span>
+            <span>DBD3 25 项登记</span><span>风险 10 条</span><span>路线 C</span>
+          </p>
+        </div>
+        <span class="ch-num" aria-hidden="true">05</span>
+      </div>
+
+      <div class="chapter-tools" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">
+        <button class="btn is-ghost" type="button" data-toc-sheet id="toc-btn">目录</button>
+        <button class="btn is-ghost" type="button" data-ctx-sheet id="ctx-btn">情境</button>
+        <button class="btn" type="button" data-review aria-pressed="false">评审模式</button>
+        <button class="btn is-ghost" type="button" data-copy="page">复制本章链接 <span>⌘</span></button>
+        <span class="annot" style="margin-left:auto;align-self:center">目录可 Ctrl / ⌘ + B 收起</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <aside class="toc-col" aria-label="本章目录">
+      <div class="annot">
+        <span>目录 / CONTENTS</span>
+        <button type="button" data-toc-toggle aria-pressed="false" aria-controls="toc">收起</button>
+      </div>
+      <p class="toc-vol">卷二 分系统 · 第 05 章</p>
+      <nav class="toc-list" id="toc" aria-label="章内导航">
+<a href="#s5-1"><span class="n">5.1</span><span>DBD / 离子风致动器作为混合动力与热管理辅助模块</span></a>
+<div class="toc-sub">
+<a href="#s5-1-1">5.1.1 用户原始想法</a>
+<a href="#s5-1-2">5.1.2 技术定义与工作原理</a>
+<a href="#s5-1-3">5.1.3 已检索到的公开资料与简介</a>
+<a href="#s5-1-4">5.1.4 为什么值得研究</a>
+<a href="#s5-1-5">5.1.5 作为动力来源的可行性判断</a>
+<a href="#s5-1-6">5.1.6 作为散热 / 热管理模块的可行性判断</a>
+<a href="#s5-1-7">5.1.7 对机甲系统的潜在价值</a>
+<a href="#s5-1-8">5.1.8 关键限制与风险</a>
+<a href="#s5-1-9">5.1.9 可验证路线（阶段 A–D）</a>
+<a href="#s5-1-10">5.1.10 验证指标</a>
+</div>
+<a href="#s5-2"><span class="n">5.2</span><span>DBD 阵列化与函道化推进器改造</span></a>
+<div class="toc-sub">
+<a href="#s5-2-1">5.2.1 用户原始想法</a>
+<a href="#s5-2-2">5.2.2 结论</a>
+<a href="#s5-2-3">5.2.3 推荐路线</a>
+<a href="#s5-2-4">5.2.4 关键资料事实与链接</a>
+<a href="#s5-2-5">5.2.5 为什么不能简单堆数量</a>
+<a href="#s5-2-6">5.2.6 函道化可行结构</a>
+<a href="#s5-2-7">5.2.7 验证计划（阶段 1–5）</a>
+<a href="#s5-2-8">5.2.8 验证指标</a>
+</div>
+<a href="#s5-3"><span class="n">5.3</span><span>DBD 矩阵替代机械叶轮的无叶风扇式三级气流放大方案</span></a>
+<div class="toc-sub">
+<a href="#s5-3-1">5.3.1 用户澄清后的设计路径</a>
+<a href="#s5-3-2">5.3.2 工程判断</a>
+<a href="#s5-3-3">5.3.3 资料事实与链接</a>
+<a href="#s5-3-4">5.3.4 三级方案结构</a>
+<a href="#s5-3-5">5.3.5 核心风险</a>
+<a href="#s5-3-6">5.3.6 结论</a>
+<a href="#s5-3-7">5.3.7 关键验证指标</a>
+<a href="#s5-3-8">5.3.8 实验矩阵（方案 A–F）</a>
+</div>
+      </nav>
+      <div class="side-progress">
+        <div class="row"><span>本章进度</span><span id="side-val">0%</span></div>
+        <div class="track"><i id="side-fill"></i></div>
+        <p class="annot" style="margin-top:12px;line-height:1.9">滚动高亮当前小节<br>地址栏同步 #s5-1</p>
+      </div>
+    </aside>
+
+    <article class="article" id="article" aria-labelledby="ch-title">
+      <p class="annot" style="margin-bottom:14px">原稿保留 · 待确认内容以登记项标注 · 图版与图表为结构示意</p>
+<h2 id="s5-1"><span class="sec-num">5.1</span>DBD / 离子风致动器作为混合动力与热管理辅助模块</h2>
+<div class="callout note"><span class="co-label">说明 / NOTE</span><strong>说明</strong>：以下章节由碎片化原始需求整理而来，定位为“待验证版”。在保留用户原始猜想的前提下，补充了科学拆解与工程化评估，并归入动力系统与热管理系统的交叉研究方向。本章的待确认 / 待补充内容已统一登记于第 9 章登记表。</div>
+<h3 id="s5-1-1"><span class="h4-num">5.1.1</span>用户原始想法</h3>
+<div class="callout idea"><span class="co-label">原始想法 / USER NOTE</span><strong>用户原始想法</strong>：前段时间出了一款给笔记本散热的离子风扇，扁扁的，好像叫 DBD 风扇，有没有可能改进后作为混合动力来源，同时解决一部分机甲的散热问题。</div>
+<h3 id="s5-1-2"><span class="h4-num">5.1.2</span>技术定义与工作原理</h3>
+<p><strong>技术定义与工作原理</strong>：DBD 即介质阻挡放电（Dielectric Barrier Discharge），是在电极间插入绝缘介质，在常压/高气压下产生低温非平衡等离子体；通过高压交流电场电离空气，带电粒子在电场中运动并撞击中性空气分子形成离子风，无机械运动部件。离子风散热也称 EHD（Electrohydrodynamic）散热，优势是无运动部件、低噪音、薄型化、响应快、可局部精准冷却，局限是通常需要千伏级高压、极高热流密度下绝对散热能力仍不及大型机械风扇或液冷。</p>
+<h3 id="s5-1-3"><span class="h4-num">5.1.3</span>已检索到的公开资料与简介</h3>
+<p><strong>已检索到的公开资料与简介</strong>：</p>
+<ul class="list"><li><strong>介质阻挡放电百科</strong>：<span class="cite">baike.baidu.com · 外链已移除</span> — DBD 是在电极间插入绝缘介质、在常压/高气压下产生低温非平衡等离子体的放电形式，传统上常用于臭氧发生器、等离子体显示、材料表面改性、环保治理等，近年才转向电子散热。</li><li><strong>离子风散热技术百科</strong>：<span class="cite">baike.baidu.com · 外链已移除</span> — 介绍 EHD 离子风散热的技术原理与典型应用场景，强调无运动部件、低噪声、薄型化和局部精准冷却能力，同时指出需千伏级高压。</li><li>YPlasma CES 2026 DBD 笔记本报道：<span class="cite">mp.weixin.qq.com · 外链已移除</span> 与 <span class="cite">mp.weixin.qq.com · 外链已移除</span> — YPlasma 在 CES 2026 展示 DBD 等离子散热笔记本，核心是 200 微米薄膜，可集成到散热片、机壳内壁或内部组件，运行噪音约 17 分贝；风速最高约 40 公里/小时（约 10 米/秒），方向/速度可由电压调节；YPlasma 源自航空航天技术背景，公开说法中提到可用于道路车辆、飞机、风力涡轮机的主动流动控制，并为无人机及太空探索开发下一代推进系统。</li><li>DBD 等离子主动散热风扇文章：<span class="cite">mp.weixin.qq.com · 外链已移除</span> — 介绍 DBD 相比传统电晕离子风可减少尖端侵蚀、提升安全性，并宣称避免臭氧污染。</li><li>热设计网 YPlasma 服务器散热文章：<span class="cite">mp.weixin.qq.com · 外链已移除</span> — 介绍 DBD 等离子散热在服务器级散热场景的应用探索，强调薄膜化与可贴附集成的潜力。</li></ul>
+<h3 id="s5-1-4"><span class="h4-num">5.1.4</span>为什么值得研究</h3>
+<p><strong>为什么值得研究</strong>：DBD/离子风致动器无运动部件，可实现薄型化（百微米级薄膜）、低噪声（报道约 17 分贝）、快速电压可控的气流与局部精准冷却，适合嵌入空间紧张、密封或高可靠需求的机甲舱内/电子设备舱；其气流方向与速度可由电压调节，便于做局部流动控制与辅助均温，对高功率密度机甲中“小体积热源集中、传统风扇难以贴靠”的场景（如功率电子舱、电池 BMS、AI 计算舱、电机驱动器）有直接工程价值；同时它也是探索“无机械风扇冗余冷却”与“大气环境下主动流动控制”的入门级平台，可积累高压放电、EMI、臭氧与安全数据，为后续更复杂的 EHD/等离子体流动控制打基础。</p>
+<h3 id="s5-1-5"><span class="h4-num">5.1.5</span>作为动力来源的可行性判断</h3>
+<p><strong>作为动力来源的可行性判断</strong>：DBD/离子风致动器若作为推进，只能算极低压高、低推力的电场推进/离子风推进分支，受推力密度、效率、需要工质大气、臭氧/高压安全等限制，不能和涵道风扇、喷气发动机、电机螺旋桨等主推进路线等量齐观。公开资料中 YPlasma 虽提到为无人机及太空探索开发下一代推进系统，但太空真空环境没有空气工质，DBD 离子风不能像在大气中一样工作，除非携带工质并另做离子/等离子体推进设计，这已不是笔记本 DBD 风扇路线。因此，近期不适合作为机甲主要推进动力；中长期可作为低推力矢量控制、舱内/电子设备局部散热、气动减阻/流动控制、无机械风扇冗余冷却的研究方向。</p>
+<h3 id="s5-1-6"><span class="h4-num">5.1.6</span>作为散热 / 热管理模块的可行性判断</h3>
+<p>作为散热/热管理模块的可行性判断：近期更适合作为“无运动部件薄型气流与热管理模块、局部流动控制/辅助散热”。DBD 薄膜（报道核心约 200 微米）可集成到散热片、机壳内壁或内部组件，风速最高约 40 公里/小时（约 10 米/秒），方向/速度可由电压调节，运行噪音约 17 分贝；相比传统电晕离子风可减少尖端侵蚀、提升安全性，并宣称避免臭氧污染。但需注意：DBD/电晕类放电仍可能产生臭氧，需要实测与控制；通常需要千伏级高压，极高热流密度下绝对散热能力仍不及大型机械风扇或液冷；在低气压/稀薄空气（高空）或真空（宇宙）下工质不足，散热能力显著下降。综合判断：它是对现有风扇/液冷的薄型化、低噪声、局部精准辅助，而非主散热通路的替代。</p>
+<h3 id="s5-1-7"><span class="h4-num">5.1.7</span>对机甲系统的潜在价值</h3>
+<p><strong>对机甲系统的潜在价值</strong>：</p>
+<ol class="list is-ol"><li><span class="ctxt">局部精准冷却功率电子舱、电池 BMS、AI 计算舱、电机驱动器等小体积高发热源，降低热点与局部降额风险</span></li><li><span class="ctxt">无运动部件，适合全封闭/密封舱体、高可靠与长维护间隔场景，避免风扇轴承磨损与积尘卡死</span></li><li><span class="ctxt">薄型贴附（百微米级薄膜）不侵占机甲宝贵内部空间，可贴到散热片或机壳内壁</span></li><li><span class="ctxt">电压可控气流便于做主动流动控制与气动减阻（如机壳表面边界层管理），并为后续低推力矢量微调提供实验基础</span></li><li><span class="ctxt">可作为传统风扇/液冷的冗余备份，在主散热失效时维持关键电子件最低可运行温度</span></li><li><span class="ctxt">在陆地与近地面大气环境内可复用，但宇宙真空与高空稀薄空气需另做工质或转用其他推进/散热路线</span></li></ol>
+<h3 id="s5-1-8"><span class="h4-num">5.1.8</span>关键限制与风险</h3>
+<p><strong>关键限制与风险</strong>：</p>
+<ol class="list is-ol"><li><span class="ctxt">推力密度极低，无法承担机甲主推进，仅能做极小推力矢量控制或辅助气流</span></li><li><span class="ctxt">需要千伏级高压交流驱动，带来高压绝缘、电弧与电击风险，机甲穿戴场景下对人员安全与线束布局要求高</span></li><li><span class="ctxt">放电仍可能产生臭氧（尤其电晕类，DBD 可减少但不能绝对避免），需要实测与浓度控制，长期暴露与材料老化需评估</span></li><li><span class="ctxt">电磁干扰（EMI）强，需与敏感控制/通信/传感链路隔离、滤波与屏蔽</span></li><li><span class="ctxt">散热能力上限受工质（空气）密度与流量限制，极高热流密度场景绝对散热能力不及大型机械风扇或液冷</span></li><li><span class="ctxt">低气压/高空/真空下无足够空气工质，散热与推进同时失效，宇宙环境不适用本路线，除非携带工质并另做离子/等离子体推进设计</span></li><li><span class="ctxt">大面积阵列化时功耗与高压电源质量上升，可能抵消薄型化收益</span></li><li><span class="ctxt">介质与电极长期放电老化、介质击穿与电极侵蚀影响寿命，需寿命模型与更换周期</span></li></ol>
+<h3 id="s5-1-9"><span class="h4-num">5.1.9</span>可验证路线（阶段 A–D）</h3>
+<p><strong>可验证路线（分阶段实验）</strong>：</p>
+<ul class="list"><li><strong>阶段 A（台式样片）</strong>：制备或采购 DBD 薄膜样片（目标核心约 200 微米），在标准风道与静止空气中测量风速（目标最高约 10 米/秒）、功耗（W）、臭氧浓度（ppb，实测而非仅宣称）、EMI 水平（GHz 频段辐射与传导发射）、噪声（dB，报道约 17 分贝）、热沉温降（对已知热源如 10–50 W 加热片的温升/温降），建立电压–风速–温降–功耗–臭氧标定曲线。</li><li><strong>阶段 B（机甲局部集成）</strong>：将通过阶段 A 的样片集成到机甲局部热源，包括电机驱动器、电池 BMS、AI 计算舱、功率电子舱，对比有无 DBD 辅助时热点温度、均温性、降额阈值与额外功耗，验证在全封闭/密封舱体与典型环境温度下的持续散热增益，并评估高压绝缘、EMI 隔离与臭氧控制在穿戴场景下的工程可行性。</li><li><strong>阶段 C（阵列化与流动控制）</strong>：研究阵列化 DBD 用于姿态微调、表面流动控制（机壳边界层管理/气动减阻）、舱内无风扇冷却；在风洞或简化外形上测量推力/力矩系数、压降与传热系数，明确阵列规模–功耗–收益边界，并验证方向/速度电压可控性在闭环热管理或流动控制中的响应速度。</li><li>阶段 D（推进方向，仅做理论与对比）：若仍考虑推进，则做“携带工质/开放式大气离子风”的小推力理论建模与真空对比实验，但不列入近期主推进；输出推力密度、比冲与效率上限，明确其仅适用于极低推力矢量微调或大气内微推进，并标注太空真空不可直接工作。</li></ul>
+<h3 id="s5-1-10"><span class="h4-num">5.1.10</span>验证指标</h3>
+<p><strong>验证指标</strong>：风速（m/s，报道最高约 10）、功耗（W）、臭氧浓度（ppb，实测上限与控制目标）、EMI（符合适用 GB/国军标/EN 辐射与传导发射限值）、噪声（dB，报道约 17）、热沉温降（℃ 对已知热负荷）、热点均温性改善（℃）、高压驱动安全（绝缘耐压与击穿距离）、寿命（介质与电极老化/击穿周期，h）、阵列功耗–散热/推力收益比（W/℃ 或 W/mN）、响应时延（ms，电压调风速/流向建立时间）、全封闭舱体下的持续运行稳定性与降额阈值。</p>
+<div class="tbd-note"><span>本节尚有 <b>16</b> 条待确认 / 待补充项，登记于 <b>DBD1</b> 组（DBD1）。</span><a href="register.html?g=DBD1" data-nav>打开登记控制台 →</a></div>
+<h2 id="s5-2"><span class="sec-num">5.2</span>DBD 阵列化与函道化推进器改造</h2>
+<div class="callout note"><span class="co-label">说明 / NOTE</span><strong>说明</strong>：以下章节由碎片化原始需求整理而来，定位为“待验证版”。在保留用户原始猜想（如果加大数量呢？能否增加单元改造成推进器，比如增加单位上限，同时也改进函道结构，用无叶风扇类似的效果引动空气带来更多推力）的前提下，补充了工程化拆解与判断，并归入动力系统与热管理系统的交叉研究方向。本章的待确认 / 待补充内容已统一登记于第 9 章登记表。</div>
+<h3 id="s5-2-1"><span class="h4-num">5.2.1</span>用户原始想法</h3>
+<div class="callout idea"><span class="co-label">原始想法 / USER NOTE</span><strong>用户原始想法</strong>：如果加大数量呢？能否增加单元改造成推进器，比如增加单位上限，同时也改进函道结构，用无叶风扇类似的效果引动空气带来更多推力。</div>
+<h3 id="s5-2-2"><span class="h4-num">5.2.2</span>结论</h3>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span>结论——加大数量确实能增强局部气流和动量效应，但不是线性放大：阵列化 DBD 的优势主要在流动控制、边界层加速、分离抑制、低噪声无运动部件气流调制，而不是高密度主推进。函道化/无叶风扇式结构可能改善进气整流、约束气流方向、提高局部动量利用率和安全性，但真正的无叶风扇核心通常是隐藏式机械叶轮+空气倍增/科恩达效应，DBD 没有隐藏叶轮，不能简单等同；DBD 若与函道结合，更像“等离子体边界层助推+函道整流/引射”的混合流控推进，适合低推力、低噪声、短距辅助、姿态微调、散热风道增强，不适合承担机甲飞行主推力。</div>
+<h3 id="s5-2-3"><span class="h4-num">5.2.3</span>推荐路线</h3>
+<p><strong>推荐路线</strong>：近期作为“辅助推进/姿态微调/散热与流控复用模块”研究；中期和电涵道、泵喷、微型燃气轮机、氢燃料电池等主推进组合；远期再研究高压电源轻量化、阵列电极、介质材料、臭氧/EMI控制和矢量控制。</p>
+<h3 id="s5-2-4"><span class="h4-num">5.2.4</span>关键资料事实与链接</h3>
+<p><strong>关键资料事实与链接</strong>：</p>
+<ul class="list"><li>阵列式 AC-SDBD 研究表明，八组激励器在来流 20~80 m/s 下能影响近壁区流动，动量效应随激励组数增加而增强，但不是随数量线性增大，且效果依赖来流速度、距壁高度和流向距离（链接：<span class="cite">mp.weixin.qq.com · 外链已移除</span> 、<span class="cite">mp.weixin.qq.com · 外链已移除</span> ）。</li><li>综述资料称单个 SDBD 激励器平均 EHD 力和离子风速度可高达约 1 mN/W 和 7 m/s（链接：<span class="cite">mp.weixin.qq.com · 外链已移除</span> ）。</li><li>DBD 等离子体致动器资料称其广泛用于主动流动控制，具备响应快、轻量、易安装、低功耗，应用于减阻、分离控制、增升、噪声控制和机动控制（链接：<span class="cite">mp.weixin.qq.com · 外链已移除</span> ）。</li><li>等离子体飞行器百科资料称 MIT 2018 年展示无运动部件离子风飞机，离子风推进无燃烧无运动部件、极安静，但推力密度低，主要适用于小型无人机或临近空间低速飞行器（链接：<span class="cite">baike.baidu.com · 外链已移除</span> ）。</li><li>多尖端电晕与 DBD 对比研究称多尖端电极改善离子风速度、质量流量和效率，DBD 流场三维结构更复杂，尖端形状与数量存在最优值（链接：<span class="cite">mp.weixin.qq.com · 外链已移除</span> ）。</li><li>高压放大器驱动 DBD 资料称常规正弦驱动峰峰值通常数千伏至二十千伏量级，放电功率、时均反推力和诱导气流速度随电压幅值与频率增加而上升，DBD 是容性负载，波形保真和四象限驱动能力影响实验可控性（链接：<span class="cite">mp.weixin.qq.com · 外链已移除</span> ）。</li><li>分布式电涵道资料称多个电驱动涵道风扇可通过边界层吸入、尾流填充、冗余设计提升效率与安全性，是 eVTOL/STOL 重要路线（链接：<span class="cite">baike.baidu.com · 外链已移除</span> ）。</li></ul>
+<h3 id="s5-2-5"><span class="h4-num">5.2.5</span>为什么不能简单堆数量</h3>
+<p><strong>为什么不能简单堆数量</strong>：高压电源和电缆质量随阵列增加，放电均匀性受湿度/气压/电极老化影响，阵列间电场耦合和流场干扰导致边际收益递减，臭氧/NOx/EMI/绝缘安全上升，推力密度仍远低于电涵道与喷气推进，速度越高 DBD 相对来流越弱。</p>
+<h3 id="s5-2-6"><span class="h4-num">5.2.6</span>函道化可行结构</h3>
+<p><strong>函道化可行结构</strong>：薄片 DBD 阵列布置在函道内壁前缘/喉部/扩压段，形成附壁射流和环向离子风；与无叶风扇式环形喷口/科恩达曲面结合做气流倍增和整流；与小型电涵道串联，DBD 负责入口边界层控制、抑分离和流场均匀化，电机叶轮负责主推力；矢量喷口用分区激励实现微推力差动。</p>
+<h3 id="s5-2-7"><span class="h4-num">5.2.7</span>验证计划（阶段 1–5）</h3>
+<p><strong>验证计划</strong>：</p>
+<ul class="list"><li>阶段1 单单元风速/推力/功耗/臭氧/EMI：制备或采购单片 DBD 样片（核心约 200 微米），在标准风道与静止空气中测量风速（目标最高约 10 m/s）、推力（mN）、功耗（W）、臭氧浓度（ppb，实测而非仅宣称）、EMI 水平（GHz 频段辐射与传导发射），建立电压–风速–推力–功耗–臭氧标定曲线。</li><li>阶段2 阵列间距、组数、相位、电压频率扫描，验证非线性饱和：研究阵列规模（组数 2/4/8/16）、间距、相位激励对近壁区动量效应的影响，在来流 20~80 m/s 下验证动量效应随激励组数增加而增强但不线性放大，明确阵列间电场耦合与流场干扰导致的边际收益递减边界。</li><li>阶段3 小型函道样机，比较无函道/普通函道/DBD函道/DBD+电涵道：搭建小型函道，薄片 DBD 阵列布置在函道内壁前缘/喉部/扩压段，对比无函道、普通函道、DBD函道、DBD+电涵道四种构型的推力系数、压降、传热系数与局部动量利用率；验证与无叶风扇式环形喷口/科恩达曲面结合能否做气流倍增和整流。</li><li><strong>阶段4 姿态微调与散热复用</strong>：将通过阶段3的构型集成到机甲局部热源（电机驱动器、电池 BMS、AI 计算舱、功率电子舱）与姿态微调回路，对比有无 DBD 函道辅助时热点温度、均温性、降额阈值与额外功耗，并验证分区激励矢量喷口微推力差动的响应速度。</li><li>阶段5 高空低气压和潮湿环境测试：在低气压与高湿条件下复测阵列推力/散热增益与放电均匀性，评估湿度/气压/电极老化对均匀性的影响，明确工质不足场景（高空稀薄空气）下的能力边界与替代方案。</li></ul>
+<h3 id="s5-2-8"><span class="h4-num">5.2.8</span>验证指标</h3>
+<p><strong>验证指标</strong>：风速（m/s，报道最高约 10）、推力（mN）、推力密度（mN/W，综述约 1 mN/W）、功耗（W）、臭氧浓度（ppb，实测上限与控制目标）、NOx 副产物、EMI（符合适用 GB/国军标/EN 辐射与传导发射限值）、噪声（dB，报道约 17）、高压驱动安全（绝缘耐压与击穿距离，常规正弦驱动峰峰值数千伏至二十千伏量级）、寿命（介质与电极老化/击穿周期，h）、阵列功耗–推力/散热收益比（W/mN 或 W/℃）、响应时延（ms，电压调风速/流向建立时间）、全封闭舱体下的持续运行稳定性与降额阈值、低气压/潮湿环境下的均匀性退化边界。</p>
+<div class="tbd-note"><span>本节尚有 <b>22</b> 条待确认 / 待补充项，登记于 <b>DBD2</b> 组（DBD2）。</span><a href="register.html?g=DBD2" data-nav>打开登记控制台 →</a></div>
+<figure class="slot slot-figure" data-slot="figure" data-src="assets/plates/05-thermal.svg" data-alt="热管理与排热能力：液冷回路、排热能力 440 / 880 / 1600 W 与温度链。" data-label="设计图版 · 热管理与排热能力"><div class="slot-head"><span>PLATE 05 / 热管理与排热能力</span><span>1600 × 1000 · SVG</span><span data-slot-state>按需加载</span><span class="slot-hint">← 横向滑动 →</span></div><div class="slot-body"><div class="slot-skel"><b>DESIGN PLATE / 05</b>进入视口后载入本地 SVG 图版<small>液冷回路、排热能力 440 / 880 / 1600 W 与温度链。</small></div></div><div class="slot-foot"><span>液冷回路、排热能力 440 / 880 / 1600 W 与温度链。</span><span class="slot-actions"><a href="assets/plates/05-thermal.svg" target="_blank" rel="noopener">查看原图 ↗</a></span></div></figure>
+<div class="slot slot-3d" data-slot="model" data-view="iso" data-explode="0.55" data-compact="1" data-label="整机 2.5D 演示"><div class="slot-head"><span>MODEL / 整机 · 2.5D</span><span>CSS 3D · 0 WEBGL</span><span data-slot-state>按需加载</span></div><div class="slot-body"><div class="slot-skel"><b>2.5D ASSEMBLY / 整机</b>进入视口后载入 8 图层 + 10 热点<small>改编自 prototype/model-3d · 不使用 WebGL</small></div></div><div class="slot-foot"><span>图层 08 · 热点 10 · 可拖动 / 方向键旋转 · F 降级平铺；首屏不加载。</span><span class="slot-actions"><a href="assets/plates/02-exploded.svg" target="_blank" rel="noopener">对照爆炸图版 ↗</a></span></div></div>
+<h2 id="s5-3"><span class="sec-num">5.3</span>DBD 矩阵替代机械叶轮的无叶风扇式三级气流放大方案</h2>
+<div class="callout note"><span class="co-label">说明 / NOTE</span><strong>说明</strong>：以下章节由碎片化原始需求整理而来，定位为“待验证版”。在 2.21 阵列化与函道化推进器研究的基础上，进一步吸收用户澄清——无叶风扇并非真的无叶，其本质是把电机和机械叶轮隐藏起来，通过环形风道与科恩达效应卷吸周围空气实现气流倍增；本方案设想用 DBD 矩阵替代隐藏机械叶轮作为一级气流提升，再通过特殊函道/环形结构做二次提升，最后利用类似无叶风扇的环形狭缝、科恩达效应和卷吸周围空气做三次放大。本章的待确认 / 待补充内容已统一登记于第 9 章登记表。</div>
+<h3 id="s5-3-1"><span class="h4-num">5.3.1</span>用户澄清后的设计路径</h3>
+<div class="callout idea"><span class="co-label">原始想法 / USER NOTE</span><strong>用户澄清后的设计路径</strong>：不是把 DBD 当外置风扇，而是把无叶风扇“隐藏电机+隐藏叶轮加压→环形风道→窄缝高速喷出→科恩达效应与粘性剪切卷吸周围空气”的结构逻辑移植过来，用 DBD 矩阵替代隐藏机械叶轮作为一级气流提升；气流通过特殊函道/环形结构做二次提升；最终以类似无叶风扇的出风设计（环形狭缝、科恩达效应、卷吸周围空气）做三次放大。完整路径为：DBD矩阵代替机械风扇做一级提升 → 气流通过特殊结构做二次提升 → 最终以类似无叶风扇的出风设计带动周围空气做三次提升。</div>
+<h3 id="s5-3-2"><span class="h4-num">5.3.2</span>工程判断</h3>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span><strong>工程判断</strong>：这个思路比“单个 DBD 片直接推进”更合理，因为它把 DBD 定位成无运动部件的初级主气流发生器，把函道/环形喷口定位成气流整形与卷吸放大器；但成败关键不在“能不能卷吸”，而在 DBD 一级能否提供足够静压、质量流量和稳定高速射流。无叶风扇的放大依赖隐藏叶轮先把空气加压并送入环形风道，再从约 1~3 毫米窄缝高速喷出，利用科恩达效应和粘性剪切卷吸周围空气，出风量可达进风量约 15~18 倍，风速可达约 35 公里/小时；这些数值来自消费级无叶风扇资料，不可直接套用到 DBD 方案，只能作为目标参照。</div>
+<h3 id="s5-3-3"><span class="h4-num">5.3.3</span>资料事实与链接</h3>
+<p><strong>资料事实与链接</strong>：无叶风扇并非真的无叶，叶轮通常藏在底座，空气经叶轮加压后进入环形风道，由窄缝喷出形成高速射流并卷吸周围空气（链接 <span class="cite">mp.weixin.qq.com · 外链已移除</span> 、<span class="cite">mp.weixin.qq.com · 外链已移除</span> 、<span class="cite">mp.weixin.qq.com · 外链已移除</span> 、<span class="cite">mp.weixin.qq.com · 外链已移除</span> ）。无叶风扇利用科恩达效应、粘性剪切、伯努利/低压区实现空气倍增，出风量可达进风量约 15 倍，风速最高约 35 公里/小时；有资料给出 1~3 毫米环形狭缝、15~18 倍出风量/进风量等参考。无叶风扇的噪声源包括气动噪声、电机噪声、结构振动噪声；把叶轮藏起来主要是改变噪声传播和风道引导，不消灭所有噪声源。</p>
+<h3 id="s5-3-4"><span class="h4-num">5.3.4</span>三级方案结构</h3>
+<p><strong>三级方案结构</strong>：</p>
+<p><strong>一级为 DBD/EHD 矩阵增压段</strong>，目标是产生稳定主气流，可采用多层薄片 DBD、沿程阵列、多尖端/corona-assisted DBD、脉冲/交流相位驱动；阵列规模、间距、相位与来流速度、距壁高度、流向距离强相关，需避免随数量线性堆砌的边际递减；核心指标是出口静压增量、质量流量与稳定高速射流，而不是仅测风速。</p>
+<p><strong>二级为特殊函道整流与二次加速段</strong>，目标是收缩流道、降低湍流、均匀环向分配、利用附壁效应和喉部加速，避免流动分离；薄片 DBD 阵列可布置在函道内壁前缘/喉部/扩压段形成附壁射流，配合环向均流腔与渐缩段把一级气流整理为低湍流、高均匀度的环向流，为三级喷口提供均匀入口。</p>
+<p><strong>三级为类无叶风扇环形喷口卷吸段</strong>，目标是形成高速环形射流，沿科恩达曲面贴附，卷吸周围空气，提升总流量和风感；环形狭缝宽度约 1~3 毫米，曲率与出口几何决定贴附长度与卷吸效率，卷吸比（总出口流量/一级流量）是核心放大指标，但卷吸增加的是总流量，不等于净推力线性增加。</p>
+
+<figure class="figure" id="fig-dbd">
+  <div class="figure-head"><span>FIG. 05 / DBD 离子风原理与位置</span><span>依据 5.1.2 重绘 · 非工程图</span></div>
+  <svg viewBox="0 0 760 280" role="img" aria-label="DBD 离子风原理示意：高压交流电源驱动介质阻挡放电，电离空气产生离子风，流经发热面带走热量；在整机中作为热管理辅助模块。">
+    <g font-family="monospace">
+      <text x="20" y="20" fill="#8d939b" font-size="9" letter-spacing="1.6">HV AC → DBD → ION WIND → HEAT SINK</text>
+      <rect x="20" y="96" width="150" height="76" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.9"/>
+      <text x="32" y="120" fill="#ff8b84" font-size="9" letter-spacing="1.4">01 / 电源</text>
+      <text x="32" y="144" fill="#ece9e3" font-size="15">高压交流</text>
+      <text x="32" y="162" fill="#8d939b" font-size="11">kV 级 · 低电流</text>
+
+      <rect x="206" y="70" width="230" height="128" fill="rgba(216,32,43,.06)" stroke="#d8202b" stroke-width="1"/>
+      <text x="218" y="92" fill="#ff8b84" font-size="9" letter-spacing="1.4">02 / DBD 放电区</text>
+      <line x1="218" y1="112" x2="424" y2="112" stroke="#c9ced4" stroke-width="2"/>
+      <line x1="218" y1="150" x2="424" y2="150" stroke="#c9ced4" stroke-width="2"/>
+      <rect x="218" y="112" width="206" height="10" fill="rgba(55,211,232,.16)" stroke="#37d3e8" stroke-width=".8"/>
+      <text x="321" y="134" fill="#37d3e8" font-size="10" text-anchor="middle">绝缘介质层</text>
+      <g stroke="#ff3b30" stroke-width=".8" opacity=".8">
+        <path d="M250 122 V 148"/><path d="M286 122 V 148"/><path d="M322 122 V 148"/><path d="M358 122 V 148"/><path d="M394 122 V 148"/>
+      </g>
+      <text x="321" y="176" fill="#8d939b" font-size="10" text-anchor="middle">电离空气 · 无机械运动部件</text>
+
+      <rect x="486" y="96" width="120" height="76" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width="0.9"/>
+      <text x="498" y="120" fill="#ff8b84" font-size="9" letter-spacing="1.4">03 / 离子风</text>
+      <text x="498" y="144" fill="#ece9e3" font-size="15">EHD 气流</text>
+      <text x="498" y="162" fill="#8d939b" font-size="11">薄型 · 低噪</text>
+
+      <rect x="646" y="96" width="94" height="76" fill="rgba(255,106,19,.07)" stroke="#ff6a13" stroke-width="1"/>
+      <text x="656" y="120" fill="#ff8b84" font-size="9" letter-spacing="1.4">04 / 热</text>
+      <text x="656" y="144" fill="#ece9e3" font-size="15">发热面</text>
+      <text x="656" y="162" fill="#8d939b" font-size="11">辅助排热</text>
+
+      <text x="20" y="232" fill="#8d939b" font-size="10">定位：作为热管理辅助模块（5.1.6），不作为主动力源（5.1.5）；</text>
+      <text x="20" y="250" fill="#8d939b" font-size="10">关键限制：千伏级高压、臭氧与积尘、极高热流密度下能力不足（5.1.8）。</text>
+    </g>
+    <g stroke="#ff3b30" stroke-width="1.2" fill="none">
+      <path d="M172 134 H 200"/><path d="M438 134 H 480"/><path d="M608 134 H 640"/>
+      <path d="M204 126 l-8 8 8 8" opacity=".9"/><path d="M482 126 l-8 8 8 8" opacity=".9"/><path d="M642 126 l-8 8 8 8" opacity=".9"/>
+    </g>
+  </svg>
+  <figcaption>图 5：DBD 离子风原理与在整机中的位置（依据 5.1.2–5.1.8 的文字重绘；结构示意，不代表真实电极与流道）。</figcaption>
+</figure>
+<h3 id="s5-3-5"><span class="h4-num">5.3.5</span>核心风险</h3>
+<p><strong>核心风险</strong>：DBD 擅长“给近壁空气加动量”，不擅长像叶轮那样产生大压差；如果一级静压不足，后面两级只是把弱气流整理得更漂亮，不能凭空放大到高推力；窄缝会提高速度但牺牲静压并增加阻力，卷吸增加的是总流量，不等于净推力线性增加；DBD 阵列的功耗、高压电源、绝缘、臭氧/NOx、EMI、湿热和气压变化都会影响可靠性；若封闭函道过小，DBD 产生的离子风可能被流阻吃掉；开放式卷吸适合风扇/散热，封闭式函道更适合推进，两者设计目标冲突。</p>
+<h3 id="s5-3-6"><span class="h4-num">5.3.6</span>结论</h3>
+<div class="callout concl"><span class="co-label">结论 / CONCLUSION</span><strong>结论</strong>：该方案值得作为“无运动部件空气倍增器”重点验证，近期目标应设为低噪声散热、舱内气流组织、局部推力/姿态微调和流动控制；中期可与微型电涵道混合，DBD 做入口预增压/边界层控制，电机叶轮提供主静压；只有在实验证明一级 DBD 矩阵能提供足够静压和质量流量后，才考虑把它作为小型飞行器或机甲辅助推进模块，不应直接定为机甲主推进。</div>
+<h3 id="s5-3-7"><span class="h4-num">5.3.7</span>关键验证指标</h3>
+<p><strong>关键验证指标</strong>：一级出口风速、静压增量、质量流量、功耗、推力、单位功耗推力、噪声、臭氧、EMI、温升、阵列饱和曲线、不同湿度气压下稳定性、卷吸比、总出口流量/一级流量、射流均匀性、函道压降、分离情况。</p>
+<h3 id="s5-3-8"><span class="h4-num">5.3.8</span>实验矩阵（方案 A–F）</h3>
+<p><strong>实验矩阵</strong>：</p>
+<p>方案A 裸 DBD 矩阵；</p>
+<p>方案B DBD+收缩函道；</p>
+<p>方案C DBD+收缩函道+环形狭缝；</p>
+<p>方案D DBD+收缩函道+科恩达曲面；</p>
+<p>方案E DBD+微型电涵道混合对照；</p>
+<p>方案F 传统无叶风扇对照。</p>
+<div class="tbd-note"><span>本节尚有 <b>25</b> 条待确认 / 待补充项，登记于 <b>DBD3</b> 组（DBD3）。</span><a href="register.html?g=DBD3" data-nav>打开登记控制台 →</a></div>
+
+      <div class="chapter-foot">
+        <a href="chapter-04.html" data-nav><span>← 上一章</span>第 4 章</a>
+        <a href="chapter-06.html" data-nav><span>下一章 →</span>第 6 章</a>
+      </div>
+    </article>
+
+    <aside class="context-col" aria-label="本章情境">
+      <div class="ctx-block">
+        <span class="annot">本页 / ON THIS PAGE</span>
+        <nav class="ctx-toc" aria-label="本页小节">
+<a href="#s5-1"><span>5.1 DBD / 离子风致动器作为混合动力与热管理辅助模块</span><span>10</span></a><a href="#s5-2"><span>5.2 DBD 阵列化与函道化推进器改造</span><span>8</span></a><a href="#s5-3"><span>5.3 DBD 矩阵替代机械叶轮的无叶风扇式三级气流放大方案</span><span>8</span></a>
+        </nav>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联决策 / DECISIONS</span>
+        <div class="ctx-links">
+<p class="annot">本章暂无关联决策</p>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联风险 / RISKS</span>
+        <div class="ctx-links">
+<a href="decisions.html#risk-r-16" data-nav><b>R-16</b><span>① 推力密度极低，无法承担机甲主推进，仅能做极小推力…</span></a><a href="decisions.html#risk-r-17" data-nav><b>R-17</b><span>② 需要千伏级高压交流驱动，带来高压绝缘、电弧与电击…</span></a><a href="decisions.html#risk-r-18" data-nav><b>R-18</b><span>③ 放电仍可能产生臭氧（尤其电晕类，DBD 可减少但…</span></a><a href="decisions.html#risk-r-19" data-nav><b>R-19</b><span>④ 电磁干扰（EMI）强，需与敏感控制/通信/传感链…</span></a><a href="decisions.html#risk-r-20" data-nav><b>R-20</b><span>⑤ 散热能力上限受工质（空气）密度与流量限制，极高热…</span></a><a href="decisions.html#risk-r-21" data-nav><b>R-21</b><span>⑥ 低气压/高空/真空下无足够空气工质，散热与推进同…</span></a><a href="decisions.html#risk-r-22" data-nav><b>R-22</b><span>⑦ 大面积阵列化时功耗与高压电源质量上升，可能抵消薄…</span></a><a href="decisions.html#risk-r-23" data-nav><b>R-23</b><span>⑧ 介质与电极长期放电老化、介质击穿与电极侵蚀影响寿…</span></a><a href="decisions.html#risk-r-24" data-nav><b>R-24</b><span>高压电源和电缆质量随阵列增加，放电均匀性受湿度/气压…</span></a><a href="decisions.html#risk-r-25" data-nav><b>R-25</b><span>DBD 擅长“给近壁空气加动量”，不擅长像叶轮那样产…</span></a>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">登记组 / REGISTER · 共 63 条</span>
+        <div class="ctx-links">
+<a href="register.html?g=DBD3" data-nav><b>DBD3</b><span>25 条 · 待确认 / 待补充</span></a><a href="register.html?g=DBD2" data-nav><b>DBD2</b><span>22 条 · 待确认 / 待补充</span></a><a href="register.html?g=DBD1" data-nav><b>DBD1</b><span>16 条 · 待确认 / 待补充</span></a>
+        </div>
+      </div>
+
+      <div class="ctx-block review-only">
+        <span class="annot">评审视图 / REVIEW</span>
+        <div class="ctx-stat"><span>本章 P0</span><b>20 条</b></div>
+        <div class="ctx-stat"><span>责任人</span><b>待指派</b></div>
+        <div class="ctx-stat"><span>开口决策</span><b>无</b></div>
+        <p class="annot" style="margin-top:8px;line-height:1.9">评审模式只增加台账信息，不改变排版与阅读宽度。</p>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">操作 / ACTIONS</span>
+        <div class="ctx-actions">
+          <button class="btn" type="button" data-copy="section">复制本节链接 <span>↗</span></button>
+          <button class="btn is-ghost" type="button" onclick="window.print()">打印本章</button>
+          <button class="btn is-ghost" type="button" data-review aria-pressed="false">切换评审模式</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-mark">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+    <div><b>业火红莲 · 决胜未来</b>内部评审稿 / 未发布 / 2026-12</div>
+  </div>
+  <nav class="foot-nav" aria-label="页脚导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-05.html" data-nav aria-current="page">第 5 章</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+  <p class="foot-note">本章内容取自 src/content/chapters/ch5.yaml<br>图版 / 整机 / 图表按需加载 · 0 外部请求</p>
+</footer>
+
+<nav class="tabbar" aria-label="移动端导航">
+  <a href="index.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10" stroke="currentColor" fill="none"/></svg>首页</a>
+  <a href="chapter-05.html" data-nav aria-current="page"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h8v10H3z M3 6h8" stroke="currentColor" fill="none"/></svg>章页</a>
+  <a href="register.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h10M2 11h6" stroke="currentColor" fill="none"/></svg>登记</a>
+  <a href="decisions.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2v10M11 2v10M3 7h8" stroke="currentColor" fill="none"/></svg>决策</a>
+</nav>
+
+<dialog class="sheet" id="toc-sheet" aria-label="本章目录">
+  <div class="sheet-head"><span class="annot">目录 / CONTENTS</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body">
+    <nav class="toc-mini" aria-label="章内导航（移动）">
+<a href="#s5-1"><small>5.1</small><span>DBD / 离子风致动器作为混合动力与热管理辅助模块</span></a>
+<a class="sub" href="#s5-1-1"><small></small><span>5.1.1 用户原始想法</span></a>
+<a class="sub" href="#s5-1-2"><small></small><span>5.1.2 技术定义与工作原理</span></a>
+<a class="sub" href="#s5-1-3"><small></small><span>5.1.3 已检索到的公开资料与简介</span></a>
+<a class="sub" href="#s5-1-4"><small></small><span>5.1.4 为什么值得研究</span></a>
+<a class="sub" href="#s5-1-5"><small></small><span>5.1.5 作为动力来源的可行性判断</span></a>
+<a class="sub" href="#s5-1-6"><small></small><span>5.1.6 作为散热 / 热管理模块的可行性判断</span></a>
+<a class="sub" href="#s5-1-7"><small></small><span>5.1.7 对机甲系统的潜在价值</span></a>
+<a class="sub" href="#s5-1-8"><small></small><span>5.1.8 关键限制与风险</span></a>
+<a class="sub" href="#s5-1-9"><small></small><span>5.1.9 可验证路线（阶段 A–D）</span></a>
+<a class="sub" href="#s5-1-10"><small></small><span>5.1.10 验证指标</span></a>
+<a href="#s5-2"><small>5.2</small><span>DBD 阵列化与函道化推进器改造</span></a>
+<a class="sub" href="#s5-2-1"><small></small><span>5.2.1 用户原始想法</span></a>
+<a class="sub" href="#s5-2-2"><small></small><span>5.2.2 结论</span></a>
+<a class="sub" href="#s5-2-3"><small></small><span>5.2.3 推荐路线</span></a>
+<a class="sub" href="#s5-2-4"><small></small><span>5.2.4 关键资料事实与链接</span></a>
+<a class="sub" href="#s5-2-5"><small></small><span>5.2.5 为什么不能简单堆数量</span></a>
+<a class="sub" href="#s5-2-6"><small></small><span>5.2.6 函道化可行结构</span></a>
+<a class="sub" href="#s5-2-7"><small></small><span>5.2.7 验证计划（阶段 1–5）</span></a>
+<a class="sub" href="#s5-2-8"><small></small><span>5.2.8 验证指标</span></a>
+<a href="#s5-3"><small>5.3</small><span>DBD 矩阵替代机械叶轮的无叶风扇式三级气流放大方案</span></a>
+<a class="sub" href="#s5-3-1"><small></small><span>5.3.1 用户澄清后的设计路径</span></a>
+<a class="sub" href="#s5-3-2"><small></small><span>5.3.2 工程判断</span></a>
+<a class="sub" href="#s5-3-3"><small></small><span>5.3.3 资料事实与链接</span></a>
+<a class="sub" href="#s5-3-4"><small></small><span>5.3.4 三级方案结构</span></a>
+<a class="sub" href="#s5-3-5"><small></small><span>5.3.5 核心风险</span></a>
+<a class="sub" href="#s5-3-6"><small></small><span>5.3.6 结论</span></a>
+<a class="sub" href="#s5-3-7"><small></small><span>5.3.7 关键验证指标</span></a>
+<a class="sub" href="#s5-3-8"><small></small><span>5.3.8 实验矩阵（方案 A–F）</span></a>
+    </nav>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="ctx-sheet" aria-label="本章情境">
+  <div class="sheet-head"><span class="annot">情境 / CONTEXT</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body" id="ctx-sheet-body"></div>
+</dialog>
+
+<div class="curtain" id="wipe" aria-hidden="true">
+  <div class="curtain-mark" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><use href="#mark"/></svg>
+    <span>业火红莲 / LOADING</span>
+  </div>
+</div>
+<script src="assets/b/chapter.js"></script>
+</body>
+</html>

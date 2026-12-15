@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>关于与可访问性 · 业火红莲方案册</title>
+<meta name="description" content="业火红莲方案册 v2.3 文档控制、数据口径、版本记录、来源、可访问性与原型边界说明。">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/b/about.css">
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduce-motion');
+  }
+</script>
+</head>
+<body data-page="about">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<div class="stage" aria-hidden="true">
+  <div class="stage-poster">
+    <div class="poster-grid"></div>
+    <svg viewBox="0 0 600 600" role="img" aria-label="业火红莲线稿">
+      <g fill="none" stroke="#ff3b30" stroke-width="0.7" opacity=".55">
+        <circle cx="300" cy="300" r="250" stroke-dasharray="1 9"/>
+        <circle cx="300" cy="300" r="206" stroke-dasharray="40 12 2 12"/>
+      </g>
+      <circle cx="300" cy="300" r="2.4" fill="#ff3b30" opacity=".8"/>
+    </svg>
+  </div>
+</div>
+
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="read-bar" id="read-bar" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html" data-nav aria-label="业火红莲 · 返回首页">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.1">
+        <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+        <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+        <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+        <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+        <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+      </g>
+      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+    </svg>
+    <span class="brand-txt"><b>业火红莲</b><em>YEHOU HONGLIAN · V3</em></span>
+  </a>
+
+  <nav class="topnav" aria-label="主导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-01.html" data-nav>章页</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav aria-current="page">关于</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="cmd-btn" type="button" data-cmd aria-label="打开快速索引，快捷键 Ctrl 或 Command 加 K">索引 <span class="kbd">⌘K</span></button>
+    <div class="progress-ring" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ring">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><circle id="ring-fill" cx="19" cy="19" r="17.5"/></svg>
+      <span id="ring-pct">0%</span>
+    </div>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-haspopup="dialog" aria-label="打开目录">≡</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <p class="kicker">文档控制 / COLOPHON</p>
+    <h1>关于这份方案册</h1>
+    <p class="lead">保留文档控制与签署信息，但不再让它占据首页。密级未定时就写「待定」，版本记录只在一处维护；本页同时说明数据口径、可访问性实现与原型边界。</p>
+    <div class="head-stats">
+      <span><b>v2.3</b>版本</span>
+      <span><b>2026-12-15</b>基线日期</span>
+      <span><b>待定</b>密级</span>
+      <span><b>待签</b>签署</span>
+      <span><b>0</b>外部请求</span>
+    </div>
+  </div>
+
+  <div class="about-grid">
+    <aside class="about-side">
+      <span class="annot">本页 / ON THIS PAGE</span>
+      <ul>
+        <li><a href="#doc">文档控制</a></li>
+        <li><a href="#counts">数据口径</a></li>
+        <li><a href="#versions">版本记录</a></li>
+        <li><a href="#sources">来源与保留</a></li>
+        <li><a href="#a11y">可访问性</a></li>
+        <li><a href="#local">本机状态</a></li>
+        <li><a href="#boundary">原型边界</a></li>
+      </ul>
+      <div class="stamp">
+        <b>YHHL / MK-7</b>
+        PROPOSAL V3 · REV.C<br>
+        SHEET 00 / COLOPHON<br>
+        内部评审稿 · 未发布
+      </div>
+    </aside>
+
+    <div class="about-main">
+      <section id="doc">
+        <h2>文档控制</h2>
+        <dl class="kv">
+          <div><dt>文件名称</dt><dd>业火红莲 · 多功能用途可穿戴全封闭式外骨骼机甲总体方案册</dd></div>
+          <div><dt>版本</dt><dd>v2.3（路线 C：内嵌机器人载体 + 模块化外挂机甲壳体）</dd></div>
+          <div><dt>基线日期</dt><dd>2026-12-15</dd></div>
+          <div><dt>密级</dt><dd>待定（原稿未定级，不擅自填写）</dd></div>
+          <div><dt>签署</dt><dd>待签</dd></div>
+          <div><dt>使用方式</dt><dd>评审 / 任务分解 / 迭代；不作为对外宣传材料</dd></div>
+          <div><dt>维护方式</dt><dd>改 <b>src/**</b> 后运行 <b>tools/build-data.py</b>、<b>build-assets.py</b>、<b>render-chapter.py</b>、<b>build-pages.py</b>；assets/b 为构建产物，不手改</dd></div>
+        </dl>
+      </section>
+
+      <section id="counts">
+        <h2>数据口径</h2>
+        <p>页面上的数字全部来自构建源，不手写第二套口径。原型阶段以 <b>src/register/*</b> 一条一文件为准。</p>
+        <dl class="kv">
+          <div><dt>卷 / 章 / 节</dt><dd>4 卷 · 8 章 · 69 节</dd></div>
+          <div><dt>登记项</dt><dd><span data-count="items">418</span> 条，34 个登记组</dd></div>
+          <div><dt>P0</dt><dd><span data-count="p0">129</span> 条（P1 226 · P2 63）</dd></div>
+          <div><dt>决策</dt><dd><span data-count="decisions">25</span> 项，其中待决 <span data-count="open">04</span> 项</dd></div>
+          <div><dt>风险</dt><dd><span data-count="risks">26</span> 条，按章分组</dd></div>
+          <div><dt>责任人</dt><dd>全部登记项 owner 为空，页面显示「待指派」，不编造姓名</dd></div>
+        </dl>
+        <p class="annot" style="margin-top:12px">已知口径漂移：README / WORKFLOW 曾写 371 / 413 条；以 register 实际 418 条 + 129 P0 为准，文档同步由内容线处理。</p>
+      </section>
+
+      <section id="versions">
+        <h2>版本记录</h2>
+        <p>与附录 D 同源，只在一处维护；此处按日期倒序显示全部记录。</p>
+        <div class="ver-list" id="ver-list">
+          <noscript><p>版本记录由本地数据渲染；启用脚本后可见。</p></noscript>
+        </div>
+      </section>
+
+      <section id="sources">
+        <h2>来源与保留</h2>
+        <h3>内容来源</h3>
+        <p>正文、决策、风险与登记项均来自仓库内的原稿与结构化 YAML：<b>src/content/chapters/*</b>、<b>decisions.yaml</b>、<b>risks.yaml</b>、<b>src/register/*</b>。原稿表述、用户原始想法与「待评审 / 待验证」标签保留，不删改。</p>
+        <h3>体验语言参照</h3>
+        <p>视觉与交互参照 Active Theory 的公开体验原则（黑场、索引即内容、摄影机转场、极少而极响的排版）。仅转译原则：未使用其代码、着色器、字体、图片、视频、音频与文案。</p>
+        <h3>外部链接</h3>
+        <p>本原型不放置外部链接，也不加载任何外部资源；字体使用系统字体栈，图形全部为手写 SVG 或 WebGL 几何。</p>
+      </section>
+
+      <section id="a11y">
+        <h2>可访问性</h2>
+        <p>Active Theory 的公开站点在可访问性上是反面教材（禁止缩放、全局禁选、无 reduced-motion）。本原型按 WCAG 2.2 AA 的底线补齐：</p>
+        <dl class="kv">
+          <div><dt>键盘</dt><dd>首个可聚焦元素是「跳到正文」；全部导航、筛选、抽屉与分页可 Tab；焦点 2px 高对比描边</dd></div>
+          <div><dt>快捷键</dt><dd><span class="kbd">⌘K</span> / <span class="kbd">Ctrl K</span> 打开索引 · <span class="kbd">/</span> 同 · <span class="kbd">Esc</span> 关闭 · <span class="kbd">Ctrl B</span> 收起章节目录</dd></div>
+          <div><dt>减少动态</dt><dd>prefers-reduced-motion 下不启动 rAF，场景只渲染一帧；加载器直接消失；幕布转场改为直跳</dd></div>
+          <div><dt>无 WebGL</dt><dd>隐藏 canvas，显示原创 SVG 线稿与 CSS 渐变；内容、筛选与导航完整可用</dd></div>
+          <div><dt>语义</dt><dd>每页一个 h1；header / nav / main / aside / footer 地标齐全；筛选结果有 aria-live；当前页 aria-current</dd></div>
+          <div><dt>对比</dt><dd>正文 14.5px / 行高 2，浅银正文对近黑底；P0 同时有文字，不只靠红色</dd></div>
+          <div><dt>缩放</dt><dd>viewport 不禁用缩放；390 宽度下零横向溢出；表格在窄屏内横向滚动</dd></div>
+        </dl>
+      </section>
+
+      <section id="local">
+        <h2>本机状态</h2>
+        <p>阅读位置与评审模式只存在本机 localStorage，不上报、不跨设备同步。当前记录：<b id="read-state">暂无记录</b></p>
+        <div class="about-actions">
+          <button class="btn" type="button" id="reset-read">清空本机记录</button>
+          <a class="btn is-ghost" href="index.html" data-nav>回到首页</a>
+        </div>
+        <p class="annot" style="margin-top:12px">清空范围：阅读位置、评审模式、已访问标记；需二次确认。</p>
+      </section>
+
+      <section id="boundary">
+        <h2>原型边界</h2>
+        <dl class="kv">
+          <div><dt>只写目录</dt><dd><b>prototype/site-v2/</b>；不改 <b>index.html</b>、<b>assets/</b> 与共享 YAML，不提交、不 push</dd></div>
+          <div><dt>已实现</dt><dd>首页三镜头 + 整机 2.5D、8 章三栏正文、8 张设计图版、YHCharts 图表、418 条登记控制台、决策 / 风险台账；1280 / 390 双宽</dd></div>
+          <div><dt>待完成</dt><dd>打印版 /full/、真实 glb 工程模型（当前为 CSS 3D 2.5D 示意）、跑通发布闸门</dd></div>
+          <div><dt>性能口径</dt><dd>无外链、无字体请求；场景仅首页加载，6 个 draw call；单页首屏 gzip ≤ 30 KB，详见 README 预算表</dd></div>
+          <div><dt>数据边界</dt><dd>418 / 129 / 25 / 26 均来自源文件；8 章全部接入，图版与图表取自已验收研究稿，不伪造正文</dd></div>
+        </dl>
+        <p class="about-foot-note">本页是原型说明，不是正式发布页。若并入正式方案册，需由基座维护者决定路由、构建与资源迁移；本线不直接改构建产物。</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-mark">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.1">
+        <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+        <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+        <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+        <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+        <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+      </g>
+      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+    </svg>
+    <div><b>业火红莲 · 决胜未来</b>内部评审稿 / 未发布 / 2026-12</div>
+  </div>
+  <nav class="foot-nav" aria-label="页脚导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-01.html" data-nav>第 1 章</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav aria-current="page">关于</a>
+  </nav>
+  <p class="foot-note">多页原型 v2 · 文档控制与可访问性<br>原创代码与图形 · 0 外部请求</p>
+</footer>
+
+<nav class="tabbar" aria-label="移动端导航">
+  <a href="index.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10" stroke="currentColor" fill="none"/></svg>首页</a>
+  <a href="chapter-01.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h8v10H3z M3 6h8" stroke="currentColor" fill="none"/></svg>章页</a>
+  <a href="register.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h10M2 11h6" stroke="currentColor" fill="none"/></svg>登记</a>
+  <a href="decisions.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2v10M11 2v10M3 7h8" stroke="currentColor" fill="none"/></svg>决策</a>
+</nav>
+
+<div class="curtain" id="wipe" aria-hidden="true">
+  <div class="curtain-mark" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="0.9">
+      <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".5"/>
+      <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+      <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+      <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+      <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+    </g></svg>
+    <span>业火红莲 / LOADING</span>
+  </div>
+</div>
+
+<script src="assets/data-core.js"></script>
+<script src="assets/b/about.js"></script>
+</body>
+</html>

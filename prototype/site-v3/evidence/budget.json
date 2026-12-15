@@ -1,0 +1,210 @@
+{
+ "limit": 30720,
+ "method": "gzip -9；只计首屏静态引用与登记首片；lazy 的 viewer/搜索分片/其余登记分片不计",
+ "pages": [
+  {
+   "page": "404.html",
+   "html": 2030,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/error.css": 6168,
+    "assets/b/error.js": 3677
+   },
+   "total": 12192,
+   "over": 0
+  },
+  {
+   "page": "about.html",
+   "html": 5133,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/about.css": 6554,
+    "assets/data-core.js": 6094,
+    "assets/b/about.js": 4231
+   },
+   "total": 22329,
+   "over": 0
+  },
+  {
+   "page": "chapter-01.html",
+   "html": 11880,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/chapter.css": 8203,
+    "assets/b/chapter.js": 5022
+   },
+   "total": 25422,
+   "over": 0
+  },
+  {
+   "page": "chapter-02.html",
+   "html": 16384,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/chapter.css": 8203,
+    "assets/b/chapter.js": 5022
+   },
+   "total": 29926,
+   "over": 0
+  },
+  {
+   "page": "chapter-03.html",
+   "html": 13471,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/chapter.css": 8203,
+    "assets/b/chapter.js": 5022
+   },
+   "total": 27013,
+   "over": 0
+  },
+  {
+   "page": "chapter-04.html",
+   "html": 12293,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/chapter.css": 8203,
+    "assets/b/chapter.js": 5022
+   },
+   "total": 25835,
+   "over": 0
+  },
+  {
+   "page": "chapter-05.html",
+   "html": 15467,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/chapter.css": 8203,
+    "assets/b/chapter.js": 5022
+   },
+   "total": 29009,
+   "over": 0
+  },
+  {
+   "page": "chapter-06.html",
+   "html": 7189,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/chapter.css": 8203,
+    "assets/b/chapter.js": 5022
+   },
+   "total": 20731,
+   "over": 0
+  },
+  {
+   "page": "chapter-07.html",
+   "html": 8850,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/chapter.css": 8203,
+    "assets/b/chapter.js": 5022
+   },
+   "total": 22392,
+   "over": 0
+  },
+  {
+   "page": "chapter-08.html",
+   "html": 9739,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/chapter.css": 8203,
+    "assets/b/chapter.js": 5022
+   },
+   "total": 23281,
+   "over": 0
+  },
+  {
+   "page": "decisions.html",
+   "html": 2842,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/decisions.css": 6978,
+    "assets/data-ledger.js": 8461,
+    "assets/b/decisions.js": 6315
+   },
+   "total": 24913,
+   "over": 0
+  },
+  {
+   "page": "index.html",
+   "html": 6489,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/home.css": 7408,
+    "assets/scene.js": 8432,
+    "assets/b/home.js": 5578
+   },
+   "total": 28224,
+   "over": 0
+  },
+  {
+   "page": "register.html",
+   "html": 3307,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/register.css": 7539,
+    "assets/data-register.js": 1357,
+    "assets/b/register.js": 7873,
+    "assets/data/reg-1.json": 2407
+   },
+   "total": 22800,
+   "over": 0
+  },
+  {
+   "page": "search.html",
+   "html": 2292,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/search.css": 6372,
+    "assets/b/search.js": 3677,
+    "assets/search-page.js": 1222
+   },
+   "total": 13880,
+   "over": 0
+  },
+  {
+   "page": "volume-01.html",
+   "html": 2282,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/volume.css": 9392,
+    "assets/b/volume.js": 3677
+   },
+   "total": 15668,
+   "over": 0
+  },
+  {
+   "page": "volume-02.html",
+   "html": 2402,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/volume.css": 9392,
+    "assets/b/volume.js": 3677
+   },
+   "total": 15788,
+   "over": 0
+  },
+  {
+   "page": "volume-03.html",
+   "html": 2296,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/volume.css": 9392,
+    "assets/b/volume.js": 3677
+   },
+   "total": 15682,
+   "over": 0
+  },
+  {
+   "page": "volume-04.html",
+   "html": 2315,
+   "assets": {
+    "favicon.svg": 317,
+    "assets/b/volume.css": 9392,
+    "assets/b/volume.js": 3677
+   },
+   "total": 15701,
+   "over": 0
+  }
+ ]
+}

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 8 章 研发流程与阶段里程碑 · 业火红莲方案册</title>
+<meta name="description" content="第 8 章 研发流程与阶段里程碑：流程基线；静态章页，含目录、图版、图表与登记入口。">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/b/chapter.css">
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduce-motion');
+  }
+</script>
+</head>
+<body data-page="chapter" data-chapter="8">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40">
+    <g fill="none" stroke="currentColor" stroke-width="1.1">
+      <circle cx="20" cy="20" r="17" stroke-dasharray="1 4" opacity=".55"/>
+      <path d="M20 20 C 13.5 14.6, 13.5 7.6, 20 2.6 C 26.5 7.6, 26.5 14.6, 20 20"/>
+      <path d="M20 20 C 25.4 13.5, 32.4 13.5, 37.4 20 C 32.4 26.5, 25.4 26.5, 20 20"/>
+      <path d="M20 20 C 26.5 25.4, 26.5 32.4, 20 37.4 C 13.5 32.4, 13.5 25.4, 20 20"/>
+      <path d="M20 20 C 14.6 26.5, 7.6 26.5, 2.6 20 C 7.6 13.5, 14.6 13.5, 20 20"/>
+    </g>
+    <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="stage" aria-hidden="true">
+  <div class="stage-poster">
+    <div class="poster-grid"></div>
+    <svg viewBox="0 0 600 600" role="img" aria-label="业火红莲线稿">
+      <g fill="none" stroke="#ff3b30" stroke-width="0.7" opacity=".6">
+        <circle cx="300" cy="300" r="254" stroke-dasharray="1 9"/>
+        <circle cx="300" cy="300" r="212" stroke-dasharray="42 12 2 12"/>
+      </g>
+      <g fill="none" stroke="#d9dde3" stroke-width="0.65" opacity=".45">
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(45 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(90 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(135 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(180 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(225 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(270 300 300)"/>
+        <path d="M300 300 C 246 236, 246 150, 300 96 C 354 150, 354 236, 300 300" transform="rotate(315 300 300)"/>
+      </g>
+      <circle cx="300" cy="300" r="2.4" fill="#ff3b30" opacity=".8"/>
+    </svg>
+  </div>
+</div>
+
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="read-bar" id="read-bar" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html" data-nav aria-label="业火红莲 · 返回首页">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="brand-txt"><b>业火红莲</b><em>YEHOU HONGLIAN · V3</em></span>
+  </a>
+
+  <nav class="topnav" aria-label="主导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-08.html" data-nav aria-current="page">章页</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="cmd-btn" type="button" data-cmd aria-label="打开快速索引，快捷键 Ctrl 或 Command 加 K">索引 <span class="kbd">⌘K</span></button>
+    <div class="progress-ring" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ring">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><circle id="ring-fill" cx="19" cy="19" r="17.5"/></svg>
+      <span id="ring-pct">0%</span>
+    </div>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-haspopup="dialog" aria-label="打开目录">≡</button>
+  </div>
+</header>
+
+<div class="chapter-body">
+  <div class="shell">
+    <div class="chapter-top">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="index.html" data-nav>首页</a><span>/</span>
+        <a href="volume-03.html" data-nav>卷三 总体与流程</a><span>/</span>
+        <span aria-current="page">第 8 章</span>
+      </nav>
+
+      <div class="chapter-head">
+        <div>
+          <p class="kicker">研发流程 / PROCESS</p>
+          <h1 id="ch-title">研发流程与阶段里程碑</h1>
+          <p class="ch-meta">
+            <span>08</span><span>5 节 · 4 小节</span><span>≈6 min</span>
+            <span>PROC 18 项登记</span><span>风险 0 条</span><span>路线 C</span>
+          </p>
+        </div>
+        <span class="ch-num" aria-hidden="true">08</span>
+      </div>
+
+      <div class="chapter-tools" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">
+        <button class="btn is-ghost" type="button" data-toc-sheet id="toc-btn">目录</button>
+        <button class="btn is-ghost" type="button" data-ctx-sheet id="ctx-btn">情境</button>
+        <button class="btn" type="button" data-review aria-pressed="false">评审模式</button>
+        <button class="btn is-ghost" type="button" data-copy="page">复制本章链接 <span>⌘</span></button>
+        <span class="annot" style="margin-left:auto;align-self:center">目录可 Ctrl / ⌘ + B 收起</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <aside class="toc-col" aria-label="本章目录">
+      <div class="annot">
+        <span>目录 / CONTENTS</span>
+        <button type="button" data-toc-toggle aria-pressed="false" aria-controls="toc">收起</button>
+      </div>
+      <p class="toc-vol">卷三 总体与流程 · 第 08 章</p>
+      <nav class="toc-list" id="toc" aria-label="章内导航">
+<a href="#s8-1"><span class="n">8.1</span><span>机甲 18 步详细流程</span></a>
+<div class="toc-sub">
+<a href="#s8-1-h1">阶段一 人体适配（步骤 1–4）</a>
+<a href="#s8-1-h2">阶段二 骨架驱动（步骤 5–9）</a>
+<a href="#s8-1-h3">阶段三 传感控制（步骤 10–11）</a>
+<a href="#s8-1-h4">阶段四 样机验证（步骤 12–18）</a>
+</div>
+<a href="#s8-2"><span class="n">8.2</span><span>阶段划分与里程碑</span></a>
+<a href="#s8-3"><span class="n">8.3</span><span>跨流程共用待补充项</span></a>
+<a href="#s8-4"><span class="n">8.4</span><span>流程节点待填写项</span></a>
+<a href="#s8-5"><span class="n">8.4</span><span>C 路线流程调整</span></a>
+      </nav>
+      <div class="side-progress">
+        <div class="row"><span>本章进度</span><span id="side-val">0%</span></div>
+        <div class="track"><i id="side-fill"></i></div>
+        <p class="annot" style="margin-top:12px;line-height:1.9">滚动高亮当前小节<br>地址栏同步 #s8-1</p>
+      </div>
+    </aside>
+
+    <article class="article" id="article" aria-labelledby="ch-title">
+      <p class="annot" style="margin-bottom:14px">原稿保留 · 待确认内容以登记项标注 · 图版与图表为结构示意</p>
+<h2 id="s8-1"><span class="sec-num">8.1</span>机甲 18 步详细流程</h2>
+<p>主线：人体适配 → 骨架驱动 → 传感控制 → 样机验证。
+它和人形机器人最大的区别在于：人提供动力和判断，机器负责放大力量、分担负载。</p>
+
+<figure class="figure" id="fig-phases">
+  <div class="figure-head"><span>FIG. 08 / 四阶段研发流程</span><span>依据原稿 8.1–8.2 重绘 · 非工程图</span></div>
+  <svg viewBox="0 0 760 260" role="img" aria-label="研发流程四阶段示意：人体适配（步骤 1–4）、骨架驱动（5–9）、传感控制（10–11）、样机验证（12–18），逐阶段设置准出条件。">
+    <g font-family="monospace">
+      <text x="20" y="18" fill="#8d939b" font-size="9" letter-spacing="1.6">PHASE 1 → 2 → 3 → 4 / GATE REVIEW AT EACH STEP</text>
+      <rect x="20" y="40" width="168" height="130" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width=".9"/>
+      <text x="32" y="62" fill="#ff8b84" font-size="9" letter-spacing="1.2">PHASE 01</text>
+      <text x="32" y="88" fill="#ece9e3" font-size="15">人体适配</text>
+      <text x="32" y="110" fill="#8d939b" font-size="10">步骤 1–4</text>
+      <text x="32" y="132" fill="#8d939b" font-size="9">用途 · 人群 · 自由度</text>
+      <text x="32" y="148" fill="#8d939b" font-size="9">力传递路径</text>
+
+      <rect x="204" y="40" width="168" height="130" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width=".9"/>
+      <text x="216" y="62" fill="#ff8b84" font-size="9" letter-spacing="1.2">PHASE 02</text>
+      <text x="216" y="88" fill="#ece9e3" font-size="15">骨架驱动</text>
+      <text x="216" y="110" fill="#8d939b" font-size="10">步骤 5–9</text>
+      <text x="216" y="132" fill="#8d939b" font-size="9">三维布局 · 驱动方式</text>
+      <text x="216" y="148" fill="#8d939b" font-size="9">力矩 · 强度校核</text>
+
+      <rect x="388" y="40" width="168" height="130" fill="rgba(255,255,255,.02)" stroke="#767e87" stroke-width=".9"/>
+      <text x="400" y="62" fill="#ff8b84" font-size="9" letter-spacing="1.2">PHASE 03</text>
+      <text x="400" y="88" fill="#ece9e3" font-size="15">传感控制</text>
+      <text x="400" y="110" fill="#8d939b" font-size="10">步骤 10–11</text>
+      <text x="400" y="132" fill="#8d939b" font-size="9">编码器 / IMU / 力</text>
+      <text x="400" y="148" fill="#8d939b" font-size="9">透明跟随 · 比例助力</text>
+
+      <rect x="572" y="40" width="168" height="130" fill="rgba(216,32,43,.06)" stroke="#d8202b" stroke-width="1"/>
+      <text x="584" y="62" fill="#ff8b84" font-size="9" letter-spacing="1.2">PHASE 04</text>
+      <text x="584" y="88" fill="#ece9e3" font-size="15">样机验证</text>
+      <text x="584" y="110" fill="#8d939b" font-size="10">步骤 12–18</text>
+      <text x="584" y="132" fill="#8d939b" font-size="9">单关节 · 整机 · 真人</text>
+      <text x="584" y="148" fill="#8d939b" font-size="9">场景 · 迭代 · 生产文件</text>
+
+      <text x="20" y="200" fill="#8d939b" font-size="10">准出条件：每阶段结束需给出可复算的记录与待填项清单；未通过不进入下一阶段。</text>
+      <text x="20" y="220" fill="#8d939b" font-size="10">18 个步骤的待填写项登记于 PROC / COMMON 组，正文保留“待填写”标记，不伪造结论。</text>
+    </g>
+    <g stroke="#ff3b30" stroke-width="1" fill="none">
+      <path d="M188 105 H 200"/><path d="M372 105 H 384"/><path d="M556 105 H 568"/>
+      <path d="M194 99 l6 6 -6 6"/><path d="M378 99 l6 6 -6 6"/><path d="M562 99 l6 6 -6 6"/>
+    </g>
+  </svg>
+  <figcaption>图 8：四阶段研发流程（依据原稿 8.1 的 18 步与 8.2 的阶段划分重绘；准出条件为建议稿，待评审）。</figcaption>
+</figure>
+<h3 id="s8-1-h1" class="phase">阶段一 人体适配（步骤 1–4）</h3>
+<div class="steps"><div class="step"><span class="no">01</span><div><p><strong>定用途</strong>：明确助力部位、承载重量、运动速度、续航和穿戴时长</p><span class="step-tbd">待填写 · TBD-PROC-01</span></div></div><div class="step"><span class="no">02</span><div><p><strong>选适配人群</strong>：确定身高、体重和体型范围，以及腰带、大腿绑带等接触位置</p><span class="step-tbd">待填写 · TBD-PROC-02</span></div></div><div class="step"><span class="no">03</span><div><p><strong>分配自由度</strong>：髋、膝、踝的转动轴要贴近人体关节中心，活动范围覆盖正常行走、上下楼</p><span class="step-tbd">待填写 · TBD-PROC-03</span></div></div><div class="step"><span class="no">04</span><div><p><strong>布置力传递路径</strong>：把地面反作用力经足部、连杆和关节传到人体，承压区选髂骨等适合承力的位置</p><span class="step-tbd">待填写 · TBD-PROC-04</span></div></div></div>
+<h3 id="s8-1-h2" class="phase">阶段二 骨架驱动（步骤 5–9）</h3>
+<div class="steps"><div class="step"><span class="no">05</span><div><p><strong>做三维布局</strong>：安排电机、减速器、电池、控制器和线束，同时检查抬腿、转身时的干涉</p><span class="step-tbd">待填写 · TBD-PROC-05</span></div></div><div class="step"><span class="no">06</span><div><p><strong>选择驱动方式</strong>：电机适合精准控制，液压适合大出力，无源结构可用弹簧或阻尼器回收能量</p><span class="step-tbd">待填写 · TBD-PROC-06</span></div></div><div class="step"><span class="no">07</span><div><p><strong>设计穿戴接口</strong>：加入腿长调节、绑带锁紧、快速脱离装置和软衬垫，让不同体型都能固定</p><span class="step-tbd">待填写 · TBD-PROC-07</span></div></div><div class="step"><span class="no">08</span><div><p><strong>计算关节力矩</strong>：根据人体重量、额外负载、加速度和传动损耗，确定电机功率与减速比</p><span class="step-tbd">待填写 · TBD-PROC-08</span></div></div><div class="step"><span class="no">09</span><div><p><strong>校核结构强度</strong>：检查支架变形、疲劳寿命和共振，材料常用铝合金、碳纤维或钛合金</p><span class="step-tbd">待填写 · TBD-PROC-09</span></div></div></div>
+<h3 id="s8-1-h3" class="phase">阶段三 传感控制（步骤 10–11）</h3>
+<div class="steps"><div class="step"><span class="no">10</span><div><p><strong>配置传感器</strong>：使用编码器测关节角度，IMU 测姿态，力和压力传感器识别人体发力意图</p><span class="step-tbd">待填写 · TBD-PROC-10</span></div></div><div class="step"><span class="no">11</span><div><p><strong>编写控制程序</strong>：先实现透明跟随，再逐步加入比例助力，也就是人用力越大，机器辅助越多</p><span class="step-tbd">待填写 · TBD-PROC-11</span></div></div></div>
+<h3 id="s8-1-h4" class="phase">阶段四 样机验证（步骤 12–18）</h3>
+<div class="steps"><div class="step"><span class="no">12</span><div><p><strong>加工单关节模块</strong>：测试零位、限位、最大力矩、速度和温升，确认没有卡顿和异常噪声</p><span class="step-tbd">待填写 · TBD-PROC-12</span></div></div><div class="step"><span class="no">13</span><div><p><strong>组装整机</strong>：先装下肢骨架，再接驱动器和电控系统，保证线束在弯腿时不受拉扯</p><span class="step-tbd">待填写 · TBD-PROC-13</span></div></div><div class="step"><span class="no">14</span><div><p><strong>开展空载调试</strong>：逐关节测试正反转、限位保护和急停功能，确认控制器能安全切断动力</p><span class="step-tbd">待填写 · TBD-PROC-14</span></div></div><div class="step"><span class="no">15</span><div><p><strong>进行真人测试</strong>：从站立、慢走开始，记录步态变化、人机干涉、接触压强和主观疲劳感</p><span class="step-tbd">待填写 · TBD-PROC-15</span></div></div><div class="step"><span class="no">16</span><div><p><strong>验证真实场景</strong>：依次测试平地、斜坡、台阶、软地面和连续行走，观察松脱、碰撞及失稳情况</p><span class="step-tbd">待填写 · TBD-PROC-16</span></div></div><div class="step"><span class="no">17</span><div><p><strong>迭代机械结构</strong>：针对硌人、跑偏、延迟和过热修改支架、配重及控制参数</p><span class="step-tbd">待填写 · TBD-PROC-17</span></div></div><div class="step"><span class="no">18</span><div><p><strong>准备生产文件</strong>：冻结工程图、物料清单、装配工艺、出厂检测和维修说明</p><span class="step-tbd">待填写 · TBD-PROC-18</span></div></div></div>
+<div class="callout note"><span class="co-label">说明 / NOTE</span>备注：第一版样机的目标是安全穿戴并完成基础助力。全自动战斗机甲还涉及装甲、武器接口、高功率电源、通信系统和完整的人体防护，难度会高出很多个量级。</div>
+<h2 id="s8-2"><span class="sec-num">8.2</span>阶段划分与里程碑</h2>
+<p class="muted">下表按原稿主线“人体适配 → 骨架驱动 → 传感控制 → 样机验证”对 18 步流程做阶段归并，阶段目标、关键产出与准出条件为本次标准化补充的建议内容，待评审确认。</p>
+<div class="table-wrap"><div class="table-head"><span>表 8-1 · 阶段</span><span>4 项</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div><table class="data metrics milestone"><colgroup><col style="width:11%"><col style="width:10%"><col style="width:25%"><col style="width:32%"><col style="width:22%"></colgroup><thead><tr><th scope="col">阶段</th><th scope="col">步骤</th><th scope="col">阶段目标（建议）</th><th scope="col">关键产出（建议）</th><th scope="col">准出条件（建议）</th></tr></thead><tbody><tr><td>阶段一<br/>人体适配</td><td>步骤 1–4</td><td>明确用途与适配人群，锁定自由度分配与力传递路径</td><td>需求规格书、适配人群边界、自由度分配表、力传递路径图</td><td>需求与人体适配边界经评审冻结</td></tr><tr><td>阶段二<br/>骨架驱动</td><td>步骤 5–9</td><td>完成三维布局、驱动选型、穿戴接口、关节力矩计算与结构强度校核</td><td>三维模型与干涉检查报告、驱动选型报告、关节力矩计算书、结构强度校核报告</td><td>结构与驱动方案通过评审</td></tr><tr><td>阶段三<br/>传感控制</td><td>步骤 10–11</td><td>配置传感器并实现透明跟随与比例助力控制</td><td>传感器配置表、控制程序与控制策略说明</td><td>控制策略在单关节 / 台架验证通过</td></tr><tr><td>阶段四<br/>样机验证</td><td>步骤 12–18</td><td>单关节 → 整机 → 空载 → 真人 → 场景 → 结构迭代 → 生产文件冻结</td><td>单关节测试记录、装配与空载调试记录、真人测试与场景验证数据、迭代修改清单、冻结的生产文件</td><td>场景验证达标并完成生产文件冻结</td></tr></tbody></table></div>
+<figure class="slot slot-figure" data-slot="figure" data-src="assets/plates/01-three-view.svg" data-alt="三视图与总体包络：正 / 侧 / 背三视图、3+2+1 接口与 5 点快拆位置（NTS）。" data-label="设计图版 · 三视图与总体包络"><div class="slot-head"><span>PLATE 01 / 三视图与总体包络</span><span>1600 × 1000 · SVG</span><span data-slot-state>按需加载</span><span class="slot-hint">← 横向滑动 →</span></div><div class="slot-body"><div class="slot-skel"><b>DESIGN PLATE / 01</b>进入视口后载入本地 SVG 图版<small>正 / 侧 / 背三视图、3+2+1 接口与 5 点快拆位置（NTS）。</small></div></div><div class="slot-foot"><span>正 / 侧 / 背三视图、3+2+1 接口与 5 点快拆位置（NTS）。</span><span class="slot-actions"><a href="assets/plates/01-three-view.svg" target="_blank" rel="noopener">查看原图 ↗</a></span></div></figure>
+<div class="slot slot-3d" data-slot="model" data-view="iso" data-explode="0.55" data-compact="1" data-label="整机 2.5D 演示"><div class="slot-head"><span>MODEL / 整机 · 2.5D</span><span>CSS 3D · 0 WEBGL</span><span data-slot-state>按需加载</span></div><div class="slot-body"><div class="slot-skel"><b>2.5D ASSEMBLY / 整机</b>进入视口后载入 8 图层 + 10 热点<small>改编自 prototype/model-3d · 不使用 WebGL</small></div></div><div class="slot-foot"><span>图层 08 · 热点 10 · 可拖动 / 方向键旋转 · F 降级平铺；首屏不加载。</span><span class="slot-actions"><a href="assets/plates/02-exploded.svg" target="_blank" rel="noopener">对照爆炸图版 ↗</a></span></div></div>
+<h2 id="s8-3"><span class="sec-num">8.3</span>跨流程共用待补充项</h2>
+<p>以下项目在两套流程中均有对应，建议合并跟踪、逐项完善。</p>
+<div class="table-wrap"><div class="table-head"><span>表 8-2 · 编号</span><span>11 项</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div><table class="data metrics common"><colgroup><col style="width:16%"><col style="width:50%"><col style="width:22%"><col style="width:12%"></colgroup><thead><tr><th scope="col">编号</th><th scope="col">共用项</th><th scope="col">对应机甲流程步骤（建议）</th><th scope="col">状态</th></tr></thead><tbody><tr><td><span class="mono">TBD-COMMON-01</span></td><td>需求与用途定义（含预算、续航、负载、穿戴时长）</td><td>步骤 1</td><td><span class="todo">待办</span></td></tr><tr><td><span class="mono">TBD-COMMON-02</span></td><td>自由度分配与人体/机构关节对齐</td><td>步骤 2、3</td><td><span class="todo">待办</span></td></tr><tr><td><span class="mono">TBD-COMMON-03</span></td><td>三维建模与运动干涉检查</td><td>步骤 5</td><td><span class="todo">待办</span></td></tr><tr><td><span class="mono">TBD-COMMON-04</span></td><td>驱动方案选型（电机/液压/无源）与关节力矩计算</td><td>步骤 6、8</td><td><span class="todo">待办</span></td></tr><tr><td><span class="mono">TBD-COMMON-05</span></td><td>结构强度校核（受力、变形、疲劳、共振）</td><td>步骤 9</td><td><span class="todo">待办</span></td></tr><tr><td><span class="mono">TBD-COMMON-06</span></td><td>电气/供电/通信总线与传感器配置</td><td>步骤 10</td><td><span class="todo">待办</span></td></tr><tr><td><span class="mono">TBD-COMMON-07</span></td><td>生产文件冻结（工程图、BOM、装配工艺、出厂检测）</td><td>步骤 18</td><td><span class="todo">待办</span></td></tr><tr><td><span class="mono">TBD-COMMON-08</span></td><td>样机测试与数据收集（单关节→空载→真机/真人→场景）</td><td>步骤 12–16</td><td><span class="todo">待办</span></td></tr><tr><td><span class="mono">TBD-COMMON-09</span></td><td>控制策略迭代（基础驱动→透明跟随/比例助力→上层智能）</td><td>步骤 11</td><td><span class="todo">待办</span></td></tr><tr><td><span class="mono">TBD-COMMON-10</span></td><td>机械结构迭代（振动、松动、干涉、过热、硌人、跑偏、延迟）</td><td>步骤 17</td><td><span class="todo">待办</span></td></tr><tr><td><span class="mono">TBD-COMMON-11</span></td><td>批量生产与售后备件/维修说明准备</td><td>步骤 18</td><td><span class="todo">待办</span></td></tr></tbody></table></div>
+<p class="muted">原稿使用说明：使用说明：每条 ____ 处为待填写项，可逐条补充计算依据、仿真结果、测试数据、评审结论与责任排期。完成后将对应条目勾选，并在「迭代记录」中注明版本与日期，体现持续迭代。</p>
+<h2 id="s8-4"><span class="sec-num">8.4</span>流程节点待填写项</h2>
+<p>原稿 18 步流程每一步末尾均留有待填写位（____）。本册将其统一登记为 <span class="mono">TBD-PROC-01…18</span>（见第 9 章），填写内容为该步骤的计算依据、仿真结果、测试数据、评审结论与责任排期；确认后回填本章节并更新附录 D 迭代记录。</p>
+<div class="table-wrap"><div class="table-head"><span>表 8-3 · 步骤</span><span>18 项</span><span class="scroll-hint">← 横向滑动查看全部列 →</span></div><table class="data metrics proc"><colgroup><col style="width:8%"><col style="width:42%"><col style="width:30%"><col style="width:20%"></colgroup><thead><tr><th scope="col">步骤</th><th scope="col">节点</th><th scope="col">登记编号</th><th scope="col">状态</th></tr></thead><tbody><tr><td>01</td><td>定用途</td><td><span class="mono">TBD-PROC-01</span></td><td><span class="todo">待办</span></td></tr><tr><td>02</td><td>选适配人群</td><td><span class="mono">TBD-PROC-02</span></td><td><span class="todo">待办</span></td></tr><tr><td>03</td><td>分配自由度</td><td><span class="mono">TBD-PROC-03</span></td><td><span class="todo">待办</span></td></tr><tr><td>04</td><td>布置力传递路径</td><td><span class="mono">TBD-PROC-04</span></td><td><span class="todo">待办</span></td></tr><tr><td>05</td><td>做三维布局</td><td><span class="mono">TBD-PROC-05</span></td><td><span class="todo">待办</span></td></tr><tr><td>06</td><td>选择驱动方式</td><td><span class="mono">TBD-PROC-06</span></td><td><span class="todo">待办</span></td></tr><tr><td>07</td><td>设计穿戴接口</td><td><span class="mono">TBD-PROC-07</span></td><td><span class="todo">待办</span></td></tr><tr><td>08</td><td>计算关节力矩</td><td><span class="mono">TBD-PROC-08</span></td><td><span class="todo">待办</span></td></tr><tr><td>09</td><td>校核结构强度</td><td><span class="mono">TBD-PROC-09</span></td><td><span class="todo">待办</span></td></tr><tr><td>10</td><td>配置传感器</td><td><span class="mono">TBD-PROC-10</span></td><td><span class="todo">待办</span></td></tr><tr><td>11</td><td>编写控制程序</td><td><span class="mono">TBD-PROC-11</span></td><td><span class="todo">待办</span></td></tr><tr><td>12</td><td>加工单关节模块</td><td><span class="mono">TBD-PROC-12</span></td><td><span class="todo">待办</span></td></tr><tr><td>13</td><td>组装整机</td><td><span class="mono">TBD-PROC-13</span></td><td><span class="todo">待办</span></td></tr><tr><td>14</td><td>开展空载调试</td><td><span class="mono">TBD-PROC-14</span></td><td><span class="todo">待办</span></td></tr><tr><td>15</td><td>进行真人测试</td><td><span class="mono">TBD-PROC-15</span></td><td><span class="todo">待办</span></td></tr><tr><td>16</td><td>验证真实场景</td><td><span class="mono">TBD-PROC-16</span></td><td><span class="todo">待办</span></td></tr><tr><td>17</td><td>迭代机械结构</td><td><span class="mono">TBD-PROC-17</span></td><td><span class="todo">待办</span></td></tr><tr><td>18</td><td>准备生产文件</td><td><span class="mono">TBD-PROC-18</span></td><td><span class="todo">待办</span></td></tr></tbody></table></div>
+<div class="tbd-note"><span>本节尚有 <b>18</b> 条待确认 / 待补充项，登记于 <b>PROC</b> 组（流程节点）。</span><a href="register.html?g=PROC" data-nav>打开登记控制台 →</a></div>
+<div class="tbd-note"><span>本节尚有 <b>11</b> 条待确认 / 待补充项，登记于 <b>COMMON</b> 组（跨流程共用项）。</span><a href="register.html?g=COMMON" data-nav>打开登记控制台 →</a></div>
+<h2 id="s8-5"><span class="sec-num">8.4</span>C 路线流程调整</h2>
+<div class="callout note"><span class="co-label">说明 / NOTE</span>8.1 的 18 步流程是外骨骼（人直接穿戴）基线；C 路线确定后，需按“载体先行、接口先行、壳体并行、验证分层”重排，以下为建议稿。</div>
+<ul class="list"><li>载体先行：先完成内嵌机器人载体的形态、自由度、负载与本体安全（RD-17），再设计壳体。</li><li>接口先行：承力框架、能源 / 数据 / 热工接口与快拆标准先冻结（RD-18、TBD-ARCH-08），壳体与载荷围绕接口开发。</li><li>壳体并行：动力、能源、防护与任务载荷模块在接口冻结后并行开发，依赖接口而非人体尺寸。</li><li>验证分层：先台式 / 小比例样机验证接口与控制，再整机放大；每层设准入门槛。</li><li>流程节点复核：TBD-PROC 全部条目需按 C 路线复核并回填。</li></ul>
+<p>关联：附录 G.5 需求准入门禁、G.6 模块化预留要求、7.9 推荐路线。</p>
+
+      <div class="chapter-foot">
+        <a href="chapter-07.html" data-nav><span>← 上一章</span>第 7 章</a>
+        <a href="volume-03.html" data-nav><span>下一章 →</span>卷三 总体与流程</a>
+      </div>
+    </article>
+
+    <aside class="context-col" aria-label="本章情境">
+      <div class="ctx-block">
+        <span class="annot">本页 / ON THIS PAGE</span>
+        <nav class="ctx-toc" aria-label="本页小节">
+<a href="#s8-1"><span>8.1 机甲 18 步详细流程</span><span>4</span></a><a href="#s8-2"><span>8.2 阶段划分与里程碑</span><span>0</span></a><a href="#s8-3"><span>8.3 跨流程共用待补充项</span><span>0</span></a><a href="#s8-4"><span>8.4 流程节点待填写项</span><span>0</span></a><a href="#s8-5"><span>8.4 C 路线流程调整</span><span>0</span></a>
+        </nav>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联决策 / DECISIONS</span>
+        <div class="ctx-links">
+<p class="annot">本章暂无关联决策</p>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">关联风险 / RISKS</span>
+        <div class="ctx-links">
+<p class="annot">本章暂无关联风险</p>
+        </div>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">登记组 / REGISTER · 共 29 条</span>
+        <div class="ctx-links">
+<a href="register.html?g=PROC" data-nav><b>PROC</b><span>18 条 · 待确认 / 待补充</span></a><a href="register.html?g=COMMON" data-nav><b>COMMON</b><span>11 条 · 待确认 / 待补充</span></a>
+        </div>
+      </div>
+
+      <div class="ctx-block review-only">
+        <span class="annot">评审视图 / REVIEW</span>
+        <div class="ctx-stat"><span>本章 P0</span><b>0 条</b></div>
+        <div class="ctx-stat"><span>责任人</span><b>待指派</b></div>
+        <div class="ctx-stat"><span>开口决策</span><b>无</b></div>
+        <p class="annot" style="margin-top:8px;line-height:1.9">评审模式只增加台账信息，不改变排版与阅读宽度。</p>
+      </div>
+
+      <div class="ctx-block">
+        <span class="annot">操作 / ACTIONS</span>
+        <div class="ctx-actions">
+          <button class="btn" type="button" data-copy="section">复制本节链接 <span>↗</span></button>
+          <button class="btn is-ghost" type="button" onclick="window.print()">打印本章</button>
+          <button class="btn is-ghost" type="button" data-review aria-pressed="false">切换评审模式</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-mark">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+    <div><b>业火红莲 · 决胜未来</b>内部评审稿 / 未发布 / 2026-12</div>
+  </div>
+  <nav class="foot-nav" aria-label="页脚导航">
+    <a href="index.html" data-nav>首页</a>
+    <a href="chapter-08.html" data-nav aria-current="page">第 8 章</a>
+    <a href="register.html" data-nav>登记项</a>
+    <a href="decisions.html" data-nav>决策 / 风险</a>
+    <a href="about.html" data-nav>关于</a>
+  </nav>
+  <p class="foot-note">本章内容取自 src/content/chapters/ch8.yaml<br>图版 / 整机 / 图表按需加载 · 0 外部请求</p>
+</footer>
+
+<nav class="tabbar" aria-label="移动端导航">
+  <a href="index.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10" stroke="currentColor" fill="none"/></svg>首页</a>
+  <a href="chapter-08.html" data-nav aria-current="page"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h8v10H3z M3 6h8" stroke="currentColor" fill="none"/></svg>章页</a>
+  <a href="register.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h10M2 11h6" stroke="currentColor" fill="none"/></svg>登记</a>
+  <a href="decisions.html" data-nav><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2v10M11 2v10M3 7h8" stroke="currentColor" fill="none"/></svg>决策</a>
+</nav>
+
+<dialog class="sheet" id="toc-sheet" aria-label="本章目录">
+  <div class="sheet-head"><span class="annot">目录 / CONTENTS</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body">
+    <nav class="toc-mini" aria-label="章内导航（移动）">
+<a href="#s8-1"><small>8.1</small><span>机甲 18 步详细流程</span></a>
+<a class="sub" href="#s8-1-h1"><small></small><span>阶段一 人体适配（步骤 1–4）</span></a>
+<a class="sub" href="#s8-1-h2"><small></small><span>阶段二 骨架驱动（步骤 5–9）</span></a>
+<a class="sub" href="#s8-1-h3"><small></small><span>阶段三 传感控制（步骤 10–11）</span></a>
+<a class="sub" href="#s8-1-h4"><small></small><span>阶段四 样机验证（步骤 12–18）</span></a>
+<a href="#s8-2"><small>8.2</small><span>阶段划分与里程碑</span></a>
+<a href="#s8-3"><small>8.3</small><span>跨流程共用待补充项</span></a>
+<a href="#s8-4"><small>8.4</small><span>流程节点待填写项</span></a>
+<a href="#s8-5"><small>8.4</small><span>C 路线流程调整</span></a>
+    </nav>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="ctx-sheet" aria-label="本章情境">
+  <div class="sheet-head"><span class="annot">情境 / CONTEXT</span><button type="button" data-close>关闭 ESC</button></div>
+  <div class="sheet-body" id="ctx-sheet-body"></div>
+</dialog>
+
+<div class="curtain" id="wipe" aria-hidden="true">
+  <div class="curtain-mark" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><use href="#mark"/></svg>
+    <span>业火红莲 / LOADING</span>
+  </div>
+</div>
+<script src="assets/b/chapter.js"></script>
+</body>
+</html>
