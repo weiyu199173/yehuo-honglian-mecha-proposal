@@ -402,18 +402,25 @@ BRAND = ('<div class="brand">%s<div class="brand-text"><span class="wm-cn">业�
          '<span class="wm-en">YHHL · EMBER LOTUS MECHA</span></div></div>') % VI.mark('grad')
 
 
+def current_version():
+    """当前版本与日期取自 iterations.yaml 末条，避免封面/导航与迭代记录脱节。"""
+    it = ITER[-1]
+    return it['version'], it['date']
+
+
 def cover():
-    meta = [('文档名称', TITLE), ('文档编号', 'YHHL-FA-001（待定）'), ('版本', 'v2.1（包络与耦合确认版）'),
-            ('日期', '2026-12-13'), ('密级', '待定（建议：内部）'), ('编制 / 审核 / 批准', '待签署（见文档控制）'),
+    ver, date = current_version()
+    meta = [('文档名称', TITLE), ('文档编号', 'YHHL-FA-001（待定）'), ('版本', ver),
+            ('日期', date), ('密级', '待定（建议：内部）'), ('编制 / 审核 / 批准', '待签署（见文档控制）'),
             ('当前状态', '待评审'), ('替代文件', '《设计流程待完善清单（持续迭代版）》v0.1（2026-12-12）')]
     rows = ''.join('<tr><th>%s</th><td>%s</td></tr>' % (esc(k), esc(v)) for k, v in meta)
     return ('<header class="cover"><div class="cover-inner">%s'
-            '<div class="kicker">方案册 · 包络与耦合确认版 v2.1</div>'
+            '<div class="kicker">方案册 · %s</div>'
             '<h1>决胜未来<span>多功能用途可穿戴全封闭式外骨骼机甲 方案册</span></h1>'
             '<p class="sub">覆盖需求体系、动力与推进、头盔显示与多模态输入、DBD / 离子风技术专题、'
             '短时飞行与吸附辅助方案、平台形态与总体架构、研发流程与里程碑，'
             '并附待完善事项登记表、风险约束汇总与视觉识别系统（VI）规范。</p>'
-            '<table class="cover-meta">%s</table></div></header>') % (BRAND, rows)
+            '<table class="cover-meta">%s</table></div></header>') % (BRAND, ver, rows)
 
 
 def doc_control():
@@ -489,20 +496,22 @@ def nav():
         s2 = '<ol>%s</ol>' % ''.join(sub) if sub else ''
         s3 = '<ol>%s</ol>' % ''.join(sub3) if sub3 else ''
         out.append('%s%s%s</li>' % (li, s2, s3))
-    brand = ('<div class="toc-brand">%s<span>业火红莲<small>方案册 v2.1 · 2026-12-13</small></span></div>'
-             % VI.mark('grad'))
+    ver, date = current_version()
+    brand = ('<div class="toc-brand">%s<span>业火红莲<small>方案册 %s · %s</small></span></div>'
+             % (VI.mark('grad'), esc(ver), esc(date)))
     return ('<nav class="toc"><details open><summary>目录导航</summary>%s<ol>%s</ol></details></nav>'
             % (brand, ''.join(out)))
 
 
 def footer():
+    ver, date = current_version()
     return ('<footer class="docfoot">'
-            '<p>本册由《设计流程待完善清单（持续迭代版）》v0.1 标准化生成，v2.1 · 2026-12-13 · 待评审。'
+            '<p>本册由《设计流程待完善清单（持续迭代版）》v0.1 标准化生成，%s · %s · 待评审。'
             '原稿技术内容、用户原始想法与公开资料链接均予保留；所有“建议”项与登记表元数据需经评审确认。</p>'
             '<div class="sources"><h4>资料来源</h4><ol>'
             '<li id="src-1"><span class="src-title">用户上传文档《设计流程待完善清单.docx》'
             '（设计流程待完善清单（持续迭代版）v0.1，2026-12-12）</span>'
-            '<span class="src-url">User-uploaded document</span></li></ol></div></footer>')
+            '<span class="src-url">User-uploaded document</span></li></ol></div></footer>') % (esc(ver), esc(date))
 
 
 # ---------------------------------------------------------------- 资源
